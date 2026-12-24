@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadline Crunch | Synthetic data</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #ffffff; margin: 0; line-height: 1.5; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 2px solid #1a1a1a; padding-top: 0.75rem; }
+.label { font-weight: 700; margin: 0; }
+.limit { margin: 0.25rem 0 0.5rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+a { color: #0b4f8a; }
+a:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+nav a[aria-current="page"] { font-weight: 700; color: #1a1a1a; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 0.5rem; background: #ffffff; padding: 0.25rem; }
+table { border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
+th, td { border: 1px solid #8a8a8a; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+thead th { background: #e9edf1; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.flag { background: #a93226; color: #ffffff; font-weight: 700; }
+.note { background: #fff6e0; border-left: 4px solid #b35900; padding: 0.5rem 0.75rem; }
+figure { margin: 1rem 0; }
+svg { max-width: 100%; height: auto; }
+.scroll { overflow-x: auto; }
+figcaption { font-weight: 700; }
+details { margin: 0.5rem 0; border: 1px solid #8a8a8a; padding: 0.25rem 0.75rem; }
+summary { cursor: pointer; font-weight: 700; }
+footer { border-top: 1px solid #8a8a8a; margin-top: 2rem; padding-bottom: 1rem; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="label">Synthetic data. Fictional firms and fictional people.</p>
+<p class="limit">Not a calendaring or rules product. It never calculates a legal deadline.</p>
+<nav aria-label="Pages"><ul><li><a href="index.html" aria-current="page">Summary</a></li><li><a href="results.html">Held-out results</a></li><li><a href="firm.html">Showcase firm</a></li><li><a href="moves.html">Suggested moves</a></li><li><a href="absence.html">Two weeks out</a></li><li><a href="method.html">Method</a></li><li><a href="validation.html">Checks and limits</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Deadline Crunch</h1>
+
+<p>Which weeks will bury a law firm, and who feels it first? This project spreads each deadline's prep hours over the working days before it, adds up load by person and week against real capacity (leave and closure days count), and flags crunch weeks ahead of time. It suggests moves that never touch a fixed court date, and it plays out what happens when one person is out for two weeks.</p>
+<h2>Result on unseen firms</h2>
+<p><strong>On 24 unseen synthetic firms (seed 2727), the method beat all three plain baselines on J one week ahead, the pre-registered measure. The closest is B3, by 0.108 (0.029 to 0.201). It did not beat them on every measure; the list of baseline wins follows.</strong></p>
+<p>One week ahead, the method flagged <span data-key="lead1.method.detection">95.8%</span> of planted crunch weeks (69 of 72) and <span data-key="lead1.method.near_miss_false_alarm">0.0%</span> of planted near-miss weeks (0 of 62). It also flagged <span data-key="lead1.method.ordinary_false_alarm">0.2%</span> of ordinary person-weeks.</p>
+<p class="note">The near-miss figure is measured across a gap the generator builds in. In actual work, planted near misses reach at most 96.7 percent of capacity and planted crunches start at 115.7 percent. The method&#x27;s own estimates one week ahead are less cleanly split: they peak at 96.3 percent on near misses and go as low as 93.9 percent on crunches, so a threshold of 100 sits just above every near miss and misses a few crunches. The 160 grey weeks in between (98 to 115 percent of capacity, not planted) are left out of every rate, as pre-registered. One week ahead, the method flagged 74 of the 160; B1 135, B2 43 and B3 55. A real firm has no such gap.</p>
+<p>The method beat B1. J (detection minus near-miss false alarms, one week ahead) was 0.958 for the method and 0.000 for B1; the difference was 0.958, with a 95 percent firm-level interval of 0.917 to 1.000. B1's tuned N was 0, which means "flag any week with a deadline due". On the tuning seed every larger N had a negative J: at each N from 1 to 5, a larger share of near-miss weeks than crunch weeks had more than N deadlines due.</p>
+<p>The method beat B2. J (detection minus near-miss false alarms, one week ahead) was 0.958 for the method and 0.369 for B2; the difference was 0.589, with a 95 percent firm-level interval of 0.466 to 0.709.</p>
+<p>The method beat B3. J (detection minus near-miss false alarms, one week ahead) was 0.958 for the method and 0.850 for B3; the difference was 0.108, with a 95 percent firm-level interval of 0.029 to 0.201. B3 is the plainest fair rule: it knows nothing about patterns or windows, and spreads each task evenly over the 3 working days before its due date. Its window of 3 working days and its threshold of 115 percent of capacity were tuned on seed 1717 by the same rule as the method's. It was added after review, once the held-out results were known; it cannot make the method look better.</p>
+<p>B1&#x27;s J of 0 is fixed by construction. Every planted week, crunch or near miss, has at least one planted deadline due that week, so at N = 0 B1 flags all of them. Beating B1 only says that the method&#x27;s J is above zero.</p>
+<p class="note"><strong>Upper bound.</strong> The method is given each task&#x27;s true spread pattern and window, the same ones the simulation uses to make the actual work. A real firm would have to estimate them, so this score is an upper bound on what the method would get there. With the true windows but every pattern set to even (the reviewer&#x27;s ablation, tuned on seed 1717 the same way, theta 90), J one week ahead falls to 0.654.</p>
+<h2>Where a baseline matched or beat the method</h2>
+<p>The method won on J one week ahead, the pre-registered measure. On other measures it did not always win. Each item below gives the baseline's number first.</p>
+<p>B1 matched or beat the method on 15 measures:</p>
+<ul><li>planted crunches found 1 week ahead: 100.0% against 95.8%</li><li>planted crunches found 2 weeks ahead: 100.0% against 93.1%</li><li>planted crunches found 4 weeks ahead: 91.7% against 54.2%</li><li>unplanted crunches found 4 weeks ahead: 66.7% against 49.5%</li><li>C1 stacked crunches found 1 week ahead: 24 of 24 against 24 of 24 (a tie)</li><li>C1 stacked crunches found 2 weeks ahead: 24 of 24 against 24 of 24 (a tie)</li><li>C1 stacked crunches found 4 weeks ahead: 24 of 24 against 11 of 24</li><li>C2 heavy-deadline crunches found 1 week ahead: 24 of 24 against 23 of 24</li><li>C2 heavy-deadline crunches found 2 weeks ahead: 24 of 24 against 21 of 24</li><li>C2 heavy-deadline crunches found 4 weeks ahead: 21 of 24 against 16 of 24</li><li>C3 leave-squeeze crunches found 1 week ahead: 24 of 24 against 22 of 24</li><li>C3 leave-squeeze crunches found 2 weeks ahead: 24 of 24 against 22 of 24</li><li>C3 leave-squeeze crunches found 4 weeks ahead: 21 of 24 against 12 of 24</li><li>median stable warning, in weeks: 7 against 4, each over its own found crunches</li><li>share with at least four weeks of warning: 91.7% against 56.5%, each over its own found crunches</li></ul>
+<p>B2 matched or beat the method on 4 measures:</p>
+<ul><li>C1 stacked crunches found 4 weeks ahead: 14 of 24 against 11 of 24</li><li>N1 near misses flagged 4 weeks ahead: 0 of 34 against 0 of 34 (a tie)</li><li>median stable warning, in weeks: 5 against 4, each over its own found crunches</li><li>share with at least four weeks of warning: 65.9% against 56.5%, each over its own found crunches</li></ul>
+<p>B3 matched or beat the method on 11 measures:</p>
+<ul><li>planted crunches found 4 weeks ahead: 58.3% against 54.2%</li><li>J 4 weeks ahead: 0.551 against 0.542</li><li>C1 stacked crunches found 1 week ahead: 24 of 24 against 24 of 24 (a tie)</li><li>C1 stacked crunches found 2 weeks ahead: 24 of 24 against 24 of 24 (a tie)</li><li>C1 stacked crunches found 4 weeks ahead: 16 of 24 against 11 of 24</li><li>C2 heavy-deadline crunches found 1 week ahead: 24 of 24 against 23 of 24</li><li>C2 heavy-deadline crunches found 2 weeks ahead: 23 of 24 against 21 of 24</li><li>C2 heavy-deadline crunches found 4 weeks ahead: 17 of 24 against 16 of 24</li><li>N1 near misses flagged 4 weeks ahead: 0 of 34 against 0 of 34 (a tie)</li><li>median stable warning, in weeks: 5 against 4, each over its own found crunches</li><li>share with at least four weeks of warning: 62.7% against 56.5%, each over its own found crunches</li></ul>
+<figure>
+<svg role="img" aria-labelledby="bars-t bars-d" viewBox="0 0 700 310" width="700" height="310">
+<title id="bars-t">Planted crunches found and near misses flagged, one week ahead, held-out seed. Synthetic data.</title>
+<desc id="bars-d">Bars for the method and the three baselines, B1, B2 and B3. The table below gives the same numbers.</desc>
+<text x="10" y="22" font-size="14" font-weight="700">Synthetic data. One week ahead, 24 unseen firms.</text>
+<text x="242" y="57" text-anchor="end" font-size="13">The method: crunches found</text><rect x="250" y="44" width="345" height="18" fill="#1f5f99"/><text x="601" y="57" font-size="13">95.8%</text><text x="242" y="83" text-anchor="end" font-size="13">The method: near misses flagged</text><rect x="250" y="70" width="0" height="18" fill="#b35900"/><text x="256" y="83" font-size="13">0.0%</text><text x="242" y="117" text-anchor="end" font-size="13">B1: crunches found</text><rect x="250" y="104" width="360" height="18" fill="#1f5f99"/><text x="616" y="117" font-size="13">100.0%</text><text x="242" y="143" text-anchor="end" font-size="13">B1: near misses flagged</text><rect x="250" y="130" width="360" height="18" fill="#b35900"/><text x="616" y="143" font-size="13">100.0%</text><text x="242" y="177" text-anchor="end" font-size="13">B2: crunches found</text><rect x="250" y="164" width="220" height="18" fill="#1f5f99"/><text x="476" y="177" font-size="13">61.1%</text><text x="242" y="203" text-anchor="end" font-size="13">B2: near misses flagged</text><rect x="250" y="190" width="87" height="18" fill="#b35900"/><text x="343" y="203" font-size="13">24.2%</text><text x="242" y="237" text-anchor="end" font-size="13">B3: crunches found</text><rect x="250" y="224" width="335" height="18" fill="#1f5f99"/><text x="591" y="237" font-size="13">93.1%</text><text x="242" y="263" text-anchor="end" font-size="13">B3: near misses flagged</text><rect x="250" y="250" width="29" height="18" fill="#b35900"/><text x="285" y="263" font-size="13">8.1%</text>
+<text x="10" y="300" font-size="12">Blue: share of planted crunch weeks flagged. Orange: share of planted near-miss weeks flagged.</text>
+</svg>
+<figcaption>Held-out seed 2727, one week ahead. Synthetic data.</figcaption>
+</figure>
+<div class="scroll" role="region" aria-label="One week ahead, held-out seed 2727 (same numbers as the chart). Synthetic data." tabindex="0"><table class="chart-data"><caption>One week ahead, held-out seed 2727 (same numbers as the chart). Synthetic data.</caption><thead><tr><th scope="col">Rule</th><th scope="col">Planted crunches found</th><th scope="col">Near misses flagged</th><th scope="col">Ordinary weeks flagged</th><th scope="col">J</th></tr></thead><tbody><tr><th scope="row">Method (spread load against real capacity)</th><td><span data-key="lead1.method.detection">95.8%</span> (69 of 72)</td><td><span data-key="lead1.method.near_miss_false_alarm">0.0%</span> (0 of 62)</td><td><span data-key="lead1.method.ordinary_false_alarm">0.2%</span></td><td><span data-key="lead1.method.J">0.958</span></td></tr><tr><th scope="row">B1: more than N deadlines due that week</th><td><span data-key="lead1.b1.detection">100.0%</span> (72 of 72)</td><td><span data-key="lead1.b1.near_miss_false_alarm">100.0%</span> (62 of 62)</td><td><span data-key="lead1.b1.ordinary_false_alarm">54.9%</span></td><td><span data-key="lead1.b1.J">0.000</span></td></tr><tr><th scope="row">B2: hours due that week, unspread, against nominal capacity</th><td><span data-key="lead1.b2.detection">61.1%</span> (44 of 72)</td><td><span data-key="lead1.b2.near_miss_false_alarm">24.2%</span> (15 of 62)</td><td><span data-key="lead1.b2.ordinary_false_alarm">1.4%</span></td><td><span data-key="lead1.b2.J">0.369</span></td></tr><tr><th scope="row">B3: hours spread evenly over a few working days before each due date, against real capacity</th><td><span data-key="lead1.b3.detection">93.1%</span> (67 of 72)</td><td><span data-key="lead1.b3.near_miss_false_alarm">8.1%</span> (5 of 62)</td><td><span data-key="lead1.b3.ordinary_false_alarm">0.9%</span></td><td><span data-key="lead1.b3.J">0.850</span></td></tr></tbody></table></div>
+<p class="note"><strong>Limits, next to the result.</strong> The planted answers come from this generator's own model of how prep work happens, plus stated noise (overruns, late starts, daily jitter, late docketing). The method is given each task's true spread pattern and window. So this shows the method copes with that noise and with late docketing, and the score is an upper bound. It does not show that it works on a real firm. The plant mix also decides how B1 fares. B1 counts deadlines, not hours, so it cannot tell a heavy single deadline or a leave squeeze from any other week with a deadline due. See <a href="validation.html">checks and limits</a>.</p>
+<h2>How far ahead</h2>
+<p>Four weeks ahead, the method found 54.2% of planted crunches, B1 91.7%, B2 40.3% and B3 58.3%. B1 found the most on this count, at a cost: four weeks ahead it also flagged 95.2% of near misses, for a J of -0.035 against 0.542 for the method. B3 beat the method on J four weeks ahead, 0.551 against 0.542.</p><p>For the planted crunches each rule found one week ahead, the median stable warning was 4 weeks for the method (56.5% with at least four weeks), 7 for B1 (91.7%), 5 for B2 (65.9%) and 5 for B3 (62.7%). B1, B2 and B3 give a longer median warning than the method. A rule that flags more weeks also holds a flag longer, so this number has to be read beside its false alarms. Each median is over that rule&#x27;s own found crunches (69 for the method, 72 for B1, 44 for B2 and 67 for B3), so they are not like for like.</p><p>Only 62.5% of planted crunches had all their planted deadlines docketed four weeks ahead. Before that, a flag on a planted crunch week rests on other work in that week, not on the planted load.</p>
+<h2>Who feels it first</h2>
+<p>On 28 planted crunch weeks where two or more people were over capacity, the method named the same first person as the simulated truth in 23 of 28. This is a derived ordering, checked by unit tests and only this thinly against the truth.</p>
+<h2>Pages</h2>
+<ul>
+<li><a href="results.html">Held-out results</a>: every lead, every plant type, intervals and the tuning grid.</li>
+<li><a href="firm.html">Showcase firm</a>: load by person and week, crunch weeks and who feels it first.</li>
+<li><a href="moves.html">Suggested moves</a>: each move, and the check that hours are unchanged.</li>
+<li><a href="absence.html">Two weeks out</a>: every person at the showcase firm, out for two weeks.</li>
+<li><a href="method.html">Method</a> and <a href="validation.html">checks and limits</a>.</li>
+</ul>
+
+</main>
+<footer>
+<p>Synthetic data. Fictional firms and fictional people. Not a calendaring or rules product. It never calculates a legal deadline. All dates are synthetic inputs. Nothing here computes a date from a court rule.</p>
+</footer>
+</body>
+</html>

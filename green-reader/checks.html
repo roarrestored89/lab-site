@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks, method and sources: Green Reader (Simulation)</title>
+<style>
+/* Green Reader page style. Simulation. Inlined into each page by build.py. */
+:root{--bg:#fbfbf8;--fg:#1b2420;--fg2:#44514b;--box:#eef2ee;--line:#c3ccc6;--link:#1d5a8a;--btn:#2d5a3d;--warn:#8a2b0d}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding-top:16px}
+h1{font-size:1.7rem;margin:.2rem 0}
+h2{font-size:1.3rem;margin:1.8rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+a{color:var(--link)}
+.tag{display:inline-block;background:var(--fg);color:#fff;font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:3px;margin:0}
+nav a{margin-right:1rem}
+.box{background:var(--box);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0}
+.limits h2{margin-top:.3rem}
+.limits ul{margin:.3rem 0;padding-left:1.2rem}
+.muted{color:var(--fg2)}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:12px 0;padding:8px 12px}
+legend{font-weight:700;padding:0 4px}
+.field{display:grid;grid-template-columns:minmax(9rem,14rem) 6.5rem 1fr;gap:8px;align-items:center;margin:6px 0}
+.field input[type=number]{width:6.5rem;font:inherit;padding:4px}
+.field input[type=range]{width:100%;min-height:28px}
+button{font:inherit;background:var(--btn);color:#fff;border:0;border-radius:4px;padding:8px 12px;margin:4px 6px 4px 0;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg)}
+button:disabled{background:#8a948e;cursor:default}
+:focus-visible{outline:3px solid #c25e00;outline-offset:2px}
+canvas{display:block;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+#green{touch-action:none;cursor:crosshair}
+#error{color:var(--warn);font-weight:700}
+.field-msg{color:var(--warn);font-weight:700;margin:0}
+.field .field-msg{grid-column:1 / -1}
+[aria-invalid=true]{outline:3px solid var(--warn)}
+#verdict{font-weight:700;font-size:1.1rem;margin:.4rem 0 .2rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--box)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#1d5e2f;font-weight:700}
+.fail{color:var(--warn);font-weight:700}
+code{font-size:.92em}
+td.what{min-width:15rem}
+td.tests{min-width:12rem;max-width:18rem;font-size:.85rem}
+td.tests code{overflow-wrap:anywhere}
+footer{margin-top:2rem;padding-bottom:2rem;color:var(--fg2);font-size:.9rem}
+@media (max-width:560px){.field{grid-template-columns:1fr 6.5rem}.field input[type=range]{grid-column:1 / span 2}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Simulation</p>
+<h1>Green Reader</h1>
+<p>A ball rolling on a smooth tilted green, simulated. It searches aims within 30 degrees of the hole at 32 paces for the lines that hole the putt, shows how much room for error each one found has, and compares a firm putt with a dying putt.</p>
+<nav aria-label="Pages"><a href="index.html">The green</a> <a href="checks.html" aria-current="page">Checks, method and sources</a></nav>
+</header>
+<main>
+<p class="box"><strong>Simulation.</strong> These checks test the engine against itself, against formulas, and against Penner's published numbers. None of them is a measurement on a real green. Those marked self-consistency check test the code against itself or its own formulas: they can catch a coding error, not a wrong model.</p>
+<section aria-labelledby="checks-h">
+<h2 id="checks-h">Checks: 23 of 23 pass, one on part of its scope</h2>
+<p>23 of 23 physics and parity checks pass. K15 passes on part of its planned scope: Fig. 14b only; the planned Fig. 14a half was dropped (DEVIATIONS V2).</p>
+<p>Every tolerance was written in PLAN.md and locked by its hash before any result was computed. Changes since are listed under Deviations below.</p>
+<div class="scroll"><table><caption class="muted">Simulation. Measured by <code>make demo</code>; the tests named re-run them in <code>make check</code>.</caption>
+<thead><tr><th scope="col">Id</th><th scope="col">What</th><th scope="col">Passes if</th><th scope="col">Measured</th><th scope="col">Result</th><th scope="col">Tests</th></tr></thead>
+<tbody>
+<tr><th scope="row">K1</th><td class="what">Self-consistency check: rolling resistance is set from the same stimp definition the check uses. Flat green: a ball launched at the stimpmeter speed, 1.83 m/s, rolls the stimp distance, for stimp 7 to 14 ft. This checks the integrator and the stop, not the physics.</td><td>every error at most 0.0001 m</td><td>largest error 1.6e-13 m</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K1 test_stimp_flat_distance</code><br><code>tests/test_physics.py::test_stimp_flat_distance</code></td></tr>
+<tr><th scope="row">K2</th><td class="what">Halving the time step (0.002 s to 0.001 s) gives the same paths, for the 144 lines of the putt set.</td><td>largest distance at most 0.0001 m</td><td>largest distance 4.6e-08 m</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K2 test_timestep_halving_paths</code><br><code>tests/test_physics.py::test_timestep_halving_paths</code></td></tr>
+<tr><th scope="row">K3</th><td class="what">Halving the time step gives the same verdicts. Lines within 0.0001 of the capture boundary are left out and counted. After review, also run on a near-boundary set (DEVIATIONS V12): each window edge of the firm and dying lines on S1 to S6 bisected to the boundary, with putts 1e-3 to 1e-9 either side.</td><td>all other verdicts identical</td><td>putt set: 144 lines compared, 0 left out, 0 differ; near-boundary set: 142 compared, 0 differ, smallest capture margin compared 1.1e-04; 242 left out, of which 0 differ</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K3 test_timestep_halving_verdicts</code><br><code>tests/test_physics.py::test_timestep_halving_verdicts</code></td></tr>
+<tr><th scope="row">K4</th><td class="what">Halving the time step gives the same firm and dying lines and windows on S1 to S6.</td><td>aim 0.001 degrees, pace 0.0005 m/s, angle edges 0.002 degrees, pace edges 0.001 m/s</td><td>aim 9.5e-07 degrees, pace 0 m/s, angle edges 8.8e-06 degrees, pace edges 0 m/s</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K4 test_timestep_halving_search</code></td></tr>
+<tr><th scope="row">K5</th><td class="what">Self-consistency check: on a straight slope the sideways force and velocity are exactly zero, so it holds by symmetry. A straight uphill or downhill putt does not curve (grade 1 to 4%, several paces).</td><td>sideways position at most 1e-12 m at every step</td><td>largest sideways position 7.0e-16 m</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K5 test_straight_putts_do_not_curve</code><br><code>tests/test_physics.py::test_straight_putts_do_not_curve</code></td></tr>
+<tr><th scope="row">K6</th><td class="what">Self-consistency check: RK4 is compared with the closed form of the same constant-deceleration equation. The same putts stop where Penner&#x27;s eq. 36 says.</td><td>error at most 1e-6 m</td><td>largest error 1.6e-12 m</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K6 test_reduces_to_penner_eq36</code><br><code>tests/test_physics.py::test_reduces_to_penner_eq36</code></td></tr>
+<tr><th scope="row">K7</th><td class="what">Self-consistency check: a mirrored input gives an exactly mirrored force in the code, so it cannot detect a left and right sign error. X1 checks left and right separately. Mirroring the slope mirrors the line: paths, verdicts, and the search windows on S2, S5 and S6. After review, the verdict part also runs on the near-boundary set (DEVIATIONS V12).</td><td>paths 1e-9 m, verdicts identical, windows 1e-6 degrees</td><td>path 1.8e-15 m; 144 verdicts compared, 0 differ; windows 3.6e-15 degrees; near-boundary set: 232 compared, 0 differ, smallest capture margin compared 1.1e-06; 152 left out, of which 0 differ</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K7 test_mirror_slope_mirrors_line</code><br><code>tests/test_physics.py::test_mirror_slope_mirrors_line_python</code></td></tr>
+<tr><th scope="row">K8</th><td class="what">Energy balances: kinetic plus potential energy plus work done against rolling resistance stays constant.</td><td>change at most 1e-6 of the starting kinetic energy</td><td>largest relative change 1.5e-08</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K8 test_energy_balance</code><br><code>tests/test_physics.py::test_energy_balance</code></td></tr>
+<tr><th scope="row">K9</th><td class="what">Capture speeds against Penner&#x27;s printed values: 1.31 (free fall), 1.63 (flat), 1.71 (5 degrees uphill), 1.56 m/s (5 degrees downhill).</td><td>each within 0.005 m/s</td><td>free fall 1.313, flat 1.630, 5 degrees up 1.706, 5 degrees down 1.563 m/s</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K9 test_capture_bound_penner_values</code><br><code>tests/test_physics.py::test_capture_bound_penner_values</code></td></tr>
+<tr><th scope="row">K10</th><td class="what">Rolling resistance from stimp against Penner: 0.065 at 12 ft, 0.196 at 4 ft.</td><td>each within 0.0005</td><td>0.0653 and 0.1960</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K10 test_penner_rho_from_stimp</code><br><code>tests/test_physics.py::test_penner_rho_from_stimp</code></td></tr>
+<tr><th scope="row">K11</th><td class="what">Self-consistency check: Penner&#x27;s three speeds come from the same one-dimensional formula, so it confirms the 5/7 factor and g, not curved paths. Launch speeds for 10 ft straight putts against Penner: 2.37 (flat), 3.05 (5 degrees uphill), 1.36 m/s (5 degrees downhill).</td><td>each within 0.005 m/s</td><td>flat 2.366, uphill 3.049, downhill 1.361 m/s</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K11 test_penner_launch_speeds</code><br><code>tests/test_physics.py::test_penner_launch_speeds[0-0-2.37]</code><br><code>[5-0-3.05]</code><br><code>[5-180-1.36]</code></td></tr>
+<tr><th scope="row">K12</th><td class="what">Self-consistency check: the pace edges are compared with the project&#x27;s own edge-entry formula, sqrt(2 a (y - R_H)), not with Penner&#x27;s printed eq. 34, which uses the distance y to the hole centre. Eq. 34 gives edges about 0.02 m/s higher (see Measured), 17 to 21 times the tolerance. The gap is the hole radius in the formula, not an integration error, but it means K12 does not reproduce Penner&#x27;s printed window, whatever its test name says. Level green, 10 ft: the pace window at aim 0 against the edge-entry formula, and the widest aim window.</td><td>pace edges within 0.001 m/s; half-width from 0.85 to 1.0151 degrees</td><td>pace window 2.3445 to 2.8554 m/s against 2.3445 to 2.8554; largest half-width 0.980 degrees. Penner&#x27;s printed eq. 34 gives 2.3655 to 2.8727 m/s, 0.021 and 0.017 m/s higher</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K12 test_penner_level_window</code><br><code>tests/test_physics.py::test_penner_level_window_python</code></td></tr>
+<tr><th scope="row">K13</th><td class="what">Area of the holing set, 5 degrees downhill against 5 degrees uphill. Penner reports about 2.9.</td><td>ratio from 2.5 to 3.3</td><td>ratio 3.101</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K13 test_penner_area_ratio</code></td></tr>
+<tr><th scope="row">K14</th><td class="what">Comeback distance after a near miss on the same two putts. Penner: up to 2.9 ft uphill and 13.1 ft downhill. Secondary, because his reading of a near miss may differ.</td><td>each within 25% relative</td><td>uphill 0.89 m (2.9 ft), downhill 3.96 m (13.0 ft)</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K14 test_penner_comeback_distances</code></td></tr>
+<tr><th scope="row">K15</th><td class="what">Across a 5 degree slope, 10 ft, rolling resistance 0.131: the holing region against Penner&#x27;s Fig. 14b (pace 2.35 to 2.60 lowest, 2.75 to 2.95 highest; aim 5 to 11 smallest, 20 to 27 degrees largest).</td><td>all four inside their ranges</td><td>pace 2.440 to 2.843 m/s, aim 9.21 to 23.20 degrees; the Fig. 14a green is refused (DEVIATIONS V2)</td><td><span class="pass">pass, partial</span></td><td class="tests"><code>js/test/checks.test.mjs: K15 test_penner_across_slope_region</code></td></tr>
+<tr><th scope="row">K16</th><td class="what">Self-consistency check: the scaling holds for any code that solves the same equation. Grober&#x27;s scaling: stimp 8 at 1.5% and stimp 12 at 1% roll the same curve, played at different speeds.</td><td>positions within 1e-6 m</td><td>largest difference 5.7e-10 m</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K16 test_grober_scaling</code><br><code>tests/test_physics.py::test_grober_scaling</code></td></tr>
+<tr><th scope="row">K17</th><td class="what">Ending a run early, once the hole is out of reach, gives the same verdict as running to the stop. After review, also run on the near-boundary set (DEVIATIONS V12), with no lines left out.</td><td>identical verdicts</td><td>putt set: 144 lines, 0 differ; near-boundary set: 384 lines, 0 differ, smallest capture margin tested 4.5e-10</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K17 test_early_stop_same_verdict</code><br><code>tests/test_physics.py::test_early_stop_same_verdict</code></td></tr>
+<tr><th scope="row">K18</th><td class="what">The screened aim scan finds the same holing aims as a plain 0.02 degree scan of the whole box, on every pass-2 row of S1 to S6.</td><td>identical sets</td><td>192 rows, 0 differ</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K18 test_screening_misses_nothing</code></td></tr>
+<tr><th scope="row">K19</th><td class="what">No holing line touches the edge of the search box (S1 to S6 and the Penner checks).</td><td>no flags</td><td>no flags</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K19 test_box_edge_clear</code></td></tr>
+<tr><th scope="row">K20</th><td class="what">The browser engine gives the same paths as the Python reference. The reference is a line-by-line transliteration of the JS, so K20 to K22 show that the two codes agree, not that the model is right. X1 below is the independent check.</td><td>every position within 1e-9 m</td><td>144 paths, largest position difference 0 m</td><td><span class="pass">pass</span></td><td class="tests"><code>tests/test_parity.py::test_parity_paths</code></td></tr>
+<tr><th scope="row">K21</th><td class="what">The browser engine gives the same verdicts as the Python reference. After review, also on the near-boundary set (DEVIATIONS V12).</td><td>identical outside 1e-6 of the boundary</td><td>putt set: 144 verdicts compared, 0 left out, 0 differ; near-boundary set: 232 compared, 0 differ, smallest capture margin compared 1.1e-06; 152 left out, of which 0 differ</td><td><span class="pass">pass</span></td><td class="tests"><code>tests/test_parity.py::test_parity_verdicts</code><br><code>test_parity_verdicts_near_boundary</code></td></tr>
+<tr><th scope="row">K22</th><td class="what">The browser search matches the Python search.</td><td>aims 1e-6 degrees, paces 1e-7 m/s, same interval counts</td><td>S1, S2, S6: aims 0 degrees, paces 0 m/s, same interval counts</td><td><span class="pass">pass</span></td><td class="tests"><code>tests/test_parity.py::test_parity_search</code><br><code>test_parity_search_rows</code><br><code>test_parity_centre_lines_and_leave</code></td></tr>
+<tr><th scope="row">K23</th><td class="what">The engine refuses a green on which a ball would never stop.</td><td>it throws</td><td>refused</td><td><span class="pass">pass</span></td><td class="tests"><code>js/test/checks.test.mjs: K23 test_refuses_green_that_never_stops</code><br><code>tests/test_physics.py::test_refuses_green_that_never_stops</code></td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="xchecks-h">
+<h2 id="xchecks-h">Checks added after review</h2>
+<p>Checks added after review, not pre-registered: 1 of 1 pass. Their tolerances were written in DEVIATIONS.md after the review, not in PLAN.md before any result.</p>
+<div class="scroll"><table><caption class="muted">Simulation. Measured by <code>make demo</code>; the tests named re-run them in <code>make check</code>.</caption>
+<thead><tr><th scope="col">Id</th><th scope="col">What</th><th scope="col">Passes if</th><th scope="col">Measured</th><th scope="col">Result</th><th scope="col">Tests</th></tr></thead>
+<tbody>
+<tr><th scope="row">X1</th><td class="what">Independent check (added after review, DEVIATIONS V9): the browser engine against a closed-form solution of the same equation of motion on uniform planes, written separately (src/green_reader/closed_form.py, which imports nothing from the engine). Paths at the engine&#x27;s step times, stop points, verdicts, and every firm and dying line on the six scenarios and the review greens: does it hole, its leave, and the verdict 0.0001 either side of each window edge. It checks the code, not the model: both use Penner&#x27;s rolling model and Holmes&#x27;s capture fit.</td><td>paths and stops within 1e-6 m; no verdict differs (lines within 0.001 of the capture boundary, or missing the hole by under 0.0001 m, left out and counted); every line holes with its leave within 0.001 m; no edge test disagrees</td><td>150 putts on 10 planes: paths 7.6e-08 m, stops 1.1e-07 m; 150 verdicts compared (13 hole, 2 too fast, 135 miss), 0 differ; 23 firm and dying lines, all hole, leave within 9.9e-05 m; 182 window-edge tests, 0 disagree</td><td><span class="pass">pass</span></td><td class="tests"><code>tests/test_independent.py</code><br><code>tests/test_closed_form.py</code><br><code>tests/test_review_greens.py</code></td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="fd2-h">
+<h2 id="fd2-h">Firm against dying on the pre-registered greens</h2>
+<div class="scroll"><table>
+<caption class="muted">Simulation. Firm and dying putts on the pre-registered greens.</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Putt</th><th scope="col">Aim (degrees)</th><th scope="col">Pace (m/s)</th><th scope="col">Room in aim, smaller side (degrees)</th><th scope="col">Aim window (degrees)</th><th scope="col">Pace margin (% of pace)</th><th scope="col">Next putt after a near miss (m)</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>Dying</td><td class="num">0.00</td><td class="num">1.86</td><td class="num">0.88</td><td class="num">1.76</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S1</td><td>Firm</td><td class="num">0.00</td><td class="num">2.03</td><td class="num">0.67</td><td class="num">1.35</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S2</td><td>Dying</td><td class="num">6.36 right</td><td class="num">1.86</td><td class="num">0.97</td><td class="num">1.95</td><td class="num">2.3</td><td class="num">0.19</td></tr>
+<tr><td>S2</td><td>Firm</td><td class="num">4.49 right</td><td class="num">2.02</td><td class="num">0.70</td><td class="num">1.41</td><td class="num">4.3</td><td class="num">0.77</td></tr>
+<tr><td>S3</td><td>Dying</td><td class="num">0.00</td><td class="num">2.08</td><td class="num">0.79</td><td class="num">1.58</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S3</td><td>Firm</td><td class="num">0.00</td><td class="num">2.27</td><td class="num">0.59</td><td class="num">1.17</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S4</td><td>Dying</td><td class="num">0.00</td><td class="num">1.61</td><td class="num">1.04</td><td class="num">2.07</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S4</td><td>Firm</td><td class="num">0.00</td><td class="num">1.75</td><td class="num">0.81</td><td class="num">1.62</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S5</td><td>Dying</td><td class="num">4.32 right</td><td class="num">2.71</td><td class="num">0.43</td><td class="num">0.87</td><td class="num">1.2</td><td class="num">0.18</td></tr>
+<tr><td>S5</td><td>Firm</td><td class="num">3.45 right</td><td class="num">2.84</td><td class="num">0.32</td><td class="num">0.64</td><td class="num">2.1</td><td class="num">0.76</td></tr>
+<tr><td>S6</td><td>Dying</td><td class="num">11.59 left</td><td class="num">1.40</td><td class="num">1.81</td><td class="num">3.99</td><td class="num">2.2</td><td class="num">0.22</td></tr>
+<tr><td>S6</td><td>Firm</td><td class="num">7.50 left</td><td class="num">1.54</td><td class="num">1.20</td><td class="num">2.40</td><td class="num">4.4</td><td class="num">0.78</td></tr>
+</tbody></table></div>
+<svg viewBox="0 0 640 300" width="100%" role="img" aria-labelledby="mc-t mc-d" xmlns="http://www.w3.org/2000/svg"><title id="mc-t">Simulation. Room in aim, firm against dying putt</title><desc id="mc-d">Smaller-side room in aim in degrees for the dying and firm putts on scenarios S1 to S6. The table above gives the same numbers.</desc><text x="56" y="20" font-size="14" font-weight="700" fill="#1b2420">Simulation</text><line x1="56" x2="624" y1="254.0" y2="254.0" stroke="#d0d5d2"/><text x="50" y="258.0" font-size="12" text-anchor="end" fill="#1b2420">0.00</text><line x1="56" x2="624" y1="201.1" y2="201.1" stroke="#d0d5d2"/><text x="50" y="205.1" font-size="12" text-anchor="end" fill="#1b2420">0.50</text><line x1="56" x2="624" y1="148.2" y2="148.2" stroke="#d0d5d2"/><text x="50" y="152.2" font-size="12" text-anchor="end" fill="#1b2420">1.00</text><line x1="56" x2="624" y1="95.3" y2="95.3" stroke="#d0d5d2"/><text x="50" y="99.3" font-size="12" text-anchor="end" fill="#1b2420">1.50</text><line x1="56" x2="624" y1="42.3" y2="42.3" stroke="#d0d5d2"/><text x="50" y="46.3" font-size="12" text-anchor="end" fill="#1b2420">2.00</text><rect x="70.2" y="160.9" width="30.3" height="93.1" fill="#5b2a86"/><rect x="104.5" y="182.6" width="30.3" height="71.4" fill="#b2182b"/><text x="103.3" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S1</text><rect x="164.9" y="151.7" width="30.3" height="102.3" fill="#5b2a86"/><rect x="199.2" y="179.5" width="30.3" height="74.5" fill="#b2182b"/><text x="198.0" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S2</text><rect x="259.5" y="170.6" width="30.3" height="83.4" fill="#5b2a86"/><rect x="293.8" y="192.0" width="30.3" height="62.0" fill="#b2182b"/><text x="292.7" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S3</text><rect x="354.2" y="144.4" width="30.3" height="109.6" fill="#5b2a86"/><rect x="388.5" y="168.5" width="30.3" height="85.5" fill="#b2182b"/><text x="387.3" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S4</text><rect x="448.9" y="208.3" width="30.3" height="45.7" fill="#5b2a86"/><rect x="483.2" y="220.2" width="30.3" height="33.8" fill="#b2182b"/><text x="482.0" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S5</text><rect x="543.5" y="62.7" width="30.3" height="191.3" fill="#5b2a86"/><rect x="577.8" y="127.4" width="30.3" height="126.6" fill="#b2182b"/><text x="576.7" y="272" font-size="12" text-anchor="middle" fill="#1b2420">S6</text><text x="340.0" y="292" font-size="12" text-anchor="middle" fill="#1b2420">Scenario. Left bar dying (purple), right bar firm (red)</text><text x="14" y="144.0" font-size="12" text-anchor="middle" fill="#1b2420" transform="rotate(-90 14 144.0)">Room in aim (degrees)</text></svg><h3>Predictions written before any run</h3>
+<ul><li>P1: The dying putt has a wider aim window than the firm putt. Holds in 6 of 6 scenarios.</li><li>P2: With a cross-slope (S2, S5, S6), the firm putt needs less aim. Holds in 3 of 3 scenarios.</li><li>P3: The firm putt has the larger pace margin relative to its pace. Holds in 6 of 6 scenarios.</li><li>P4: The firm putt leaves the longer next putt after a near miss on aim. Holds in 6 of 6 scenarios.</li></ul>
+<p>On the straight putts (S1, S3, S4) both putts aim at the hole and share one pace window, so the pace margins differ only by where each pace sits in it.</p>
+<h3 id="fixed-h">Outcomes fixed by the definitions</h3>
+<p>10 of the 21 prediction outcomes are fixed, or nearly fixed, by the definitions or the capture model, so holding there says little: P1 on S1, P3 on S1, S3 and S4, and P4 on all six greens. The outcomes that carry information are P2, P1 on the sloped greens, and P3 on the cross-slope greens S2, S5 and S6, where the pace margins differ from the straight-putt formula.</p>
+<div class="scroll"><table>
+<caption class="muted">Simulation. Prediction outcomes that the definitions or the capture model fix, or nearly fix.</caption>
+<thead><tr><th scope="col">Prediction</th><th scope="col">Greens</th><th scope="col">Why the outcome is fixed or nearly fixed</th><th scope="col">Measured</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>S1</td><td>On a flat green the capture model alone makes the slower ball&#x27;s window wider: a faster ball has to enter nearer the centre.</td><td>S1: dying 1.76, firm 1.35 degrees</td></tr>
+<tr><td>P3</td><td>S1, S3, S4</td><td>On a straight putt both lines aim at the hole and the slow edge is the smaller side, so the pace margin is 1 - sqrt((D - R_H) / (D + L)): set by the length D and the leave L alone, whatever the slope and green speed.</td><td>S1: dying 3.292% (formula 3.292%), firm 11.366% (formula 11.366%); S3: dying 3.292% (formula 3.292%), firm 11.365% (formula 11.366%); S4: dying 3.291% (formula 3.292%), firm 11.366% (formula 11.366%)</td></tr>
+<tr><td>P4</td><td>S1, S2, S3, S4, S5, S6</td><td>A line just outside the aim window passes beside the hole and rolls on about as far as the line&#x27;s own leave, so the two near-miss leaves sit near sqrt(L^2 + R_H^2), 0.159 and 0.752 m, about 0.6 m apart. Not strictly fixed, but close.</td><td>S1: dying 0.157, firm 0.751 m; S2: dying 0.188, firm 0.766 m; S3: dying 0.157, firm 0.751 m; S4: dying 0.157, firm 0.751 m; S5: dying 0.181, firm 0.761 m; S6: dying 0.223, firm 0.776 m</td></tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="m-h">
+<h2 id="m-h">Method</h2>
+<h3>Motion</h3>
+<p>A solid ball rolls without slipping on a plane tilted by angle alpha. Its acceleration is a = -(5/7) g [sin(alpha) u + rho_g cos(alpha) v/|v|], where u is the uphill direction in the plane, v the velocity and rho_g the rolling resistance (Penner eqs. 11a, 11b and 17 written as one vector equation; for a straight uphill putt it reduces to his eq. 36). g = 9.81 m/s2.</p>
+<h3>Green speed</h3>
+<p>A ball released from the stimpmeter leaves it at 1.83 m/s and rolls S feet on a flat green, so rho_g = 7 (1.83)^2 / (10 g 0.3048 S).</p>
+<h3>Capture</h3>
+<p>A ball whose centre enters the hole circle (radius 0.054 m) at speed v_f, offset delta from the hole centre, is holed if v_f &lt; v_c, with v_c = 1.63 (1 - (delta/0.054)^2) m/s (Holmes&#x27;s fit as given by Penner, eq. 23), divided by the square root of (1 - s_e), where s_e is sin(alpha) times the uphill part of the entry direction (Penner eqs. 26 to 30).</p>
+<h3>Integration</h3>
+<p>Classic fourth-order Runge-Kutta with a fixed step of 0.002 s. The stop is taken exactly within its last step. The entry point is found inside the step on a cubic through the step&#x27;s ends. A ball can only stop if tan(alpha) &lt; rho_g; the engine refuses steeper greens.</p>
+<h3>Search</h3>
+<p>At each pace, aims every 0.5 degrees across plus or minus 30 degrees; steps whose ends pass near the hole are rescanned every 0.02 degrees, and the edges of each holing window found are bisected to 0.00001 degrees. 16 paces first, then 32 paces across the holing range. Each window&#x27;s centre line is the aim whose path passes over the hole centre. Just outside the box, at 30.02 and 30.5 degrees either side, the putt is also tried at 241 paces across the pace range; if any of those holes, the page warns that the holing set reaches past the box.</p>
+<h3>Margins</h3>
+<p>Room in aim: how far the aim can move left and right at the same pace and still hole. Room in pace: how much slower and faster at the same aim. The margin is the smaller side. The next putt after a near miss is the larger distance from the hole to where the two lines just outside the aim window stop.</p>
+</section>
+<section aria-labelledby="s-h">
+<h2 id="s-h">Sources</h2>
+<ul><li>A. R. Penner, The physics of putting, Canadian Journal of Physics 80, 83 to 96 (2002). The model, the capture fit as he reports it, and the values in K9 to K15. <a href="https://doi.org/10.1139/p01-137">https://doi.org/10.1139/p01-137</a></li><li>B. W. Holmes, Putting: How a golf ball and hole interact, American Journal of Physics 59 (1991). The capture fit, used as reported by Penner; not read directly.</li><li>R. D. Grober, The geometry of putting on a planar surface (2011), arXiv 1106.1698. The stimp and grade scaling in K16, and the note that 1.83 m/s is a calculation. <a href="https://arxiv.org/abs/1106.1698">https://arxiv.org/abs/1106.1698</a></li></ul>
+<p>PRIOR_ART.md in the repository lists the other tools looked at.</p>
+</section>
+<section aria-labelledby="d-h">
+<h2 id="d-h">Deviations from the plan</h2>
+<ul><li>V1. Coarse screening runs stop later (2026-12-23, after a first timing run)</li><li>V2. K15 checks Penner&#x27;s Fig. 14b only (2026-12-23, after results)</li><li>V3. Test names refined (2026-12-23, after results)</li><li>V4. Verdict runs end early with a small slack, and a holing line is checked in verdict mode (2026-12-23, after results)</li><li>V5. Commercial product names removed (2026-12-23, after review)</li><li>V6. Firm and dying search: the step where the centre line starts (2026-12-23, after review)</li><li>V7. Number boxes refuse bad values instead of replacing them (2026-12-23, after review)</li><li>V8. Canvas lines and chart marks at 3:1 contrast (2026-12-23, after review)</li><li>V9. Independent closed-form check X1, and what parity shows (2026-12-23, after review)</li><li>V10. The box-edge warning probes just outside the aim box (2026-12-23, after review)</li><li>V11. The pass-1 pace spacing is always shown (2026-12-23, after review)</li><li>V12. Near-boundary putt set for the verdict checks (2026-12-23, after review)</li><li>V13. Citation fixes (2026-12-23, after review)</li><li>V14. Self-consistency checks labelled, and K12 against Penner&#x27;s eq. 34 (2026-12-23, after review)</li><li>V15. The eq. 31 sign is stated as a limit (2026-12-23, after review)</li><li>V16. Prediction outcomes fixed by the definitions are listed (2026-12-23, after review)</li></ul>
+<p>Each is written out in full in DEVIATIONS.md.</p>
+</section>
+<section class="box limits" aria-labelledby="limits2-h">
+<h2 id="limits2-h">Limits</h2>
+<ul><li>Smooth tilted plane only. No grain, spike marks, wind, green curvature, moisture, or ball skid phase. Rolling resistance is constant; on real greens it depends a little on speed (Hubbard and Alaways, as reported by Penner).</li><li>The ball rolls from the start. No club or stroke is modelled.</li><li>Capture uses Holmes&#x27;s flat-green fit with Penner&#x27;s approximate slope correction, derived for direct hits on small slopes. Lip-outs are not modelled. A ball that enters too fast is drawn rolling on over the hole, which a real ball would not do.</li><li>For putts across the slope, Penner&#x27;s eq. 31 prints a plus sign in the slope term of the capture bound; this engine follows his eq. 26, which gives a minus sign unless his angle there is measured toward the low side. With the plus sign, the aim windows of the firm and dying lines on S2, S5 and S6 change by less than 0.01 degrees and their pace margins by less than 0.03 percentage points, and K15 still passes.</li><li>The stimpmeter release speed of 1.83 m/s is a calculation (Holmes 1986), not a measurement (Grober 2011). Rolling resistance scales with its square.</li><li>Margins are one error at a time: aim error at the line&#x27;s pace, or pace error at the line&#x27;s aim. There is no make probability.</li><li>The search can miss aim windows narrower than 0.02 degrees and parts of the holing set thinner in pace than one pass-1 row. The page gives the pass-1 spacing for each green; on the six scenarios it is 0.05 to 0.10 m/s.</li><li>Only aims within 30 degrees of the hole are searched, so a holing line outside that box is not shown. A probe just outside the box raises a warning when it finds one, but it can miss a part of the holing set thinner in pace than its step, one sixteenth of a pass-1 row.</li><li>The firm and dying putts are looked for only on the holing branch that needs the least aim, at the searched paces and between them. When one is not found, the page says which steps between paces were searched. A step with no centre line at either end is not searched.</li><li>Grades up to 4% only. Greens on which a ball would never stop, such as Penner&#x27;s Fig. 14a case, are refused.</li></ul>
+</section>
+</main>
+<footer>
+<p>Simulation. Every number on this page comes from the engine in this page or from results/ written by <code>make demo</code>. Works opened from disk; it loads nothing from the network.</p>
+</footer>
+</body>
+</html>

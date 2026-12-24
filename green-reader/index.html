@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Reader (Simulation)</title>
+<style>
+/* Green Reader page style. Simulation. Inlined into each page by build.py. */
+:root{--bg:#fbfbf8;--fg:#1b2420;--fg2:#44514b;--box:#eef2ee;--line:#c3ccc6;--link:#1d5a8a;--btn:#2d5a3d;--warn:#8a2b0d}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding-top:16px}
+h1{font-size:1.7rem;margin:.2rem 0}
+h2{font-size:1.3rem;margin:1.8rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+a{color:var(--link)}
+.tag{display:inline-block;background:var(--fg);color:#fff;font-weight:700;font-size:.8rem;padding:2px 8px;border-radius:3px;margin:0}
+nav a{margin-right:1rem}
+.box{background:var(--box);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:12px 0}
+.limits h2{margin-top:.3rem}
+.limits ul{margin:.3rem 0;padding-left:1.2rem}
+.muted{color:var(--fg2)}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:12px 0;padding:8px 12px}
+legend{font-weight:700;padding:0 4px}
+.field{display:grid;grid-template-columns:minmax(9rem,14rem) 6.5rem 1fr;gap:8px;align-items:center;margin:6px 0}
+.field input[type=number]{width:6.5rem;font:inherit;padding:4px}
+.field input[type=range]{width:100%;min-height:28px}
+button{font:inherit;background:var(--btn);color:#fff;border:0;border-radius:4px;padding:8px 12px;margin:4px 6px 4px 0;min-height:40px;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg)}
+button:disabled{background:#8a948e;cursor:default}
+:focus-visible{outline:3px solid #c25e00;outline-offset:2px}
+canvas{display:block;width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+#green{touch-action:none;cursor:crosshair}
+#error{color:var(--warn);font-weight:700}
+.field-msg{color:var(--warn);font-weight:700;margin:0}
+.field .field-msg{grid-column:1 / -1}
+[aria-invalid=true]{outline:3px solid var(--warn)}
+#verdict{font-weight:700;font-size:1.1rem;margin:.4rem 0 .2rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--box)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#1d5e2f;font-weight:700}
+.fail{color:var(--warn);font-weight:700}
+code{font-size:.92em}
+td.what{min-width:15rem}
+td.tests{min-width:12rem;max-width:18rem;font-size:.85rem}
+td.tests code{overflow-wrap:anywhere}
+footer{margin-top:2rem;padding-bottom:2rem;color:var(--fg2);font-size:.9rem}
+@media (max-width:560px){.field{grid-template-columns:1fr 6.5rem}.field input[type=range]{grid-column:1 / span 2}}
+</style>
+</head>
+<body>
+<header>
+<p class="tag">Simulation</p>
+<h1>Green Reader</h1>
+<p>A ball rolling on a smooth tilted green, simulated. It searches aims within 30 degrees of the hole at 32 paces for the lines that hole the putt, shows how much room for error each one found has, and compares a firm putt with a dying putt.</p>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">The green</a> <a href="checks.html">Checks, method and sources</a></nav>
+</header>
+<main>
+<p class="box"><strong>Simulation.</strong> Smooth surface only: no grain, spike marks, wind, curvature or skid. Heights in the 3D view are drawn 10 times taller than they are. <a href="#limits-h">All limits</a>.</p>
+<section aria-labelledby="green-h">
+<h2 id="green-h">The green</h2>
+<div role="group" aria-label="Example greens"><button type="button" data-preset="S1">S1: 3 m, flat, stimp 10</button><button type="button" data-preset="S2">S2: 3 m, 2% rising to the right, stimp 10</button><button type="button" data-preset="S3">S3: 3 m, 2% straight uphill, stimp 10</button><button type="button" data-preset="S4">S4: 3 m, 2% straight downhill, stimp 10</button><button type="button" data-preset="S5">S5: 6 m, 2% rising toward the hole and to the right, stimp 11</button><button type="button" data-preset="S6">S6: 2 m, 3% rising to the left, stimp 12</button></div>
+<fieldset><legend>Green</legend>
+<div class="field"><label for="length">Putt length (m)</label><input type="number" id="length" min="0.5" max="10" step="0.1" aria-describedby="length-msg"><input type="range" id="length-range" min="0.5" max="10" step="0.1" aria-label="Putt length slider"><p id="length-msg" class="field-msg" role="alert" hidden></p></div>
+<div class="field"><label for="grade">Slope (% grade)</label><input type="number" id="grade" min="0" max="4" step="0.1" aria-describedby="grade-msg"><input type="range" id="grade-range" min="0" max="4" step="0.1" aria-label="Slope slider"><p id="grade-msg" class="field-msg" role="alert" hidden></p></div>
+<div class="field"><label for="uphill">Uphill direction (degrees clockwise from the hole line)</label><input type="number" id="uphill" min="0" max="359" step="1" aria-describedby="uphill-msg"><input type="range" id="uphill-range" min="0" max="359" step="1" aria-label="Uphill direction slider"><p id="uphill-msg" class="field-msg" role="alert" hidden></p></div>
+<div class="field"><label for="stimp">Green speed (stimp, ft)</label><input type="number" id="stimp" min="7" max="14" step="0.5" aria-describedby="stimp-msg"><input type="range" id="stimp-range" min="7" max="14" step="0.5" aria-label="Green speed slider"><p id="stimp-msg" class="field-msg" role="alert" hidden></p></div>
+</fieldset>
+<p id="error" role="alert" hidden></p>
+<canvas id="green" tabindex="0" role="application" width="800" height="560" aria-label="Simulation of the green, seen from behind the ball" aria-describedby="green-help verdict"></canvas>
+<p id="green-help" class="muted">Drag from the ball: the direction sets the aim, and the point you drag to is where the ball would stop on a flat green of this speed, which sets the pace. With the green focused, the left and right arrow keys change the aim by 0.1 degrees and the up and down keys change the pace by 0.01 m/s (hold Shift for ten times as much). Thin blue lines: every holing centre line found, darker for more room in aim. Solid purple: dying putt. Dashed red: firm putt. Black: your putt if it holes, dark red if it misses.</p>
+<div role="group" aria-label="View"><button type="button" id="view-toggle" aria-pressed="false">Top-down view</button><button type="button" id="turn-left">Turn view left</button><button type="button" id="turn-right">Turn view right</button></div>
+<fieldset><legend>Your putt</legend>
+<div class="field"><label for="aim">Aim (degrees, right is positive)</label><input type="number" id="aim" min="-30" max="30" step="0.01" aria-describedby="aim-msg"><input type="range" id="aim-range" min="-30" max="30" step="0.01" aria-label="Aim slider"><p id="aim-msg" class="field-msg" role="alert" hidden></p></div>
+<div class="field"><label for="pace">Pace (launch speed, m/s)</label><input type="number" id="pace" min="0.3" max="6" step="0.01" aria-describedby="pace-msg"><input type="range" id="pace-range" min="0.3" max="6" step="0.01" aria-label="Pace slider"><p id="pace-msg" class="field-msg" role="alert" hidden></p></div>
+</fieldset>
+<p id="stale" class="box field-msg" role="status" hidden></p>
+<div class="box" aria-live="polite"><p id="verdict"></p><p id="user-detail"></p></div>
+<p id="progress" class="muted" aria-live="polite"></p>
+<p class="muted">Search status: <span id="app-status">loading</span></p>
+</section>
+<section aria-labelledby="fd-h">
+<h2 id="fd-h">Firm putt against dying putt</h2>
+<p>Both are centre lines of the main holing branch: lines that would pass over the hole centre. The dying putt would stop 0.15 m past the centre with the hole covered, the firm putt 0.75 m. Room is measured one error at a time.</p>
+<div class="scroll"><table><caption class="muted">Simulation, for the green above</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Dying putt</th><th scope="col">Firm putt</th></tr></thead>
+<tbody id="compare-body"></tbody></table></div>
+<p id="fd-note" class="muted" role="status" hidden></p>
+<button type="button" id="use-dying" disabled>Putt the dying line</button><button type="button" id="use-firm" disabled>Putt the firm line</button>
+<p class="muted">On a flat green the dying putt's wider aim window follows from the capture model by construction: a faster ball has to enter nearer the centre. It is a consequence of the model, not a finding.</p>
+</section>
+<section aria-labelledby="region-h">
+<h2 id="region-h">Holing aims and paces found by the search</h2>
+<canvas id="region" width="800" height="480" role="img" aria-label="Simulation. Chart of the aims that hole at each searched pace, with the dying, firm and your putt marked. The table below lists the same lines."></canvas>
+<p class="muted">Bars: aims that hole at each searched pace. Dots: the centre line in each bar, darker for more room in aim. Triangle: dying putt. Square: firm putt. Cross: your putt. Click the chart to putt that aim and pace.</p>
+<details><summary>Table of every holing line found</summary>
+<div class="scroll"><table><caption class="muted">Simulation. One row per pace and aim window. Room is in degrees; pace room in m/s.</caption>
+<thead><tr><th scope="col">Pace (m/s)</th><th scope="col">Aim</th><th scope="col">Room left</th><th scope="col">Room right</th><th scope="col">Pace room slower / faster</th><th scope="col">Pace margin (%)</th><th scope="col">Rolls past closest point, hole covered (m)</th></tr></thead>
+<tbody id="lines-body"></tbody></table></div>
+</details>
+</section>
+<section aria-labelledby="pre-h">
+<h2 id="pre-h">Pre-registered scenarios</h2>
+<p>Measured by the build for the six greens fixed in the plan before any result was computed. Aim is in degrees left or right of the hole.</p>
+<div class="scroll"><table>
+<caption class="muted">Simulation. Firm and dying putts on the pre-registered greens.</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Putt</th><th scope="col">Aim (degrees)</th><th scope="col">Pace (m/s)</th><th scope="col">Room in aim, smaller side (degrees)</th><th scope="col">Aim window (degrees)</th><th scope="col">Pace margin (% of pace)</th><th scope="col">Next putt after a near miss (m)</th></tr></thead>
+<tbody>
+<tr><td>S1</td><td>Dying</td><td class="num">0.00</td><td class="num">1.86</td><td class="num">0.88</td><td class="num">1.76</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S1</td><td>Firm</td><td class="num">0.00</td><td class="num">2.03</td><td class="num">0.67</td><td class="num">1.35</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S2</td><td>Dying</td><td class="num">6.36 right</td><td class="num">1.86</td><td class="num">0.97</td><td class="num">1.95</td><td class="num">2.3</td><td class="num">0.19</td></tr>
+<tr><td>S2</td><td>Firm</td><td class="num">4.49 right</td><td class="num">2.02</td><td class="num">0.70</td><td class="num">1.41</td><td class="num">4.3</td><td class="num">0.77</td></tr>
+<tr><td>S3</td><td>Dying</td><td class="num">0.00</td><td class="num">2.08</td><td class="num">0.79</td><td class="num">1.58</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S3</td><td>Firm</td><td class="num">0.00</td><td class="num">2.27</td><td class="num">0.59</td><td class="num">1.17</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S4</td><td>Dying</td><td class="num">0.00</td><td class="num">1.61</td><td class="num">1.04</td><td class="num">2.07</td><td class="num">3.3</td><td class="num">0.16</td></tr>
+<tr><td>S4</td><td>Firm</td><td class="num">0.00</td><td class="num">1.75</td><td class="num">0.81</td><td class="num">1.62</td><td class="num">11.4</td><td class="num">0.75</td></tr>
+<tr><td>S5</td><td>Dying</td><td class="num">4.32 right</td><td class="num">2.71</td><td class="num">0.43</td><td class="num">0.87</td><td class="num">1.2</td><td class="num">0.18</td></tr>
+<tr><td>S5</td><td>Firm</td><td class="num">3.45 right</td><td class="num">2.84</td><td class="num">0.32</td><td class="num">0.64</td><td class="num">2.1</td><td class="num">0.76</td></tr>
+<tr><td>S6</td><td>Dying</td><td class="num">11.59 left</td><td class="num">1.40</td><td class="num">1.81</td><td class="num">3.99</td><td class="num">2.2</td><td class="num">0.22</td></tr>
+<tr><td>S6</td><td>Firm</td><td class="num">7.50 left</td><td class="num">1.54</td><td class="num">1.20</td><td class="num">2.40</td><td class="num">4.4</td><td class="num">0.78</td></tr>
+</tbody></table></div>
+<h3>Predictions written before any run</h3>
+<ul><li>P1: The dying putt has a wider aim window than the firm putt. Holds in 6 of 6 scenarios.</li><li>P2: With a cross-slope (S2, S5, S6), the firm putt needs less aim. Holds in 3 of 3 scenarios.</li><li>P3: The firm putt has the larger pace margin relative to its pace. Holds in 6 of 6 scenarios.</li><li>P4: The firm putt leaves the longer next putt after a near miss on aim. Holds in 6 of 6 scenarios.</li></ul>
+<p>10 of the 21 prediction outcomes are fixed, or nearly fixed, by the definitions or the capture model, so holding there says little: P1 on S1, P3 on S1, S3 and S4, and P4 on all six greens. The outcomes that carry information are P2, P1 on the sloped greens, and P3 on the cross-slope greens S2, S5 and S6, where the pace margins differ from the straight-putt formula. <a href="checks.html#fixed-h">Why each is fixed.</a></p>
+<p>23 of 23 physics and parity checks pass. K15 passes on part of its planned scope: Fig. 14b only; the planned Fig. 14a half was dropped (DEVIATIONS V2). Checks added after review, not pre-registered: 1 of 1 pass. <a href="checks.html">See every check with its measured value and tolerance.</a></p>
+</section>
+<section class="box limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul><li>Smooth tilted plane only. No grain, spike marks, wind, green curvature, moisture, or ball skid phase. Rolling resistance is constant; on real greens it depends a little on speed (Hubbard and Alaways, as reported by Penner).</li><li>The ball rolls from the start. No club or stroke is modelled.</li><li>Capture uses Holmes&#x27;s flat-green fit with Penner&#x27;s approximate slope correction, derived for direct hits on small slopes. Lip-outs are not modelled. A ball that enters too fast is drawn rolling on over the hole, which a real ball would not do.</li><li>For putts across the slope, Penner&#x27;s eq. 31 prints a plus sign in the slope term of the capture bound; this engine follows his eq. 26, which gives a minus sign unless his angle there is measured toward the low side. With the plus sign, the aim windows of the firm and dying lines on S2, S5 and S6 change by less than 0.01 degrees and their pace margins by less than 0.03 percentage points, and K15 still passes.</li><li>The stimpmeter release speed of 1.83 m/s is a calculation (Holmes 1986), not a measurement (Grober 2011). Rolling resistance scales with its square.</li><li>Margins are one error at a time: aim error at the line&#x27;s pace, or pace error at the line&#x27;s aim. There is no make probability.</li><li>The search can miss aim windows narrower than 0.02 degrees and parts of the holing set thinner in pace than one pass-1 row. The page gives the pass-1 spacing for each green; on the six scenarios it is 0.05 to 0.10 m/s.</li><li>Only aims within 30 degrees of the hole are searched, so a holing line outside that box is not shown. A probe just outside the box raises a warning when it finds one, but it can miss a part of the holing set thinner in pace than its step, one sixteenth of a pass-1 row.</li><li>The firm and dying putts are looked for only on the holing branch that needs the least aim, at the searched paces and between them. When one is not found, the page says which steps between paces were searched. A step with no centre line at either end is not searched.</li><li>Grades up to 4% only. Greens on which a ball would never stop, such as Penner&#x27;s Fig. 14a case, are refused.</li></ul>
+</section>
+</main>
+<footer>
+<p>Simulation. Every number on this page comes from the engine in this page or from results/ written by <code>make demo</code>. Works opened from disk; it loads nothing from the network.</p>
+</footer>
+<script>
+const PRESETS = [{"id": "S1", "label": "3 m, flat, stimp 10", "length": 3, "grade": 0, "uphill": 0, "stimp": 10}, {"id": "S2", "label": "3 m, 2% rising to the right, stimp 10", "length": 3, "grade": 2, "uphill": 90, "stimp": 10}, {"id": "S3", "label": "3 m, 2% straight uphill, stimp 10", "length": 3, "grade": 2, "uphill": 0, "stimp": 10}, {"id": "S4", "label": "3 m, 2% straight downhill, stimp 10", "length": 3, "grade": 2, "uphill": 180, "stimp": 10}, {"id": "S5", "label": "6 m, 2% rising toward the hole and to the right, stimp 11", "length": 6, "grade": 2, "uphill": 45, "stimp": 11}, {"id": "S6", "label": "2 m, 3% rising to the left, stimp 12", "length": 2, "grade": 3, "uphill": 270, "stimp": 12}];
+const GreenEngine = (() => {
+// Green Reader engine. Simulation. Dependency-free ES module.
+// Physics: Penner (2002), Can. J. Phys. 80, 83 to 96: a solid sphere rolling without
+// slipping on a tilted plane with constant rolling resistance rho_g, and Holmes's (1991)
+// capture fit as used by Penner (eq. 23) with his slope correction (eqs. 26 to 30).
+// Every definition here follows PLAN.md sections 2 to 5. The Python reference in
+// src/green_reader/ follows the same steps in the same order so the two agree closely.
+
+const G = 9.81;
+const V_STIMP = 1.83;
+const R_HOLE = 0.054;
+const R_BALL = 0.02135;
+const V_CAP = 1.63;
+const DT = 0.002;
+const FT = 0.3048;
+const T_MAX = 60;
+const DEG = Math.PI / 180;
+
+const BOX = { psiMax: 30, coarse: 0.5, fine: 0.02, n1: 16, n2: 32 };
+const LEAVE_DYING = 0.15;
+const LEAVE_FIRM = 0.75;
+// Verdict runs end early only once the hole is out of reach by more than this (m). On a
+// straight downhill roll the reach bound is exact, so with no slack rounding could end a
+// run that just reaches the hole edge (DEVIATIONS V4).
+const EARLY_SLACK = 1e-6;
+
+// (E3): rolling resistance from the stimp reading in feet.
+function rhoFromStimp(stimpFt) {
+  const ds = FT * stimpFt;
+  return (7 * V_STIMP * V_STIMP) / (10 * G * ds);
+}
+
+// A green: putt length D (m), grade (%), uphill direction (degrees clockwise from the
+// ball-to-hole line), and either stimp (ft) or rho directly.
+function makeGreen({ length, grade, uphill = 0, stimp = 10, rho = null }) {
+  const alpha = Math.atan(grade / 100);
+  const th = uphill * DEG;
+  const ux = Math.sin(th);
+  const uy = Math.cos(th);
+  const r = rho === null ? rhoFromStimp(stimp) : rho;
+  const sa = Math.sin(alpha);
+  const ca = Math.cos(alpha);
+  if (!(sa < r * ca)) {
+    throw new Error('This green is too steep for this speed: a ball would not stop.');
+  }
+  if (!(length > R_HOLE + 0.01)) throw new Error('The putt must start outside the hole.');
+  const k = (5 / 7) * G;
+  return {
+    D: length,
+    grade,
+    uphill,
+    stimp: rho === null ? stimp : null,
+    alpha,
+    sa,
+    ca,
+    ux,
+    uy,
+    rho: r,
+    gx: -k * sa * ux,
+    gy: -k * sa * uy,
+    kr: k * r * ca,
+    aMin: k * (r * ca - sa),
+    aMax: k * (r * ca + sa),
+  };
+}
+
+// (E4): capture bound for entry direction (dx, dy) (unit) and impact parameter delta.
+function captureBound(g, dx, dy, delta) {
+  const se = g.sa * (g.ux * dx + g.uy * dy);
+  const f = delta / R_HOLE;
+  return (1 / Math.sqrt(1 - se)) * V_CAP * (1 - f * f);
+}
+
+// Free fall capture speed for a direct hit on a level green (Penner eq. 21).
+function freeFallCapture() {
+  return (2 * R_HOLE - R_BALL) * Math.sqrt(G / (2 * R_BALL));
+}
+
+function hermite(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, tau) {
+  const t2 = tau * tau;
+  const t3 = t2 * tau;
+  const h00 = 2 * t3 - 3 * t2 + 1;
+  const h10 = t3 - 2 * t2 + tau;
+  const h01 = -2 * t3 + 3 * t2;
+  const h11 = t3 - t2;
+  return [
+    h00 * x0 + h10 * h * vx0 + h01 * x1 + h11 * h * vx1,
+    h00 * y0 + h10 * h * vy0 + h01 * y1 + h11 * h * vy1,
+  ];
+}
+
+function hermiteVel(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, tau) {
+  const t2 = tau * tau;
+  const d00 = 6 * t2 - 6 * tau;
+  const d10 = 3 * t2 - 4 * tau + 1;
+  const d01 = -6 * t2 + 6 * tau;
+  const d11 = 3 * t2 - 2 * tau;
+  return [
+    (d00 * x0 + d10 * h * vx0 + d01 * x1 + d11 * h * vx1) / h,
+    (d00 * y0 + d10 * h * vy0 + d01 * y1 + d11 * h * vy1) / h,
+  ];
+}
+
+// Entry event inside one step (PLAN 2.6). Returns null or the entry record.
+function entryInStep(g, x0, y0, vx0, vy0, x1, y1, vx1, vy1, h) {
+  const hy = g.D;
+  const segx = x1 - x0;
+  const segy = y1 - y0;
+  const len = Math.sqrt(segx * segx + segy * segy);
+  if (segDist(x0, y0, x1, y1, 0, hy) >= R_HOLE + len) return null;
+  const r2 = R_HOLE * R_HOLE;
+  let prev = 0;
+  let found = -1;
+  for (let k = 1; k <= 8; k++) {
+    const tau = k / 8;
+    const p = hermite(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, tau);
+    const f = p[0] * p[0] + (p[1] - hy) * (p[1] - hy) - r2;
+    if (f < 0) {
+      found = k;
+      break;
+    }
+    prev = tau;
+  }
+  if (found < 0) return null;
+  let lo = prev;
+  let hi = found / 8;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const p = hermite(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, mid);
+    const f = p[0] * p[0] + (p[1] - hy) * (p[1] - hy) - r2;
+    if (f < 0) hi = mid;
+    else lo = mid;
+  }
+  const p = hermite(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, hi);
+  const v = hermiteVel(x0, y0, vx0, vy0, x1, y1, vx1, vy1, h, hi);
+  const vf = Math.sqrt(v[0] * v[0] + v[1] * v[1]);
+  let dx = 0;
+  let dy = 0;
+  if (vf > 0) {
+    dx = v[0] / vf;
+    dy = v[1] / vf;
+  } else if (len > 0) {
+    dx = segx / len;
+    dy = segy / len;
+  }
+  const delta = Math.abs(dx * (hy - p[1]) - dy * (0 - p[0]));
+  const vc = captureBound(g, dx, dy, delta);
+  return { x: p[0], y: p[1], vx: v[0], vy: v[1], vf, delta, vc, holed: vf < vc, tau: hi };
+}
+
+function segDist(x0, y0, x1, y1, px, py) {
+  const sx = x1 - x0;
+  const sy = y1 - y0;
+  const l2 = sx * sx + sy * sy;
+  let tau = 0;
+  if (l2 > 0) {
+    tau = ((px - x0) * sx + (py - y0) * sy) / l2;
+    if (tau < 0) tau = 0;
+    else if (tau > 1) tau = 1;
+  }
+  const cx = x0 + tau * sx - px;
+  const cy = y0 + tau * sy - py;
+  return Math.sqrt(cx * cx + cy * cy);
+}
+
+// One run of a putt (PLAN 2.6). mode 'full' integrates to the stop with the hole covered
+// and records the closest approach; mode 'verdict' stops at the entry, at the stop, or
+// when the reach bound shows the hole circle can no longer be reached (if early).
+function simulate(g, psiDeg, v0, opts = {}) {
+  const dt = opts.dt ?? DT;
+  const verdictMode = opts.mode === 'verdict';
+  // early: false, true (stop as soon as the hole circle is out of reach), or a number c
+  // (stop once it is out of reach by more than c metres, so e is a useful lower bound).
+  const early = opts.early ?? true;
+  const earlyMargin = typeof early === 'number' ? early : EARLY_SLACK;
+  const keepPath = opts.keepPath ?? false;
+  const psi = psiDeg * DEG;
+  const hy = g.D;
+  const gx = g.gx;
+  const gy = g.gy;
+  const kr = g.kr;
+  let x = 0;
+  let y = 0;
+  let vx = v0 * Math.sin(psi);
+  let vy = v0 * Math.cos(psi);
+  let s = 0;
+  let t = 0;
+  let entry = null;
+  let dmin = Infinity;
+  let mLat = 0;
+  let sClosest = 0;
+  let breakClosest = 0;
+  let maxAbsX = 0;
+  let eRun = Infinity;
+  let earlyStop = false;
+  let lastDx = 0;
+  let lastDy = 1;
+  const px = keepPath ? [0] : null;
+  const py = keepPath ? [0] : null;
+  const pt = keepPath ? [0] : null;
+  const trace = opts.trace ?? false;
+  const pvx = trace ? [vx] : null;
+  const pvy = trace ? [vy] : null;
+  const ps = trace ? [0] : null;
+  let steps = 0;
+  for (;;) {
+    const sp = Math.sqrt(vx * vx + vy * vy);
+    if (sp === 0) break;
+    const ax = gx - (kr * vx) / sp;
+    const ay = gy - (kr * vy) / sp;
+    const q = -(vx * ax + vy * ay) / sp;
+    let nx;
+    let ny;
+    let nvx;
+    let nvy;
+    let ns;
+    let h;
+    let final = false;
+    if (sp <= q * dt) {
+      const ts = sp / q;
+      nx = x + vx * ts + 0.5 * ax * ts * ts;
+      ny = y + vy * ts + 0.5 * ay * ts * ts;
+      ns = s + 0.5 * sp * ts;
+      nvx = 0;
+      nvy = 0;
+      h = ts;
+      final = true;
+    } else {
+      // Classic RK4 on (x, y, vx, vy, s).
+      const h2 = dt / 2;
+      const k1x = vx;
+      const k1y = vy;
+      const k1ax = ax;
+      const k1ay = ay;
+      const k1s = sp;
+      const v2x = vx + h2 * k1ax;
+      const v2y = vy + h2 * k1ay;
+      const s2 = Math.sqrt(v2x * v2x + v2y * v2y);
+      const k2ax = s2 > 1e-12 ? gx - (kr * v2x) / s2 : gx;
+      const k2ay = s2 > 1e-12 ? gy - (kr * v2y) / s2 : gy;
+      const v3x = vx + h2 * k2ax;
+      const v3y = vy + h2 * k2ay;
+      const s3 = Math.sqrt(v3x * v3x + v3y * v3y);
+      const k3ax = s3 > 1e-12 ? gx - (kr * v3x) / s3 : gx;
+      const k3ay = s3 > 1e-12 ? gy - (kr * v3y) / s3 : gy;
+      const v4x = vx + dt * k3ax;
+      const v4y = vy + dt * k3ay;
+      const s4 = Math.sqrt(v4x * v4x + v4y * v4y);
+      const k4ax = s4 > 1e-12 ? gx - (kr * v4x) / s4 : gx;
+      const k4ay = s4 > 1e-12 ? gy - (kr * v4y) / s4 : gy;
+      nx = x + (dt / 6) * (k1x + 2 * v2x + 2 * v3x + v4x);
+      ny = y + (dt / 6) * (k1y + 2 * v2y + 2 * v3y + v4y);
+      nvx = vx + (dt / 6) * (k1ax + 2 * k2ax + 2 * k3ax + k4ax);
+      nvy = vy + (dt / 6) * (k1ay + 2 * k2ay + 2 * k3ay + k4ay);
+      ns = s + (dt / 6) * (k1s + 2 * s2 + 2 * s3 + s4);
+      h = dt;
+    }
+    // Closest approach on this step's straight segment.
+    const sx = nx - x;
+    const sy = ny - y;
+    const l2 = sx * sx + sy * sy;
+    if (l2 > 0) {
+      let tau = ((0 - x) * sx + (hy - y) * sy) / l2;
+      if (tau < 0) tau = 0;
+      else if (tau > 1) tau = 1;
+      const cx = x + tau * sx;
+      const cy = y + tau * sy;
+      const d = Math.sqrt(cx * cx + (cy - hy) * (cy - hy));
+      if (d - R_HOLE < eRun) eRun = d - R_HOLE;
+      const l = Math.sqrt(l2);
+      lastDx = sx / l;
+      lastDy = sy / l;
+      if (d < dmin) {
+        dmin = d;
+        mLat = lastDx * (hy - cy) - lastDy * (0 - cx);
+        sClosest = s + tau * (ns - s);
+        breakClosest = Math.max(maxAbsX, Math.abs(cx));
+      }
+    }
+    if (entry === null) {
+      entry = entryInStep(g, x, y, vx, vy, nx, ny, nvx, nvy, h);
+      if (entry !== null) entry.t = t + entry.tau * h;
+    }
+    x = nx;
+    y = ny;
+    vx = nvx;
+    vy = nvy;
+    s = ns;
+    t += h;
+    steps++;
+    const ax2 = Math.abs(x);
+    if (ax2 > maxAbsX) maxAbsX = ax2;
+    if (keepPath) {
+      px.push(x);
+      py.push(y);
+      pt.push(t);
+      if (trace) {
+        pvx.push(vx);
+        pvy.push(vy);
+        ps.push(s);
+      }
+    }
+    if (verdictMode) {
+      if (entry !== null) break;
+      if (early !== false) {
+        const sp2 = vx * vx + vy * vy;
+        const dist = Math.sqrt(x * x + (y - hy) * (y - hy));
+        if (dist - R_HOLE - sp2 / (2 * g.aMin) > earlyMargin) {
+          earlyStop = true;
+          const lb = dist - R_HOLE - sp2 / (2 * g.aMin);
+          eRun = Math.max(0, Math.min(eRun, lb));
+          break;
+        }
+      }
+    }
+    if (final) break;
+    if (t > T_MAX) throw new Error('The ball did not stop within 60 s.');
+  }
+  const holed = entry !== null && entry.holed;
+  const verdict = entry === null ? 'MISSED' : entry.holed ? 'HOLED' : 'FAST';
+  const e = entry !== null ? 0 : eRun;
+  const out = {
+    verdict,
+    holed,
+    entry,
+    e,
+    earlyStop,
+    steps,
+    x,
+    y,
+    t,
+    s,
+  };
+  if (!verdictMode) {
+    out.dmin = dmin;
+    out.m = mLat;
+    out.leave = s - sClosest;
+    out.breakDist = breakClosest;
+    out.lastDir = [lastDx, lastDy];
+    out.M = entry !== null ? (entry.vc - entry.vf) / V_CAP : -(dmin - R_HOLE) / R_HOLE;
+  }
+  if (keepPath) {
+    out.px = px;
+    out.py = py;
+    out.pt = pt;
+    if (trace) {
+      out.pvx = pvx;
+      out.pvy = pvy;
+      out.ps = ps;
+    }
+  }
+  return out;
+}
+
+function isHoled(g, psiDeg, v0, dt = DT) {
+  return simulate(g, psiDeg, v0, { mode: 'verdict', dt }).holed;
+}
+
+// Search box paces (PLAN 4.1).
+function paceBox(g) {
+  const vlo = Math.sqrt(2 * g.aMin * (g.D - R_HOLE));
+  const vcmax = (1 / Math.sqrt(1 - g.sa)) * V_CAP;
+  const vhi = Math.sqrt(vcmax * vcmax + 2 * g.aMax * 1.25 * g.D);
+  return [vlo, vhi];
+}
+
+function lattice(box) {
+  const nCoarse = Math.round((2 * box.psiMax) / box.coarse);
+  const per = Math.round(box.coarse / box.fine);
+  return { nCoarse, per, nFine: nCoarse * per };
+}
+
+function aimAt(box, n) {
+  return -box.psiMax + n * box.fine;
+}
+
+// Row scan at one pace (PLAN 4.2). Returns holing fine indices and bisected intervals.
+function scanRow(g, v0, box = BOX, dt = DT) {
+  const { nCoarse, per } = lattice(box);
+  const K = 2 * (g.D + R_HOLE);
+  const thr = (K * (box.coarse * DEG)) / 2;
+  const coarse = [];
+  for (let k = 0; k <= nCoarse; k++) {
+    const r = simulate(g, aimAt(box, k * per), v0, { mode: 'verdict', dt, early: thr });
+    coarse.push(r);
+  }
+  const verdicts = new Map();
+  for (let k = 0; k <= nCoarse; k++) verdicts.set(k * per, coarse[k].holed);
+  let runs = nCoarse + 1;
+  for (let k = 0; k < nCoarse; k++) {
+    if (Math.min(coarse[k].e, coarse[k + 1].e) < thr) {
+      for (let j = 1; j < per; j++) {
+        const n = k * per + j;
+        verdicts.set(n, isHoled(g, aimAt(box, n), v0, dt));
+        runs++;
+      }
+    }
+  }
+  const idx = [...verdicts.keys()].sort((a, b) => a - b);
+  const holing = idx.filter((n) => verdicts.get(n));
+  const intervals = [];
+  let i = 0;
+  while (i < holing.length) {
+    let j = i;
+    while (j + 1 < holing.length && holing[j + 1] === holing[j] + 1) j++;
+    const na = holing[i];
+    const nb = holing[j];
+    const iv = { na, nb, loEdge: false, hiEdge: false };
+    if (na === 0) {
+      iv.lo = aimAt(box, 0);
+      iv.loEdge = true;
+    } else {
+      let lo = aimAt(box, na - 1);
+      let hi = aimAt(box, na);
+      while (hi - lo > 1e-5) {
+        const mid = (lo + hi) / 2;
+        if (isHoled(g, mid, v0, dt)) hi = mid;
+        else lo = mid;
+        runs++;
+      }
+      iv.lo = hi;
+    }
+    if (nb === lattice(box).nFine) {
+      iv.hi = aimAt(box, nb);
+      iv.hiEdge = true;
+    } else {
+      let lo = aimAt(box, nb);
+      let hi = aimAt(box, nb + 1);
+      while (hi - lo > 1e-5) {
+        const mid = (lo + hi) / 2;
+        if (isHoled(g, mid, v0, dt)) lo = mid;
+        else hi = mid;
+        runs++;
+      }
+      iv.hi = lo;
+    }
+    intervals.push(iv);
+    i = j + 1;
+  }
+  return { v: v0, holing, intervals, runs };
+}
+
+// Plain scan of the whole fine lattice (for the screening check, K18).
+function plainScanRow(g, v0, box = BOX, dt = DT) {
+  const { nFine } = lattice(box);
+  const holing = [];
+  for (let n = 0; n <= nFine; n++) if (isHoled(g, aimAt(box, n), v0, dt)) holing.push(n);
+  return holing;
+}
+
+function sign(x) {
+  return x > 0 ? 1 : x < 0 ? -1 : 0;
+}
+
+// Centre line between two aims where m changes sign (PLAN 3). Returns psi* or null.
+function bisectCentre(g, v0, a, b, ma, mb, dt = DT) {
+  if (ma === 0) return a;
+  if (mb === 0) return b;
+  if (sign(ma) === sign(mb)) return null;
+  let lo = a;
+  let hi = b;
+  let slo = sign(ma);
+  while (hi - lo > 1e-6) {
+    const mid = (lo + hi) / 2;
+    const mm = simulate(g, mid, v0, { dt }).m;
+    if (mm === 0) return mid;
+    if (sign(mm) === slo) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function centreCheck(g, psi, v0, dt) {
+  const r = simulate(g, psi, v0, { dt });
+  return r.dmin < 1e-5 ? r : null;
+}
+
+// Representative line for one interval of one row (PLAN 4.5).
+function intervalLine(g, v0, iv, dt = DT) {
+  const ra = simulate(g, iv.lo, v0, { dt });
+  const rb = simulate(g, iv.hi, v0, { dt });
+  const root = bisectCentre(g, v0, iv.lo, iv.hi, ra.m, rb.m, dt);
+  let psi = (iv.lo + iv.hi) / 2;
+  let centre = false;
+  if (root !== null && centreCheck(g, root, v0, dt) !== null) {
+    psi = root;
+    centre = true;
+  }
+  return { psi, centre };
+}
+
+// Window by stepping outward from a holing value, then bisecting (PLAN 3).
+function stepWindow(test, x0, step, lim, tol, dir) {
+  let x = x0;
+  for (;;) {
+    const nx = x + dir * step;
+    if (dir < 0 ? nx < lim : nx > lim) {
+      // Reached the box edge while still holing.
+      if (test(lim)) return { edge: lim, atLeast: true };
+      let a = x;
+      let b = lim;
+      while (Math.abs(b - a) > tol) {
+        const mid = (a + b) / 2;
+        if (test(mid)) a = mid;
+        else b = mid;
+      }
+      return { edge: a, atLeast: false };
+    }
+    if (!test(nx)) {
+      let a = x;
+      let b = nx;
+      while (Math.abs(b - a) > tol) {
+        const mid = (a + b) / 2;
+        if (test(mid)) a = mid;
+        else b = mid;
+      }
+      return { edge: a, atLeast: false };
+    }
+    x = nx;
+  }
+}
+
+function angleWindow(g, psi, v0, box = BOX, dt = DT) {
+  const test = (a) => isHoled(g, a, v0, dt);
+  if (!test(psi)) return null;
+  const lo = stepWindow(test, psi, 0.01, -box.psiMax, 1e-5, -1);
+  const hi = stepWindow(test, psi, 0.01, box.psiMax, 1e-5, 1);
+  return { lo: lo.edge, hi: hi.edge, loAtLeast: lo.atLeast, hiAtLeast: hi.atLeast };
+}
+
+function paceWindow(g, psi, v0, vCap, dt = DT) {
+  const test = (v) => v > 0 && isHoled(g, psi, v, dt);
+  if (!test(v0)) return null;
+  const lo = stepWindow(test, v0, 0.01, 0, 1e-5, -1);
+  const hi = stepWindow(test, v0, 0.01, vCap, 1e-5, 1);
+  return { lo: lo.edge, hi: hi.edge, loAtLeast: false, hiAtLeast: hi.atLeast };
+}
+
+// Which side of the hole is "high" (PLAN 3).
+function sideNames(g) {
+  if (g.grade > 0 && Math.abs(g.ux) > 1e-9) {
+    return g.ux > 0 ? { right: 'high side', left: 'low side' } : { right: 'low side', left: 'high side' };
+  }
+  return { right: 'right', left: 'left' };
+}
+
+// Describe one line: margins in aim and pace, leave, break, entry (PLAN 3).
+function describeLine(g, psi, v0, opts = {}) {
+  const dt = opts.dt ?? DT;
+  const box = opts.box ?? BOX;
+  const vCap = opts.vCap ?? paceBox(g)[1];
+  const full = simulate(g, psi, v0, { dt, keepPath: opts.keepPath ?? false });
+  const out = {
+    psi,
+    v0,
+    verdict: full.verdict,
+    holed: full.holed,
+    entry: full.entry,
+    leave: full.leave,
+    breakDist: full.breakDist,
+    dmin: full.dmin,
+    m: full.m,
+    aimOffset: g.D * Math.tan(psi * DEG),
+    stop: [full.x, full.y],
+  };
+  if (opts.keepPath) {
+    out.px = full.px;
+    out.py = full.py;
+  }
+  // A holing line is defined by its verdict-mode run (PLAN 3); that run can only hole if
+  // the full run does, so this check only matters at exact ties (DEVIATIONS V4).
+  if (!full.holed || !isHoled(g, psi, v0, dt)) {
+    out.holed = false;
+    return out;
+  }
+  const aw = opts.angle ?? angleWindow(g, psi, v0, box, dt);
+  const pw = paceWindow(g, psi, v0, vCap, dt);
+  out.angle = aw;
+  out.angleRoomLeft = psi - aw.lo;
+  out.angleRoomRight = aw.hi - psi;
+  out.angleMargin = Math.min(out.angleRoomLeft, out.angleRoomRight);
+  out.pace = pw;
+  out.paceRoomSlow = v0 - pw.lo;
+  out.paceRoomFast = pw.hi - v0;
+  out.paceMargin = Math.min(out.paceRoomSlow, out.paceRoomFast);
+  out.paceMarginPct = (100 * out.paceMargin) / v0;
+  if (opts.missLeave ?? true) out.missLeave = missLeave(g, aw.lo, aw.hi, v0, dt);
+  return out;
+}
+
+// Larger distance from the hole to the stop points of the two lines just outside an
+// angle window (PLAN 3).
+function missLeave(g, lo, hi, v0, dt = DT) {
+  const a = simulate(g, lo - 1e-4, v0, { dt });
+  const b = simulate(g, hi + 1e-4, v0, { dt });
+  const da = Math.sqrt(a.x * a.x + (a.y - g.D) * (a.y - g.D));
+  const db = Math.sqrt(b.x * b.x + (b.y - g.D) * (b.y - g.D));
+  return Math.max(da, db);
+}
+
+function rowsBetween(a, b, n) {
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(a + (i * (b - a)) / (n - 1));
+  return out;
+}
+
+// The holing set (PLAN 4). The generator yields after every row so the page can draw
+// rows as they come; searchHoling runs it to the end.
+function searchHoling(g, opts = {}) {
+  return runToEnd(searchSteps(g, opts));
+}
+
+function runToEnd(gen) {
+  for (;;) {
+    const r = gen.next();
+    if (r.done) return r.value;
+  }
+}
+
+// A holing line just outside the aim box, at one fine step and one coarse step past each
+// edge (DEVIATIONS V10). The search cannot show such lines, so it raises the box-edge flag.
+// The probe runs on a pace grid 16 times finer than pass 1, across the whole pace box.
+function holesBeyondBox(g, v0, box = BOX, dt = DT) {
+  for (const extra of [box.fine, box.coarse]) {
+    for (const s of [-1, 1]) if (isHoled(g, s * (box.psiMax + extra), v0, dt)) return true;
+  }
+  return false;
+}
+
+function* searchSteps(g, opts = {}) {
+  const box = opts.box ?? BOX;
+  const dt = opts.dt ?? DT;
+  const n1 = opts.n1 ?? box.n1;
+  const n2 = opts.n2 ?? box.n2;
+  const [vlo, vhi] = paceBox(g);
+  const pass1 = rowsBetween(vlo, vhi, n1);
+  const holes1 = [];
+  for (let i = 0; i < pass1.length; i++) {
+    holes1.push(scanRow(g, pass1[i], box, dt).holing.length > 0);
+    yield { pass: 1, row: i, of: n1 };
+  }
+  const probe = rowsBetween(vlo, vhi, 16 * (n1 - 1) + 1);
+  let beyond = false;
+  for (let i = 0; i < probe.length && !beyond; i++) {
+    beyond = holesBeyondBox(g, probe[i], box, dt);
+    yield { pass: 'edge', row: i, of: probe.length };
+  }
+  const first = holes1.indexOf(true);
+  const last = holes1.lastIndexOf(true);
+  const res = { vlo, vhi, box, n1, n2, pass1Spacing: (vhi - vlo) / (n1 - 1), rows: [], found: first >= 0 };
+  if (first < 0) {
+    res.boxEdge = beyond;
+    return res;
+  }
+  const va = pass1[Math.max(0, first - 1)];
+  const vb = pass1[Math.min(n1 - 1, last + 1)];
+  res.va = va;
+  res.vb = vb;
+  let boxEdge = holes1[n1 - 1] || beyond;
+  for (const v of rowsBetween(va, vb, n2)) {
+    const row = scanRow(g, v, box, dt);
+    const lines = [];
+    for (const iv of row.intervals) {
+      if (iv.loEdge || iv.hiEdge) boxEdge = true;
+      const rep = opts.lines === false ? null : intervalLine(g, v, iv, dt);
+      let line = null;
+      if (rep !== null) {
+        line = describeLine(g, rep.psi, v, {
+          dt,
+          box,
+          vCap: vhi,
+          angle: { lo: iv.lo, hi: iv.hi, loAtLeast: iv.loEdge, hiAtLeast: iv.hiEdge },
+          missLeave: opts.missLeave ?? false,
+        });
+        line.centre = rep.centre;
+        if (line.pace && line.pace.hiAtLeast) boxEdge = true;
+      }
+      lines.push({ lo: iv.lo, hi: iv.hi, loEdge: iv.loEdge, hiEdge: iv.hiEdge, line });
+    }
+    if (row.intervals.length > 0 && v === vb && vb === vhi) boxEdge = true;
+    const r = { v, intervals: lines, holing: row.holing };
+    res.rows.push(r);
+    yield { pass: 2, row: res.rows.length - 1, of: n2, res };
+  }
+  res.boxEdge = boxEdge;
+  return res;
+}
+
+// Centre lines at a pace across the whole box (PLAN 5).
+function centreLinesAtPace(g, v0, box = BOX, dt = DT) {
+  const { nCoarse, per } = lattice(box);
+  const ms = [];
+  for (let k = 0; k <= nCoarse; k++) ms.push(simulate(g, aimAt(box, k * per), v0, { dt }).m);
+  const roots = [];
+  for (let k = 0; k < nCoarse; k++) {
+    const a = aimAt(box, k * per);
+    const b = aimAt(box, (k + 1) * per);
+    if (ms[k] === 0 && k > 0) continue;
+    const r = bisectCentre(g, v0, a, b, ms[k], ms[k + 1], dt);
+    if (r === null) continue;
+    const c = centreCheck(g, r, v0, dt);
+    if (c !== null) roots.push({ psi: r, leave: c.leave, holed: c.holed });
+  }
+  return roots;
+}
+
+function mainCentre(g, v0, box = BOX, dt = DT) {
+  const roots = centreLinesAtPace(g, v0, box, dt);
+  let best = null;
+  for (const r of roots) if (best === null || Math.abs(r.psi) < Math.abs(best.psi)) best = r;
+  return best;
+}
+
+// Firm or dying line with a target leave (PLAN 5, and DEVIATIONS V6 after review).
+function lineWithLeave(g, rowPaces, target, box = BOX, dt = DT) {
+  return runToEnd(lineWithLeaveSteps(g, rowPaces, target, box, dt)).line;
+}
+
+const LEAVE_TOL = 1e-4;
+const PACE_TOL = 1e-6;
+
+// Which side of the target leave a pace's main centre line is on: -1, 0, 1, or null when
+// that pace has no centre line in the box.
+function leaveSide(p, target) {
+  return p.c === null ? null : sign(p.c.leave - target);
+}
+
+// Walk the searched paces in order. Each step between neighbouring paces is searched for
+// a pace where the main centre line's leave equals the target: by bisection when the leave
+// crosses the target across the step, and (V6) by bisection toward the pace where the
+// centre line starts or stops when only one end of the step has a centre line. A step with
+// no centre line at either end is not searched, and the returned report counts it.
+function* lineWithLeaveSteps(g, rowPaces, target, box = BOX, dt = DT) {
+  const report = {
+    line: null,
+    rows: rowPaces.length,
+    rowsWithoutCentre: 0,
+    steps: 0,
+    notSearched: 0,
+    notHoled: false,
+    edge: null,
+  };
+  let prev = null;
+  for (const v of rowPaces) {
+    const c = mainCentre(g, v, box, dt);
+    yield v;
+    const cur = { v, c };
+    if (c === null) report.rowsWithoutCentre++;
+    if (prev !== null) {
+      report.steps++;
+      const r = yield* stepSearch(g, prev, cur, target, box, dt);
+      if (!r.searched) report.notSearched++;
+      if (r.edge && report.edge === null) report.edge = r.edge;
+      if (r.done) {
+        report.line = r.line;
+        report.notHoled = r.line === null;
+        return report;
+      }
+    }
+    prev = cur;
+  }
+  return report;
+}
+
+function* stepSearch(g, a, b, target, box, dt) {
+  const sa = leaveSide(a, target);
+  const sb = leaveSide(b, target);
+  if (sa === null && sb === null) return { searched: false, done: false };
+  if (sa === 0) return { searched: true, done: true, line: finishLine(g, a.c.psi, a.v, box, dt) };
+  if (sb === 0) return { searched: true, done: true, line: finishLine(g, b.c.psi, b.v, box, dt) };
+  if (sa !== null && sb !== null && sa === sb) return { searched: true, done: false };
+  const stack = [[a, b]];
+  let edge = null;
+  while (stack.length > 0) {
+    let [lo, hi] = stack.pop();
+    let best = null;
+    if (leaveSide(lo, target) !== null && leaveSide(hi, target) !== null) {
+      best = Math.abs(lo.c.leave - target) < Math.abs(hi.c.leave - target) ? lo : hi;
+    }
+    while (hi.v - lo.v > PACE_TOL && (best === null || Math.abs(best.c.leave - target) >= LEAVE_TOL)) {
+      const mv = (lo.v + hi.v) / 2;
+      const m = { v: mv, c: mainCentre(g, mv, box, dt) };
+      yield mv;
+      const sm = leaveSide(m, target);
+      const sl = leaveSide(lo, target);
+      const sh = leaveSide(hi, target);
+      if (sl !== null && sh !== null) {
+        // The leave crosses the target between lo and hi.
+        if (sm === null) {
+          // No centre line here: search the lower half first, then the upper half.
+          stack.push([m, hi]);
+          hi = m;
+          best = null;
+          continue;
+        }
+        best = m;
+        if (sm === sl) lo = m;
+        else hi = m;
+      } else if (sm === null) {
+        // One end has no centre line: close in on where the centre line starts or stops.
+        if (sl === null) lo = m;
+        else hi = m;
+      } else if (sm === (sl ?? sh)) {
+        if (sl === null) hi = m;
+        else lo = m;
+      } else {
+        best = m;
+        if (sl === null) lo = m;
+        else hi = m;
+      }
+    }
+    if (best !== null) return { searched: true, done: true, line: finishLine(g, best.c.psi, best.v, box, dt) };
+    // No crossing: the centre line starts or stops here with its leave on one side of the
+    // target. Keep the centre line nearest that pace, for the page note.
+    if (edge === null) {
+      const near = leaveSide(lo, target) === null ? hi : lo;
+      if (near.c !== null) edge = { v: near.v, psi: near.c.psi, leave: near.c.leave };
+    }
+  }
+  return { searched: true, done: false, edge };
+}
+
+function finishLine(g, psi, v, box, dt) {
+  const d = describeLine(g, psi, v, { dt, box });
+  if (!d.holed) return null;
+  return d;
+}
+
+function firmAndDying(g, search, opts = {}) {
+  const box = opts.box ?? BOX;
+  const dt = opts.dt ?? DT;
+  if (!search.found) return { dying: null, firm: null };
+  const paces = search.rows.map((r) => r.v);
+  const dying = runToEnd(lineWithLeaveSteps(g, paces, opts.dying ?? LEAVE_DYING, box, dt));
+  const firm = runToEnd(lineWithLeaveSteps(g, paces, opts.firm ?? LEAVE_FIRM, box, dt));
+  return { dying: dying.line, firm: firm.line, report: { dying, firm } };
+}
+
+// Area of the holing set in (pace m/s, aim degrees), trapezoid over rows (K13).
+function holingArea(search) {
+  let area = 0;
+  const w = search.rows.map((r) => r.intervals.reduce((acc, iv) => acc + (iv.hi - iv.lo), 0));
+  for (let i = 0; i + 1 < search.rows.length; i++) {
+    area += 0.5 * (w[i] + w[i + 1]) * (search.rows[i + 1].v - search.rows[i].v);
+  }
+  return area;
+}
+
+// Energy (E2) at every recorded step of a traced run (K8).
+function energyTrace(g, psiDeg, v0, dt = DT) {
+  const r = simulate(g, psiDeg, v0, { dt, keepPath: true, trace: true });
+  const e = [];
+  for (let i = 0; i < r.px.length; i++) {
+    const z = g.sa * (g.ux * r.px[i] + g.uy * r.py[i]);
+    const v2 = r.pvx[i] * r.pvx[i] + r.pvy[i] * r.pvy[i];
+    e.push(0.7 * v2 + G * z + g.rho * G * g.ca * r.ps[i]);
+  }
+  return e;
+}
+
+return { G, V_STIMP, R_HOLE, R_BALL, V_CAP, DT, FT, T_MAX, DEG, BOX, LEAVE_DYING, LEAVE_FIRM, EARLY_SLACK, rhoFromStimp, makeGreen, captureBound, freeFallCapture, simulate, isHoled, paceBox, aimAt, scanRow, plainScanRow, bisectCentre, intervalLine, angleWindow, paceWindow, sideNames, describeLine, missLeave, searchHoling, runToEnd, holesBeyondBox, searchSteps, centreLinesAtPace, mainCentre, lineWithLeave, lineWithLeaveSteps, firmAndDying, holingArea, energyTrace };
+})();
+const GreenRender = (() => {
+// Drawing for Green Reader: a hand-written perspective projection on a 2D canvas, a
+// top-down view, and the chart of the holing (aim, pace) pairs found. Simulation.
+const { DEG, R_HOLE } = GreenEngine;
+
+// Every mark that carries content has at least 3:1 contrast with what it is drawn on
+// (WCAG 1.4.11): the green's shading in the view, white in the chart. Checked by
+// test_canvas_marks_have_3_to_1_contrast. Marks drawn over the chart's bands get a white
+// ring, so they stand against white.
+const GREEN_SHADE = { low: [178, 212, 164], high: [214, 236, 204] };
+
+const COLORS = {
+  ink: '#1b2420',
+  muted: '#4a5550',
+  grid: 'rgba(20, 50, 25, 0.22)',
+  hole: '#111a14',
+  ball: '#ffffff',
+  ballEdge: '#1b2420',
+  aim: '#1b2420',
+  flag: '#a50f15',
+  pole: '#1b2420',
+  user: '#111111',
+  userMiss: '#7a1f1f',
+  firm: '#b2182b',
+  dying: '#5b2a86',
+  lineLow: [52, 110, 170],
+  lineHigh: [8, 48, 107],
+  band: '#5b8cc4',
+  bandEdge: '#2c5f93',
+  ring: '#ffffff',
+  axis: '#1b2420',
+};
+
+function sub(a, b) {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+function dot(a, b) {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+function cross(a, b) {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+function norm(a) {
+  const l = Math.sqrt(dot(a, a));
+  return [a[0] / l, a[1] / l, a[2] / l];
+}
+
+// The visible patch of green around the putt.
+function greenBounds(g) {
+  const W = Math.max(1.0, 0.45 * g.D);
+  return { x0: -W, x1: W, y0: -0.6, y1: g.D + Math.max(0.8, 0.25 * g.D) };
+}
+
+// A camera for the scene: perspective from behind the ball (turned by yawDeg about the
+// middle of the putt), or straight down. exag multiplies heights so the tilt is visible.
+// marginTop keeps a strip at the top free for the canvas label.
+function makeCamera(g, { width, height, yawDeg = 0, topDown = false, exag = 10, marginTop = 0 }) {
+  const avail = height - marginTop;
+  const b = greenBounds(g);
+  const a = exag * g.sa * g.ux;
+  const c = exag * g.sa * g.uy;
+  const hgt = (x, y) => a * x + c * y;
+  if (topDown) {
+    const s = 0.94 * Math.min(width / (b.x1 - b.x0), avail / (b.y1 - b.y0));
+    const cx = width / 2;
+    const cy = marginTop + avail / 2;
+    const my = (b.y0 + b.y1) / 2;
+    return {
+      topDown,
+      bounds: b,
+      hgt,
+      exag,
+      project: (x, y) => [cx + s * x, cy - s * (y - my)],
+      unproject: (px, py) => [(px - cx) / s, my - (py - cy) / s],
+    };
+  }
+  const yaw = yawDeg * DEG;
+  const C = [0, g.D / 2, hgt(0, g.D / 2)];
+  const dist = 1.3 * (b.y1 - b.y0);
+  const pitch = 34 * DEG;
+  const cam = [
+    C[0] - Math.sin(yaw) * dist * Math.cos(pitch),
+    C[1] - Math.cos(yaw) * dist * Math.cos(pitch),
+    C[2] + dist * Math.sin(pitch),
+  ];
+  const fwd = norm(sub(C, cam));
+  const right = norm(cross(fwd, [0, 0, 1]));
+  const up = cross(right, fwd);
+  const raw = (x, y, z) => {
+    const d = sub([x, y, z], cam);
+    const Z = dot(d, fwd);
+    return [dot(d, right) / Z, dot(d, up) / Z];
+  };
+  let xmin = Infinity;
+  let xmax = -Infinity;
+  let ymin = Infinity;
+  let ymax = -Infinity;
+  for (const [x, y] of [
+    [b.x0, b.y0],
+    [b.x1, b.y0],
+    [b.x0, b.y1],
+    [b.x1, b.y1],
+  ]) {
+    const p = raw(x, y, hgt(x, y));
+    xmin = Math.min(xmin, p[0]);
+    xmax = Math.max(xmax, p[0]);
+    ymin = Math.min(ymin, p[1]);
+    ymax = Math.max(ymax, p[1]);
+  }
+  const f = 0.94 * Math.min(width / (xmax - xmin), avail / (ymax - ymin));
+  const cx = width / 2 - (f * (xmin + xmax)) / 2;
+  const cy = marginTop + avail / 2 + (f * (ymin + ymax)) / 2;
+  return {
+    topDown,
+    bounds: b,
+    hgt,
+    exag,
+    project: (x, y, z = hgt(x, y)) => {
+      const p = raw(x, y, z);
+      return [cx + f * p[0], cy - f * p[1]];
+    },
+    unproject: (px, py) => {
+      const dir = [
+        right[0] * ((px - cx) / f) + up[0] * (-(py - cy) / f) + fwd[0],
+        right[1] * ((px - cx) / f) + up[1] * (-(py - cy) / f) + fwd[1],
+        right[2] * ((px - cx) / f) + up[2] * (-(py - cy) / f) + fwd[2],
+      ];
+      const n = [-a, -c, 1];
+      const den = dot(n, dir);
+      if (Math.abs(den) < 1e-12) return null;
+      const t = -dot(n, cam) / den;
+      if (t <= 0) return null;
+      return [cam[0] + t * dir[0], cam[1] + t * dir[1]];
+    },
+  };
+}
+
+function marginColor(m, mMax) {
+  const t = mMax > 0 ? Math.max(0, Math.min(1, m / mMax)) : 0;
+  const lo = COLORS.lineLow;
+  const hi = COLORS.lineHigh;
+  const c = lo.map((v, i) => Math.round(v + t * (hi[i] - v)));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
+function polyline(ctx, cam, xs, ys, upto = xs.length) {
+  ctx.beginPath();
+  for (let i = 0; i < upto; i++) {
+    const p = cam.project(xs[i], ys[i]);
+    if (i === 0) ctx.moveTo(p[0], p[1]);
+    else ctx.lineTo(p[0], p[1]);
+  }
+  ctx.stroke();
+}
+
+// Index of the last path point before the entry time (so holed paths end at the hole).
+function cutAt(path, tEntry) {
+  if (tEntry === null || tEntry === undefined) return path.px.length;
+  let i = 0;
+  while (i < path.pt.length && path.pt[i] <= tEntry) i++;
+  return Math.max(1, i);
+}
+
+function drawGreen(ctx, width, height, scene) {
+  const { g, cam } = scene;
+  const b = cam.bounds;
+  ctx.clearRect(0, 0, width, height);
+  // Surface, shaded lighter where it is higher.
+  const nx = 16;
+  const ny = 16;
+  let zmin = Infinity;
+  let zmax = -Infinity;
+  for (const [x, y] of [
+    [b.x0, b.y0],
+    [b.x1, b.y0],
+    [b.x0, b.y1],
+    [b.x1, b.y1],
+  ]) {
+    const z = cam.hgt(x, y);
+    zmin = Math.min(zmin, z);
+    zmax = Math.max(zmax, z);
+  }
+  for (let i = 0; i < nx; i++) {
+    for (let j = 0; j < ny; j++) {
+      const x0 = b.x0 + ((b.x1 - b.x0) * i) / nx;
+      const x1 = b.x0 + ((b.x1 - b.x0) * (i + 1)) / nx;
+      const y0 = b.y0 + ((b.y1 - b.y0) * j) / ny;
+      const y1 = b.y0 + ((b.y1 - b.y0) * (j + 1)) / ny;
+      const z = cam.hgt((x0 + x1) / 2, (y0 + y1) / 2);
+      const t = zmax > zmin ? (z - zmin) / (zmax - zmin) : 0.5;
+      const [lr, lg, lb] = GREEN_SHADE.low;
+      const [hr, hg, hb] = GREEN_SHADE.high;
+      const r = Math.round(lr + (hr - lr) * t);
+      const gg = Math.round(lg + (hg - lg) * t);
+      const bb = Math.round(lb + (hb - lb) * t);
+      ctx.fillStyle = `rgb(${r}, ${gg}, ${bb})`;
+      ctx.beginPath();
+      for (const [x, y] of [
+        [x0, y0],
+        [x1, y0],
+        [x1, y1],
+        [x0, y1],
+      ]) {
+        const p = cam.project(x, y);
+        ctx.lineTo(p[0], p[1]);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = ctx.fillStyle;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+  // Grid every 0.5 m.
+  ctx.strokeStyle = COLORS.grid;
+  ctx.lineWidth = 1;
+  for (let x = Math.ceil(b.x0 * 2) / 2; x <= b.x1 + 1e-9; x += 0.5) {
+    polyline(ctx, cam, [x, x], [b.y0, b.y1]);
+  }
+  for (let y = Math.ceil(b.y0 * 2) / 2; y <= b.y1 + 1e-9; y += 0.5) {
+    polyline(ctx, cam, [b.x0, b.x1], [y, y]);
+  }
+  // Downhill arrow.
+  if (g.sa > 0) {
+    const L = Math.min(0.8, 0.25 * (b.x1 - b.x0));
+    const ax = b.x1 - 0.35 * (b.x1 - b.x0) * 0.5;
+    const ay = b.y0 + 0.25 * (b.y1 - b.y0);
+    const ex = ax - g.ux * L;
+    const ey = ay - g.uy * L;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.fillStyle = COLORS.ink;
+    ctx.lineWidth = 2;
+    polyline(ctx, cam, [ax, ex], [ay, ey]);
+    const p = cam.project(ex, ey);
+    const q = cam.project(ex + g.ux * 0.12, ey + g.uy * 0.12);
+    const ang = Math.atan2(p[1] - q[1], p[0] - q[0]);
+    ctx.beginPath();
+    ctx.moveTo(p[0], p[1]);
+    ctx.lineTo(p[0] - 9 * Math.cos(ang - 0.45), p[1] - 9 * Math.sin(ang - 0.45));
+    ctx.lineTo(p[0] - 9 * Math.cos(ang + 0.45), p[1] - 9 * Math.sin(ang + 0.45));
+    ctx.closePath();
+    ctx.fill();
+    const s = cam.project(ax, ay);
+    ctx.font = '13px system-ui, sans-serif';
+    ctx.fillText('downhill', s[0] + 6, s[1] - 6);
+  }
+  // Each holing line found, thin, coloured by its room in aim.
+  for (const ln of scene.lines ?? []) {
+    ctx.strokeStyle = ln.color;
+    ctx.lineWidth = 1.5;
+    polyline(ctx, cam, ln.px, ln.py, cutAt(ln, ln.tEntry));
+  }
+  for (const [key, color] of [
+    ['dying', COLORS.dying],
+    ['firm', COLORS.firm],
+  ]) {
+    const ln = scene[key];
+    if (!ln) continue;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.setLineDash(key === 'firm' ? [8, 5] : []);
+    polyline(ctx, cam, ln.px, ln.py, cutAt(ln, ln.tEntry));
+    ctx.setLineDash([]);
+  }
+  // Aim line.
+  if (scene.user) {
+    const u = scene.user;
+    const L = 1.08 * g.D;
+    ctx.strokeStyle = COLORS.aim;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    polyline(ctx, cam, [0, L * Math.sin(u.psi * DEG)], [0, L * Math.cos(u.psi * DEG)]);
+    ctx.setLineDash([]);
+  }
+  // Hole and flag.
+  const hole = [];
+  for (let k = 0; k < 28; k++) {
+    const a = (2 * Math.PI * k) / 28;
+    hole.push(cam.project(R_HOLE * Math.cos(a), g.D + R_HOLE * Math.sin(a)));
+  }
+  ctx.fillStyle = COLORS.hole;
+  ctx.beginPath();
+  hole.forEach((p, k) => (k === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+  ctx.closePath();
+  ctx.fill();
+  if (!cam.topDown) {
+    const base = cam.project(0, g.D);
+    const top = cam.project(0, g.D, cam.hgt(0, g.D) + 0.9);
+    ctx.strokeStyle = COLORS.pole;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(base[0], base[1]);
+    ctx.lineTo(top[0], top[1]);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.flag;
+    ctx.beginPath();
+    ctx.moveTo(top[0], top[1]);
+    ctx.lineTo(top[0] + 18, top[1] + 6);
+    ctx.lineTo(top[0], top[1] + 12);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // The reader's putt.
+  if (scene.user && scene.user.path) {
+    const u = scene.user;
+    const path = u.path;
+    const n = u.holed ? cutAt(path, u.tEntry) : path.px.length;
+    ctx.strokeStyle = u.holed ? COLORS.user : COLORS.userMiss;
+    ctx.lineWidth = 3.5;
+    polyline(ctx, cam, path.px, path.py, n);
+    if (!u.holed) {
+      const p = cam.project(path.px[path.px.length - 1], path.py[path.py.length - 1]);
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = COLORS.userMiss;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], 5, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  const p0 = cam.project(0, 0);
+  ctx.fillStyle = COLORS.ball;
+  ctx.strokeStyle = COLORS.ballEdge;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(p0[0], p0[1], 6, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  // Labels on the canvas itself.
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+  ctx.fillRect(8, 8, 238, 40);
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = 'bold 13px system-ui, sans-serif';
+  ctx.fillText('Simulation', 16, 25);
+  ctx.font = '12px system-ui, sans-serif';
+  ctx.fillText(cam.topDown ? 'Top-down view' : `Heights drawn ${cam.exag} times taller`, 16, 42);
+}
+
+function niceStep(range, target) {
+  const raw = range / target;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= raw) return m * p;
+  return 10 * p;
+}
+
+// Chart of the holing (aim, pace) pairs found: one bar per searched pace across the aims that hole.
+function drawRegion(ctx, width, height, data) {
+  ctx.clearRect(0, 0, width, height);
+  const pad = { l: 56, r: 14, t: 26, b: 44 };
+  const W = width - pad.l - pad.r;
+  const H = height - pad.t - pad.b;
+  const [a0, a1] = data.aimRange;
+  const [v0, v1] = data.paceRange;
+  const X = (a) => pad.l + ((a - a0) / (a1 - a0)) * W;
+  const Y = (v) => pad.t + H - ((v - v0) / (v1 - v0)) * H;
+  ctx.fillStyle = COLORS.ink;
+  ctx.font = 'bold 13px system-ui, sans-serif';
+  ctx.fillText('Simulation', pad.l, 16);
+  ctx.strokeStyle = '#d0d5d2';
+  ctx.lineWidth = 1;
+  ctx.font = '12px system-ui, sans-serif';
+  const as = niceStep(a1 - a0, 6);
+  for (let a = Math.ceil(a0 / as) * as; a <= a1 + 1e-9; a += as) {
+    ctx.beginPath();
+    ctx.moveTo(X(a), pad.t);
+    ctx.lineTo(X(a), pad.t + H);
+    ctx.stroke();
+    ctx.fillStyle = COLORS.ink;
+    ctx.textAlign = 'center';
+    ctx.fillText(`${+a.toFixed(2)}`, X(a), pad.t + H + 16);
+  }
+  const vs = niceStep(v1 - v0, 5);
+  for (let v = Math.ceil(v0 / vs) * vs; v <= v1 + 1e-9; v += vs) {
+    ctx.beginPath();
+    ctx.moveTo(pad.l, Y(v));
+    ctx.lineTo(pad.l + W, Y(v));
+    ctx.stroke();
+    ctx.fillStyle = COLORS.ink;
+    ctx.textAlign = 'right';
+    ctx.fillText(v.toFixed(2), pad.l - 6, Y(v) + 4);
+  }
+  ctx.textAlign = 'center';
+  ctx.fillText('Aim (degrees, right is positive)', pad.l + W / 2, height - 8);
+  ctx.save();
+  ctx.translate(14, pad.t + H / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Pace (m/s)', 0, 0);
+  ctx.restore();
+  ctx.textAlign = 'left';
+  const dv = data.rowSpacing ?? 0.02;
+  for (const r of data.rows) {
+    for (const iv of r.intervals) {
+      const y0 = Y(r.v + dv / 2);
+      const y1 = Y(r.v - dv / 2);
+      ctx.fillStyle = COLORS.band;
+      ctx.fillRect(X(iv.lo), y0, Math.max(1, X(iv.hi) - X(iv.lo)), Math.max(1, y1 - y0));
+      ctx.strokeStyle = COLORS.bandEdge;
+      ctx.strokeRect(X(iv.lo), y0, Math.max(1, X(iv.hi) - X(iv.lo)), Math.max(1, y1 - y0));
+      if (iv.line) {
+        ctx.fillStyle = marginColor(iv.line.angleMargin, data.marginMax);
+        ctx.strokeStyle = COLORS.ring;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(X(iv.line.psi), Y(r.v), 3.5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  }
+  const mark = (pt, color, shape) => {
+    if (!pt) return;
+    const x = X(pt.psi);
+    const y = Y(pt.v);
+    const outline = () => {
+      ctx.beginPath();
+      if (shape === 'square') ctx.rect(x - 6, y - 6, 12, 12);
+      else if (shape === 'triangle') {
+        ctx.moveTo(x, y - 7);
+        ctx.lineTo(x + 7, y + 6);
+        ctx.lineTo(x - 7, y + 6);
+        ctx.closePath();
+      } else {
+        ctx.moveTo(x - 7, y - 7);
+        ctx.lineTo(x + 7, y + 7);
+        ctx.moveTo(x + 7, y - 7);
+        ctx.lineTo(x - 7, y + 7);
+      }
+    };
+    // A white ring first, so the mark stands against white wherever it lands.
+    ctx.strokeStyle = COLORS.ring;
+    ctx.lineWidth = shape === 'cross' ? 6 : 4;
+    outline();
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    outline();
+    if (shape === 'cross') ctx.stroke();
+    else ctx.fill();
+  };
+  mark(data.dying, COLORS.dying, 'triangle');
+  mark(data.firm, COLORS.firm, 'square');
+  mark(data.user, COLORS.user, 'cross');
+  return {
+    toAimPace: (px, py) => [a0 + ((px - pad.l) / W) * (a1 - a0), v0 + ((pad.t + H - py) / H) * (v1 - v0)],
+  };
+}
+
+return { GREEN_SHADE, COLORS, greenBounds, makeCamera, marginColor, drawGreen, drawRegion };
+})();
+const GreenText = (() => {
+// Page text that depends on results or inputs, kept free of the page so node can test it.
+// Simulation.
+
+// Read a number box. An empty, malformed or out-of-range value is refused with a message
+// naming the allowed range; it is never replaced by some other value (DEVIATIONS V7).
+function parseField(raw, spec, label, unit) {
+  const range = `${spec.min} to ${spec.max}${unit ? ` ${unit}` : ''}`;
+  const s = String(raw ?? '').trim();
+  if (s === '') return { ok: false, message: `${label}: enter a number from ${range}.` };
+  const x = Number(s);
+  if (!Number.isFinite(x)) return { ok: false, message: `${label}: "${s}" is not a number. Allowed: ${range}.` };
+  if (x < spec.min || x > spec.max) return { ok: false, message: `${label}: ${s} is outside the allowed range, ${range}.` };
+  return { ok: true, value: x };
+}
+
+// The note under the firm and dying table: what was searched when a putt is not found
+// (DEVIATIONS V6). reports is { dying, firm }, each from lineWithLeaveSteps, or null when
+// the search found no holing line.
+function leaveNote(reports) {
+  if (reports === null) return 'No holing line was found, so there is no firm or dying putt to compare.';
+  const parts = [];
+  for (const [kind, leave] of [
+    ['dying', 0.15],
+    ['firm', 0.75],
+  ]) {
+    const r = reports[kind];
+    if (r === null || r.line !== null) continue;
+    const name = kind === 'dying' ? 'Dying putt' : 'Firm putt';
+    if (r.notHoled) {
+      parts.push(`${name} not found: the centre line found with a ${leave} m leave does not hole.`);
+      continue;
+    }
+    if (r.rowsWithoutCentre === r.rows) {
+      parts.push(
+        `${name} not found: none of the ${r.rows} searched paces has a centre line on the main ` +
+          'holing branch inside the aim box of 30 degrees either side.',
+      );
+      continue;
+    }
+    let s = `${name} not found.`;
+    if (r.edge !== null) {
+      const side = r.edge.leave > leave ? 'already more' : 'still less';
+      const where = `Near ${r.edge.v.toFixed(3)} m/s the centre line on the holing branch with the least aim`;
+      const has = `with a leave of ${r.edge.leave.toFixed(2)} m, ${side} than ${leave} m.`;
+      if (Math.abs(r.edge.psi) > 29.99) {
+        s += ` ${where} reaches the 30 degree edge of the aim box ${has} A line with that leave may need more aim than the box allows; it is not looked for.`;
+      } else {
+        s += ` ${where} starts or stops, ${has} A line with more aim, on another branch, may have that leave; it is not looked for.`;
+      }
+    }
+    if (r.notSearched === 0) {
+      s +=
+        ` No centre line on that branch rolls ${leave} m past the hole at the ${r.rows} searched ` +
+        'paces or between them. Between two neighbouring paces the search looks for the leave ' +
+        'crossing the target, including the steps where the centre line starts or stops, so a ' +
+        'leave that crosses and crosses back within one step would be missed.';
+    } else {
+      s +=
+        ` The search covered the ${r.rows} searched paces and ${r.steps - r.notSearched} of the ` +
+        `${r.steps} steps between them. The other ${r.notSearched} ` +
+        `${r.notSearched === 1 ? 'step has' : 'steps have'} no centre line at either end, so the ` +
+        'paces inside them were not searched and a line there could be missed.';
+    }
+    parts.push(s);
+  }
+  return parts.join(' ');
+}
+
+// The note shown while a box holds a value that is not allowed (DEVIATIONS V7).
+function staleNote(badLabels, last) {
+  if (badLabels.length === 0) return '';
+  const which = badLabels.length === 1 ? `${badLabels[0]} is` : `${badLabels.join(' and ')} are`;
+  return (
+    `Not rerun: ${which} not valid. The green, the putt and every result on this page still ` +
+    `show the last valid inputs: length ${last.length} m, slope ${last.grade}%, uphill direction ` +
+    `${last.uphill} degrees, green speed ${last.stimp} ft, aim ${last.aim} degrees, pace ${last.pace} m/s.`
+  );
+}
+
+// The line under the green once the search ends. It always gives the pass-1 pace spacing,
+// the coarsest step a thin part of the holing set can hide in (DEVIATIONS V11).
+function searchSummary(res, fineDeg) {
+  const p1 =
+    ` The first pass looked at paces ${res.pass1Spacing.toFixed(3)} m/s apart, so a part of ` +
+    'the holing set thinner in pace than that can be missed.';
+  const edge = res.boxEdge
+    ? ' Some holing lines reach the edge of the 30 degree aim box or lie just past it, so the set may be larger than shown.'
+    : '';
+  if (!res.found) return `No holing line was found within 30 degrees of the hole.${p1}${edge}`;
+  const spacing = res.rows[1].v - res.rows[0].v;
+  return (
+    `Found the holing lines at ${res.rows.length} paces from ${res.va.toFixed(2)} to ` +
+    `${res.vb.toFixed(2)} m/s, ${spacing.toFixed(3)} m/s apart, with aims checked every ` +
+    `${fineDeg} degrees.${p1}${edge}`
+  );
+}
+
+return { parseField, leaveNote, staleNote, searchSummary };
+})();
+(() => {
+// Page wiring for Green Reader. Simulation.
+// PRESETS (the pre-registered scenarios) is defined by the build ahead of this code.
+const { BOX, DEG, FT, G, LEAVE_DYING, LEAVE_FIRM, R_HOLE, angleWindow, lineWithLeaveSteps, makeGreen, paceBox, paceWindow, searchSteps, sideNames, simulate } = GreenEngine;
+const { drawGreen, drawRegion, makeCamera, marginColor } = GreenRender;
+const { leaveNote, parseField, searchSummary, staleNote } = GreenText;
+
+const $ = (id) => document.getElementById(id);
+
+const FIELDS = {
+  length: { min: 0.5, max: 10, step: 0.1, digits: 1, label: 'Putt length', unit: 'm' },
+  grade: { min: 0, max: 4, step: 0.1, digits: 1, label: 'Slope', unit: '% grade' },
+  uphill: { min: 0, max: 359, step: 1, digits: 0, label: 'Uphill direction', unit: 'degrees' },
+  stimp: { min: 7, max: 14, step: 0.5, digits: 1, label: 'Green speed', unit: 'ft' },
+  aim: { min: -30, max: 30, step: 0.01, digits: 2, label: 'Aim', unit: 'degrees' },
+  pace: { min: 0.3, max: 6, step: 0.01, digits: 2, label: 'Pace', unit: 'm/s' },
+};
+
+const state = {
+  green: { length: 3, grade: 2, uphill: 90, stimp: 10 },
+  psi: 5.8,
+  v: 1.89,
+  yaw: 0,
+  topDown: false,
+  g: null,
+  search: null,
+  rows: [],
+  rowPaths: [],
+  fd: { dying: null, firm: null },
+  fdReport: { dying: null, firm: null },
+  fdDone: false,
+  job: 0,
+  user: null,
+};
+
+const f2 = (x) => x.toFixed(2);
+const f1 = (x) => x.toFixed(1);
+const ft = (m) => (m / FT).toFixed(1);
+
+function aimText(g, psi) {
+  if (Math.abs(psi) < 0.005) return 'straight at the hole';
+  const names = sideNames(g);
+  const dir = psi > 0 ? 'right' : 'left';
+  const side = psi > 0 ? names.right : names.left;
+  return side === dir ? `${f2(Math.abs(psi))} degrees ${dir}` : `${f2(Math.abs(psi))} degrees ${dir} (${side})`;
+}
+
+// "at least" marks a window edge that reached the search box (PLAN 3).
+const atLeast = (flag) => (flag ? 'at least ' : '');
+
+function roomText(g, left, right, loAt = false, hiAt = false) {
+  const names = sideNames(g);
+  const l = names.left === 'left' ? 'left' : `left, ${names.left}`;
+  const r = names.right === 'right' ? 'right' : `right, ${names.right}`;
+  return `${atLeast(loAt)}${f2(left)} degrees (${l}) and ${atLeast(hiAt)}${f2(right)} degrees (${r})`;
+}
+
+function setStatus(text) {
+  $('app-status').textContent = text;
+}
+
+function showError(msg) {
+  const el = $('error');
+  if (msg) {
+    el.textContent = msg;
+    el.hidden = false;
+  } else {
+    el.textContent = '';
+    el.hidden = true;
+  }
+}
+
+// Keep each number box and its slider in step. A box with an empty, malformed or
+// out-of-range value is marked invalid with a message naming the allowed range, and
+// nothing is rerun until it is fixed (DEVIATIONS V7). Values set by the page (keyboard,
+// drag, presets) are clamped to the range and written back to the box.
+const invalid = new Set();
+
+function showStale() {
+  const el = $('stale');
+  const labels = Object.keys(FIELDS)
+    .filter((k) => invalid.has(k))
+    .map((k) => FIELDS[k].label.toLowerCase());
+  const f = (k) => FIELDS[k];
+  const last = {
+    length: state.green.length.toFixed(f('length').digits),
+    grade: state.green.grade.toFixed(f('grade').digits),
+    uphill: state.green.uphill.toFixed(f('uphill').digits),
+    stimp: state.green.stimp.toFixed(f('stimp').digits),
+    aim: state.psi.toFixed(f('aim').digits),
+    pace: state.v.toFixed(f('pace').digits),
+  };
+  el.textContent = staleNote(labels, last);
+  el.hidden = labels.length === 0;
+}
+
+function bindField(name, onChange) {
+  const spec = FIELDS[name];
+  const num = $(name);
+  const range = $(`${name}-range`);
+  const msg = $(`${name}-msg`);
+  const markValid = () => {
+    num.removeAttribute('aria-invalid');
+    msg.textContent = '';
+    msg.hidden = true;
+    if (invalid.delete(name)) showStale();
+  };
+  num.addEventListener('change', () => {
+    const r = parseField(num.value, spec, spec.label, spec.unit);
+    if (!r.ok) {
+      num.setAttribute('aria-invalid', 'true');
+      msg.textContent = r.message;
+      msg.hidden = false;
+      invalid.add(name);
+      showStale();
+      return;
+    }
+    markValid();
+    range.value = String(r.value);
+    onChange(r.value);
+  });
+  range.addEventListener('input', () => {
+    const x = Number(range.value);
+    num.value = x.toFixed(spec.digits);
+    markValid();
+    onChange(x);
+  });
+  return (x) => {
+    const v = Math.min(spec.max, Math.max(spec.min, x));
+    num.value = v.toFixed(spec.digits);
+    range.value = String(v);
+    markValid();
+  };
+}
+
+const setters = {};
+
+function sizeCanvas(canvas, ratio) {
+  const w = Math.max(280, canvas.parentElement.clientWidth);
+  const h = Math.round(Math.min(w * ratio, 640));
+  const dpr = window.devicePixelRatio || 1;
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h };
+}
+
+function camera() {
+  const c = $('green');
+  return makeCamera(state.g, {
+    width: c.clientWidth,
+    height: c.clientHeight,
+    yawDeg: state.yaw,
+    topDown: state.topDown,
+    exag: 10,
+    marginTop: 52,
+  });
+}
+
+function marginMax() {
+  let m = 0;
+  for (const r of state.rows) for (const iv of r.intervals) if (iv.line) m = Math.max(m, iv.line.angleMargin);
+  return m;
+}
+
+function drawAll() {
+  if (!state.g) return;
+  const narrow = $('green').parentElement.clientWidth < 600;
+  const gc = sizeCanvas($('green'), narrow ? 1.0 : 0.72);
+  const cam = camera();
+  const mm = marginMax();
+  const lines = state.rowPaths.map((p) => ({ ...p, color: marginColor(p.margin, mm) }));
+  drawGreen(gc.ctx, gc.w, gc.h, {
+    g: state.g,
+    cam,
+    lines,
+    dying: state.fd.dyingPath,
+    firm: state.fd.firmPath,
+    user: state.user,
+  });
+  const rc = sizeCanvas($('region'), 0.6);
+  let a0 = state.psi - 1;
+  let a1 = state.psi + 1;
+  let v0 = state.v - 0.1;
+  let v1 = state.v + 0.1;
+  for (const r of state.rows) {
+    for (const iv of r.intervals) {
+      a0 = Math.min(a0, iv.lo - 0.3);
+      a1 = Math.max(a1, iv.hi + 0.3);
+      v0 = Math.min(v0, r.v - 0.05);
+      v1 = Math.max(v1, r.v + 0.05);
+    }
+  }
+  a0 = Math.max(-30, a0);
+  a1 = Math.min(30, a1);
+  const spacing = state.rows.length > 1 ? state.rows[1].v - state.rows[0].v : 0.02;
+  state.regionMap = drawRegion(rc.ctx, rc.w, rc.h, {
+    rows: state.rows,
+    rowSpacing: spacing,
+    aimRange: [a0, a1],
+    paceRange: [v0, v1],
+    marginMax: mm,
+    user: { psi: state.psi, v: state.v },
+    dying: state.fd.dying ? { psi: state.fd.dying.psi, v: state.fd.dying.v0 } : null,
+    firm: state.fd.firm ? { psi: state.fd.firm.psi, v: state.fd.firm.v0 } : null,
+  });
+}
+
+// The reader's own putt: path, verdict and, if it holes, its room for error.
+function updateUser() {
+  try {
+    updateUserInner();
+  } catch (e) {
+    showError(`This putt could not be simulated: ${e.message}`);
+  }
+}
+
+function updateUserInner() {
+  const g = state.g;
+  if (!g) return;
+  showError('');
+  const r = simulate(g, state.psi, state.v, { keepPath: true });
+  const u = { psi: state.psi, v: state.v, path: r, holed: r.holed, tEntry: r.entry ? r.entry.t : null };
+  state.user = u;
+  const out = $('verdict');
+  const detail = $('user-detail');
+  const head = `Aim ${aimText(g, state.psi)}, pace ${f2(state.v)} m/s.`;
+  if (r.holed) {
+    const [, vhi] = paceBox(g);
+    const aw = angleWindow(g, state.psi, state.v);
+    const pw = paceWindow(g, state.psi, state.v, vhi);
+    out.textContent = `Holes. ${head}`;
+    detail.textContent =
+      `It reaches the hole at ${f2(r.entry.vf)} m/s; the hole holds a ball up to ${f2(r.entry.vc)} m/s at that point. ` +
+      `Room in aim at this pace: ${roomText(g, state.psi - aw.lo, aw.hi - state.psi, aw.loAtLeast, aw.hiAtLeast)}. ` +
+      `Room in pace at this aim: ${f2(state.v - pw.lo)} m/s slower and ${atLeast(pw.hiAtLeast)}${f2(pw.hi - state.v)} m/s faster ` +
+      `(${f1((100 * Math.min(state.v - pw.lo, pw.hi - state.v)) / state.v)}% of the pace, the smaller side). ` +
+      `With the hole covered it would stop ${f2(r.leave)} m (${ft(r.leave)} ft) past its closest point to the hole.`;
+  } else if (r.verdict === 'FAST') {
+    out.textContent = `Too fast: it reaches the hole but does not drop. ${head}`;
+    detail.textContent =
+      `It reaches the hole at ${f2(r.entry.vf)} m/s, above the ${f2(r.entry.vc)} m/s the hole can hold at that point. ` +
+      'The drawn path rolls on over the hole; a real ball would lip out or hop, which is not modelled.';
+  } else {
+    const side = r.m > 0 ? 'right of' : 'left of';
+    const stopDist = Math.hypot(r.x, r.y - g.D);
+    out.textContent = `Misses. ${head}`;
+    detail.textContent =
+      r.leave < 1e-6
+        ? `It stops ${f2(stopDist)} m from the hole centre before reaching it.`
+        : `Its centre passes ${f2(Math.max(0, r.dmin - R_HOLE))} m outside the hole edge, ${side} the hole, and stops ${f2(stopDist)} m from the hole centre.`;
+  }
+  drawAll();
+}
+
+function lineRow(g, v, iv) {
+  const tr = document.createElement('tr');
+  const ln = iv.line;
+  const cells = [
+    f2(v),
+    ln ? aimText(g, ln.psi) + (ln.centre ? '' : ' (no centre line)') : '',
+    ln ? atLeast(ln.angle.loAtLeast) + f2(ln.angleRoomLeft) : '',
+    ln ? atLeast(ln.angle.hiAtLeast) + f2(ln.angleRoomRight) : '',
+    ln ? `${f2(ln.paceRoomSlow)} / ${atLeast(ln.pace.hiAtLeast)}${f2(ln.paceRoomFast)}` : '',
+    ln ? f1(ln.paceMarginPct) : '',
+    ln ? f2(ln.leave) : '',
+  ];
+  for (const c of cells) {
+    const td = document.createElement('td');
+    td.textContent = c;
+    tr.appendChild(td);
+  }
+  return tr;
+}
+
+function compareTable() {
+  const g = state.g;
+  const body = $('compare-body');
+  body.textContent = '';
+  const d = state.fd.dying;
+  const f = state.fd.firm;
+  const rows = [
+    ['Rolls past the hole centre if the hole were covered', (x) => `${f2(x.leave)} m`],
+    ['Aim', (x) => aimText(g, x.psi)],
+    ['Aim point at the hole', (x) => `${f2(Math.abs(x.aimOffset) * 100)} cm ${x.aimOffset >= 0 ? 'right' : 'left'}`],
+    ['Pace (launch speed)', (x) => `${f2(x.v0)} m/s`],
+    ['Speed reaching the hole, and the most the hole holds there', (x) => `${f2(x.entry.vf)} of ${f2(x.entry.vc)} m/s`],
+    ['Largest break from the straight line', (x) => `${f2(x.breakDist * 100)} cm`],
+    [
+      'Room in aim, left and right',
+      (x) => roomText(g, x.angleRoomLeft, x.angleRoomRight, x.angle.loAtLeast, x.angle.hiAtLeast),
+    ],
+    ['Width of the aim window', (x) => `${f2(x.angle.hi - x.angle.lo)} degrees`],
+    [
+      'Room in pace, slower and faster',
+      (x) => `${f2(x.paceRoomSlow)} and ${atLeast(x.pace.hiAtLeast)}${f2(x.paceRoomFast)} m/s`,
+    ],
+    ['Pace margin (smaller side, % of pace)', (x) => `${f1(x.paceMarginPct)}%`],
+    ['Next putt after a near miss on aim', (x) => `${f2(x.missLeave)} m (${ft(x.missLeave)} ft)`],
+  ];
+  for (const [label, fn] of rows) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = label;
+    tr.appendChild(th);
+    for (const x of [d, f]) {
+      const td = document.createElement('td');
+      td.textContent = x ? fn(x) : 'not found';
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+  $('use-dying').disabled = !d;
+  $('use-firm').disabled = !f;
+  const note = $('fd-note');
+  const show = Boolean(state.search) && !(d && f) && (state.fdDone || !state.search.found);
+  note.textContent = show ? leaveNote(state.search.found ? state.fdReport : null) : '';
+  note.hidden = !show;
+}
+
+function pathOf(g, psi, v, holed) {
+  const r = simulate(g, psi, v, { keepPath: true });
+  return { px: r.px, py: r.py, pt: r.pt, tEntry: holed && r.entry ? r.entry.t : null };
+}
+
+// Run the search in slices so the page stays responsive and draws rows as they come.
+function startSearch() {
+  const job = ++state.job;
+  const g = state.g;
+  state.search = null;
+  state.rows = [];
+  state.rowPaths = [];
+  state.fd = { dying: null, firm: null };
+  state.fdReport = { dying: null, firm: null };
+  state.fdDone = false;
+  $('lines-body').textContent = '';
+  $('compare-body').textContent = '';
+  setStatus('computing');
+  $('progress').textContent = 'Searching aims within 30 degrees of the hole for holing lines.';
+  const gen = searchSteps(g);
+  let result = null;
+  const tick = () => {
+    if (job !== state.job) return;
+    try {
+      searchTick();
+    } catch (e) {
+      searchFailed(e);
+    }
+  };
+  const searchTick = () => {
+    const t0 = performance.now();
+    while (performance.now() - t0 < 40) {
+      const r = gen.next();
+      if (r.done) {
+        result = r.value;
+        break;
+      }
+      const st = r.value;
+      $('progress').textContent =
+        st.pass === 'edge'
+          ? `Checking just outside the aim box: pace ${st.row + 1} of ${st.of}.`
+          : `Searching: pass ${st.pass}, pace ${st.row + 1} of ${st.of}.`;
+      if (st.pass === 2) {
+        const row = st.res.rows[st.row];
+        state.rows.push(row);
+        for (const iv of row.intervals) {
+          $('lines-body').appendChild(lineRow(g, row.v, iv));
+          if (iv.line) state.rowPaths.push({ ...pathOf(g, iv.line.psi, row.v, true), margin: iv.line.angleMargin });
+        }
+      }
+    }
+    if (result === null) {
+      drawAll();
+      setTimeout(tick, 0);
+      return;
+    }
+    state.search = result;
+    drawAll();
+    searchDone(job, result);
+  };
+  setTimeout(tick, 0);
+}
+
+function searchDone(job, res) {
+  const g = state.g;
+  if (!res.found) {
+    $('progress').textContent = searchSummary(res, BOX.fine);
+    compareTable();
+    setStatus('ready');
+    return;
+  }
+  $('progress').textContent = `${searchSummary(res, BOX.fine)} Now finding the firm and dying putts.`;
+  const paces = res.rows.map((r) => r.v);
+  const gens = [
+    ['dying', lineWithLeaveSteps(g, paces, LEAVE_DYING)],
+    ['firm', lineWithLeaveSteps(g, paces, LEAVE_FIRM)],
+  ];
+  let k = 0;
+  const tick = () => {
+    if (job !== state.job) return;
+    try {
+      fdTick();
+    } catch (e) {
+      searchFailed(e);
+    }
+  };
+  const fdTick = () => {
+    const t0 = performance.now();
+    while (k < gens.length && performance.now() - t0 < 40) {
+      const r = gens[k][1].next();
+      if (r.done) {
+        const v = r.value.line;
+        state.fd[gens[k][0]] = v;
+        state.fdReport[gens[k][0]] = r.value;
+        if (v) state.fd[`${gens[k][0]}Path`] = pathOf(g, v.psi, v.v0, true);
+        k++;
+      }
+    }
+    if (k < gens.length) {
+      setTimeout(tick, 0);
+      return;
+    }
+    state.fdDone = true;
+    $('progress').textContent = $('progress').textContent.replace(' Now finding the firm and dying putts.', '');
+    compareTable();
+    drawAll();
+    setStatus('ready');
+  };
+  setTimeout(tick, 0);
+}
+
+function searchFailed(e) {
+  state.job++;
+  $('progress').textContent = `The search stopped with an error: ${e.message}`;
+  setStatus('error');
+}
+
+function greenChanged() {
+  try {
+    state.g = makeGreen(state.green);
+    showError('');
+  } catch (e) {
+    state.g = null;
+    showError(e.message);
+    return;
+  }
+  updateUser();
+  startSearch();
+}
+
+function setUser(psi, v) {
+  state.psi = Math.min(30, Math.max(-30, psi));
+  state.v = Math.min(6, Math.max(0.3, v));
+  setters.aim(state.psi);
+  setters.pace(state.v);
+  updateUser();
+}
+
+function applyPreset(p) {
+  state.green = { length: p.length, grade: p.grade, uphill: p.uphill, stimp: p.stimp };
+  for (const k of ['length', 'grade', 'uphill', 'stimp']) setters[k](state.green[k]);
+  const g = makeGreen(state.green);
+  const v = Math.sqrt(2 * (5 / 7) * g.rho * G * (g.D + 0.4));
+  state.psi = 0;
+  state.v = v;
+  setters.aim(0);
+  setters.pace(v);
+  greenChanged();
+}
+
+function init() {
+  for (const k of ['length', 'grade', 'uphill', 'stimp']) {
+    setters[k] = bindField(k, (x) => {
+      state.green[k] = x;
+      greenChanged();
+    });
+  }
+  setters.aim = bindField('aim', (x) => {
+    state.psi = x;
+    updateUser();
+  });
+  setters.pace = bindField('pace', (x) => {
+    state.v = x;
+    updateUser();
+  });
+  for (const k of ['length', 'grade', 'uphill', 'stimp']) setters[k](state.green[k]);
+  setters.aim(state.psi);
+  setters.pace(state.v);
+
+  for (const btn of document.querySelectorAll('[data-preset]')) {
+    btn.addEventListener('click', () => applyPreset(PRESETS.find((p) => p.id === btn.dataset.preset)));
+  }
+  $('view-toggle').addEventListener('click', () => {
+    state.topDown = !state.topDown;
+    $('view-toggle').setAttribute('aria-pressed', String(state.topDown));
+    drawAll();
+  });
+  $('turn-left').addEventListener('click', () => {
+    state.yaw -= 20;
+    drawAll();
+  });
+  $('turn-right').addEventListener('click', () => {
+    state.yaw += 20;
+    drawAll();
+  });
+  $('use-dying').addEventListener('click', () => state.fd.dying && setUser(state.fd.dying.psi, state.fd.dying.v0));
+  $('use-firm').addEventListener('click', () => state.fd.firm && setUser(state.fd.firm.psi, state.fd.firm.v0));
+
+  // Drag on the green: direction sets aim; the point is where the ball would stop on a
+  // flat green of this speed, which sets the pace.
+  const canvas = $('green');
+  let dragging = false;
+  const fromPointer = (ev) => {
+    const rect = canvas.getBoundingClientRect();
+    const p = camera().unproject(ev.clientX - rect.left, ev.clientY - rect.top);
+    if (!p || !state.g) return;
+    const [x, y] = p;
+    const d = Math.hypot(x, y);
+    if (d < 0.05) return;
+    const psi = Math.atan2(x, y) / DEG;
+    const v = Math.sqrt(2 * (5 / 7) * state.g.rho * G * d);
+    setUser(psi, v);
+  };
+  canvas.addEventListener('pointerdown', (ev) => {
+    dragging = true;
+    try {
+      canvas.setPointerCapture(ev.pointerId);
+    } catch {
+      // Synthetic or already-released pointers cannot be captured; dragging still works.
+    }
+    fromPointer(ev);
+  });
+  canvas.addEventListener('pointermove', (ev) => dragging && fromPointer(ev));
+  const end = () => {
+    dragging = false;
+  };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('keydown', (ev) => {
+    const big = ev.shiftKey;
+    if (ev.key === 'ArrowLeft') setUser(state.psi - (big ? 1 : 0.1), state.v);
+    else if (ev.key === 'ArrowRight') setUser(state.psi + (big ? 1 : 0.1), state.v);
+    else if (ev.key === 'ArrowUp') setUser(state.psi, state.v + (big ? 0.1 : 0.01));
+    else if (ev.key === 'ArrowDown') setUser(state.psi, state.v - (big ? 0.1 : 0.01));
+    else return;
+    ev.preventDefault();
+  });
+  $('region').addEventListener('click', (ev) => {
+    if (!state.regionMap) return;
+    const rect = $('region').getBoundingClientRect();
+    const [psi, v] = state.regionMap.toAimPace(ev.clientX - rect.left, ev.clientY - rect.top);
+    setUser(psi, v);
+  });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawAll, 100);
+  });
+  greenChanged();
+}
+
+init();
+})();
+</script>
+</body>
+</html>

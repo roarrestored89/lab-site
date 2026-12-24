@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic data. Recovery Map demo</title>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1a1a1a;background:#fff}main{max-width:52rem;margin:0 auto;padding:1rem}a{color:#1757ac}.banner{background:#fff1b8;font-weight:700;text-align:center;padding:.5rem}</style>
+</head>
+<body>
+<p class="banner">Synthetic data</p>
+<main>
+<h1>Recovery Map demo</h1>
+<p>Every file below is synthetic: a fictional person's year, made by a seeded generator. All reports are as of 2026-12-20.</p>
+<ul><li><a href="seed1_calendar/report.html">seed1_calendar.ics</a> (America/New_York)<ul><li>Last real break (48 hours or more with no work event): Fri 18 Dec 2026, 17:45 to Mon 21 Dec 2026, 09:15, 63 h 30 min. It runs past the as-of date, so it relies on events already planned in the file.</li><li>Last long break (168 hours or more): Fri 10 Jul 2026, 16:00 to Mon 27 Jul 2026, 08:15, 400 h 15 min.</li></ul></li><li><a href="seed1_git/report.html">seed1_git.txt</a> (America/New_York)<ul><li>Last real break (48 hours or more with no work event): Thu 03 Dec 2026, 22:26 to Mon 07 Dec 2026, 09:34, 83 h 08 min.</li><li>Last long break (168 hours or more): Fri 10 Jul 2026, 12:22 to Mon 27 Jul 2026, 14:28, 410 h 06 min.</li></ul></li><li><a href="seed2_calendar/report.html">seed2_calendar.ics</a> (Europe/Berlin)<ul><li>Last real break (48 hours or more with no work event): Fri 18 Dec 2026, 12:00 to Mon 21 Dec 2026, 08:30, 68 h 30 min. It runs past the as-of date, so it relies on events already planned in the file.</li><li>Last long break (168 hours or more): Fri 14 Aug 2026, 17:30 to Mon 31 Aug 2026, 09:15, 399 h 45 min.</li></ul></li><li><a href="seed2_git/report.html">seed2_git.txt</a> (Europe/Berlin)<ul><li>Last real break (48 hours or more with no work event): Fri 27 Nov 2026, 14:22 to Mon 30 Nov 2026, 09:41, 67 h 19 min.</li><li>Last long break (168 hours or more): Sat 15 Aug 2026, 01:03 to Mon 31 Aug 2026, 11:32, 394 h 29 min.</li></ul></li></ul>
+<h2>Limits</h2>
+<ul><li>It only sees what the file records. Work that is not on the calendar or not committed is invisible, and a quiet calendar is not proof of rest.</li><li>A stretch at the start or end of the file is no data, not a break, unless you declare the file complete with --recorded-from or --recorded-until.</li><li>Nights and weekends are measured on one home zone clock, even during travel.</li><li>Zone rules come from the IANA database on this machine, not from VTIMEZONE blocks in the file.</li><li>Git commits are points in time. Clear hours from a git log measure time between commits, not time away from work.</li><li>Attendee status is not read, so a declined or skipped meeting still counts as work unless a rule excludes it.</li><li>Summary phrases match whole words. For languages written without spaces between words, such as Japanese or Chinese, set summary_match = &quot;substring&quot; in the rules, or a phrase inside a longer title is not found.</li><li>This is not health or medical advice.</li></ul>
+</main>
+</body>
+</html>

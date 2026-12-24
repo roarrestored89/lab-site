@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | Deadline Crunch | Synthetic data</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #ffffff; margin: 0; line-height: 1.5; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 2px solid #1a1a1a; padding-top: 0.75rem; }
+.label { font-weight: 700; margin: 0; }
+.limit { margin: 0.25rem 0 0.5rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+a { color: #0b4f8a; }
+a:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+nav a[aria-current="page"] { font-weight: 700; color: #1a1a1a; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 0.5rem; background: #ffffff; padding: 0.25rem; }
+table { border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
+th, td { border: 1px solid #8a8a8a; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+thead th { background: #e9edf1; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.flag { background: #a93226; color: #ffffff; font-weight: 700; }
+.note { background: #fff6e0; border-left: 4px solid #b35900; padding: 0.5rem 0.75rem; }
+figure { margin: 1rem 0; }
+svg { max-width: 100%; height: auto; }
+.scroll { overflow-x: auto; }
+figcaption { font-weight: 700; }
+details { margin: 0.5rem 0; border: 1px solid #8a8a8a; padding: 0.25rem 0.75rem; }
+summary { cursor: pointer; font-weight: 700; }
+footer { border-top: 1px solid #8a8a8a; margin-top: 2rem; padding-bottom: 1rem; font-size: 0.9rem; }
+</style>
+<style id="preview-fix">p,li{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="label">Synthetic data. Fictional firms and fictional people.</p>
+<p class="limit">Not a calendaring or rules product. It never calculates a legal deadline.</p>
+<nav aria-label="Pages"><ul><li><a href="index.html">Summary</a></li><li><a href="results.html">Held-out results</a></li><li><a href="firm.html">Showcase firm</a></li><li><a href="moves.html">Suggested moves</a></li><li><a href="absence.html">Two weeks out</a></li><li><a href="method.html" aria-current="page">Method</a></li><li><a href="validation.html">Checks and limits</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Method</h1>
+
+<h2>The firm (synthetic)</h2>
+<p>Each fictional firm has 8 to 12 people (partners, associates, paralegals, assistants) with weekly hours and a standing share of non-deadline work. Matters have fixed court events and, half the time, a movable internal target, "draft to partner", with an allowed window. Each deadline has prep tasks: minutes, a window of working days before it, and a pattern (even, ramp or front). Deadlines are docketed 2 to 10 weeks ahead. People have booked leave, and the firm has four closure days. Court dates are drawn from a list of working days; no code computes a court date from an event or a rule. Some code does count working days. The generator places each internal target and its move window by counting working days back from its court date. Prep work is spread over the working days before each due date. A suggested move shifts an internal target by whole working days inside its window. An absence takes the 10 working days from a start Monday, and starts on the Tuesday when that Monday is a closure day. None of these is a legal deadline.</p>
+<h2>How work spreads</h2>
+<p>Each task's minutes go on the person's available days in the window that ends the working day before its due date, never before it was docketed. Ramp weights the last days most, front the first. Minutes are handed out by largest remainder, so the day minutes always add up to the task exactly.</p>
+<h2>Load and the crunch rule</h2>
+<p>Capacity is weekly hours on available days. Load is standing work plus spread prep. A future person-week is flagged when 100 times load is at least theta times capacity, in whole minutes. Theta was tuned on seed 1717: 100 percent. A firm week is a crunch week when anyone in it is flagged.</p>
+<h2>Baselines</h2>
+<p>B1 flags a person-week when that person has more than N known deadlines due that week (N = 0). B2 puts each task's whole estimate in its due week and compares it, with standing work, to weekly hours with no leave or closures (theta2 = 130 percent).</p>
+<p>B3 was added after review. It spreads each task's minutes evenly over the person's available days among the last 3 working days before its due date, whatever the task's own pattern and window, and flags at 115 percent of real capacity (leave and closures count). The ablation is the method with the true windows but every pattern set to even, flagging at 90 percent. Both were tuned on seed 1717 by the pre-registered rule and scored once on seed 2727, after the held-out results for the other rules were known.</p>
+<h2>Pre-registration</h2>
+<p>PLAN.md was committed before any scoring code existed; its sha256 is 3cdb50a2164f7558106f6abec6f3b5a0141f3756bac872ac833a95db41add3ac. The generator was hashed before tuning (2083440e3b43762928eb38048f1f3e3e5265f02e201cec2829437e4aa34109b7). The settings for the method, B1 and B2 were frozen in config/frozen.toml before the held-out seed was generated. The settings for B3 and the ablation were added to that file after review, once the held-out results were known. Git history can&#x27;t prove the order work was done in. Commits were made in batches, and data/ and truth/ are not committed, so git cannot show that seed 2727 was not generated before the freeze. What git does show: the generator&#x27;s hash at its first commit, before any detection code, equals the lock, and no generator file changed after it. Changes from the plan are in DEVIATIONS.md, each marked with whether it was made after seeing results. The ones made after scoring touch reporting only: no rule, setting, seed or generator file changed after any score was seen.</p>
+<p>Source files (open from disk): <span class="preview-doc">PLAN.md</span> (in the project repository), <span class="preview-doc">DEVIATIONS.md</span> (in the project repository), <span class="preview-doc">DECISIONS.md</span> (in the project repository), <span class="preview-doc">PRIOR_ART.md</span> (in the project repository).</p>
+
+</main>
+<footer>
+<p>Synthetic data. Fictional firms and fictional people. Not a calendaring or rules product. It never calculates a legal deadline. All dates are synthetic inputs. Nothing here computes a date from a court rule.</p>
+</footer>
+</body>
+</html>

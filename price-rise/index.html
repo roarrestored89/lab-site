@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price rise: how many customers can you lose before profit falls?</title>
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #3e4c59;
+  --line: #9aa5b1;
+  --paper: #ffffff;
+  --soft: #f5f7fa;
+  --safe: #0b4f8a;
+  --danger: #8a1c0a;
+  --focus: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 0 16px 48px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin: 24px 0 8px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 28px 0 8px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 16px 0 6px;
+}
+
+a {
+  color: var(--safe);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 8px;
+  background: var(--paper);
+  padding: 8px;
+}
+
+.lede {
+  max-width: 70ch;
+}
+
+.notice,
+.synthetic {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.synthetic {
+  font-weight: 600;
+}
+
+.example-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--muted);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(320px, 5fr) 7fr;
+  }
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 0 16px;
+  padding: 12px 14px 4px;
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
+.field {
+  margin: 0 0 12px;
+}
+
+.field label,
+.check label {
+  display: block;
+  font-weight: 600;
+}
+
+.hint {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+input[type="number"],
+input[type="text"] {
+  font: inherit;
+  width: 100%;
+  max-width: 16rem;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+input[type="range"] {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 44px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 4px 0 12px;
+}
+
+.check input {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  flex: none;
+}
+
+.check label {
+  font-weight: 600;
+}
+
+.computed {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: -4px 0 12px;
+}
+
+.result-card {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.big {
+  font-size: 1.05rem;
+  margin: 4px 0 8px;
+}
+
+.big strong {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.sentence-headline {
+  font-weight: 700;
+}
+
+#error {
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+.limits {
+  background: var(--soft);
+  border-left: 4px solid var(--muted);
+  padding: 8px 14px;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.limits ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+figure {
+  margin: 24px 0 0;
+}
+
+#chart-figure {
+  max-width: 720px;
+}
+
+#chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+figcaption {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--soft);
+  padding: 8px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  min-width: 520px;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: right;
+}
+
+thead th,
+tbody th {
+  background: var(--soft);
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Skip to the calculator</a>
+<header>
+<h1>Price rise: how many customers can you lose before profit falls?</h1>
+<p class="lede">Enter a price, what one more sale costs you, and a price rise. The page shows the share of customers you could lose and still make the same profit, a chart of where profit rises and where it falls, and what changes if some of the people who leave buy another product of yours instead.</p>
+<p class="notice">This is arithmetic, not pricing or financial advice. Everything runs in this page; nothing is sent anywhere.</p>
+</header>
+<noscript><p class="notice"><strong>This calculator needs JavaScript.</strong> The table of break-even values further down works without it.</p></noscript>
+<main id="calc">
+<section class="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">Try an example</h2>
+<p class="synthetic">Synthetic data. The examples are fictional businesses with made-up numbers.</p>
+<div class="example-buttons">
+<button type="button" data-example="bakery" aria-pressed="false">Fernhill Bakery (fictional)</button>
+<button type="button" data-example="app" aria-pressed="false">Quillmate (fictional note-taking app)</button>
+<button type="button" data-example="market" aria-pressed="false">Larch Street Market (fictional)</button>
+</div>
+</section>
+
+<div class="layout">
+<form id="inputs" novalidate aria-label="Inputs">
+<fieldset>
+<legend>Your product</legend>
+<div class="field">
+<label for="product_name">Product name (optional)</label>
+<input id="product_name" type="text" autocomplete="off">
+</div>
+<div class="field">
+<label for="price">Current price ($, required)</label>
+<input id="price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" required>
+</div>
+<div class="field">
+<label for="unit_cost">Variable cost per unit ($, required)</label>
+<span class="hint" id="unit_cost_hint">What one more sale costs you: materials, packaging, card fees, shipping. Not rent or salaries.</span>
+<input id="unit_cost" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" required aria-describedby="unit_cost_hint">
+</div>
+<p class="computed">Margin: <span id="margin-out">not set</span> of the price.</p>
+<div class="field">
+<label for="rise">Price rise (%, required)</label>
+<input id="rise" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" required>
+</div>
+<div class="field">
+<label for="rise_slider">Price rise slider, 0% to 100%</label>
+<input id="rise_slider" type="range" min="0" max="100" step="0.5" value="10">
+</div>
+<div class="field">
+<label for="customers">Customers now (optional)</label>
+<span class="hint" id="customers_hint">A whole number, for counts and money. Money figures assume each customer buys one unit per period. Leave it empty for shares only.</span>
+<input id="customers" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="customers_hint">
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Your guess of customers lost (optional)</legend>
+<span class="hint" id="guess_hint">This page does not predict how many will leave. Give a low and a high guess, or one number in either box.</span>
+<div class="field">
+<label for="guess_low">Low guess (%)</label>
+<input id="guess_low" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="guess_hint">
+</div>
+<div class="field">
+<label for="guess_high">High guess (%)</label>
+<input id="guess_high" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="guess_hint">
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Second product (optional)</legend>
+<div class="check">
+<input id="has_second" type="checkbox">
+<label for="has_second">Some customers who leave would buy another product of mine instead</label>
+</div>
+<div id="second-fields" hidden>
+<div class="field">
+<label for="second_name">Its name (optional)</label>
+<input id="second_name" type="text" autocomplete="off" disabled>
+</div>
+<div class="field">
+<label for="second_price">Its price ($)</label>
+<input id="second_price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" disabled>
+</div>
+<div class="field">
+<label for="second_unit_cost">Its variable cost per unit ($)</label>
+<input id="second_unit_cost" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" disabled>
+</div>
+<div class="field">
+<label for="switch_rate">Share of leavers who switch to it (%)</label>
+<input id="switch_rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" disabled>
+</div>
+</div>
+</fieldset>
+</form>
+
+<section id="results" aria-labelledby="results-title">
+<h2 id="results-title">Result</h2>
+<p id="example-label" class="synthetic" hidden></p>
+<div id="error" role="alert" hidden></div>
+<div id="result-body" class="result-card" aria-live="polite">
+<p class="big"><strong id="big-number">not yet worked out</strong> break-even customer loss</p>
+<div id="sentences"></div>
+</div>
+<figure id="chart-figure" aria-labelledby="chart-figcaption">
+<div id="chart"></div>
+<figcaption id="chart-figcaption">Safe and danger chart. Price rise runs along the bottom and the share of customers who stop buying the product up the side. The line is the break-even. In the hatched region above it, more customers leave than the rise can pay for and profit falls. In the plain region below it, profit rises. The axes widen or narrow to fit your numbers; everything above the line is the danger region.</figcaption>
+</figure>
+<aside class="limits" aria-labelledby="limits-title">
+<h3 id="limits-title">Limits of this answer</h3>
+<ul>
+<li>People who leave are treated as average customers. If the ones who leave buy more or less than average, or cost more or less to serve, the break-even moves.</li>
+<li>Each customer is assumed to buy the same amount before and after the rise. Money figures take that amount as one unit per period.</li>
+<li>Fixed costs, capacity, brand effects and timing are ignored: no stepped costs, no spare or short capacity, no effect on new customers or reputation, no delay before people leave.</li>
+<li>With a second product, its price and its current buyers are assumed not to change, and each switcher buys one unit of it. A second product sold below its variable cost is not covered, and neither are price cuts.</li>
+<li>The page does not predict how many customers will leave. The guess is yours.</li>
+<li>This is arithmetic, not pricing or financial advice.</li>
+</ul>
+</aside>
+<span id="app-status" hidden>not run</span>
+</section>
+</div>
+
+
+<section aria-labelledby="how-title">
+<h2 id="how-title">How it works</h2>
+<p><strong>Contribution</strong> is what a sale earns above its variable cost. The margin m is contribution as a share of price: m = (price - cost per unit) / price. A price rise p is a share of today's price, so 10% is p = 0.10.</p>
+<p>Fixed costs such as rent and salaries are the same before and after, so profit changes exactly as contribution does. Profit is unchanged when the customers who stay, earning m + p each, bring in what everyone earned before:</p>
+<p class="formula">(1 - L) &times; (m + p) = m, so L = p / (m + p)</p>
+<p>If fewer than that share leave, profit rises. If more leave, it falls. Lower margins can lose a larger share for the same rise, because each lost sale gave up less.</p>
+<p>Break-even shares on this page are rounded down to the tenth of a percent, so losing the share shown never lowers profit. A break-even above zero but below 0.1% reads "under 0.1%".</p>
+<h3>With a second product</h3>
+<p>Say a share s of the people who leave buy one unit of a second product instead, and that product earns k for each unit, measured as a share of the first product's current price: k = (its price - its cost per unit) / first product's price. The break-even becomes:</p>
+<p class="formula">L = p / (m + p - s &times; k)</p>
+<p>If s &times; k is at least m, profit does not fall even if every customer leaves. The reason: counting those who switch and those who do not, each person who leaves still brings in s &times; k of the old price on average, which is at least the m that a customer earns now. It is not enough for each switcher to earn more than a customer does: with m = 40%, k = 50% and half of leavers switching, s &times; k is 25%, so profit still falls once more than the break-even leave.</p>
+<p>A related idea appears in antitrust economics, where sales lost to a seller's other products are weighted by their relative margins.</p>
+<h3>Revenue-only calculators</h3>
+<p>Many online calculators keep revenue flat instead of profit (four of the six read for this page). That gives p / (1 + p), which is the profit answer only when one more sale costs nothing (m = 1). With real variable costs, each customer who leaves also takes a cost away, so the profit break-even is larger.</p>
+</section>
+
+<section aria-labelledby="table-title">
+<h2 id="table-title">Break-even customer loss by margin and price rise</h2>
+<p>One product, no switching. Each share is rounded down to the tenth, so it is safe to lose. Worked out by the Python reference; a test runs every cell through the code that runs this page and requires the same text. The 100% margin row is the revenue-only answer.</p>
+<div class="table-wrap">
+<table id="break-even-table">
+<caption>Share of customers you can lose before profit falls</caption>
+<thead><tr><th scope="col">Margin</th><th scope="col">5.0% rise</th><th scope="col">10.0% rise</th><th scope="col">15.0% rise</th><th scope="col">20.0% rise</th><th scope="col">25.0% rise</th><th scope="col">30.0% rise</th><th scope="col">50.0% rise</th></tr></thead>
+<tbody>
+<tr><th scope="row">10.0% margin</th><td>33.3%</td><td>50.0%</td><td>60.0%</td><td>66.6%</td><td>71.4%</td><td>75.0%</td><td>83.3%</td></tr>
+<tr><th scope="row">20.0% margin</th><td>20.0%</td><td>33.3%</td><td>42.8%</td><td>50.0%</td><td>55.5%</td><td>60.0%</td><td>71.4%</td></tr>
+<tr><th scope="row">30.0% margin</th><td>14.2%</td><td>25.0%</td><td>33.3%</td><td>40.0%</td><td>45.4%</td><td>50.0%</td><td>62.5%</td></tr>
+<tr><th scope="row">40.0% margin</th><td>11.1%</td><td>20.0%</td><td>27.2%</td><td>33.3%</td><td>38.4%</td><td>42.8%</td><td>55.5%</td></tr>
+<tr><th scope="row">50.0% margin</th><td>9.0%</td><td>16.6%</td><td>23.0%</td><td>28.5%</td><td>33.3%</td><td>37.5%</td><td>50.0%</td></tr>
+<tr><th scope="row">60.0% margin</th><td>7.6%</td><td>14.2%</td><td>20.0%</td><td>25.0%</td><td>29.4%</td><td>33.3%</td><td>45.4%</td></tr>
+<tr><th scope="row">70.0% margin</th><td>6.6%</td><td>12.5%</td><td>17.6%</td><td>22.2%</td><td>26.3%</td><td>30.0%</td><td>41.6%</td></tr>
+<tr><th scope="row">80.0% margin</th><td>5.8%</td><td>11.1%</td><td>15.7%</td><td>20.0%</td><td>23.8%</td><td>27.2%</td><td>38.4%</td></tr>
+<tr><th scope="row">90.0% margin</th><td>5.2%</td><td>10.0%</td><td>14.2%</td><td>18.1%</td><td>21.7%</td><td>25.0%</td><td>35.7%</td></tr>
+<tr><th scope="row">100.0% margin</th><td>4.7%</td><td>9.0%</td><td>13.0%</td><td>16.6%</td><td>20.0%</td><td>23.0%</td><td>33.3%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="credits-title">
+<h2 id="credits-title">Prior art</h2>
+<p>The single break-even number is well covered elsewhere, for example by <a href="https://impactpricing.com/break-even-volume-calculator/">Impact Pricing's break-even volume table</a> and <a href="https://eightx.co/blog/how-to-raise-prices-ecommerce">Eightx's price increase guide</a>. The second-product idea is related to the aggregate diversion ratio in Katz and Shapiro, "Critical Loss: Let's Tell the Whole Story", Antitrust magazine, Spring 2003. No online calculator found draws a safe and danger chart of price rise against customers lost, or lets leavers switch to a product of your own; this page does both. Pricing textbooks may draw a similar breakeven curve, and they were not checked. Eightx's own chart and Impact Pricing's spreadsheet were not seen, only their page text.</p>
+</section>
+</main>
+<footer>
+<p>A solo portfolio project. Synthetic data in the examples only. The math, its tests and its limits are in the repository's README and PLAN.</p>
+</footer>
+<script type="application/json" id="examples-data">{"label":"Synthetic data. Fictional business.","examples":[{"id":"bakery","business":"Fernhill Bakery (fictional)","product":"sourdough loaf","second_product":"sandwich loaf","period":"week","note":"A bakery thinking about a 10 percent rise on its sourdough. Some regulars who stop buying sourdough would buy the cheaper sandwich loaf instead.","scenario":{"price":8.0,"unit_cost":3.2,"rise":0.1,"customers":400,"guess_low":0.08,"guess_high":0.15,"second":{"price":5.0,"unit_cost":2.0,"switch_rate":0.4}}},{"id":"app","business":"Quillmate (fictional note-taking app)","product":"Pro plan","second_product":"Basic plan","period":"month","note":"A small software company raising its Pro plan from $20 to $25 a month. Half of those who leave Pro are expected to drop to the Basic plan.","scenario":{"price":20.0,"unit_cost":2.0,"rise":0.25,"customers":1200,"guess_low":0.1,"guess_high":0.3,"second":{"price":8.0,"unit_cost":1.0,"switch_rate":0.5}}},{"id":"market","business":"Larch Street Market (fictional)","product":"bag of house coffee","second_product":null,"period":"month","note":"A corner shop with a thin margin on coffee beans. No second product: a customer who stops buying the coffee buys nothing in its place.","scenario":{"price":12.0,"unit_cost":8.4,"rise":0.15,"customers":150,"guess_low":0.05,"guess_high":0.2,"second":null}}]}</script>
+<script id="price-rise-core">
+// Price Rise core math: break-even customer loss for a price rise.
+// Pure ES module: no DOM, no dependencies, no network.
+// src/price_rise/core.py mirrors this file line for line. The tests require
+// the two to give identical numbers and strings, so change both together.
+
+const EPS = 1e-12;
+const MAX_RISE = 10;
+const MAX_CUSTOMERS = 1e9;
+const MAX_MONEY = 1e15;
+
+class InputError extends Error {
+  constructor(code) {
+    super(code);
+    this.name = "InputError";
+    this.code = code;
+  }
+}
+
+function requireNumber(x) {
+  if (typeof x !== "number" || !Number.isFinite(x)) {
+    throw new InputError("not_finite");
+  }
+  return x;
+}
+
+function requireThat(condition, code) {
+  if (!condition) {
+    throw new InputError(code);
+  }
+}
+
+// m = (P - c) / P, the contribution margin as a share of price.
+function marginShare(price, unitCost) {
+  requireNumber(price);
+  requireNumber(unitCost);
+  requireThat(price > 0, "price_not_positive");
+  requireThat(unitCost >= 0, "cost_negative");
+  requireThat(unitCost <= price, "cost_above_price");
+  return (price - unitCost) / price;
+}
+
+// k = (P2 - c2) / P, the second product's contribution per unit,
+// measured in units of the first product's current price.
+function secondContribution(basePrice, secondPrice, secondUnitCost) {
+  requireNumber(basePrice);
+  requireNumber(secondPrice);
+  requireNumber(secondUnitCost);
+  requireThat(basePrice > 0, "price_not_positive");
+  requireThat(secondPrice > 0, "second_price_not_positive");
+  requireThat(secondUnitCost >= 0, "second_cost_negative");
+  requireThat(secondUnitCost <= secondPrice, "second_cost_above_price");
+  return (secondPrice - secondUnitCost) / basePrice;
+}
+
+function checkShares(rise, margin, switchRate, secondK) {
+  requireNumber(rise);
+  requireNumber(margin);
+  requireNumber(switchRate);
+  requireNumber(secondK);
+  requireThat(rise >= 0, "rise_negative");
+  requireThat(rise <= MAX_RISE, "rise_too_large");
+  requireThat(margin >= 0 && margin <= 1, "margin_out_of_range");
+  requireThat(switchRate >= 0 && switchRate <= 1, "switch_out_of_range");
+  requireThat(secondK >= 0, "second_contribution_negative");
+}
+
+function checkLoss(loss) {
+  requireNumber(loss);
+  requireThat(loss >= 0 && loss <= 1, "loss_out_of_range");
+}
+
+// Break-even share of customers lost.
+// D(L) = p - L (m + p - s k). If s k >= m, D never goes below zero on 0..1,
+// so profit does not fall even if every customer leaves: loss 1, never_falls.
+// Otherwise L* = p / (m + p - s k), which lies in 0..1.
+function breakEven(rise, margin, switchRate = 0, secondK = 0) {
+  checkShares(rise, margin, switchRate, secondK);
+  const recapture = switchRate * secondK;
+  if (recapture - margin >= -EPS) {
+    return { loss: 1, never_falls: true };
+  }
+  return { loss: rise / (margin + rise - recapture), never_falls: false };
+}
+
+// Change in contribution per original customer, in units of the old price.
+function profitChange(rise, margin, loss, switchRate = 0, secondK = 0) {
+  checkShares(rise, margin, switchRate, secondK);
+  checkLoss(loss);
+  return rise - loss * (margin + rise - switchRate * secondK);
+}
+
+// Change as a share of today's contribution. Null when the margin is zero.
+function relativeProfitChange(rise, margin, loss, switchRate = 0, secondK = 0) {
+  const change = profitChange(rise, margin, loss, switchRate, secondK);
+  if (margin > 0) {
+    return change / margin;
+  }
+  return null;
+}
+
+// Share of customers that keeps revenue, not profit, flat: p / (1 + p).
+function revenueBreakEven(rise) {
+  checkShares(rise, 0, 0, 0);
+  return rise / (1 + rise);
+}
+
+function classifyChange(change) {
+  requireNumber(change);
+  if (change < -EPS) {
+    return "falls";
+  }
+  if (change > EPS) {
+    return "rises";
+  }
+  return "unchanged";
+}
+
+// Verdict for a guessed range of customer loss. D is a straight line in L,
+// so the two ends decide it.
+function verdict(rise, margin, low, high, switchRate = 0, secondK = 0) {
+  checkLoss(low);
+  checkLoss(high);
+  requireThat(low <= high, "range_reversed");
+  const fallsLow = profitChange(rise, margin, low, switchRate, secondK) < -EPS;
+  const fallsHigh = profitChange(rise, margin, high, switchRate, secondK) < -EPS;
+  if (!fallsLow && !fallsHigh) {
+    return "safe";
+  }
+  if (fallsLow && fallsHigh) {
+    return "danger";
+  }
+  return "depends";
+}
+
+function checkCustomers(customers) {
+  requireNumber(customers);
+  requireThat(
+    Number.isInteger(customers) && customers >= 1 && customers <= MAX_CUSTOMERS,
+    "customers_invalid",
+  );
+}
+
+// Largest whole number of customers that can leave without profit falling.
+function customersCanLose(loss, customers) {
+  checkLoss(loss);
+  checkCustomers(customers);
+  return Math.floor(loss * customers + 1e-9);
+}
+
+function groupThousands(n) {
+  const s = String(n);
+  let out = "";
+  for (let i = 0; i < s.length; i += 1) {
+    if (i > 0 && (s.length - i) % 3 === 0) {
+      out += ",";
+    }
+    out += s[i];
+  }
+  return out;
+}
+
+function tenthsText(tenths) {
+  return groupThousands(Math.floor(tenths / 10)) + "." + String(tenths % 10) + "%";
+}
+
+// Percent with one decimal, rounding half up on the stored binary value of
+// the absolute value. A value that is not zero but rounds to 0.0% reads
+// "under 0.1%", so a small number is never shown as nothing.
+function fmtPct(x) {
+  requireNumber(x);
+  const tenths = Math.floor(Math.abs(x) * 1000 + 0.5);
+  requireThat(tenths < 1e12, "percent_too_large");
+  const body = tenths === 0 && x !== 0 ? "under 0.1%" : tenthsText(tenths);
+  return x < 0 && body !== "0.0%" ? "-" + body : body;
+}
+
+// A break-even share, rounded down to the tenth: the shown share can be lost
+// without profit falling. The tiny allowance, 1e-14 of a share, absorbs float
+// noise on exact tenths (0.25 computed as 0.24999999999999997) and is far
+// below the 1e-12 tolerance on profit, so typing the shown share back in never
+// reads as a fall. A break-even above zero but below 0.1% reads "under 0.1%".
+function fmtBreakEven(x) {
+  requireNumber(x);
+  requireThat(x >= 0 && x <= 1, "loss_out_of_range");
+  const tenths = Math.floor(x * 1000 + 1e-11);
+  if (tenths === 0 && x > 0) {
+    return "under 0.1%";
+  }
+  return tenthsText(tenths);
+}
+
+// Dollars and cents, rounding half up on the stored binary value of the
+// absolute value. Not zero but under half a cent reads "under $0.01".
+function fmtMoney(x) {
+  requireNumber(x);
+  requireThat(Math.abs(x) < MAX_MONEY, "money_too_large");
+  const cents = Math.floor(Math.abs(x) * 100 + 0.5);
+  const dollars = Math.floor(cents / 100);
+  const rest = cents % 100;
+  let body = "$" + groupThousands(dollars) + "." + (rest < 10 ? "0" : "") + String(rest);
+  if (cents === 0 && x !== 0) {
+    body = "under $0.01";
+  }
+  return x < 0 && body !== "$0.00" ? "-" + body : body;
+}
+
+function optional(value) {
+  return value === undefined || value === null ? null : value;
+}
+
+// Everything the page and the README show, from one scenario.
+// Scenario keys: price, unit_cost, rise, and optionally customers,
+// guess_low, guess_high, and second: {price, unit_cost, switch_rate}.
+function evaluate(scenario) {
+  const price = scenario.price;
+  const margin = marginShare(price, scenario.unit_cost);
+  const rise = scenario.rise;
+  checkShares(rise, margin, 0, 0);
+
+  let switchRate = 0;
+  let secondK = 0;
+  let second = null;
+  const rawSecond = optional(scenario.second);
+  if (rawSecond !== null) {
+    secondK = secondContribution(price, rawSecond.price, rawSecond.unit_cost);
+    switchRate = rawSecond.switch_rate;
+    checkShares(rise, margin, switchRate, secondK);
+    second = {
+      k: secondK,
+      switch_rate: switchRate,
+      recapture: switchRate * secondK,
+      margin: marginShare(rawSecond.price, rawSecond.unit_cost),
+    };
+  }
+
+  const be = breakEven(rise, margin, switchRate, secondK);
+  const base = breakEven(rise, margin, 0, 0);
+  const revenue = revenueBreakEven(rise);
+
+  const customers = optional(scenario.customers);
+  let canLose = null;
+  let baseCanLose = null;
+  if (customers !== null) {
+    canLose = customersCanLose(be.loss, customers);
+    baseCanLose = customersCanLose(base.loss, customers);
+  }
+
+  let low = optional(scenario.guess_low);
+  let high = optional(scenario.guess_high);
+  if (low === null && high !== null) {
+    low = high;
+  }
+  if (high === null && low !== null) {
+    high = low;
+  }
+  let guess = null;
+  if (low !== null) {
+    const v = verdict(rise, margin, low, high, switchRate, secondK);
+    const baseV = verdict(rise, margin, low, high, 0, 0);
+    const dLow = profitChange(rise, margin, low, switchRate, secondK);
+    const dHigh = profitChange(rise, margin, high, switchRate, secondK);
+    const relLow = relativeProfitChange(rise, margin, low, switchRate, secondK);
+    const relHigh = relativeProfitChange(rise, margin, high, switchRate, secondK);
+    const kindLow = classifyChange(dLow);
+    const kindHigh = classifyChange(dHigh);
+    let moneyLow = null;
+    let moneyHigh = null;
+    if (customers !== null) {
+      moneyLow = customers * price * dLow;
+      moneyHigh = customers * price * dHigh;
+    }
+    guess = {
+      low,
+      high,
+      verdict: v,
+      base_verdict: baseV,
+      change_low: dLow,
+      change_high: dHigh,
+      kind_low: kindLow,
+      kind_high: kindHigh,
+      relative_low: relLow,
+      relative_high: relHigh,
+      money_low: moneyLow,
+      money_high: moneyHigh,
+      // Sizes of the change, without sign: the sentences say rises or falls
+      // from kind_low and kind_high, so a change that rounds to zero keeps
+      // its direction.
+      text: {
+        low: fmtPct(low),
+        high: fmtPct(high),
+        relative_low: relLow === null ? null : fmtPct(Math.abs(relLow)),
+        relative_high: relHigh === null ? null : fmtPct(Math.abs(relHigh)),
+        money_low: moneyLow === null ? null : fmtMoney(Math.abs(moneyLow)),
+        money_high: moneyHigh === null ? null : fmtMoney(Math.abs(moneyHigh)),
+      },
+    };
+  }
+
+  const newPrice = price * (1 + rise);
+  return {
+    price,
+    margin,
+    rise,
+    new_price: newPrice,
+    break_even: be,
+    base_break_even: base,
+    revenue_break_even: revenue,
+    second,
+    customers,
+    can_lose: canLose,
+    base_can_lose: baseCanLose,
+    guess,
+    text: {
+      price: fmtMoney(price),
+      new_price: fmtMoney(newPrice),
+      margin: fmtPct(margin),
+      rise: fmtPct(rise),
+      break_even: fmtBreakEven(be.loss),
+      base_break_even: fmtBreakEven(base.loss),
+      revenue_break_even: fmtBreakEven(revenue),
+      switch_rate: second === null ? null : fmtPct(second.switch_rate),
+      second_margin: second === null ? null : fmtPct(second.margin),
+      recapture: second === null ? null : fmtPct(second.recapture),
+    },
+  };
+}
+// Safe and danger chart as an SVG string. Pure: numbers in, markup out.
+// Price rise runs along the bottom, customers lost up the side. Above the
+// break-even line profit falls; below it profit rises. Both regions carry a
+// label in words, and the danger region also has a hatch pattern, so the
+// chart does not rely on color.
+
+
+const LAYOUTS = {
+  wide: { w: 560, h: 400, left: 64, right: 20, top: 34, bottom: 56, font: 13, label: 15, small: 11.5 },
+  compact: { w: 360, h: 380, left: 54, right: 12, top: 32, bottom: 56, font: 12, label: 13.5, small: 10.5 },
+};
+const SAMPLES = 120;
+
+const X_RANGES = [
+  [0.2, 0.05],
+  [0.3, 0.1],
+  [0.5, 0.1],
+  [0.75, 0.25],
+  [1, 0.25],
+  [1.5, 0.5],
+  [2, 0.5],
+  [3, 1],
+  [5, 1],
+  [10, 2],
+];
+
+const Y_RANGES = [
+  [0.2, 0.05],
+  [0.3, 0.05],
+  [0.4, 0.1],
+  [0.5, 0.1],
+  [0.6, 0.1],
+  [0.8, 0.2],
+  [1, 0.2],
+];
+
+// Horizontal range: at least 20 percent and at least 1.5 times the rise,
+// up to the largest rise the core accepts.
+function chooseXRange(rise) {
+  const target = Math.min(MAX_RISE, Math.max(0.2, rise * 1.5));
+  for (const [max, step] of X_RANGES) {
+    if (max >= target - 1e-12) {
+      return { max, step };
+    }
+  }
+  return { max: 10, step: 2 };
+}
+
+// Vertical range: room above the highest thing drawn, up to 100 percent.
+function chooseYRange(highest) {
+  const target = Math.min(1, Math.max(0.2, highest * 1.2));
+  for (const [max, step] of Y_RANGES) {
+    if (max >= target - 1e-12) {
+      return { max, step };
+    }
+  }
+  return { max: 1, step: 0.2 };
+}
+
+function escapeXml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function n(x) {
+  return String(Math.round(x * 100) / 100);
+}
+
+// Break-even loss at evenly spaced rises from 0 to max, plus the exact
+// point at `at` if given, so the drawn line passes through the break-even
+// at the user's rise and the guess marker can be judged against it.
+function curvePoints(max, margin, switchRate = 0, secondK = 0, samples = SAMPLES, at = null) {
+  const points = [];
+  for (let i = 0; i <= samples; i += 1) {
+    const p = (max * i) / samples;
+    const prev = i === 0 ? -1 : (max * (i - 1)) / samples;
+    if (at !== null && at > prev && at < p) {
+      points.push({ p: at, loss: breakEven(at, margin, switchRate, secondK).loss });
+    }
+    points.push({ p, loss: breakEven(p, margin, switchRate, secondK).loss });
+  }
+  return points;
+}
+
+// The drawn line's loss at rise p, by straight-line interpolation between
+// the points, so label room is measured on what is drawn.
+function drawnLossAt(points, p) {
+  if (p <= points[0].p) {
+    return points[0].loss;
+  }
+  for (let i = 1; i < points.length; i += 1) {
+    if (p <= points[i].p) {
+      const a = points[i - 1];
+      const b = points[i];
+      return a.loss + ((b.loss - a.loss) * (p - a.p)) / (b.p - a.p);
+    }
+  }
+  return points[points.length - 1].loss;
+}
+
+function makeFrame(layout, xMax, yMax) {
+  const plotW = layout.w - layout.left - layout.right;
+  const plotH = layout.h - layout.top - layout.bottom;
+  return {
+    layout,
+    xMax,
+    yMax,
+    plotW,
+    plotH,
+    x: (p) => layout.left + (p / xMax) * plotW,
+    y: (loss) => layout.top + (1 - loss / yMax) * plotH,
+  };
+}
+
+function linePath(points, f) {
+  return points.map((pt, i) => (i === 0 ? "M" : "L") + n(f.x(pt.p)) + "," + n(f.y(pt.loss))).join(" ");
+}
+
+function textHalfWidth(text, size, factor) {
+  return (text.length * size * factor) / 2;
+}
+
+// Where to put a region label. The danger label sits along the top of the
+// plot and the safe label along the bottom, at the spot where the line
+// leaves the most room across the label's width. The line rises with the
+// rise, so the tightest spot under a danger label is its right edge and the
+// tightest spot over a safe label is its left edge.
+function labelSpot(region, lossAt, f, half, avoid) {
+  const lo = Math.min(0.5, (half + 4) / f.plotW);
+  const hi = Math.max(0.5, 1 - (half + 4) / f.plotW);
+  const span = (half / f.plotW) * f.xMax;
+  let best = null;
+  for (let i = 0; i <= 8; i += 1) {
+    const frac = lo + ((hi - lo) * i) / 8;
+    const p = frac * f.xMax;
+    let room;
+    if (region === "danger") {
+      room = ((f.yMax - Math.min(f.yMax, lossAt(p + span))) / f.yMax) * f.plotH;
+    } else {
+      room = (Math.min(f.yMax, lossAt(p - span)) / f.yMax) * f.plotH;
+    }
+    const x = f.x(p);
+    const raw = room;
+    if (avoid.some((a) => x + half > a.x1 && x - half < a.x2)) {
+      room *= 0.1;
+    }
+    if (best === null || room > best.room + 1e-9) {
+      best = { x, room, raw };
+    }
+  }
+  return best;
+}
+
+// Split text into lines of at most maxChars, breaking at spaces.
+function wrapWords(text, maxChars) {
+  const lines = [];
+  let line = "";
+  for (const word of String(text).split(" ")) {
+    if (line !== "" && line.length + 1 + word.length > maxChars) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line === "" ? word : line + " " + word;
+    }
+  }
+  if (line !== "") {
+    lines.push(line);
+  }
+  return lines;
+}
+
+function haloText(x, y, text, attrs) {
+  const shared = 'paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"';
+  return `<text x="${n(x)}" y="${n(y)}" ${shared} ${attrs}>${escapeXml(text)}</text>`;
+}
+
+// opts: rise, margin, switchRate, secondK, hasSecond, guessLow, guessHigh,
+// caption, compact
+function chartSvg(opts) {
+  const layout = opts.compact ? LAYOUTS.compact : LAYOUTS.wide;
+  const rise = opts.rise;
+  const margin = opts.margin;
+  const switchRate = opts.hasSecond ? opts.switchRate : 0;
+  const secondK = opts.hasSecond ? opts.secondK : 0;
+  const hasGuess = opts.guessLow !== null && opts.guessLow !== undefined;
+  const xr = chooseXRange(rise);
+  const main = curvePoints(xr.max, margin, switchRate, secondK, SAMPLES, rise);
+  const current = breakEven(rise, margin, switchRate, secondK);
+  const neverFalls = current.never_falls;
+  const showBase = opts.hasSecond && switchRate * secondK > 0;
+  const highest = Math.max(main[main.length - 1].loss, hasGuess ? opts.guessHigh : 0);
+  const yr = chooseYRange(neverFalls ? 1 : highest);
+  const f = makeFrame(layout, xr.max, yr.max);
+  const lossAt = (p) => drawnLossAt(main, p);
+  const parts = [];
+
+  const desc = [
+    `Chart of the break-even share of customers lost against the price rise, from 0% to ${fmtPct(xr.max)}, with customers lost shown from 0% to ${fmtPct(yr.max)}.`,
+    neverFalls
+      ? `At your rise of ${fmtPct(rise)}, profit does not fall at any loss.`
+      : `At your rise of ${fmtPct(rise)}, the break-even is ${fmtBreakEven(current.loss)}.`,
+    "Above the line profit falls. Below it profit rises.",
+  ];
+  if (showBase) {
+    desc.push(`A dashed line shows the break-even if nobody switched: ${fmtBreakEven(breakEven(rise, margin).loss)} at your rise.`);
+  }
+  if (hasGuess) {
+    desc.push(`Your guess of customers lost is marked at ${fmtPct(opts.guessLow)} to ${fmtPct(opts.guessHigh)}.`);
+  }
+  if (opts.caption) {
+    desc.push(opts.caption);
+  }
+
+  parts.push(
+    `<svg viewBox="0 0 ${layout.w} @@HEIGHT@@" role="img" aria-labelledby="chart-title chart-desc" class="chart" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="${layout.font}">`,
+  );
+  parts.push('<title id="chart-title">Safe and danger chart</title>');
+  parts.push(`<desc id="chart-desc">${escapeXml(desc.join(" "))}</desc>`);
+  parts.push(
+    '<defs><pattern id="hatch-danger" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">' +
+      '<rect width="9" height="9" fill="#fbe1d6"/><line x1="0" y1="0" x2="0" y2="9" stroke="#c2410c" stroke-width="2" stroke-opacity="0.55"/>' +
+      "</pattern></defs>",
+  );
+
+  // Regions.
+  const curve = linePath(main, f);
+  const right = n(f.x(xr.max));
+  const left = n(f.x(0));
+  const top = n(f.y(yr.max));
+  const bottom = n(f.y(0));
+  parts.push(`<path d="${curve} L${right},${bottom} L${left},${bottom} Z" fill="#e3eefa" class="region-safe"/>`);
+  if (!neverFalls) {
+    parts.push(`<path d="${curve} L${right},${top} L${left},${top} Z" fill="url(#hatch-danger)" class="region-danger"/>`);
+  }
+
+  // Grid and axes.
+  const xTicks = Math.round(xr.max / xr.step);
+  for (let i = 0; i <= xTicks; i += 1) {
+    const v = i * xr.step;
+    const x = n(f.x(v));
+    parts.push(`<line x1="${x}" y1="${bottom}" x2="${x}" y2="${top}" stroke="#9aa5b1" stroke-opacity="0.35"/>`);
+    parts.push(`<text x="${x}" y="${n(f.y(0) + 18)}" text-anchor="${i === 0 ? "start" : "middle"}" fill="#1f2933">${Math.round(v * 100)}%</text>`);
+  }
+  const yTicks = Math.round(yr.max / yr.step);
+  for (let i = 0; i <= yTicks; i += 1) {
+    const v = i * yr.step;
+    const y = n(f.y(v));
+    parts.push(`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#9aa5b1" stroke-opacity="0.35"/>`);
+    parts.push(`<text x="${n(layout.left - 7)}" y="${n(f.y(v) + 4)}" text-anchor="end" fill="#1f2933">${Math.round(v * 100)}%</text>`);
+  }
+  parts.push(`<rect x="${left}" y="${top}" width="${n(f.plotW)}" height="${n(f.plotH)}" fill="none" stroke="#3e4c59"/>`);
+  parts.push(
+    `<text x="${n(layout.left + f.plotW / 2)}" y="${n(f.y(0) + 38)}" text-anchor="middle" fill="#1f2933" font-weight="600">Price rise</text>`,
+  );
+  parts.push(
+    `<text transform="translate(${layout.font} ${n(layout.top + f.plotH / 2)}) rotate(-90)" text-anchor="middle" fill="#1f2933" font-weight="600" class="axis-y">${opts.hasSecond ? "Customers who stop buying" : "Customers lost"}</text>`,
+  );
+
+  // Lines.
+  if (showBase) {
+    const base = curvePoints(xr.max, margin, 0, 0);
+    parts.push(
+      `<path d="${linePath(base, f)}" fill="none" stroke="#3e4c59" stroke-width="2" stroke-dasharray="7 5" class="line-base"/>`,
+    );
+  }
+  parts.push(`<path d="${curve}" fill="none" stroke="#111827" stroke-width="2.75" class="line-main"/>`);
+
+  // Your rise, the break-even and your guess all sit on the rise guide at x0.
+  // Only their text labels move: the break-even label goes to the side with
+  // more room and the guess label to the other side when it fits there;
+  // otherwise both go on one side and the guess label moves up or down.
+  const x0 = f.x(rise);
+  const roomLeft = x0 - layout.left;
+  const roomRight = layout.left + f.plotW - x0;
+  const labelSide = roomRight >= roomLeft ? 1 : -1;
+  const anchor = labelSide > 0 ? "start" : "end";
+  const plotTop = f.y(f.yMax);
+  const plotBottom = f.y(0);
+  const lineGap = layout.font + 4;
+  let beLabel = null;
+  if (!neverFalls) {
+    const py = f.y(current.loss);
+    const text = `Break-even ${fmtBreakEven(current.loss)}`;
+    const width = text.length * layout.font * 0.56;
+    const x = x0 + labelSide * 10;
+    beLabel = {
+      py,
+      x,
+      y: py - 8 < plotTop + 14 ? py + 18 : py - 8,
+      text,
+      x1: labelSide > 0 ? x : x - width,
+      x2: labelSide > 0 ? x + width : x,
+    };
+  }
+  let guess = null;
+  if (hasGuess) {
+    const y1 = f.y(opts.guessLow);
+    const y2 = f.y(opts.guessHigh);
+    const text = "Your guess";
+    const width = text.length * layout.font * 0.6;
+    const otherRoom = labelSide > 0 ? roomLeft : roomRight;
+    const side = otherRoom >= width + 16 ? -labelSide : labelSide;
+    let ly = (y1 + y2) / 2 + 4;
+    if (beLabel !== null && side === labelSide && Math.abs(ly - beLabel.y) < lineGap) {
+      ly = ly >= beLabel.y ? beLabel.y + lineGap : beLabel.y - lineGap;
+      if (ly > plotBottom - 4) {
+        ly = beLabel.y - lineGap;
+      } else if (ly - layout.font < plotTop) {
+        ly = beLabel.y + lineGap;
+      }
+    }
+    const lx = x0 + side * 12;
+    guess = {
+      side,
+      y1,
+      y2,
+      lx,
+      ly,
+      text,
+      x1: side > 0 ? lx : lx - width,
+      x2: side > 0 ? lx + width : lx,
+    };
+  }
+  const subLabels = !opts.compact;
+  const band = layout.label + (subLabels ? 26 : 12);
+  const dangerAvoid = [];
+  const safeAvoid = [];
+  const topBand = f.y(f.yMax) + band;
+  const bottomBand = f.y(0) - band;
+  if (guess !== null) {
+    const bar = { x1: x0 - 12, x2: x0 + 12 };
+    if (guess.y2 < topBand) {
+      dangerAvoid.push(bar);
+    }
+    if (guess.y1 > bottomBand) {
+      safeAvoid.push(bar);
+    }
+    const zone = { x1: guess.x1 - 4, x2: guess.x2 + 4 };
+    if (guess.ly - layout.font < topBand) {
+      dangerAvoid.push(zone);
+    }
+    if (guess.ly > bottomBand) {
+      safeAvoid.push(zone);
+    }
+  }
+  if (beLabel !== null) {
+    const zone = { x1: beLabel.x1 - 4, x2: beLabel.x2 + 4 };
+    if (beLabel.y - layout.font < topBand) {
+      dangerAvoid.push(zone);
+    }
+    if (beLabel.y > bottomBand) {
+      safeAvoid.push(zone);
+    }
+  }
+
+  // Region labels in words.
+  const dangerMain = "Profit falls here";
+  const dangerSub = "(danger: more lost than break-even)";
+  const safeMain = "Profit rises here";
+  const safeSub = "(safe: fewer lost than break-even)";
+  if (neverFalls) {
+    parts.push(
+      haloText(layout.left + f.plotW / 2, layout.top + f.plotH / 2, "Profit does not fall at any loss", `text-anchor="middle" fill="#0b4f8a" font-weight="700" font-size="${layout.label}" class="label-safe"`),
+    );
+  } else {
+    const half = Math.max(
+      textHalfWidth(dangerMain, layout.label, 0.6),
+      subLabels ? textHalfWidth(dangerSub, layout.small, 0.55) : 0,
+    );
+    // A region label is drawn only where it fits inside its region; the key
+    // under the chart names both regions in words either way.
+    const d = labelSpot("danger", lossAt, f, half, dangerAvoid);
+    if (d.raw >= band) {
+      const dy = f.y(f.yMax) + layout.label + 6;
+      parts.push(haloText(d.x, dy, dangerMain, `text-anchor="middle" fill="#8a1c0a" font-weight="700" font-size="${layout.label}" class="label-danger"`));
+      if (subLabels) {
+        parts.push(haloText(d.x, dy + 15, dangerSub, `text-anchor="middle" fill="#8a1c0a" font-size="${layout.small}" class="label-danger-sub"`));
+      }
+    }
+    const s = labelSpot("safe", lossAt, f, half, safeAvoid);
+    if (s.raw >= band) {
+      const sy = f.y(0) - (subLabels ? 24 : 9);
+      parts.push(haloText(s.x, sy, safeMain, `text-anchor="middle" fill="#0b4f8a" font-weight="700" font-size="${layout.label}" class="label-safe"`));
+      if (subLabels) {
+        parts.push(haloText(s.x, sy + 15, safeSub, `text-anchor="middle" fill="#0b4f8a" font-size="${layout.small}" class="label-safe-sub"`));
+      }
+    }
+  }
+
+  // Your rise, your guess and the break-even point, all at x0.
+  parts.push(`<line x1="${n(x0)}" y1="${bottom}" x2="${n(x0)}" y2="${top}" stroke="#3e4c59" stroke-dasharray="2 4" class="rise-guide"/>`);
+  parts.push(haloText(x0 + labelSide * 8, layout.top - 10, `Your rise: ${fmtPct(rise)}`, `text-anchor="${anchor}" fill="#111827" font-weight="600"`));
+  if (guess !== null) {
+    const gx = n(x0);
+    parts.push(
+      `<g class="guess"><line x1="${gx}" y1="${n(guess.y1)}" x2="${gx}" y2="${n(guess.y2)}" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>` +
+        `<line x1="${gx}" y1="${n(guess.y1)}" x2="${gx}" y2="${n(guess.y2)}" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" class="guess-bar"/>` +
+        `<line x1="${n(x0 - 7)}" y1="${n(guess.y1)}" x2="${n(x0 + 7)}" y2="${n(guess.y1)}" stroke="#7c2d12" stroke-width="2.5"/>` +
+        `<line x1="${n(x0 - 7)}" y1="${n(guess.y2)}" x2="${n(x0 + 7)}" y2="${n(guess.y2)}" stroke="#7c2d12" stroke-width="2.5"/></g>`,
+    );
+  }
+  if (beLabel !== null) {
+    parts.push(`<circle cx="${n(x0)}" cy="${n(beLabel.py)}" r="5" fill="#111827" stroke="#ffffff" stroke-width="2" class="break-even-point"/>`);
+    parts.push(haloText(beLabel.x, beLabel.y, beLabel.text, `text-anchor="${anchor}" fill="#111827" class="label-break-even"`));
+  }
+  if (guess !== null) {
+    const ganchor = guess.side > 0 ? "start" : "end";
+    parts.push(haloText(guess.lx, guess.ly, guess.text, `text-anchor="${ganchor}" fill="#7c2d12" font-weight="600" class="label-guess"`));
+  }
+
+  // Key and caption under the chart.
+  const keyText = neverFalls
+    ? "Solid line at the top: no loss lowers profit. Dashed line: break-even if nobody switched. Plain area: profit does not fall."
+    : showBase
+      ? "Solid line: break-even with switching. Dashed line: if nobody switched. Hatched area above the solid line: profit falls. Plain area below it: profit rises."
+      : "Line: break-even. Hatched area above it: profit falls. Plain area below it: profit rises.";
+  const keyFont = layout.small + 0.5;
+  const maxChars = Math.floor((layout.w - layout.left - 4) / (keyFont * 0.5));
+  const keyLines = wrapWords(neverFalls && !showBase ? keyText.replace(" Dashed line: break-even if nobody switched.", "") : keyText, maxChars);
+  const captionLines = opts.caption ? wrapWords(opts.caption, maxChars) : [];
+  const keyY = f.y(0) + 58;
+  keyLines.forEach((line, i) => {
+    parts.push(`<text x="${n(layout.left)}" y="${n(keyY + i * 15)}" fill="#1f2933" font-size="${keyFont}" class="key">${escapeXml(line)}</text>`);
+  });
+  captionLines.forEach((line, i) => {
+    parts.push(
+      `<text x="${n(layout.left)}" y="${n(keyY + (keyLines.length + i) * 15 + 3)}" fill="#1f2933" font-size="${keyFont}" font-style="italic" class="caption">${escapeXml(line)}</text>`,
+    );
+  });
+  const height = keyY + (keyLines.length + captionLines.length) * 15 + 6;
+  parts.push("</svg>");
+  return parts.join("").replace("@@HEIGHT@@", n(height));
+}
+// Result sentences for the page. Pure: an evaluate() result in, text out.
+
+
+const ERROR_MESSAGES = {
+  not_finite: "Fill in every required box with a number.",
+  price_not_positive: "The price must be above zero.",
+  cost_negative: "The cost per unit cannot be negative.",
+  cost_above_price:
+    "The cost per unit is above the price. This page covers products that earn something on each sale.",
+  rise_negative: "Enter a price rise of zero or more. Price cuts are not covered.",
+  rise_too_large: "Enter a price rise of 1,000% or less.",
+  margin_out_of_range: "The margin must be between 0% and 100%.",
+  switch_out_of_range: "The share who switch must be between 0% and 100%.",
+  second_price_not_positive: "The second product's price must be above zero.",
+  second_cost_negative: "The second product's cost per unit cannot be negative.",
+  second_cost_above_price:
+    "The second product's cost per unit is above its price. This page covers second products that earn something on each sale.",
+  second_contribution_negative: "The second product must earn something on each sale.",
+  loss_out_of_range: "Guesses of customers lost must be between 0% and 100%.",
+  range_reversed: "The low guess is above the high guess.",
+  customers_invalid: "Customers must be a whole number from 1 to 1,000,000,000.",
+  money_too_large: "The numbers are too large to show in dollars.",
+  percent_too_large: "The numbers are too large to show.",
+};
+
+function errorMessage(code) {
+  return ERROR_MESSAGES[code] || "Check the inputs.";
+}
+
+function guessPhrase(text, low, high) {
+  return low === high ? text.low : text.low + " to " + text.high;
+}
+
+// "profit rises by 9.3% of this product's contribution today, or $179.20 per
+// period", from the direction and the unsigned sizes in an evaluate() guess.
+function changePhrase(g, which) {
+  const kind = g["kind_" + which];
+  if (kind === "unchanged") {
+    return "profit is unchanged";
+  }
+  const rel = g.text["relative_" + which];
+  const money = g.text["money_" + which];
+  const bits = [];
+  if (rel !== null) {
+    bits.push(rel + " of this product's contribution today");
+  }
+  if (money !== null) {
+    bits.push(money + " per period");
+  }
+  return bits.length === 0 ? "profit " + kind : "profit " + kind + " by " + bits.join(", or ");
+}
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// "up to 18.1%", or "less than 0.1%" when the break-even rounds below 0.1%.
+function limitPhrase(text) {
+  return text.indexOf("under ") === 0 ? "less than " + text.slice(6) : "up to " + text;
+}
+
+const VERDICT_WORDS = {
+  safe: "profit does not fall anywhere in your guess",
+  danger: "profit falls across your whole guess",
+  depends: "your guess straddles the break-even",
+};
+
+// names: { product, second } as plain words, for example "sourdough loaf".
+// Returns a list of { kind, text }.
+function sentences(result, names) {
+  const product = names.product || "this product";
+  const second = names.second || "the second product";
+  const t = result.text;
+  const out = [];
+  const be = result.break_even;
+  const hasSecond = result.second !== null;
+
+  // Headline.
+  if (be.never_falls) {
+    let text;
+    if (result.margin <= EPS) {
+      text =
+        "Profit does not fall even if every customer leaves, because at this cost each sale earns nothing above its variable cost, so there is no profit on it to lose. Check the cost figure.";
+    } else {
+      // s k >= m: counting those who switch and those who do not, the average
+      // person who leaves still brings in at least what a customer earns now.
+      text =
+        `Profit does not fall even if every customer leaves. Counting those who switch to the ${second} and those who do not, ` +
+        `each person who leaves still brings in ${t.recapture} of the old price on average, which is at least the ${t.margin} a customer earns you now.`;
+    }
+    out.push({ kind: "headline", text });
+  } else if (result.rise === 0) {
+    out.push({ kind: "headline", text: "With no price rise, any customer you lose lowers profit." });
+  } else {
+    let text;
+    if (hasSecond) {
+      text = `${capitalize(limitPhrase(t.break_even))} of customers can stop buying the ${product} before profit falls, with ${t.switch_rate} of them switching to the ${second}.`;
+    } else {
+      text = `You can lose ${limitPhrase(t.break_even)} of customers before profit falls.`;
+    }
+    if (result.can_lose !== null) {
+      text += ` That is ${result.can_lose.toLocaleString("en-US")} of your ${result.customers.toLocaleString("en-US")} customers.`;
+    }
+    out.push({ kind: "headline", text });
+  }
+
+  // Context.
+  out.push({
+    kind: "context",
+    text: `A rise of ${t.rise} takes the ${product} from ${t.price} to ${t.new_price}. Today it earns ${t.margin} of its price above its variable cost.`,
+  });
+
+  // Second product.
+  if (hasSecond) {
+    if (result.second.recapture === 0) {
+      out.push({
+        kind: "second",
+        text: `As entered, switching to the ${second} adds nothing, so the break-even is the same as without it: ${t.base_break_even}.`,
+      });
+    } else if (be.never_falls) {
+      out.push({
+        kind: "second",
+        text: `Without switching the break-even would be ${t.base_break_even}. With ${t.switch_rate} of leavers switching to the ${second}, profit does not fall at any loss.`,
+      });
+    } else {
+      out.push({
+        kind: "second",
+        text: `Without switching the break-even would be ${t.base_break_even}. With ${t.switch_rate} of leavers switching to the ${second}, it is ${t.break_even}.`,
+      });
+    }
+  }
+
+  // Revenue-only comparison.
+  if (result.rise > 0) {
+    if (result.margin >= 1 - EPS) {
+      out.push({
+        kind: "revenue",
+        text: `Here one more sale costs nothing, so a revenue-only calculator gives the same answer as the profit one: ${t.revenue_break_even}.`,
+      });
+    } else {
+      out.push({
+        kind: "revenue",
+        text: `A calculator that keeps revenue flat would say ${t.revenue_break_even}. That answers a different question: it ignores the variable cost that leaves with each customer, so it is lower than the profit break-even of ${t.base_break_even} for this product alone.`,
+      });
+    }
+  }
+
+  // Your guess.
+  const g = result.guess;
+  if (g !== null) {
+    const phrase = guessPhrase(g.text, g.low, g.high);
+    const subject = hasSecond
+      ? `If ${phrase} of customers stop buying the ${product}`
+      : `If you lose ${phrase} of customers`;
+    const allUnchanged = g.kind_low === "unchanged" && g.kind_high === "unchanged";
+    let text;
+    if (g.verdict === "safe" && allUnchanged) {
+      text = `${subject}, profit is unchanged: that is the break-even.`;
+    } else if (g.verdict === "safe") {
+      text = `${subject}, profit does not fall.`;
+    } else if (g.verdict === "danger") {
+      text = `${subject}, profit falls.`;
+    } else if (g.kind_low === "unchanged") {
+      text = `Your guess of ${phrase} starts at the break-even of ${t.break_even}: profit is unchanged at the low end and falls above it.`;
+    } else {
+      text = `Your guess of ${phrase} straddles the break-even of ${t.break_even}: profit rises at the low end and falls at the high end.`;
+    }
+    if (!allUnchanged) {
+      if (g.low === g.high) {
+        text += ` ${capitalize(changePhrase(g, "low"))}.`;
+      } else {
+        text += ` At ${g.text.low} lost, ${changePhrase(g, "low")}. At ${g.text.high} lost, ${changePhrase(g, "high")}.`;
+      }
+    }
+    if (hasSecond && g.base_verdict !== g.verdict) {
+      text += ` Without switching, ${VERDICT_WORDS[g.base_verdict]}.`;
+    }
+    text += " The guess is yours; this page does not predict how many will leave.";
+    out.push({ kind: "guess", text });
+  }
+
+  return out;
+}
+</script>
+<script id="price-rise-app">
+// DOM glue for site/index.html. All math, text and chart markup come from
+// the pure functions inlined before this script (core, chart, report).
+(function () {
+  "use strict";
+
+  var byId = function (id) {
+    return document.getElementById(id);
+  };
+  var data = JSON.parse(byId("examples-data").textContent);
+  var currentExample = null;
+  var narrow = window.matchMedia ? window.matchMedia("(max-width: 600px)") : null;
+
+  // Box names for error messages, as the labels give them.
+  var BOX_NAMES = {
+    price: "Current price",
+    unit_cost: "Variable cost per unit",
+    rise: "Price rise",
+    customers: "Customers now",
+    guess_low: "Low guess",
+    guess_high: "High guess",
+    second_price: "second product's price",
+    second_unit_cost: "second product's variable cost per unit",
+    switch_rate: "Share of leavers who switch",
+  };
+
+  // Error codes from the core, and the box each one is about.
+  var CODE_BOXES = {
+    price_not_positive: "price",
+    cost_negative: "unit_cost",
+    cost_above_price: "unit_cost",
+    rise_negative: "rise",
+    rise_too_large: "rise",
+    switch_out_of_range: "switch_rate",
+    second_price_not_positive: "second_price",
+    second_cost_negative: "second_unit_cost",
+    second_cost_above_price: "second_unit_cost",
+    customers_invalid: "customers",
+    range_reversed: "guess_low",
+  };
+
+  function BoxError(id, kind) {
+    this.name = "BoxError";
+    this.box = id;
+    this.kind = kind;
+  }
+
+  // A plain number, allowing a leading $, a trailing % and commas that group
+  // thousands (1,200). Anything else is reported, never dropped or guessed at:
+  // "12,5" is an error, not 125, and an optional box with a typo must not
+  // quietly vanish from the result.
+  var NUMBER = /^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d*)?$|^[+-]?\.\d+$/;
+  function readNumber(id) {
+    var raw = byId(id).value.trim().replace(/^\$/, "").replace(/%$/, "");
+    if (raw === "") {
+      return null;
+    }
+    if (!NUMBER.test(raw)) {
+      throw new BoxError(id, "bad");
+    }
+    return Number(raw.replace(/,/g, ""));
+  }
+
+  function required(id) {
+    var v = readNumber(id);
+    if (v === null) {
+      throw new BoxError(id, "empty");
+    }
+    return v;
+  }
+
+  function share(id) {
+    var v = readNumber(id);
+    return v === null ? null : v / 100;
+  }
+
+  function showPercent(x) {
+    return String(Number((x * 100).toFixed(6)));
+  }
+
+  function readScenario() {
+    var scenario = {
+      price: required("price"),
+      unit_cost: required("unit_cost"),
+      rise: required("rise") / 100,
+    };
+    var customers = readNumber("customers");
+    if (customers !== null) {
+      scenario.customers = customers;
+    }
+    var low = share("guess_low");
+    var high = share("guess_high");
+    if (low !== null) {
+      scenario.guess_low = low;
+    }
+    if (high !== null) {
+      scenario.guess_high = high;
+    }
+    if (byId("has_second").checked) {
+      scenario.second = {
+        price: required("second_price"),
+        unit_cost: required("second_unit_cost"),
+        switch_rate: required("switch_rate") / 100,
+      };
+    }
+    return scenario;
+  }
+
+  function setSecondVisible(on) {
+    var box = byId("second-fields");
+    box.hidden = !on;
+    var inputs = box.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i += 1) {
+      inputs[i].disabled = !on;
+    }
+  }
+
+  function syncSlider() {
+    var rise = null;
+    try {
+      rise = readNumber("rise");
+    } catch (e) {
+      rise = null;
+    }
+    if (rise !== null && Number.isFinite(rise)) {
+      byId("rise_slider").value = String(Math.min(Math.max(rise, 0), 100));
+    }
+  }
+
+  function exampleById(id) {
+    for (var i = 0; i < data.examples.length; i += 1) {
+      if (data.examples[i].id === id) {
+        return data.examples[i];
+      }
+    }
+    return null;
+  }
+
+  function markButtons() {
+    var buttons = document.querySelectorAll("[data-example]");
+    for (var i = 0; i < buttons.length; i += 1) {
+      var on = currentExample !== null && buttons[i].getAttribute("data-example") === currentExample.id;
+      buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function applyExample(id) {
+    var ex = exampleById(id);
+    if (ex === null) {
+      return;
+    }
+    var s = ex.scenario;
+    byId("product_name").value = ex.product;
+    byId("price").value = String(s.price);
+    byId("unit_cost").value = String(s.unit_cost);
+    byId("rise").value = showPercent(s.rise);
+    byId("customers").value = s.customers === null || s.customers === undefined ? "" : String(s.customers);
+    byId("guess_low").value = s.guess_low === null || s.guess_low === undefined ? "" : showPercent(s.guess_low);
+    byId("guess_high").value = s.guess_high === null || s.guess_high === undefined ? "" : showPercent(s.guess_high);
+    var hasSecond = s.second !== null && s.second !== undefined;
+    byId("has_second").checked = hasSecond;
+    setSecondVisible(hasSecond);
+    // An example without a second product clears the boxes, so ticking the
+    // box later does not bring back another example's second product.
+    byId("second_name").value = hasSecond ? ex.second_product || "" : "";
+    byId("second_price").value = hasSecond ? String(s.second.price) : "";
+    byId("second_unit_cost").value = hasSecond ? String(s.second.unit_cost) : "";
+    byId("switch_rate").value = hasSecond ? showPercent(s.second.switch_rate) : "";
+    currentExample = ex;
+    syncSlider();
+    markButtons();
+    update();
+  }
+
+  function markInvalid(id) {
+    var inputs = document.querySelectorAll("#inputs input");
+    for (var i = 0; i < inputs.length; i += 1) {
+      if (inputs[i].id === id) {
+        inputs[i].setAttribute("aria-invalid", "true");
+        inputs[i].setAttribute("aria-errormessage", "error");
+      } else {
+        inputs[i].removeAttribute("aria-invalid");
+        inputs[i].removeAttribute("aria-errormessage");
+      }
+    }
+  }
+
+  function guessBoxOutOfRange() {
+    var low = share("guess_low");
+    return low !== null && (low < 0 || low > 1) ? "guess_low" : "guess_high";
+  }
+
+  function showError(message) {
+    var box = byId("error");
+    box.textContent = message;
+    box.hidden = false;
+    byId("result-body").hidden = true;
+    byId("chart-figure").hidden = true;
+    byId("chart").innerHTML = "";
+    byId("margin-out").textContent = "not set";
+  }
+
+  // The synthetic label stays while the product's price and cost are still
+  // the example's, even if the rise, guesses or second product change: the
+  // business is still the fictional one. It goes once either number changes.
+  function showExampleLabel() {
+    var label = byId("example-label");
+    if (currentExample !== null) {
+      label.textContent = "Synthetic data: made-up numbers for " + currentExample.business + ".";
+      label.hidden = false;
+      return "Synthetic data: " + currentExample.business;
+    }
+    label.textContent = "";
+    label.hidden = true;
+    return null;
+  }
+
+  function update() {
+    var caption = showExampleLabel();
+    var result;
+    try {
+      result = evaluate(readScenario());
+    } catch (e) {
+      if (e && e.name === "BoxError") {
+        markInvalid(e.box);
+        showError(
+          e.kind === "empty"
+            ? "Fill in the " + BOX_NAMES[e.box] + " box with a number."
+            : "The " + BOX_NAMES[e.box] + " box needs a plain number, such as 12 or 12.5.",
+        );
+        return;
+      }
+      if (e && e.name === "InputError") {
+        markInvalid(e.code === "loss_out_of_range" ? guessBoxOutOfRange() : CODE_BOXES[e.code] || null);
+        showError(errorMessage(e.code));
+        return;
+      }
+      throw e;
+    }
+    markInvalid(null);
+    byId("error").hidden = true;
+    byId("result-body").hidden = false;
+    byId("chart-figure").hidden = false;
+
+    var names = {
+      product: byId("product_name").value.trim(),
+      second: byId("second_name").value.trim(),
+    };
+    byId("margin-out").textContent = result.text.margin;
+    byId("big-number").textContent = result.text.break_even;
+
+    var list = sentences(result, names);
+    var holder = byId("sentences");
+    holder.textContent = "";
+    for (var i = 0; i < list.length; i += 1) {
+      var p = document.createElement("p");
+      p.className = "sentence sentence-" + list[i].kind;
+      p.textContent = list[i].text;
+      holder.appendChild(p);
+    }
+
+    var g = result.guess;
+    byId("chart").innerHTML = chartSvg({
+      rise: result.rise,
+      margin: result.margin,
+      switchRate: result.second === null ? 0 : result.second.switch_rate,
+      secondK: result.second === null ? 0 : result.second.k,
+      hasSecond: result.second !== null,
+      guessLow: g === null ? null : g.low,
+      guessHigh: g === null ? null : g.high,
+      caption: caption,
+      compact: narrow !== null && narrow.matches,
+    });
+    byId("app-status").textContent = "ready";
+  }
+
+  function sameNumber(id, value) {
+    try {
+      return readNumber(id) === value;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function userEdited() {
+    if (currentExample !== null) {
+      var s = currentExample.scenario;
+      if (!sameNumber("price", s.price) || !sameNumber("unit_cost", s.unit_cost)) {
+        currentExample = null;
+        markButtons();
+      }
+    }
+    update();
+  }
+
+  var form = byId("inputs");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+  });
+  form.addEventListener("input", function (e) {
+    if (e.target.id === "rise_slider") {
+      byId("rise").value = e.target.value;
+    } else if (e.target.id === "rise") {
+      syncSlider();
+    }
+    userEdited();
+  });
+  byId("has_second").addEventListener("change", function () {
+    setSecondVisible(byId("has_second").checked);
+    userEdited();
+  });
+
+  var buttons = document.querySelectorAll("[data-example]");
+  for (var i = 0; i < buttons.length; i += 1) {
+    buttons[i].addEventListener("click", function (e) {
+      applyExample(e.currentTarget.getAttribute("data-example"));
+    });
+  }
+
+  if (narrow !== null) {
+    if (narrow.addEventListener) {
+      narrow.addEventListener("change", update);
+    } else if (narrow.addListener) {
+      narrow.addListener(update);
+    }
+  }
+
+  applyExample(data.examples[0].id);
+})();
+</script>
+</body>
+</html>

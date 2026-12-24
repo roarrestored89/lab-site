@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks and limits | Deadline Crunch | Synthetic data</title>
+<style>
+:root { color-scheme: light; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #ffffff; margin: 0; line-height: 1.5; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 2px solid #1a1a1a; padding-top: 0.75rem; }
+.label { font-weight: 700; margin: 0; }
+.limit { margin: 0.25rem 0 0.5rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+a { color: #0b4f8a; }
+a:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+nav a[aria-current="page"] { font-weight: 700; color: #1a1a1a; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 0.5rem; background: #ffffff; padding: 0.25rem; }
+table { border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.25rem; }
+th, td { border: 1px solid #8a8a8a; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+thead th { background: #e9edf1; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.flag { background: #a93226; color: #ffffff; font-weight: 700; }
+.note { background: #fff6e0; border-left: 4px solid #b35900; padding: 0.5rem 0.75rem; }
+figure { margin: 1rem 0; }
+svg { max-width: 100%; height: auto; }
+.scroll { overflow-x: auto; }
+figcaption { font-weight: 700; }
+details { margin: 0.5rem 0; border: 1px solid #8a8a8a; padding: 0.25rem 0.75rem; }
+summary { cursor: pointer; font-weight: 700; }
+footer { border-top: 1px solid #8a8a8a; margin-top: 2rem; padding-bottom: 1rem; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="label">Synthetic data. Fictional firms and fictional people.</p>
+<p class="limit">Not a calendaring or rules product. It never calculates a legal deadline.</p>
+<nav aria-label="Pages"><ul><li><a href="index.html">Summary</a></li><li><a href="results.html">Held-out results</a></li><li><a href="firm.html">Showcase firm</a></li><li><a href="moves.html">Suggested moves</a></li><li><a href="absence.html">Two weeks out</a></li><li><a href="method.html">Method</a></li><li><a href="validation.html" aria-current="page">Checks and limits</a></li></ul></nav>
+</header>
+<main id="main">
+<h1>Checks and limits</h1>
+
+<p>Every claim on these pages, with the tests behind it. make check runs all of them.</p>
+<div class="scroll" role="region" aria-label="Claims and the tests behind them" tabindex="0"><table><caption>Claims and the tests behind them</caption><thead><tr><th scope="col">Claim</th><th scope="col">Tests</th></tr></thead><tbody><tr><th scope="row">B3 spreads each task evenly over the last k working days before its due date, against real capacity.</th><td>test_b3_spreads_evenly_over_the_last_k_working_days, test_frozen_config_matches_tuning</td></tr><tr><th scope="row">B1&#x27;s J of 0 is fixed by construction: every planted week has a deadline due that week.</th><td>test_every_planted_week_has_a_deadline_due</td></tr><tr><th scope="row">Every baseline is reported beside the method, and every measure a baseline matches or beats is stated in prose.</th><td>test_every_baseline_is_reported_and_its_wins_are_in_prose</td></tr><tr><th scope="row">Grey-week flags and the designed gap are reported beside the near-miss rate.</th><td>test_grey_week_flags_are_reported_beside_the_near_miss_rate</td></tr><tr><th scope="row">No suggested move ever changes a fixed court date.</th><td>test_moves_never_change_fixed_court_dates_property, test_absence_never_changes_fixed_dates, test_court_date_is_never_a_move_even_when_it_is_the_only_fix</td></tr><tr><th scope="row">Total work minutes are identical before and after every suggested move, to the minute.</th><td>test_moves_conserve_minutes_exactly, test_absence_conserves_minutes_with_uncovered</td></tr><tr><th scope="row">Moves never land before the as-of date, before docketing, on leave, or on or after the due date, and never create a new flag.</th><td>test_moves_respect_as_of_and_docketing, test_moves_never_create_new_flags, test_internal_targets_stay_in_window</td></tr><tr><th scope="row">The property tests are not empty: every kind of move is exercised.</th><td>test_property_seeds_generate_every_move_kind</td></tr><tr><th scope="row">Load counts leave and closure days.</th><td>test_capacity_counts_leave_and_closures, test_spread_skips_leave_and_closures</td></tr><tr><th scope="row">Spreading never loses or invents a minute.</th><td>test_spread_conserves_minutes, test_no_days_extends_back_then_unplaced</td></tr><tr><th scope="row">The crunch rule is an exact integer comparison.</th><td>test_flag_rule_integer_boundary, test_zero_capacity_week_never_flagged</td></tr><tr><th scope="row">Who feels it first follows the stated order.</th><td>test_who_feels_it_first_order</td></tr><tr><th scope="row">In a two-week absence, the absent person does no work, every displaced minute is placed or reported uncovered, an overload it causes is reported as a new or worsened crunch, and a start that cannot fit is refused or noted.</th><td>test_absent_person_has_no_work_during_absence, test_absence_conserves_minutes_with_uncovered, test_uncovered_when_no_colleague_can_take_it, test_overflow_is_placed_and_reported_as_a_new_crunch, test_overflow_onto_an_already_flagged_week_is_reported_as_worsened, test_absence_refuses_a_start_too_late_to_fit, test_absence_notes_a_closure_inside_or_at_the_start</td></tr><tr><th scope="row">The held-out numbers on these pages and in the README are read from results/heldout.json: the headline figures, the by-type counts and the intervals.</th><td>test_site_numbers_match_results, test_results_page_matches_raw_json, test_readme_matches_fresh_render</td></tr><tr><th scope="row">Found and false alarm use the same as-of date for every rule.</th><td>test_found_uses_one_as_of_date, test_lead_time_counts_stable_run, test_grey_and_excluded_weeks_not_scored, test_baseline_rules</td></tr><tr><th scope="row">Tests check that detection code does not read the planted answers. Checks like these were beaten in other projects' reviews, so read this as a check, not a guarantee.</th><td>test_isolated_rebuild_matches_committed_flags (the committed flag files rebuilt with truth/ moved away and the generator and scorer off the import path, byte for byte), test_planted_cheat_reading_answers_through_polars_is_caught, test_planted_cheat_rebuilding_plants_from_the_generator_is_caught, test_detection_modules_never_mention_truth, test_detection_run_opens_no_truth_file</td></tr><tr><th scope="row">Planted answers hold on the simulated work and are not marked in the data.</th><td>test_planted_labels_hold_on_actual_work, test_planted_items_not_marked_in_data</td></tr><tr><th scope="row">The rules were fixed before scoring.</th><td>test_plan_matches_prereg_lock, test_generator_matches_lock, test_frozen_config_matches_tuning</td></tr><tr><th scope="row">It never calculates a legal deadline.</th><td>test_method_reads_due_dates_only_from_input, test_court_dates_are_working_days_and_targets_sit_before_them; plus code review of the generator, which samples dates from a list</td></tr><tr><th scope="row">Every page, chart and export is labeled synthetic and carries the limits sentence.</th><td>test_every_page_has_synthetic_label, test_every_page_has_limits_sentence, test_every_export_carries_synthetic_label, test_charts_have_text_alternatives</td></tr><tr><th scope="row">The site works from disk with no network.</th><td>test_site_has_no_network_references</td></tr></tbody></table></div>
+<h2>Limits</h2>
+<ul><li>The truth is this generator&#x27;s own model of prep work plus stated noise. A good score shows the method copes with that noise and with late docketing, not that it works on a real firm.</li><li>The method is given each task&#x27;s true spread pattern and window, the same ones the simulation uses to make the actual work. A real firm would have to estimate them, so the score is an upper bound. The reviewer&#x27;s ablation (every pattern even) and B3 (no pattern or window at all) show how much of the score that knowledge buys.</li><li>B3 was added after review, once the held-out results were known. Adding a comparison cannot make the method look better, but it was not pre-registered.</li><li>The planted mix decides how B1 fares. B1 counts deadlines, not hours, so it cannot tell a heavy single deadline or a leave squeeze from any other week with a deadline due, and near misses with many small deadlines are built to fool it. With only stacked crunches it would do much better. Its tuned N of 0 means it flags any week with a deadline.</li><li>Planted heavy tasks (C2) run larger than most base tasks, even after the base docket was given some major events. A plain hours rule benefits from that too.</li><li>Unplanted crunch weeks are common in this generator (more than the planted ones); they are reported separately and not used for tuning.</li><li>Prep estimates are taken as given. There is no learning from past overruns.</li><li>Moves and the absence scenario are judged on the plan only, not on what would really happen, and ignore skills and matter knowledge.</li><li>The absence scenario assumes the work cannot wait, and that the absent person&#x27;s standing work pauses.</li><li>Who feels it first is a derived ordering, checked by unit tests and thinly against the planted truth.</li><li>Git history can&#x27;t prove the order work was done in. Commits can be rewritten, and the hash in prereg.lock only proves PLAN.md has not changed since the lock was written, not when that was.</li><li>The isolation rebuild would not catch a cheat that copied the generator&#x27;s code into the detection folder: it would rebuild the same flags. Review is the only guard against that.</li><li>The showcase firm is from the tuning seed, as an illustration; the held-out numbers are from a different seed.</li></ul>
+
+</main>
+<footer>
+<p>Synthetic data. Fictional firms and fictional people. Not a calendaring or rules product. It never calculates a legal deadline. All dates are synthetic inputs. Nothing here computes a date from a court rule.</p>
+</footer>
+</body>
+</html>

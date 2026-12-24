@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The regression trap. Synthetic data.</title>
+<style>
+:root {
+  --text: #1b1f24;
+  --muted: #4b5563;
+  --bg: #ffffff;
+  --panel: #f3f4f6;
+  --line: #d1d5db;
+  --shrink: #1d4ed8;
+  --naive: #9a4108;
+  --pick: #1d4ed8;
+  --bar: #8a919c;
+  --pickbar: #172554;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.5rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.4rem 0 0.5rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+h2:focus { outline: 3px solid var(--pick); outline-offset: 3px; }
+p, li { max-width: 42rem; }
+.badge {
+  display: inline-block; margin: 0; padding: 0.1rem 0.6rem; border: 2px solid var(--text);
+  border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+}
+.lede { color: var(--muted); font-size: 1.05rem; }
+.panel { background: var(--panel); border-radius: 8px; padding: 0.8rem 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.6rem 0; }
+label { font-weight: 600; }
+input[type=range] { width: 100%; max-width: 28rem; accent-color: var(--pick); }
+input[type=number] { font: inherit; padding: 0.35rem 0.5rem; width: 9rem; border: 1px solid var(--muted); border-radius: 6px; }
+output { font-weight: 700; }
+button {
+  font: inherit; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;
+  border: 2px solid var(--pick); background: var(--bg); color: var(--pick); min-height: 44px;
+}
+button.primary { background: var(--pick); color: #ffffff; }
+button:disabled { border-color: var(--line); color: var(--muted); background: var(--panel); cursor: not-allowed; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+a { color: var(--shrink); }
+.table-wrap { overflow-x: auto; max-height: 26rem; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+caption { text-align: left; padding: 0.4rem 0.6rem; color: var(--muted); }
+.table-caption { color: var(--muted); margin: 0.6rem 0 0.3rem; }
+th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+thead th { position: sticky; top: 0; background: var(--panel); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.is-picked td { background: #e8eefc; }
+input[type=checkbox] { width: 1.3rem; height: 1.3rem; accent-color: var(--pick); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.forecasts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.fc { margin: 0; padding: 0.6rem 0.8rem; border-radius: 8px; background: var(--bg); border-left: 6px solid; }
+.fc.naive { border-color: var(--naive); }
+.fc.shrink { border-color: var(--shrink); }
+.fc dt { font-size: 0.95rem; }
+.fc dd { margin: 0.2rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.fc.naive dd { color: var(--naive); }
+.fc.shrink dd { color: var(--shrink); }
+.big { font-size: 1.2rem; }
+.verdict { font-weight: 700; }
+.note { color: var(--muted); font-size: 0.95rem; }
+svg.chart { display: block; max-width: 100%; height: auto; margin: 0.2rem 0 0.6rem; }
+svg.chart.static { max-width: 560px; }
+.chart-title { font-weight: 700; margin: 1rem 0 0; font-size: 0.95rem; }
+.chart-key { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.8rem; }
+.chart text { font-family: inherit; fill: var(--text); }
+.chart .synth { font-size: 12px; font-weight: 700; }
+.chart .tick { font-size: 12px; fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .bar { fill: var(--bar); }
+.chart .bar.picked { fill: var(--pickbar); stroke: var(--text); stroke-width: 1; }
+.chart .avg { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .avglabel { font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.chart.static .tick { font-size: 15px; }
+.chart.static .naivetext, .chart.static .shrinktext, .chart.static .actualtext { font-size: 15px; }
+.chart.static .synth { font-size: 14px; }
+.chart .rep { stroke: var(--bar); stroke-width: 1.2; }
+.chart .group { stroke: var(--text); stroke-width: 4; }
+.chart .actualdot { fill: var(--text); }
+.chart .naivemark { fill: var(--naive); }
+.chart .shrinkmark { fill: var(--shrink); }
+.chart .naivetext { fill: var(--naive); font-weight: 700; font-size: 13px; }
+.chart .shrinktext { fill: var(--shrink); font-weight: 700; font-size: 13px; }
+.chart .actualtext { font-weight: 700; font-size: 13px; }
+.chart .naivebar { fill: var(--naive); }
+.chart .shrinkbar { fill: var(--shrink); }
+.chart .naiveline { stroke: var(--naive); stroke-width: 3; fill: none; stroke-dasharray: 8 5; }
+.chart .shrinkline { stroke: var(--shrink); stroke-width: 3; fill: none; }
+.check-table td, .check-table th { white-space: normal; }
+footer { margin-top: 2.5rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  th, td { padding: 0.3rem 0.4rem; }
+}
+</style>
+</head>
+<body>
+<header>
+<p class="badge">Synthetic data</p>
+<h1>The regression trap</h1>
+<p class="lede">Pick the best reps from one month. Forecast their next month. Then see what happened.</p>
+</header>
+<main>
+<noscript><p class="panel">This page needs JavaScript to draw the companies. The check results further down work without it.</p></noscript>
+<p id="noscript-note" class="note">Loading the toy.</p>
+
+<section aria-labelledby="setup-heading">
+<h2 id="setup-heading">1. Set how much is skill</h2>
+<p>Bramblewick Office Supply is a fictional company with 40 sales reps. Each month, a rep's sales are their true skill plus luck that is drawn fresh each month. The slider sets the skill share: how much of the spread in one month's sales comes from skill.</p>
+<div class="panel">
+<label for="share">Skill share of the variance</label>
+<div class="row"><input type="range" id="share" min="0" max="100" step="5" value="50" aria-describedby="share-text"> <output id="share-out" for="share">50 percent</output></div>
+<p id="share-text"></p>
+<div class="row"><button type="button" id="new-company">New company</button> <span id="company-label"></span></div>
+</div>
+</section>
+
+<section aria-labelledby="month1-heading">
+<h2 id="month1-heading" tabindex="-1">2. Month 1: pick your top performers</h2>
+<p>Tick the reps you would give an award to, or let the page pick the top 5.</p>
+<p class="chart-title">Month 1 sales by rep, highest first, in thousands of dollars</p>
+<div id="month1-chart"></div>
+<p class="chart-key">Key: dark navy bars with an outline are your picks; gray bars are the other reps; the dashed line is the company average.</p>
+<div class="row"><button type="button" id="pick-top">Pick the top 5 for me</button> <button type="button" id="clear">Clear picks</button> <span id="pick-count" aria-live="polite"></span></div>
+<div class="table-wrap"><table id="reps"></table></div>
+</section>
+
+<section aria-labelledby="forecast-heading">
+<h2 id="forecast-heading">3. Forecast their month 2</h2>
+<div id="forecast-body" class="panel" aria-live="polite"></div>
+<div class="row"><label for="guess">Your own guess for their month 2 average, in thousands of dollars (optional)</label></div>
+<div class="row"><input type="number" id="guess" inputmode="decimal" step="0.1" min="0" max="1000"> <button type="button" id="reveal" class="primary">Reveal month 2</button></div>
+</section>
+
+<section id="result" aria-labelledby="result-heading" hidden>
+<h2 id="result-heading" tabindex="-1">4. Month 2</h2>
+<p class="chart-title">Your picks from month 1 to month 2, in thousands of dollars</p>
+<div id="reveal-chart"></div>
+<p class="chart-key">Key: each thin gray line joins one pick's month 1 and month 2; the thick dark line joins the group's averages, shown as black dots. At month 2 the brown diamond is the naive forecast and the blue circle is the shrinkage forecast.</p>
+<div id="result-body" class="panel" aria-live="polite"></div>
+<h3>One round is not the long run</h3>
+<div id="longrun-body"></div>
+<p class="chart-title">Typical error (RMSE) over 1,000 companies, in thousands of dollars</p>
+<div id="longrun-chart"></div>
+<p class="chart-key">Key: each bar is one forecast's typical error over those rounds; a shorter bar is better.</p>
+<div class="row"><button type="button" id="again" class="primary">Try another company</button> <button type="button" id="download">Download this round as CSV</button></div>
+<p class="note">The CSV file is labeled Synthetic data on its first line.</p>
+</section>
+
+<section aria-labelledby="why-heading">
+<h2 id="why-heading">Why the shrinkage forecast works</h2>
+<p>A rep's month 1 result is skill plus luck. Picking the best month 1 results picks reps who had good skill, good luck, or both. Their skill comes back in month 2. Their luck does not: month 2 luck is fresh and averages zero.</p>
+<p>When skill and luck are both normal, the expected month 2 result of a rep with month 1 result x is</p>
+<p class="panel"><strong>mean + r × (x - mean)</strong>, where r is the skill share of month 1's variance.</p>
+<p>With luck of the same size in both months, as here, r is also the correlation between one month and the next; with unequal luck the formula still holds but the correlation is not r. At r = 0 the best forecast is the company average; at r = 1 it is month 1 itself. The same number is also the expected true skill of the reps, given month 1. It works for any group you pick using month 1 alone, because each rep's luck is independent of the others.</p>
+</section>
+
+<section aria-labelledby="check-heading">
+<h2 id="check-heading">How the claim was checked</h2>
+<p>Offline, a Python copy of the same code (checked to give bit-identical results) ran 2,000 companies at each of five skill shares, picked the top 5 by month 1 every time, and compared their actual month 2 average with each forecast. The forecasting code ran in a separate process that was given a copy of month 1 and no seed, and was stopped if it tried to read anything else; the scorer then recomputed every forecast from month 1 and would have refused any other number. The rule: the average gap must be within 4 standard errors of zero.</p>
+<p class='chart-title'>Seed 2202, not used for tuning: month 2 average of the top 5, by skill share, in thousands of dollars</p>
+<svg viewBox="0 0 520 290" width="100%" role="img" aria-labelledby="ck-t ck-d" xmlns="http://www.w3.org/2000/svg" class="chart static"><title id="ck-t">Seed 2202, not used for tuning: month 2 average of the top 5, by skill share</title><desc id="ck-d">Line chart. For each skill share, the naive forecast, the shrinkage forecast (company average form, as on the page) and the actual month 2 average of the top 5 reps, averaged over 2,000 fictional companies. Synthetic data.</desc><text x="514" y="16" text-anchor="end" class="synth">Synthetic data</text><line x1="46" x2="358" y1="242.0" y2="242.0" class="grid"/><text x="40" y="246.0" text-anchor="end" class="tick">90</text><line x1="46" x2="358" y1="200.8" y2="200.8" class="grid"/><text x="40" y="204.8" text-anchor="end" class="tick">100</text><line x1="46" x2="358" y1="159.6" y2="159.6" class="grid"/><text x="40" y="163.6" text-anchor="end" class="tick">110</text><line x1="46" x2="358" y1="118.4" y2="118.4" class="grid"/><text x="40" y="122.4" text-anchor="end" class="tick">120</text><line x1="46" x2="358" y1="77.2" y2="77.2" class="grid"/><text x="40" y="81.2" text-anchor="end" class="tick">130</text><line x1="46" x2="358" y1="36.0" y2="36.0" class="grid"/><text x="40" y="40.0" text-anchor="end" class="tick">140</text><text x="46.0" y="266" text-anchor="middle" class="tick">10</text><text x="124.0" y="266" text-anchor="middle" class="tick">30</text><text x="202.0" y="266" text-anchor="middle" class="tick">50</text><text x="280.0" y="266" text-anchor="middle" class="tick">70</text><text x="358.0" y="266" text-anchor="middle" class="tick">90</text><text x="202.0" y="284" text-anchor="middle" class="tick">Skill share (percent)</text><polyline points="46.0,68.4 124.0,68.4 202.0,68.6 280.0,68.7 358.0,68.8" class="naiveline"/><polyline points="46.0,187.2 124.0,160.7 202.0,134.4 280.0,108.1 358.0,82.0" class="shrinkline"/><circle cx="46.0" cy="186.4" r="4.5" class="actualdot"/><circle cx="124.0" cy="161.3" r="4.5" class="actualdot"/><circle cx="202.0" cy="135.6" r="4.5" class="actualdot"/><circle cx="280.0" cy="108.8" r="4.5" class="actualdot"/><circle cx="358.0" cy="82.5" r="4.5" class="actualdot"/><line x1="372" x2="394" y1="60" y2="60" class="naiveline"/><text x="400" y="64" class="naivetext">Naive forecast</text><line x1="372" x2="394" y1="84" y2="84" class="shrinkline"/><text x="400" y="88" class="shrinktext">Shrinkage</text><circle cx="383" cy="108" r="4.5" class="actualdot"/><text x="400" y="112" class="actualtext">Actual month 2</text></svg>
+<p class='table-caption' id='check-caption-2202'>Seed 2202, not used for tuning. Top 5 of 40 reps, 2,000 fictional companies per setting. Page form: the company's month 1 average as the mean. Money in thousands of dollars. Synthetic data.</p><div class='table-wrap'><table class='check-table' aria-describedby='check-caption-2202'><caption class='sr-only'>Check results, seed 2202. Synthetic data.</caption><thead><tr><th scope='col'>Skill share</th><th scope='col' class='num'>Month 1 average (naive forecast)</th><th scope='col' class='num'>Shrinkage forecast (page form)</th><th scope='col' class='num'>Actual month 2</th><th scope='col' class='num'>Gap in standard errors (page form)</th><th scope='col' class='num'>Gap in standard errors (design form, mean 100)</th><th scope='col' class='num'>Typical error, naive</th><th scope='col' class='num'>Typical error, shrinkage (page form)</th><th scope='col' class='num'>Rounds shrinkage was closer (page form)</th></tr></thead><tbody><tr><td>10 percent</td><td class='num'>$132.1k</td><td class='num'>$103.3k</td><td class='num'>$103.5k</td><td class='num'>0.90</td><td class='num'>1.41</td><td class='num'>$30.5k</td><td class='num'>$9.7k</td><td class='num'>1,863 of 2,000</td></tr><tr><td>30 percent</td><td class='num'>$132.1k</td><td class='num'>$109.7k</td><td class='num'>$109.6k</td><td class='num'>-0.72</td><td class='num'>-0.32</td><td class='num'>$24.5k</td><td class='num'>$9.1k</td><td class='num'>1,772 of 2,000</td></tr><tr><td>50 percent</td><td class='num'>$132.1k</td><td class='num'>$116.1k</td><td class='num'>$115.8k</td><td class='num'>-1.59</td><td class='num'>-1.27</td><td class='num'>$18.3k</td><td class='num'>$8.1k</td><td class='num'>1,690 of 2,000</td></tr><tr><td>70 percent</td><td class='num'>$132.1k</td><td class='num'>$122.5k</td><td class='num'>$122.3k</td><td class='num'>-1.13</td><td class='num'>-0.88</td><td class='num'>$11.8k</td><td class='num'>$6.5k</td><td class='num'>1,540 of 2,000</td></tr><tr><td>90 percent</td><td class='num'>$132.0k</td><td class='num'>$128.8k</td><td class='num'>$128.7k</td><td class='num'>-1.48</td><td class='num'>-1.35</td><td class='num'>$5.1k</td><td class='num'>$3.9k</td><td class='num'>1,327 of 2,000</td></tr></tbody></table></div>
+<p class='note'>How fine the check is: on the top 5, slopes 0.1 away from r gave gaps of at least 14.2 standard errors, so a slope error of about 0.03 would sit near the 4 standard error line and smaller errors would often pass. The 5 settings reuse the same random draws, so they are not 5 independent checks.</p>
+<ul>
+<li>At all 5 settings the actual month 2 average of the top 5 was within 4 standard errors of the shrinkage forecast, so the data agree with the formula.</li>
+<li>The page&#x27;s own version, which uses the company&#x27;s month 1 average in place of the design mean of 100, was also within 4 standard errors at every setting.</li>
+<li>The shrinkage forecast had a lower typical error (RMSE) than the naive baseline at every setting. The baseline loses.</li>
+<li>The same check rejected the naive forecast, slopes of r + 0.1, r - 0.1 and the square root of r, and a pick that peeked at true skill, at every setting. So it can tell the right formula from nearby wrong ones.</li>
+<li>Picking ranks 6 to 10, ranks 31 to 35 and the bottom 5 by month 1 instead also stayed within 4 standard errors at every setting, and on those picks the check also rejected the naive forecast and every wrong slope. Picks near the company average, such as a middle group or a random group, are not in the check: every forecast lands close to the same number there, so the check could not tell a right formula from a wrong one.</li>
+</ul>
+<p>Even so, the naive forecast was closer in 1,808 of the 10,000 single rounds on this seed, most often at a skill share of 90 percent (673 of 2,000). One round proves little either way.</p>
+<p class='note'>Seed 1101 was used while writing the code. At all 5 settings the actual month 2 average of the top 5 was within 4 standard errors of the shrinkage forecast, so the data agree with the formula. Seed 2202 is a second seed the method was not tuned on, but it is not unseen: the JavaScript tests ran the same check on it, pass or fail only, from the first code commit. The run count (2,000), the pick size (5), the 4 standard error rule and the five settings were committed together with that first check and have not changed since; git cannot show that they were chosen before any check ran. The method has no fitted parameters. The picks of ranks 6 to 10 and ranks 31 to 35 were added in review, after both seeds had been scored.</p>
+</section>
+
+<section aria-labelledby="limits-heading">
+<h2 id="limits-heading">Limits</h2>
+<ul>
+<li>Skill and luck are drawn from normal distributions, luck is independent across months and reps, luck has the same size in both months, and skill does not change. Real sales have trends, seasons, territories, team effects and turnover.</li>
+<li>The page knows r because you set it. In real use r has to be estimated, for example from the correlation between two past months, which equals r only when luck has the same size in both months. That estimate has its own error, and with 40 reps it is rough.</li>
+<li>The formula is about averages over many rounds. A single rep, or a single round, can land far from it.</li>
+<li>The page&#x27;s forecast uses the company&#x27;s month 1 average as the mean, which adds a little noise compared with the true mean of 100.</li>
+<li>The normal model allows negative sales in principle, about 3 times in 10 million draws at these settings.</li>
+<li>The 5 settings in the check reuse the same random draws, so they are not 5 independent checks.</li>
+<li>The automated tests cover the numbers, the charts&#x27; markup, the export, and a click-through of the page code against a stand-in for the browser. They do not run the page in a real browser.</li>
+</ul>
+</section>
+
+<section aria-labelledby="more-heading">
+<h2 id="more-heading">More on this</h2>
+<ul>
+<li><a href="https://onlinestatbook.com/2/simulations/regression_toward_mean">David Lane's regression toward the mean simulation</a> lets you select high scorers on one test and watch their second test.</li>
+<li><a href="https://wdobbels.github.io/blog/regression-towards-the-mean.html">A javelin notebook by wdobbels</a> scores a fitted line against "round 2 equals round 1".</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>Synthetic data. Bramblewick Office Supply, its reps and their sales are made up. Random numbers: xoshiro128** seeded per company, normals by the polar method. Built from the files in this folder; see README.md.</p>
+</footer>
+<script>
+(function () {
+"use strict";
+/* BEGIN forecast.mjs */
+const __mod_forecast = (function () {
+// Forecasts from month 1 results only. Synthetic data.
+// Pure functions of plain numbers: no imports, no page state, no true skill, no month 2.
+// The page bundles this file in its own closure, so it cannot reach the page's variables.
+
+// Differences smaller than this, in thousands of dollars, come only from rounding inside the
+// computer (for example summing the same numbers in a different order) and count as equal.
+const TIE_TOL = 1e-9;
+
+function loopSum(values) {
+  let acc = 0;
+  for (let i = 0; i < values.length; i++) acc += values[i];
+  return acc;
+}
+
+// Indices of the k highest month 1 results, highest first; ties go to the lower index.
+function pickTop(month1, k) {
+  const idx = [];
+  for (let i = 0; i < month1.length; i++) idx.push(i);
+  idx.sort((i, j) => month1[j] - month1[i] || i - j);
+  return idx.slice(0, k);
+}
+
+function meanAt(values, picks) {
+  let acc = 0;
+  for (let i = 0; i < picks.length; i++) acc += values[picks[i]];
+  return acc / picks.length;
+}
+
+function companyMean(month1) {
+  return loopSum(month1) / month1.length;
+}
+
+// r x + (1 - r) m: exactly x at r = 1 and exactly m at r = 0.
+function shrink(x, m, r) {
+  return r * x + (1 - r) * m;
+}
+
+// The two forecasts for a picked group. "same" is true when they are equal within TIE_TOL,
+// as at 100 percent skill or when every rep is picked.
+function forecastFromMonth1(month1, picks, r) {
+  const x = meanAt(month1, picks);
+  const m = companyMean(month1);
+  const s = shrink(x, m, r);
+  return { x, m, naive: x, shrink: s, same: Math.abs(x - s) <= TIE_TOL };
+}
+
+// "same" (the forecasts are equal), "tie" (equally close), "shrink" or "naive".
+function closerOf(f, actual) {
+  if (f.same) return "same";
+  const aN = Math.abs(f.naive - actual);
+  const aS = Math.abs(f.shrink - actual);
+  if (Math.abs(aN - aS) <= TIE_TOL) return "tie";
+  return aS < aN ? "shrink" : "naive";
+}
+return { TIE_TOL, loopSum, pickTop, meanAt, companyMean, shrink, forecastFromMonth1, closerOf };
+})();
+/* END forecast.mjs */
+/* BEGIN core.mjs */
+const __mod_core = (function () {
+// Regression Trap core. Synthetic data. No dependencies, no DOM.
+//
+// Random numbers: xoshiro128** 1.1 (Blackman and Vigna) with 32-bit outputs, seeded by a
+// SplitMix32-style mixer (golden ratio increment and the MurmurHash3 32-bit finalizer).
+// Uniforms take 27 + 26 bits of two outputs. Normals use the Marsaglia polar method with a
+// natural log built only from +, -, *, / so this file and src/regression_trap/rng.py agree
+// to the bit. Every sum is a plain left-to-right loop, matching the Python reference.
+// Forecasts live in forecast.mjs, which sees month 1 only.
+
+const { pickTop, meanAt, forecastFromMonth1, closerOf, TIE_TOL } = __mod_forecast;
+
+const LABEL = "Synthetic data";
+const COMPANY = "Bramblewick Office Supply";
+const N_REPS = 40;
+const MU = 100;
+const SIGMA = 20;
+
+const FIRST = [
+  "Ada", "Ben", "Cora", "Dev", "Elsa", "Femi", "Gus", "Hana", "Ivo", "Jana",
+  "Kofi", "Lena", "Milo", "Nora", "Omar", "Pia", "Quinn", "Rosa", "Sami", "Tess",
+  "Uma", "Vic", "Wren", "Xavi", "Yara", "Zeke", "Alma", "Bo", "Cleo", "Dara",
+  "Eli", "Faye", "Gil", "Hugo", "Iris", "Joel", "Kira", "Luis", "Maya", "Ned",
+];
+const LAST = [
+  "Abbot", "Brandt", "Castell", "Dorsey", "Ekwueme", "Farrow", "Galloway", "Hale",
+  "Ingram", "Jessop", "Kowal", "Lindqvist", "Marsh", "Nakamura", "Okafor", "Pruitt",
+  "Quist", "Rourke", "Sandoval", "Thorne", "Underhill", "Varga", "Whitlock", "Yamada",
+  "Zielinski", "Ashby", "Bellamy", "Cruz", "Dunmore", "Engel", "Fennick", "Grady",
+  "Holm", "Iyer", "Juarez", "Kemp", "Loft", "Moreau", "Nyberg", "Oduya",
+];
+
+function repName(i) {
+  return FIRST[i % FIRST.length] + " " + LAST[(i * 17 + 3) % LAST.length];
+}
+
+// ---------- random numbers ----------
+
+const GOLDEN = 0x9e3779b9;
+const LN2 = 0.6931471805599453;
+const SQRT_HALF = 0.7071067811865476;
+const SQRT_TWO = 1.4142135623730951;
+const LN_TERMS = 13;
+const INV_ODD = [];
+for (let j = 0; j < LN_TERMS; j++) INV_ODD.push(1 / (2 * j + 1));
+
+function mix32(z) {
+  z = z >>> 0;
+  z = Math.imul(z ^ (z >>> 16), 0x85ebca6b) >>> 0;
+  z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35) >>> 0;
+  return (z ^ (z >>> 16)) >>> 0;
+}
+
+function splitmix32Words(key, n) {
+  let x = key >>> 0;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    x = (x + GOLDEN) >>> 0;
+    out.push(mix32(x));
+  }
+  return out;
+}
+
+function streamKey(seed, run) {
+  return (mix32(seed) + (run >>> 0)) >>> 0;
+}
+
+function rotl(x, k) {
+  return ((x << k) | (x >>> (32 - k))) >>> 0;
+}
+
+function makeRng(state) {
+  let s0 = state[0] >>> 0;
+  let s1 = state[1] >>> 0;
+  let s2 = state[2] >>> 0;
+  let s3 = state[3] >>> 0;
+  if ((s0 | s1 | s2 | s3) === 0) s0 = 1;
+  function nextU32() {
+    const result = Math.imul(rotl(Math.imul(s1, 5) >>> 0, 7), 9) >>> 0;
+    const t = (s1 << 9) >>> 0;
+    s2 = (s2 ^ s0) >>> 0;
+    s3 = (s3 ^ s1) >>> 0;
+    s1 = (s1 ^ s2) >>> 0;
+    s0 = (s0 ^ s3) >>> 0;
+    s2 = (s2 ^ t) >>> 0;
+    s3 = rotl(s3, 11);
+    return result;
+  }
+  function uniform() {
+    const a = nextU32() >>> 5;
+    const b = nextU32() >>> 6;
+    return (a * 67108864 + b) / 9007199254740992;
+  }
+  return { nextU32, uniform, state: () => [s0, s1, s2, s3] };
+}
+
+function rngForRun(seed, run) {
+  return makeRng(splitmix32Words(streamKey(seed, run), 4));
+}
+
+// Natural log of a positive finite double, from +, -, *, / only.
+function ln(x) {
+  if (!(x > 0) || x === Infinity) throw new RangeError("ln needs a positive finite number");
+  let k = 0;
+  while (x < SQRT_HALF) {
+    x *= 2;
+    k -= 1;
+  }
+  while (x > SQRT_TWO) {
+    x *= 0.5;
+    k += 1;
+  }
+  const s = (x - 1) / (x + 1);
+  const s2 = s * s;
+  let p = INV_ODD[LN_TERMS - 1];
+  for (let j = LN_TERMS - 2; j >= 0; j--) p = p * s2 + INV_ODD[j];
+  return 2 * s * p + k * LN2;
+}
+
+// Standard normals by the Marsaglia polar method; the second of each pair is cached.
+function makeNormals(rng) {
+  let spare = null;
+  return function next() {
+    if (spare !== null) {
+      const z = spare;
+      spare = null;
+      return z;
+    }
+    let u, v, s;
+    for (;;) {
+      u = 2 * rng.uniform() - 1;
+      v = 2 * rng.uniform() - 1;
+      s = u * u + v * v;
+      if (s > 0 && s < 1) break;
+    }
+    const f = Math.sqrt((-2 * ln(s)) / s);
+    spare = v * f;
+    return u * f;
+  };
+}
+
+// ---------- the company ----------
+
+// Standard normal draws for one company: n skill draws, then n month 1, then n month 2.
+function standardDraws(seed, run, n = N_REPS) {
+  const next = makeNormals(rngForRun(seed, run));
+  const zs = [];
+  const z1 = [];
+  const z2 = [];
+  for (let i = 0; i < n; i++) zs.push(next());
+  for (let i = 0; i < n; i++) z1.push(next());
+  for (let i = 0; i < n; i++) z2.push(next());
+  return { zs, z1, z2 };
+}
+
+// skill = mu + sqrt(r) sigma Zs; month t = skill + sqrt(1 - r) sigma Zt.
+function companyFromDraws(draws, r, mu = MU, sigma = SIGMA) {
+  const a = Math.sqrt(r) * sigma;
+  const b = Math.sqrt(1 - r) * sigma;
+  const n = draws.zs.length;
+  const skill = [];
+  const month1 = [];
+  const month2 = [];
+  for (let i = 0; i < n; i++) {
+    const sk = mu + a * draws.zs[i];
+    skill.push(sk);
+    month1.push(sk + b * draws.z1[i]);
+    month2.push(sk + b * draws.z2[i]);
+  }
+  return { r, skill, month1, month2 };
+}
+
+function makeCompany(seed, run, r, n = N_REPS, mu = MU, sigma = SIGMA) {
+  return companyFromDraws(standardDraws(seed, run, n), r, mu, sigma);
+}
+
+// Month 1 alone, for the page before the reveal. Skill and month 2 are made here and dropped.
+function month1Of(seed, run, r) {
+  return makeCompany(seed, run, r).month1.slice();
+}
+
+// ---------- scoring (after the reveal) ----------
+
+function scoreRound(company, picks, r) {
+  const f = forecastFromMonth1(company.month1, picks, r);
+  const actual = meanAt(company.month2, picks);
+  return {
+    x: f.x,
+    m: f.m,
+    naive: f.naive,
+    shrink: f.shrink,
+    same: f.same,
+    actual,
+    errNaive: f.naive - actual,
+    errShrink: f.shrink - actual,
+    closer: closerOf(f, actual),
+    trueSkill: meanAt(company.skill, picks),
+  };
+}
+
+// Long run: companies startRun .. startRun + count - 1 of this seed, top k picked each time.
+// verdict: "same" if the forecasts were equal in every round, "tie" if the typical errors are
+// equal within TIE_TOL, else whichever forecast had the lower typical error.
+function summarizeRuns(seed, r, k, startRun, count) {
+  let sumN = 0;
+  let sumS = 0;
+  let sqN = 0;
+  let sqS = 0;
+  let sumActual = 0;
+  let sumX = 0;
+  let shrinkCloser = 0;
+  let naiveCloser = 0;
+  let tied = 0;
+  let sameRounds = 0;
+  for (let j = 0; j < count; j++) {
+    const c = makeCompany(seed, startRun + j, r);
+    const picks = pickTop(c.month1, k);
+    const s = scoreRound(c, picks, r);
+    sumN += s.errNaive;
+    sumS += s.errShrink;
+    sqN += s.errNaive * s.errNaive;
+    sqS += s.errShrink * s.errShrink;
+    sumActual += s.actual;
+    sumX += s.x;
+    if (s.closer === "shrink") shrinkCloser += 1;
+    else if (s.closer === "naive") naiveCloser += 1;
+    else tied += 1;
+    if (s.same) sameRounds += 1;
+  }
+  const rmseNaive = Math.sqrt(sqN / count);
+  const rmseShrink = Math.sqrt(sqS / count);
+  let verdict;
+  if (sameRounds === count) verdict = "same";
+  else if (Math.abs(rmseNaive - rmseShrink) <= TIE_TOL) verdict = "tie";
+  else verdict = rmseShrink < rmseNaive ? "shrink" : "naive";
+  return {
+    seed,
+    r,
+    k,
+    startRun,
+    count,
+    meanX: sumX / count,
+    meanActual: sumActual / count,
+    biasNaive: sumN / count,
+    biasShrink: sumS / count,
+    rmseNaive,
+    rmseShrink,
+    shrinkCloser,
+    naiveCloser,
+    tied,
+    sameRounds,
+    verdict,
+  };
+}
+
+// ---------- export ----------
+
+function csvField(v) {
+  const t = String(v);
+  return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+}
+
+// One round as CSV text. Month 2 and true skill are included only after the reveal, when the
+// revealed company is passed in.
+function roundCsv(seed, r, month1, picks, revealed) {
+  const picked = new Set(picks);
+  const lines = [
+    "# " + LABEL + ". " + COMPANY + " is fictional. Company " + seed + ", skill share " +
+      Math.round(r * 100) + " percent. Sales in thousands of dollars.",
+  ];
+  const head = ["rep", "name", "picked", "month1"];
+  if (revealed) head.push("month2", "true_skill");
+  lines.push(head.join(","));
+  for (let i = 0; i < month1.length; i++) {
+    const row = [i + 1, csvField(repName(i)), picked.has(i) ? 1 : 0, month1[i].toFixed(2)];
+    if (revealed) row.push(revealed.month2[i].toFixed(2), revealed.skill[i].toFixed(2));
+    lines.push(row.join(","));
+  }
+  return lines.join("\n") + "\n";
+}
+return { LABEL, COMPANY, N_REPS, MU, SIGMA, repName, mix32, splitmix32Words, streamKey, makeRng, rngForRun, ln, makeNormals, standardDraws, companyFromDraws, makeCompany, month1Of, scoreRound, summarizeRuns, roundCsv };
+})();
+/* END core.mjs */
+/* BEGIN views.mjs */
+const __mod_views = (function () {
+// Markup for the page: SVG charts, the rep table and the text panels. Synthetic data.
+// Pure functions of their inputs, so node can test them. No DOM.
+const { LABEL, COMPANY, MU, repName } = __mod_core;
+const { pickTop, forecastFromMonth1, companyMean } = __mod_forecast;
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Thousands of dollars, one decimal: 131.9 -> "$131.9k".
+function fmtK(v) {
+  const t = Math.abs(v).toFixed(1);
+  return (v < 0 && t !== "0.0" ? "-$" : "$") + t + "k";
+}
+
+// A forecast error in words: "$3.2k too high", "$1.0k too low".
+function missText(err) {
+  const t = Math.abs(err).toFixed(1);
+  if (t === "0.0") return "within $0.1k";
+  return "$" + t + "k " + (err > 0 ? "too high" : "too low");
+}
+
+function pct(r) {
+  return Math.round(r * 100) + " percent";
+}
+
+function n(v) {
+  return Number(v.toFixed(1));
+}
+
+function niceTop(v) {
+  return Math.ceil(v / 25) * 25;
+}
+
+function svgOpen(id, w, h, title, desc) {
+  return (
+    `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-labelledby="${id}-t ${id}-d"` +
+    ` xmlns="http://www.w3.org/2000/svg" class="chart">` +
+    `<title id="${id}-t">${escapeHtml(title)}</title><desc id="${id}-d">${escapeHtml(desc)}</desc>`
+  );
+}
+
+function labelText(w) {
+  return `<text x="${w - 6}" y="16" text-anchor="end" class="synth">${LABEL}</text>`;
+}
+
+// Push label positions apart so no two are closer than gap, keeping their order.
+function spreadLabels(ys, gap) {
+  const order = ys.map((y, i) => [y, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const out = ys.slice();
+  let prev = -Infinity;
+  for (const [y, i] of order) {
+    const yy = Math.max(y, prev + gap);
+    out[i] = yy;
+    prev = yy;
+  }
+  return out;
+}
+
+// Month 1 bar chart, highest first, picks highlighted. Takes month 1 only.
+function month1Svg(month1, picks, W = 640) {
+  const H = 240;
+  const L = 44;
+  const R = 10;
+  const T = 30;
+  const B = 26;
+  const m1 = month1;
+  const order = pickTop(m1, m1.length);
+  const top = niceTop(Math.max(...m1, MU) + 5);
+  const y = (v) => T + (H - T - B) * (1 - Math.max(0, v) / top);
+  const bw = (W - L - R) / m1.length;
+  const picked = new Set(picks);
+  const mean = companyMean(m1);
+  let s = svgOpen(
+    "m1",
+    W,
+    H,
+    "Month 1 sales by rep, highest first",
+    `Bar chart of month 1 sales for ${m1.length} fictional reps, in thousands of dollars. ` +
+      `${picks.length} picked reps are shown in dark navy with an outline. ${LABEL}.`,
+  );
+  s += labelText(W);
+  for (let t = 0; t <= top; t += 25) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${n(y(t))}" y2="${n(y(t))}" class="grid"/>`;
+    s += `<text x="${L - 6}" y="${n(y(t) + 4)}" text-anchor="end" class="tick">${t}</text>`;
+  }
+  order.forEach((i, pos) => {
+    const x = L + pos * bw + 1;
+    const cls = picked.has(i) ? "bar picked" : "bar";
+    s += `<rect x="${n(x)}" y="${n(y(m1[i]))}" width="${n(bw - 2)}" height="${n(y(0) - y(m1[i]))}" class="${cls}"/>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${n(y(mean))}" y2="${n(y(mean))}" class="avg"/>`;
+  s += `<text x="${W - R - 4}" y="${n(y(mean) - 5)}" text-anchor="end" class="avglabel">Company average ${fmtK(mean)}</text>`;
+  s += `<text x="${L}" y="${H - 8}" class="tick">Reps, sorted by month 1</text>`;
+  return s + "</svg>";
+}
+
+// After the reveal: each pick's month 1 and month 2, with the forecasts and the actual average.
+function revealSvg(company, picks, score, W = 640) {
+  const H = 300;
+  const T = 44;
+  const B = 30;
+  const X1 = Math.round(W * 0.16) + 40;
+  const X2 = W - 170;
+  const vals = [score.m, score.naive, score.shrink, score.actual];
+  for (const i of picks) vals.push(company.month1[i], company.month2[i]);
+  const lo = Math.floor((Math.min(...vals) - 5) / 10) * 10;
+  const hi = Math.ceil((Math.max(...vals) + 5) / 10) * 10;
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let s = svgOpen(
+    "rv",
+    W,
+    H,
+    "Your picks in month 1 and month 2",
+    `Lines join each picked rep's month 1 and month 2 sales. The thick line is the group average. ` +
+      `Markers at month 2 show the naive forecast ${fmtK(score.naive)}, the shrinkage forecast ` +
+      `${fmtK(score.shrink)} and the actual average ${fmtK(score.actual)}. ${LABEL}.`,
+  );
+  s += labelText(W);
+  const step = hi - lo > 60 ? 20 : 10;
+  for (let t = lo; t <= hi; t += step) {
+    s += `<line x1="${X1 - 40}" x2="${X2 + 20}" y1="${n(y(t))}" y2="${n(y(t))}" class="grid"/>`;
+    s += `<text x="${X1 - 46}" y="${n(y(t) + 4)}" text-anchor="end" class="tick">${t}</text>`;
+  }
+  s += `<line x1="${X1 - 40}" x2="${X2 + 20}" y1="${n(y(score.m))}" y2="${n(y(score.m))}" class="avg"/>`;
+  s += `<text x="${X1 - 36}" y="${n(y(score.m) + 14)}" class="avglabel">Company average, month 1</text>`;
+  for (const i of picks) {
+    s += `<line x1="${X1}" x2="${X2}" y1="${n(y(company.month1[i]))}" y2="${n(y(company.month2[i]))}" class="rep"/>`;
+  }
+  s += `<line x1="${X1}" x2="${X2}" y1="${n(y(score.x))}" y2="${n(y(score.actual))}" class="group"/>`;
+  s += `<circle cx="${X1}" cy="${n(y(score.x))}" r="5" class="actualdot"/>`;
+  s += `<circle cx="${X2}" cy="${n(y(score.actual))}" r="5" class="actualdot"/>`;
+  s += `<rect x="${X2 - 6}" y="${n(y(score.naive) - 6)}" width="12" height="12" transform="rotate(45 ${X2} ${n(y(score.naive))})" class="naivemark"/>`;
+  s += `<circle cx="${X2}" cy="${n(y(score.shrink))}" r="6" class="shrinkmark"/>`;
+  const labels = [
+    ["Naive " + fmtK(score.naive), y(score.naive), "naivetext"],
+    ["Shrinkage " + fmtK(score.shrink), y(score.shrink), "shrinktext"],
+    ["Actual " + fmtK(score.actual), y(score.actual), "actualtext"],
+  ];
+  const ys = spreadLabels(labels.map((l) => l[1] + 4), 15);
+  labels.forEach((l, i) => {
+    s += `<text x="${X2 + 26}" y="${n(ys[i])}" class="${l[2]}">${escapeHtml(l[0])}</text>`;
+  });
+  s += `<text x="${X1}" y="${H - 8}" text-anchor="middle" class="tick">Month 1</text>`;
+  s += `<text x="${X2}" y="${H - 8}" text-anchor="middle" class="tick">Month 2</text>`;
+  return s + "</svg>";
+}
+
+// Long-run typical error of each forecast.
+function longRunSvg(summary, W = 640) {
+  const H = 112;
+  const L = 90;
+  const R = 70;
+  const max = Math.max(summary.rmseNaive, summary.rmseShrink, 1);
+  const x = (v) => L + (W - L - R) * (v / max);
+  let s = svgOpen(
+    "lr",
+    W,
+    H,
+    "Typical error over 1,000 companies",
+    `Root mean square error of the forecast for the picked group's month 2 average: naive ` +
+      `${fmtK(summary.rmseNaive)}, shrinkage ${fmtK(summary.rmseShrink)}. ${LABEL}.`,
+  );
+  s += labelText(W);
+  const rows = [
+    ["Naive", summary.rmseNaive, "naivebar", 34],
+    ["Shrinkage", summary.rmseShrink, "shrinkbar", 76],
+  ];
+  for (const [name, v, cls, yy] of rows) {
+    s += `<text x="${L - 8}" y="${yy + 15}" text-anchor="end" class="tick">${name}</text>`;
+    s += `<rect x="${L}" y="${yy}" width="${n(Math.max(1, x(v) - L))}" height="22" class="${cls}"/>`;
+    s += `<text x="${n(x(v) + 6)}" y="${yy + 15}" class="tick">${fmtK(v)}</text>`;
+  }
+  return s + "</svg>";
+}
+
+// The rep table, highest month 1 first. Month 2 and true skill appear only when the revealed
+// company is passed in.
+function tableHtml(month1, picks, revealed) {
+  const order = pickTop(month1, month1.length);
+  const picked = new Set(picks);
+  let h = `<caption>Month 1 results, highest first. ${LABEL}.</caption><thead><tr>`;
+  h += `<th scope="col">Pick</th><th scope="col">Rep</th><th scope="col" class="num">Month 1</th>`;
+  if (revealed) h += `<th scope="col" class="num">Month 2</th><th scope="col" class="num">True skill</th>`;
+  h += `</tr></thead><tbody>`;
+  for (const i of order) {
+    const name = escapeHtml(repName(i));
+    const checked = picked.has(i) ? " checked" : "";
+    const disabled = revealed ? " disabled" : "";
+    h += `<tr${picked.has(i) ? ' class="is-picked"' : ""}>`;
+    h += `<td><input type="checkbox" id="pick-${i}" data-rep="${i}"${checked}${disabled}>`;
+    h += `<label for="pick-${i}" class="sr-only">Pick ${name}</label></td>`;
+    h += `<td>${name}</td><td class="num">${fmtK(month1[i])}</td>`;
+    if (revealed) {
+      h += `<td class="num">${fmtK(revealed.month2[i])}</td><td class="num">${fmtK(revealed.skill[i])}</td>`;
+    }
+    h += `</tr>`;
+  }
+  return h + `</tbody>`;
+}
+
+// Before the reveal: the two forecasts for the picked group.
+// Takes month 1 only.
+function forecastHtml(month1, picks, r) {
+  if (picks.length === 0) return `<p>Pick at least one rep to see the forecasts.</p>`;
+  const f = forecastFromMonth1(month1, picks, r);
+  const who = picks.length === 1 ? "1 rep" : picks.length + " reps";
+  return (
+    `<p>You picked ${who}. Their month 1 average is ${fmtK(f.x)}; the company average is ${fmtK(f.m)}.</p>` +
+    `<dl class="forecasts">` +
+    `<div class="fc naive"><dt>Naive forecast: they repeat month 1</dt><dd>${fmtK(f.naive)}</dd></div>` +
+    `<div class="fc shrink"><dt>Shrinkage forecast: company average + ${r.toFixed(2)} × ` +
+    `(${f.x.toFixed(1)} - ${f.m.toFixed(1)})</dt><dd>${fmtK(f.shrink)}</dd></div>` +
+    `</dl>`
+  );
+}
+
+// Why the two forecasts are the same, or "" when they differ.
+function sameReason(r, allPicked) {
+  if (allPicked) {
+    return ` You picked every rep, so their month 1 average is the company average and there is nothing to shrink.`;
+  }
+  if (r === 1) return ` At 100 percent skill there is no luck, so shrinkage leaves month 1 as it is.`;
+  return "";
+}
+
+// After the reveal: what happened this round. allPicked is true when every rep was picked.
+function resultHtml(score, r, guess, allPicked = false) {
+  let h = `<p class="big">Their month 2 average: <strong>${fmtK(score.actual)}</strong>.</p>`;
+  if (score.closer === "same") {
+    h += `<p>Both forecasts were ${missText(score.errShrink)}.</p>`;
+    h += `<p class="verdict">The two forecasts are the same here, so neither one wins.${sameReason(r, allPicked)}</p>`;
+  } else {
+    h += `<p>The naive forecast was ${missText(score.errNaive)}; the shrinkage forecast was ${missText(score.errShrink)}.</p>`;
+    if (score.closer === "tie") {
+      h += `<p class="verdict">The two forecasts were equally close this round, so neither one wins.</p>`;
+    } else if (score.closer === "shrink") {
+      h += `<p class="verdict">This round the shrinkage forecast was closer.</p>`;
+    } else {
+      h += `<p class="verdict">This round the naive forecast was closer. That happens in single rounds; the long run below shows how often.</p>`;
+    }
+  }
+  if (guess !== null && Number.isFinite(guess)) {
+    h += `<p>Your guess, ${fmtK(guess)}, was ${missText(guess - score.actual)}.</p>`;
+  }
+  h += `<p>Their true skill averaged ${fmtK(score.trueSkill)}. The page only shows it now; the forecasts were computed from month 1 alone.</p>`;
+  return h;
+}
+
+function longRunHtml(summary, nReps = 40) {
+  const c = summary.count.toLocaleString("en-US");
+  const who = summary.k === 1 ? "the top rep" : summary.k >= nReps ? "every rep" : `the top ${summary.k} reps`;
+  let h = `<p>Suppose you picked ${who} by month 1 at each of ${c} more companies like this one ` +
+    `(company ${summary.seed}, rounds ${summary.startRun.toLocaleString("en-US")} to ` +
+    `${(summary.startRun + summary.count - 1).toLocaleString("en-US")}), ` +
+    `at a skill share of ${pct(summary.r)}.</p><ul>`;
+  if (summary.verdict === "same") {
+    h += `<li>Typical error (RMSE) of both forecasts: ${fmtK(summary.rmseShrink)}.</li>`;
+    h += `<li>Average miss of both forecasts: ${missText(summary.biasShrink)}.</li></ul>`;
+    h += `<p>The two forecasts are the same here in every round, so neither one wins.` +
+      `${sameReason(summary.r, summary.k >= nReps)}</p>`;
+    return h;
+  }
+  h += `<li>Typical error (RMSE): naive ${fmtK(summary.rmseNaive)}, shrinkage ${fmtK(summary.rmseShrink)}.</li>`;
+  h += `<li>Average miss: naive ${missText(summary.biasNaive)}, shrinkage ${missText(summary.biasShrink)}.</li>`;
+  h += `<li>Closer forecast: shrinkage in ${summary.shrinkCloser}, naive in ${summary.naiveCloser}, equal in ${summary.tied}.</li></ul>`;
+  if (summary.verdict === "tie") {
+    h += `<p>Over these rounds the two forecasts had the same typical error, so neither one wins.</p>`;
+  } else if (summary.verdict === "shrink") {
+    h += `<p>Over these rounds the shrinkage forecast had the lower typical error.</p>`;
+  } else {
+    h += `<p>Over these rounds the naive forecast had the lower typical error.</p>`;
+  }
+  return h;
+}
+
+function shareText(r) {
+  const p = Math.round(r * 100);
+  if (p === 0) return `0 percent: every rep has the same skill. All of the spread in month 1 is luck.`;
+  if (p === 100) return `100 percent: there is no luck. Each rep sells the same amount every month.`;
+  return `${p} percent of the variance in month 1 sales comes from skill and ${100 - p} percent from luck. ` +
+    `Luck is the same size in both months, so this is also the correlation between one month and the next.`;
+}
+
+function companyLabel(seed) {
+  return `${COMPANY}, company ${seed} (fictional)`;
+}
+return { escapeHtml, fmtK, missText, pct, spreadLabels, month1Svg, revealSvg, longRunSvg, tableHtml, forecastHtml, resultHtml, longRunHtml, shareText, companyLabel };
+})();
+/* END views.mjs */
+/* BEGIN ui.mjs */
+const __mod_ui = (function () {
+// DOM glue for site/index.html. Synthetic data.
+// The build bundles each module in its own closure, so the forecast code cannot reach the
+// variables here. Before the reveal this file holds month 1 only; month 2 and true skill are
+// drawn inside the reveal handler.
+const { makeCompany, month1Of, scoreRound, summarizeRuns, roundCsv } = __mod_core;
+const { pickTop } = __mod_forecast;
+const { month1Svg, revealSvg, longRunSvg, tableHtml, forecastHtml, resultHtml, longRunHtml, shareText, companyLabel, pct } = __mod_views;
+
+const LONG_RUNS = 1000;
+// revealed is null before the reveal, then { company, score, summary }.
+const state = { seed: 1, r: 0.5, picks: [], month1: null, revealed: null };
+
+const $ = (id) => document.getElementById(id);
+
+function readHash() {
+  const m = /seed=(\d+)/.exec(location.hash);
+  if (m) state.seed = Math.max(1, Math.min(4294967295, Number(m[1])));
+  const s = /share=(\d+)/.exec(location.hash);
+  if (s) state.r = Math.max(0, Math.min(100, Math.round(Number(s[1]) / 5) * 5)) / 100;
+}
+
+function writeHash() {
+  const h = `#seed=${state.seed}&share=${Math.round(state.r * 100)}`;
+  if (location.hash === h) return;
+  try {
+    history.replaceState(null, "", h);
+  } catch (e) {
+    // Some browsers limit how often the address can change; the page works without it.
+  }
+}
+
+function newRound() {
+  state.month1 = month1Of(state.seed, 0, state.r);
+  state.picks = [];
+  state.revealed = null;
+  writeHash();
+  renderAll();
+}
+
+function sortedPicks() {
+  // Keep picks in month 1 order so the forecasts match pickTop for a top-k pick.
+  const m1 = state.month1;
+  return state.picks.slice().sort((i, j) => m1[j] - m1[i] || i - j);
+}
+
+function renderSetup() {
+  $("share").value = String(Math.round(state.r * 100));
+  $("share-out").textContent = pct(state.r);
+  $("share").setAttribute("aria-valuetext", pct(state.r) + " skill");
+  $("share-text").textContent = shareText(state.r);
+  $("company-label").textContent = companyLabel(state.seed);
+}
+
+// Draw charts at the width they get on screen, so their text stays readable on phones.
+function chartWidth() {
+  const w = Math.floor($("month1-chart").clientWidth || 640);
+  return Math.max(300, Math.min(640, w));
+}
+
+function renderPicksAndForecast() {
+  const picks = sortedPicks();
+  $("month1-chart").innerHTML = month1Svg(state.month1, picks, chartWidth());
+  $("forecast-body").innerHTML = forecastHtml(state.month1, picks, state.r);
+  $("reveal").disabled = picks.length === 0 || state.revealed !== null;
+  $("pick-count").textContent =
+    picks.length === 1 ? "1 rep picked." : picks.length + " reps picked.";
+  for (const row of $("reps").querySelectorAll("tbody tr")) {
+    const box = row.querySelector("input");
+    row.classList.toggle("is-picked", box.checked);
+  }
+}
+
+function renderTable() {
+  const company = state.revealed ? state.revealed.company : null;
+  $("reps").innerHTML = tableHtml(state.month1, sortedPicks(), company);
+}
+
+function renderResult() {
+  const sec = $("result");
+  if (!state.revealed) {
+    sec.hidden = true;
+    return;
+  }
+  const { company, score, summary } = state.revealed;
+  const picks = sortedPicks();
+  const raw = $("guess").value.trim();
+  const guess = raw === "" ? null : Number(raw);
+  $("reveal-chart").innerHTML = revealSvg(company, picks, score, chartWidth());
+  $("result-body").innerHTML = resultHtml(score, state.r, guess, picks.length === state.month1.length);
+  $("longrun-body").innerHTML = longRunHtml(summary, state.month1.length);
+  $("longrun-chart").innerHTML = longRunSvg(summary, chartWidth());
+  sec.hidden = false;
+}
+
+function renderAll() {
+  renderSetup();
+  renderTable();
+  renderPicksAndForecast();
+  renderResult();
+  const locked = state.revealed !== null;
+  $("pick-top").disabled = locked;
+  $("clear").disabled = locked;
+  $("guess").disabled = locked;
+}
+
+function reveal() {
+  const picks = sortedPicks();
+  if (picks.length === 0 || state.revealed) return;
+  // Month 2 and true skill exist in this page only from here on.
+  const company = makeCompany(state.seed, 0, state.r);
+  const score = scoreRound(company, picks, state.r);
+  const summary = summarizeRuns(state.seed, state.r, picks.length, 1, LONG_RUNS);
+  state.revealed = { company, score, summary };
+  renderAll();
+}
+
+function download() {
+  const company = state.revealed ? state.revealed.company : null;
+  const text = roundCsv(state.seed, state.r, state.month1, sortedPicks(), company);
+  const blob = new Blob([text], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `regression-trap-company-${state.seed}-synthetic.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 0);
+}
+
+function init() {
+  readHash();
+  const nextCompany = (focusId) => {
+    state.seed = state.seed >= 4294967295 ? 1 : state.seed + 1;
+    $("guess").value = "";
+    newRound();
+    if (focusId) $(focusId).focus();
+  };
+  $("share").addEventListener("input", () => {
+    state.r = Number($("share").value) / 100;
+    // After a reveal, month 2 has been seen. A new share on the same draws would let the next
+    // pick use it, so the slider moves to the next company instead.
+    if (state.revealed) nextCompany(null);
+    else newRound();
+  });
+  $("new-company").addEventListener("click", () => nextCompany(null));
+  $("reps").addEventListener("change", (e) => {
+    const box = e.target;
+    if (!box || box.type !== "checkbox" || state.revealed) return;
+    const i = Number(box.dataset.rep);
+    state.picks = state.picks.filter((p) => p !== i);
+    if (box.checked) state.picks.push(i);
+    renderPicksAndForecast();
+  });
+  $("pick-top").addEventListener("click", () => {
+    if (state.revealed) return;
+    state.picks = pickTop(state.month1, 5);
+    renderTable();
+    renderPicksAndForecast();
+  });
+  $("clear").addEventListener("click", () => {
+    if (state.revealed) return;
+    state.picks = [];
+    renderTable();
+    renderPicksAndForecast();
+  });
+  $("reveal").addEventListener("click", () => {
+    reveal();
+    if (state.revealed) $("result-heading").focus();
+  });
+  $("again").addEventListener("click", () => nextCompany("month1-heading"));
+  $("download").addEventListener("click", download);
+  window.addEventListener("hashchange", () => {
+    const before = [state.seed, state.r];
+    readHash();
+    if (before[0] === state.seed && before[1] === state.r) return;
+    // Same company, new share, after a reveal: treat it like the slider.
+    if (state.revealed && before[0] === state.seed) {
+      nextCompany(null);
+      return;
+    }
+    $("guess").value = "";
+    newRound();
+  });
+  let lastWidth = chartWidth();
+  window.addEventListener("resize", () => {
+    const w = chartWidth();
+    if (w === lastWidth) return;
+    lastWidth = w;
+    renderPicksAndForecast();
+    renderResult();
+  });
+  $("noscript-note").hidden = true;
+  newRound();
+}
+
+init();
+return {  };
+})();
+/* END ui.mjs */
+})();
+</script>
+</body>
+</html>

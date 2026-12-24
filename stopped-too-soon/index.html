@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stopped Too Soon: peeking at a test with no real difference (Synthetic data)</title>
+<style>
+/* Stopped Too Soon. Synthetic data. Colours follow a validated three-slot palette;
+   light-mode series 2 and 3 are darkened from it so chart lines reach 3:1 against
+   the card and the page. The last-day line is also dashed, so colour is not the only cue. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.12);
+  --accent: #1757ac;
+  --series-1: #257de0;
+  --series-2: #d9601f;
+  --series-3: #00957a;
+  --path: rgba(25, 25, 25, 0.28);
+  --focus: #1757ac;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #84b9f3;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --path: rgba(239, 239, 239, 0.3);
+    --focus: #84b9f3;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main, header.top, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header.top { padding-top: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 1.3rem; margin: 32px 0 8px; }
+h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+p, li { max-width: 70ch; }
+a { color: var(--accent); }
+.badge {
+  display: inline-block;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.lede { font-size: 1.05rem; }
+.muted, .ci, caption { color: var(--text-secondary); }
+.ci { font-size: 0.85rem; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+form#controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; min-width: 140px; flex: 1 1 140px; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field .hint { color: var(--text-secondary); font-size: 0.8rem; }
+input[type="number"] {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-primary);
+  width: 100%;
+}
+input[aria-invalid="true"] { border-color: #dc3c3d; border-width: 2px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.6; cursor: progress; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#status { min-height: 1.5em; color: var(--text-secondary); margin: 8px 0 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+caption { text-align: left; font-size: 0.85rem; padding-bottom: 6px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+thead th { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.perday td, table.perday th { padding: 3px 8px; }
+.key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+.key.s1 { background: var(--series-1); }
+.key.s2 { background: var(--series-2); }
+.key.s3 { background: var(--series-3); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; margin: 4px 0 8px; padding: 0; list-style: none; }
+figure { margin: 0; }
+.chart-box { position: relative; }
+.svg-slot { width: 100%; overflow: hidden; }
+svg.chart { display: block; max-width: 100%; height: auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg.chart:focus-visible { outline: 3px solid var(--focus); }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .ref { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .tick, svg .axis-title { fill: var(--text-secondary); font-size: 12px; }
+svg .synth { fill: var(--text-secondary); font-size: 12px; font-weight: 600; }
+svg .end-label { fill: var(--text-primary); font-size: 12px; }
+svg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg .line.s1, svg .thresh.s1 { stroke: var(--series-1); }
+svg .line.s2 { stroke: var(--series-2); stroke-dasharray: 7 3; }
+svg .line.s3 { stroke: var(--series-3); }
+svg .thresh { stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .line.clipped { stroke-dasharray: 2 4; stroke-width: 1.5; }
+svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+svg .dot.s1 { fill: var(--series-1); }
+svg .dot.s2 { fill: var(--series-2); }
+svg .dot.s3 { fill: var(--series-3); }
+svg .dot.ring { stroke: var(--surface); stroke-width: 2; }
+svg .path { fill: none; stroke: var(--path); stroke-width: 1; }
+svg .xhair { stroke: var(--text-secondary); stroke-width: 1; }
+.tip {
+  position: absolute;
+  top: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+.tip-day { font-weight: 600; }
+.tip-synth { color: var(--text-secondary); font-size: 0.75rem; }
+.formula {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  white-space: pre;
+}
+details summary { cursor: pointer; font-weight: 600; }
+footer { color: var(--text-secondary); font-size: 0.85rem; padding-top: 24px; padding-bottom: 40px; }
+@media (max-width: 600px) {
+  table.results thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.results, table.results tbody, table.results tr, table.results th, table.results td { display: block; width: 100%; }
+  table.results caption { display: block; width: 100%; }
+  table.results tr { border-bottom: 1px solid var(--grid); padding: 8px 0; }
+  table.results th, table.results td { border: none; padding: 2px 0; }
+  table.results td::before { content: attr(data-label); display: block; font-size: 0.8rem; color: var(--text-secondary); }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  .card { padding: 12px; }
+  th, td { padding: 6px; }
+}
+
+.note {
+  border-left: 4px solid var(--accent);
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Stopped Too Soon <span class="badge">Synthetic data</span></h1>
+  <p class="lede">Quillmoor Tea Company, a fictional online shop, tests two copies of the same checkout page. There is no real difference: both pages share one true checkout rate, and that rate is the planted truth. Someone checks the result every day and stops at the first p &lt; 0.05. This page counts how often that declares a winner that does not exist, over 1,000 simulated tests, and shows a fair way to look every day.</p>
+  <p class="muted" id="setting">Loading the simulation.</p>
+</header>
+<main>
+<noscript><p class="card">This page runs its simulation in the browser and needs JavaScript. The build's recorded results are in the table under "Checked claims" below.</p></noscript>
+
+<section aria-labelledby="h-controls">
+  <h2 id="h-controls">Set up the test</h2>
+  <div class="card">
+    <form id="controls" novalidate>
+      <div class="field">
+        <label for="in-rate">True checkout rate, both pages (%)</label>
+        <input id="in-rate" name="rate" type="number" min="0.5" max="20" step="0.1" value="4.0" aria-describedby="h-rate">
+        <span class="hint" id="h-rate">0.5 to 20</span>
+      </div>
+      <div class="field">
+        <label for="in-visitors">Visitors per page per day</label>
+        <input id="in-visitors" name="visitors" type="number" min="50" max="2000" step="10" value="650" aria-describedby="h-vis">
+        <span class="hint" id="h-vis">50 to 2,000</span>
+      </div>
+      <div class="field">
+        <label for="in-days">Test length (days)</label>
+        <input id="in-days" name="days" type="number" min="5" max="60" step="1" value="28" aria-describedby="h-days">
+        <span class="hint" id="h-days">5 to 60, fixed in advance</span>
+      </div>
+      <div class="field">
+        <label for="in-lift">Real lift for the power check (%)</label>
+        <input id="in-lift" name="lift" type="number" min="1" max="50" step="1" value="15" aria-describedby="h-lift">
+        <span class="hint" id="h-lift">1 to 50, relative to the base rate</span>
+      </div>
+      <div class="field">
+        <label for="in-seed">Seed</label>
+        <input id="in-seed" name="seed" type="number" min="0" max="2147483647" step="1" value="1223" aria-describedby="h-seed">
+        <span class="hint" id="h-seed">Same seed, same tests</span>
+      </div>
+      <div class="buttons">
+        <button type="submit" id="run">Run 1,000 tests of each kind</button>
+        <button type="button" id="reset" class="secondary">Reset to the defaults</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section aria-labelledby="h-results">
+  <h2 id="h-results">What happened</h2>
+  <p id="count-note" class="note" role="note" hidden></p>
+  <ul id="findings" aria-live="polite"></ul>
+  <div class="card table-wrap" id="results-table"></div>
+  <p class="muted">Limits next to these numbers: each rate comes from 1,000 simulated tests, so it carries Monte Carlo error of about 0.7 points near 5% and about 1.3 points near 80%; the 95% intervals show it. For tests with no difference, a "win" is a significant result in either direction; for tests with a real lift, only page B ahead counts. Traffic is equal and fixed every day, and visitors convert independently. All data are synthetic.</p>
+  <p class="muted" id="timing"></p>
+  <p><button type="button" id="download" class="secondary">Download the per-test outcomes (CSV, synthetic data)</button></p>
+
+  <h3>False wins pile up day by day</h3>
+  <figure class="card chart-box" id="chart-aa">
+    <ul class="legend" aria-hidden="true">
+      <li><span class="key s1"></span>Peek daily, stop at p &lt; 0.05</li>
+      <li><span class="key s2"></span>Look once, on the last day</li>
+      <li><span class="key s3"></span>Peek daily with the spending boundary</li>
+    </ul>
+    <div class="svg-slot"></div>
+    <div class="tip" hidden></div>
+    <figcaption class="muted">Synthetic data. Share of the 1,000 tests with no real difference that had been declared a win by the end of each day. Hover, or focus the chart and use the arrow keys, to read a day.</figcaption>
+  </figure>
+
+  <h3>Tests with a real lift: when each rule declares a win</h3>
+  <figure class="card chart-box" id="chart-lift">
+    <ul class="legend" aria-hidden="true">
+      <li><span class="key s1"></span>Peek daily, stop at p &lt; 0.05</li>
+      <li><span class="key s2"></span>Look once, on the last day</li>
+      <li><span class="key s3"></span>Peek daily with the spending boundary</li>
+    </ul>
+    <div class="svg-slot"></div>
+    <div class="tip" hidden></div>
+    <figcaption class="muted">Synthetic data. Share of the 1,000 tests with a real lift in which page B was declared the winner by the end of each day. The daily peeker's higher line is not a benefit: it comes with the false-win rate above.</figcaption>
+  </figure>
+
+  <h3>Why the daily peeker is fooled</h3>
+  <figure class="card chart-box" id="chart-paths">
+    <ul class="legend" aria-hidden="true">
+      <li><span class="key s1"></span>Plus and minus 1.96, the daily peeker's line (dots: where it stopped)</li>
+      <li><span class="key s3"></span>The spending boundary</li>
+    </ul>
+    <div class="svg-slot"></div>
+    <figcaption class="muted">Synthetic data. The daily z-score of the first 20 tests with no real difference. Each one wanders, and over many daily looks a wandering line often touches 1.96 once even though the last day is unremarkable. The boundary asks for overwhelming evidence early and about the usual amount on the last day. Values beyond 4.5 are drawn at the edge, and the part of the boundary above 4.5 is drawn dashed along it.</figcaption>
+  </figure>
+
+  <details class="card">
+    <summary>Table view of the charts</summary>
+    <div class="table-wrap" id="perday"></div>
+  </details>
+</section>
+
+<section aria-labelledby="h-claims">
+  <h2 id="h-claims">Checked claims</h2>
+  <p>The build runs the default design on a tuning seed and on a held-out seed. The rules for C1 to C6 were fixed before the held-out seed was run. C7 was added after an independent review and fixed before its own runs. Before the freeze, a random-number parity test drew about 15,000 raw generator outputs from seed 5309, stream 2, to compare JS and Python; no simulated test or rate was computed from them. Nothing in the method is fitted to data, so the held-out seed is a second Monte Carlo replicate rather than an out-of-sample test. Each rule allows for Monte Carlo error with k = 2.576 standard errors. With 1,000 tests, C3 can only rule out rates well above 5%; C7 uses 200,000 tests with no difference to check every rule's rate closely. Even a method that is exactly right fails a two-sided check like C2 by chance on about 1 seed in 100. C6 bundles five such checks and C7 three, so they can fail by chance on up to about 5 and 3 seeds in 100. If a check fails, it is shown as failed.</p>
+  <div class="card table-wrap"><table class="claims"><caption>Synthetic data. Recorded by the build for the default design (1,000 tests of each kind per seed; C7 uses 200,000 tests with no difference on a separate random stream of each seed).</caption><thead><tr><th scope="col">Id</th><th scope="col">Claim</th><th scope="col">Pass rule</th><th scope="col">Tuning seed 1223</th><th scope="col">Held-out seed 5309</th></tr></thead><tbody><tr><th scope="row">C1</th><td>Naive daily peeking declares a false win far more often than 5 percent.</td><td><code>rate - k SE(rate) &gt; 0.10</code></td><td>26.9%, Pass</td><td>29.3%, Pass</td></tr><tr><th scope="row">C2</th><td>Looking once at the end gives about 5 percent.</td><td><code>|rate - 0.05| &lt;= k SE0</code></td><td>5.8%, Pass</td><td>5.5%, Pass</td></tr><tr><th scope="row">C3</th><td>The fair daily rule is not detectably above its stated 5 percent. Its numerical value is 5.0 percent; C7 checks it closely.</td><td><code>rate &lt;= 0.05 + k SE0</code></td><td>5.7%, Pass</td><td>5.6%, Pass</td></tr><tr><th scope="row">C4</th><td>The fair rule keeps nearly all of the fixed-horizon power.</td><td><code>power_fair &gt;= power_fixed - 0.05</code></td><td>-1.7 points, Pass</td><td>-2.3 points, Pass</td></tr><tr><th scope="row">C5</th><td>The fair rule ends tests with a real lift early on average.</td><td><code>mean days run &lt;= 0.9 D</code></td><td>20.8 days, Pass</td><td>20.9 days, Pass</td></tr><tr><th scope="row">C6</th><td>Each simulated rate lands near the numerical value for the design.</td><td><code>|sim - num| &lt;= k sqrt(num (1 - num) / R) for all five rates</code></td><td>largest gap 0.8 points, Pass</td><td>largest gap 1.8 points, Pass</td></tr><tr><th scope="row">C7</th><td>In 200,000 runs with no difference, each rule&#x27;s false-win rate is within Monte Carlo error of its numerical value.</td><td><code>|sim - num| &lt;= k sqrt(num (1 - num) / R) for naive, fixed and fair; fair band 4.874% to 5.126%</code></td><td>fair 4.96%, fixed 4.95%, naive 27.51%, Pass</td><td>fair 5.04%, fixed 4.99%, naive 27.39%, Pass</td></tr></tbody></table></div>
+</section>
+
+<section aria-labelledby="h-method">
+  <h2 id="h-method">How it works</h2>
+  <p>Each day, each page gets the same number of visitors, and conversions are drawn as binomial counts at the true rate. After day k the test compares cumulative counts with a pooled two-proportion z-test:</p>
+  <div class="formula">p_hat = (S_A + S_B) / (2 N)
+z_k   = (S_B / N - S_A / N) / sqrt( p_hat (1 - p_hat) (2 / N) )</div>
+  <p><strong>Peek daily:</strong> stop at the first day with |z| &gt; 1.96. <strong>Look once:</strong> decide on the last day with the same line. <strong>Peek daily with the spending boundary:</strong> stop at the first day with |z| at or above that day's boundary c_k. The boundary spends the 5% error budget slowly, using the Lan-DeMets O'Brien-Fleming-type spending function, 2.5% per side:</p>
+  <div class="formula">f(t) = 2 - 2 Phi( Phi^-1(1 - 0.0125) / sqrt(t) ),   t = day / test length</div>
+  <p>By the end of day k, at most 2 f(t) of the error budget has been used, which reaches 5% on the last day. Each c_k is found by integrating the path of the z-score numerically, look by look, so that the chance of first crossing on day k matches that day's share, up to the error of the integration. The same integration gives the numerical values in the table. Boundaries are capped at 8: on the first days of a long test the uncapped boundary is far higher (11.80 on day 1 of 28). The cap moves the false-win rate by less than 1 in 10^15, but with a very large real lift it lets tests stop a day or so earlier than the uncapped boundary would.</p>
+  <p><strong>Why this method.</strong> The shop fixes its test length in advance, so the largest possible sample is known. In that setting, the Spotify Engineering simulation study (2023, linked below) found that spending boundaries kept power close to the single look at the end, while always-valid methods, such as the mixture sequential probability ratio test, were more conservative and had less power. This page does not test that comparison. O'Brien-Fleming-type spending uses almost nothing early and leaves a last-day boundary of about 2.14 for a 28-day test, not far above the 1.96 of a single look, so a test that runs to the end loses little power.</p>
+  <p><strong>Random numbers.</strong> xoshiro128** seeded by SplitMix64, with binomial draws by sequential inversion. The same seed gives the same tests on every machine; a Python reference reproduces every run exactly.</p>
+</section>
+
+<section aria-labelledby="h-limits">
+  <h2 id="h-limits">Limits</h2>
+  <ul>
+    <li>Traffic is equal and fixed every day. With uneven traffic the boundary should use the share of visitors seen so far, not the share of days.</li>
+    <li>Visitors convert independently at a constant rate. There are no weekday patterns, novelty effects or returning visitors.</li>
+    <li>The z-test and the boundary use the normal approximation, which needs enough conversions each day. When a page expects fewer than 5 conversions on day 1, the page says the numerical values do not apply. Above that line, across 21 designs at 100,000 runs each, the simulated false-win rate was within 0.42 points of its numerical value for daily peeking and within 0.17 points for the other two rules. Below it the gap grows fast: at 1 expected conversion a day, daily peeking was up to 3.29 points off, and at the smallest design the page allows (a 0.5% base rate and 50 visitors a day) up to 11.46 points, with the other two rules up to 4.47 points off. Power was not measured this way.</li>
+    <li>The fair rule's guarantee needs the test length fixed in advance. Stopping early for other reasons is safe; running longer than planned is not.</li>
+    <li>There is no stopping for futility, so a test with no real lift under the fair rule usually runs to the last day.</li>
+    <li>Timings depend on the machine and the browser.</li>
+    <li>All data are synthetic, and Quillmoor Tea Company is fictional.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-sources">
+  <h2 id="h-sources">Sources</h2>
+  <ul>
+    <li>Lan, K. K. G. and DeMets, D. L. (1983). Discrete sequential boundaries for clinical trials. Biometrika 70, 659 to 663.</li>
+    <li>O'Brien, P. C. and Fleming, T. R. (1979). A multiple testing procedure for clinical trials. Biometrics 35, 549 to 556.</li>
+    <li>Armitage, P., McPherson, C. K. and Rowe, B. C. (1969). Repeated significance tests on accumulating data. Journal of the Royal Statistical Society, Series A 132, 235 to 244.</li>
+    <li>Jennison, C. and Turnbull, B. W. (2000). Group Sequential Methods with Applications to Clinical Trials, chapter 19, Numerical Computations for Group Sequential Tests.</li>
+    <li>The spending function as documented for the gsDesign R package: <a href="https://rdrr.io/cran/gsDesign/man/sfLDOF.html">sfLDOF</a>.</li>
+    <li>Lakens, D. Improving Your Statistical Inferences, <a href="https://lakens.github.io/statistical_inferences/10-sequential.html">chapter 10, Sequential Analysis</a>. Its Pocock and O'Brien-Fleming values check this page's integrator.</li>
+    <li>Miller, E. (2010). <a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html">How Not To Run an A/B Test</a>.</li>
+    <li>Spotify Engineering (2023). <a href="https://engineering.atspotify.com/2023/3/choosing-sequential-testing-framework-comparisons-and-discussions">Choosing a Sequential Testing Framework: Comparisons and Discussions</a>.</li>
+    <li>Johari, R., Koomen, P., Pekelis, L. and Walsh, D. (2022). Always Valid Inference: Continuous Monitoring of A/B Tests. Operations Research 70(3), 1806 to 1821. Preprint: <a href="https://arxiv.org/abs/1512.04922">arXiv 1512.04922</a>.</li>
+    <li>Blackman, D. and Vigna, S. Scrambled linear pseudorandom number generators, <a href="https://arxiv.org/abs/1805.01407">arXiv 1805.01407</a> (xoshiro128**). Kachitvichyanukul, V. and Schmeiser, B. W. (1988). Binomial random variate generation. Communications of the ACM 31(2), 216 to 222 (the inversion method, BINV).</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>Synthetic data. Stopped Too Soon is a solo portfolio project. Every number on this page is computed in your browser from a seeded simulation, except the "Checked claims" table, which the build wrote. The page works offline and loads nothing from the network.</p>
+</footer>
+<script type="module">
+// ---- core.mjs ----
+// Stopped Too Soon: core logic. Synthetic data only.
+// Pure ES module with no dependencies. Runs in node and in the browser.
+// The Python reference in src/stopped_too_soon mirrors every function that
+// touches random numbers, so seeded runs match bit for bit.
+
+const ALPHA = 0.05;
+const Z_CRIT = 1.959963984540054; // two-sided 5 percent
+const ALPHA_SIDE = 0.025; // spent on each side by the fair rule
+const Z_CAP = 8; // boundary cap; the chance beyond 8 is below 1e-15
+const GRID = 401; // points in the integration grid (odd, for Simpson)
+const K_BAND = 2.576; // pass-band multiplier fixed in PLAN.md
+
+const DEFAULTS = Object.freeze({
+  days: 28,
+  n: 650,
+  pA: 0.04,
+  lift: 0.15,
+  runs: 1000,
+  seed: 1223,
+});
+
+const LIMITS = Object.freeze({
+  days: [5, 60],
+  n: [50, 2000],
+  pA: [0.005, 0.2],
+  lift: [0.01, 0.5],
+  seed: [0, 2147483647],
+});
+
+// ---------------------------------------------------------------------------
+// Random numbers: xoshiro128** (Blackman and Vigna 2018), seeded by SplitMix64.
+
+const MASK64 = (1n << 64n) - 1n;
+
+function splitmix64(state) {
+  const s = (state + 0x9e3779b97f4a7c15n) & MASK64;
+  let z = s;
+  z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & MASK64;
+  z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & MASK64;
+  z = z ^ (z >> 31n);
+  return [s, z];
+}
+
+function seedState(seed, stream) {
+  let st = ((BigInt(seed >>> 0) << 32n) | BigInt(stream >>> 0)) & MASK64;
+  const words = [];
+  for (let i = 0; i < 2; i++) {
+    const [ns, out] = splitmix64(st);
+    st = ns;
+    words.push(Number(out & 0xffffffffn), Number(out >> 32n));
+  }
+  if (words.every((w) => w === 0)) words[0] = 1;
+  return words;
+}
+
+function makeRng(seed, stream = 0) {
+  let [s0, s1, s2, s3] = seedState(seed, stream);
+  function nextU32() {
+    const m = Math.imul(s1, 5);
+    const result = Math.imul((m << 7) | (m >>> 25), 9) >>> 0;
+    const t = s1 << 9;
+    s2 ^= s0;
+    s3 ^= s1;
+    s1 ^= s2;
+    s0 ^= s3;
+    s2 ^= t;
+    s3 = (s3 << 11) | (s3 >>> 21);
+    return result;
+  }
+  function uniform() {
+    const a = nextU32() >>> 5;
+    const b = nextU32() >>> 6;
+    return (a * 67108864 + b) / 9007199254740992;
+  }
+  return { nextU32, uniform };
+}
+
+// ---------------------------------------------------------------------------
+// Binomial draws by sequential inversion (BINV, Kachitvichyanukul and
+// Schmeiser 1988). Only +, -, * and / so JS and Python agree exactly.
+
+function powInt(base, e) {
+  let result = 1;
+  let b = base;
+  let k = e;
+  while (k > 0) {
+    if (k & 1) result *= b;
+    b *= b;
+    k = Math.floor(k / 2);
+  }
+  return result;
+}
+
+function binomial(rng, n, p) {
+  if (n <= 0 || p <= 0) return 0;
+  if (p >= 1) return n;
+  if (p > 0.5) return n - binomial(rng, n, 1 - p);
+  const q = 1 - p;
+  const f0 = powInt(q, n);
+  if (f0 < 1e-280) {
+    const h = Math.floor(n / 2);
+    const first = binomial(rng, h, p);
+    return first + binomial(rng, n - h, p);
+  }
+  const r = p / q;
+  let u = rng.uniform();
+  let f = f0;
+  let k = 0;
+  while (u >= f) {
+    u -= f;
+    k += 1;
+    if (k > n) return n;
+    f = f * (((n - k + 1) / k) * r);
+  }
+  return k;
+}
+
+// ---------------------------------------------------------------------------
+// The simulator. Returns observed counts and the planted truth separately.
+// Rules only ever receive `observed`.
+
+const STREAM_AA = 1;
+const STREAM_LIFT = 2;
+const STREAM_LARGE = 3; // the 200,000-run check (C7), never shown on the page
+const LARGE_RUNS = 200000;
+
+function simulate({ seed, stream, runs, days, n, pA, pB }) {
+  const rng = makeRng(seed, stream);
+  const xa = new Int32Array(runs * days);
+  const xb = new Int32Array(runs * days);
+  for (let r = 0; r < runs; r++) {
+    for (let d = 0; d < days; d++) {
+      const i = r * days + d;
+      xa[i] = binomial(rng, n, pA);
+      xb[i] = binomial(rng, n, pB);
+    }
+  }
+  return {
+    observed: { runs, days, n, xa, xb },
+    truth: { pA, pB },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Test statistic and stopping rules.
+
+function zStat(sa, sb, N) {
+  const pa = sa / N;
+  const pb = sb / N;
+  const pool = (sa + sb) / (2 * N);
+  if (!(pool > 0 && pool < 1)) return 0;
+  return (pb - pa) / Math.sqrt(pool * (1 - pool) * (2 / N));
+}
+
+function zPath(observed, r) {
+  const { days, n, xa, xb } = observed;
+  const out = new Float64Array(days);
+  let sa = 0;
+  let sb = 0;
+  for (let d = 0; d < days; d++) {
+    sa += xa[r * days + d];
+    sb += xb[r * days + d];
+    out[d] = zStat(sa, sb, n * (d + 1));
+  }
+  return out;
+}
+
+const sign = (z) => (z > 0 ? 1 : -1);
+
+// Applies the three rules to every run. `fairBounds[k]` is the |z| needed on
+// day k + 1. Day 0 means the rule never declared a win.
+function analyze(observed, fairBounds) {
+  const { runs, days } = observed;
+  const naiveDay = new Int32Array(runs);
+  const naiveDir = new Int8Array(runs);
+  const fixedDir = new Int8Array(runs);
+  const fairDay = new Int32Array(runs);
+  const fairDir = new Int8Array(runs);
+  for (let r = 0; r < runs; r++) {
+    const z = zPath(observed, r);
+    for (let d = 0; d < days; d++) {
+      const az = Math.abs(z[d]);
+      if (naiveDay[r] === 0 && az > Z_CRIT) {
+        naiveDay[r] = d + 1;
+        naiveDir[r] = sign(z[d]);
+      }
+      if (fairDay[r] === 0 && az >= fairBounds[d]) {
+        fairDay[r] = d + 1;
+        fairDir[r] = sign(z[d]);
+      }
+    }
+    const zl = z[days - 1];
+    if (Math.abs(zl) > Z_CRIT) fixedDir[r] = sign(zl);
+  }
+  return { runs, days, naiveDay, naiveDir, fixedDir, fairDay, fairDir };
+}
+
+// ---------------------------------------------------------------------------
+// Special functions. erfc uses a series for |x| < 1.5 and a continued
+// fraction above, the method CPython used when the C library had no erfc.
+
+const SQRTPI = 1.772453850905516;
+const SQRT2 = Math.SQRT2;
+const INV_SQRT2PI = 0.3989422804014327;
+
+function erfSeries(x) {
+  const x2 = x * x;
+  let acc = 0;
+  let fk = 25.5;
+  for (let i = 0; i < 25; i++) {
+    acc = 2 + (x2 * acc) / fk;
+    fk -= 1;
+  }
+  return (acc * x * Math.exp(-x2)) / SQRTPI;
+}
+
+function erfcContfrac(x) {
+  if (x >= 30) return 0;
+  const x2 = x * x;
+  let a = 0;
+  let da = 0.5;
+  let p = 1;
+  let pLast = 0;
+  let q = da + x2;
+  let qLast = 1;
+  for (let i = 0; i < 50; i++) {
+    a += da;
+    da += 2;
+    const b = da + x2;
+    let t = p;
+    p = b * p - a * pLast;
+    pLast = t;
+    t = q;
+    q = b * q - a * qLast;
+    qLast = t;
+  }
+  return ((p / q) * x * Math.exp(-x2)) / SQRTPI;
+}
+
+function erfc(x) {
+  if (Number.isNaN(x)) return x;
+  const ax = Math.abs(x);
+  const r = ax < 1.5 ? 1 - erfSeries(ax) : erfcContfrac(ax);
+  return x >= 0 ? r : 2 - r;
+}
+
+const normCdf = (x) => 0.5 * erfc(-x / SQRT2);
+const normSf = (x) => 0.5 * erfc(x / SQRT2); // upper tail
+const normPdf = (x) => INV_SQRT2PI * Math.exp(-0.5 * x * x);
+
+// z with upper-tail probability q, for 0 < q <= 0.5, by bisection.
+function invUpper(q) {
+  if (!(q > 0 && q <= 0.5)) throw new RangeError(`invUpper needs 0 < q <= 0.5, got ${q}`);
+  let lo = 0;
+  let hi = 40;
+  for (let i = 0; i < 200; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (mid === lo || mid === hi) break;
+    if (normSf(mid) > q) lo = mid;
+    else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+// Lan-DeMets O'Brien-Fleming-type spending for one side, as in gsDesign sfLDOF:
+// f(t) = 2 - 2 Phi(Phi^-1(1 - a/2) / sqrt(t)).
+function spendLDOF(t, aSide = ALPHA_SIDE) {
+  if (t <= 0) return 0;
+  return 2 * normSf(invUpper(aSide / 2) / Math.sqrt(t));
+}
+
+// ---------------------------------------------------------------------------
+// Recursive numerical integration of a Brownian motion with drift observed at
+// information fractions t[k], absorbed at +-c[k] sqrt(t[k]) (Armitage,
+// McPherson and Rowe 1969; Jennison and Turnbull 2000, chapter 19).
+
+function simpsonWeights(G, h) {
+  const w = new Float64Array(G);
+  for (let i = 0; i < G; i++) {
+    const m = i === 0 || i === G - 1 ? 1 : i % 2 === 1 ? 4 : 2;
+    w[i] = (m * h) / 3;
+  }
+  return w;
+}
+
+// Sub-density of B(t1) on [-b, b], stored as weight times density.
+function firstState(b, t1, drift, G) {
+  const s = Math.sqrt(t1);
+  const mean = drift * t1;
+  const h = (2 * b) / (G - 1);
+  const w = simpsonWeights(G, h);
+  const x = new Float64Array(G);
+  const wf = new Float64Array(G);
+  for (let i = 0; i < G; i++) {
+    x[i] = -b + i * h;
+    wf[i] = (w[i] * normPdf((x[i] - mean) / s)) / s;
+  }
+  return { x, wf };
+}
+
+function firstCross(b, t1, drift) {
+  const s = Math.sqrt(t1);
+  const mean = drift * t1;
+  return { upper: normSf((b - mean) / s), lower: normCdf((-b - mean) / s) };
+}
+
+// Chance of crossing +-b at the next look, from state, with step dt.
+function nextCross(state, b, dt, drift) {
+  const s = Math.sqrt(dt);
+  const mu = drift * dt;
+  const { x, wf } = state;
+  let upper = 0;
+  let lower = 0;
+  for (let i = 0; i < x.length; i++) {
+    const au = (b - x[i] - mu) / s;
+    if (au < 38) upper += wf[i] * normSf(au);
+    const al = (-b - x[i] - mu) / s;
+    if (al > -38) lower += wf[i] * normCdf(al);
+  }
+  return { upper, lower };
+}
+
+// Derivative of the two-sided crossing chance with respect to b.
+function nextCrossSlope(state, b, dt, drift) {
+  const s = Math.sqrt(dt);
+  const mu = drift * dt;
+  const { x, wf } = state;
+  let d = 0;
+  for (let i = 0; i < x.length; i++) {
+    d -= (wf[i] * (normPdf((b - x[i] - mu) / s) + normPdf((-b - x[i] - mu) / s))) / s;
+  }
+  return d;
+}
+
+function nextState(state, b, dt, drift, G) {
+  const s = Math.sqrt(dt);
+  const mu = drift * dt;
+  const h = (2 * b) / (G - 1);
+  const w = simpsonWeights(G, h);
+  const y = new Float64Array(G);
+  const wf = new Float64Array(G);
+  const { x, wf: pw } = state;
+  const m = x.length;
+  for (let j = 0; j < G; j++) {
+    y[j] = -b + j * h;
+    let acc = 0;
+    for (let i = 0; i < m; i++) {
+      const u = (y[j] - x[i] - mu) / s;
+      if (u > -38 && u < 38) acc += pw[i] * Math.exp(-0.5 * u * u);
+    }
+    wf[j] = (w[j] * acc * INV_SQRT2PI) / s;
+  }
+  return { x: y, wf };
+}
+
+// Per-look chances of first crossing the upper and lower boundaries.
+// bounds are on the z scale; t are information fractions in (0, 1].
+function crossingProbs(bounds, t, drift = 0, G = GRID) {
+  const K = bounds.length;
+  const upper = new Float64Array(K);
+  const lower = new Float64Array(K);
+  let state = null;
+  for (let k = 0; k < K; k++) {
+    const b = bounds[k] * Math.sqrt(t[k]);
+    let c;
+    if (k === 0) c = firstCross(b, t[0], drift);
+    else c = nextCross(state, b, t[k] - t[k - 1], drift);
+    upper[k] = c.upper;
+    lower[k] = c.lower;
+    if (k < K - 1) {
+      state = k === 0 ? firstState(b, t[0], drift, G) : nextState(state, b, t[k] - t[k - 1], drift, G);
+    }
+  }
+  return { upper, lower };
+}
+
+const sum = (a) => a.reduce((s, v) => s + v, 0);
+
+function infoFractions(days) {
+  return Array.from({ length: days }, (_, k) => (k + 1) / days);
+}
+
+// Boundaries for the fair rule: two-sided, symmetric, aSide spent per side.
+const boundCache = new Map();
+function spendingBoundaries(days, aSide = ALPHA_SIDE, G = GRID) {
+  const key = `${days}:${aSide}:${G}`;
+  if (boundCache.has(key)) return boundCache.get(key);
+  const t = infoFractions(days);
+  const cum = t.map((ti) => 2 * spendLDOF(ti, aSide));
+  const bounds = new Float64Array(days);
+  let state = null;
+  for (let k = 0; k < days; k++) {
+    const target = k === 0 ? cum[0] : cum[k] - cum[k - 1];
+    let c;
+    if (k === 0) {
+      c = target / 2 < normSf(Z_CAP) ? Z_CAP : Math.min(Z_CAP, invUpper(target / 2));
+    } else {
+      const dt = t[k] - t[k - 1];
+      const st = Math.sqrt(t[k]);
+      const P = (cz) => {
+        const r = nextCross(state, cz * st, dt, 0);
+        return r.upper + r.lower;
+      };
+      if (P(Z_CAP) >= target) {
+        c = Z_CAP;
+      } else {
+        // Safeguarded Newton on P(c) = target; P falls as c rises.
+        let lo = 0;
+        let hi = Z_CAP;
+        c = k > 0 ? Math.min(bounds[k - 1], Z_CAP - 1e-9) : 2;
+        for (let it = 0; it < 100; it++) {
+          const pv = P(c) - target;
+          if (Math.abs(pv) <= 1e-15 * target) break;
+          if (pv > 0) lo = c;
+          else hi = c;
+          const slope = nextCrossSlope(state, c * st, dt, 0) * st;
+          let nc = slope < 0 ? c - pv / slope : NaN;
+          if (!(nc > lo && nc < hi)) nc = 0.5 * (lo + hi);
+          if (Math.abs(nc - c) < 1e-13) {
+            c = nc;
+            break;
+          }
+          c = nc;
+        }
+      }
+    }
+    bounds[k] = c;
+    if (k < days - 1) {
+      const b = c * Math.sqrt(t[k]);
+      state = k === 0 ? firstState(b, t[0], 0, G) : nextState(state, b, t[k] - t[k - 1], 0, G);
+    }
+  }
+  boundCache.set(key, bounds);
+  return bounds;
+}
+
+// Drift of the z process at t = 1 for a design, under the normal approximation.
+function driftFor({ days, n, pA, pB }) {
+  const pBar = (pA + pB) / 2;
+  return (pB - pA) / Math.sqrt(pBar * (1 - pBar) * (2 / (n * days)));
+}
+
+// Numerical values the simulation should land near.
+function numericReference({ days, n, pA, pB }) {
+  const t = infoFractions(days);
+  const fair = spendingBoundaries(days);
+  const naiveB = new Float64Array(days).fill(Z_CRIT);
+  const theta = driftFor({ days, n, pA, pB });
+  const nNull = crossingProbs(naiveB, t, 0);
+  const fNull = crossingProbs(fair, t, 0);
+  const nLift = crossingProbs(naiveB, t, theta);
+  const fLift = crossingProbs(fair, t, theta);
+  let stopMass = 0;
+  let meanDays = 0;
+  for (let k = 0; k < days; k++) {
+    const pk = fLift.upper[k] + fLift.lower[k];
+    stopMass += pk;
+    meanDays += (k + 1) * pk;
+  }
+  meanDays += days * (1 - stopMass);
+  return {
+    theta,
+    falseWin: {
+      naive: sum(nNull.upper) + sum(nNull.lower),
+      fixed: 2 * normSf(Z_CRIT),
+      fair: sum(fNull.upper) + sum(fNull.lower),
+    },
+    power: {
+      naive: sum(nLift.upper),
+      fixed: normSf(Z_CRIT - theta),
+      fair: sum(fLift.upper),
+    },
+    fairMeanDaysLift: meanDays,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Summaries and Monte Carlo error.
+
+function wilson(x, R, z = 1.96) {
+  const r = x / R;
+  const z2 = z * z;
+  const centre = r + z2 / (2 * R);
+  const half = z * Math.sqrt((r * (1 - r)) / R + z2 / (4 * R * R));
+  const den = 1 + z2 / R;
+  return [(centre - half) / den, (centre + half) / den];
+}
+
+const seOf = (r, R) => Math.sqrt((r * (1 - r)) / R);
+
+// wantDir: 0 counts a win in either direction; +1 counts only B ahead.
+function ruleSummary(dayArr, dirArr, days, wantDir, isFixed) {
+  const R = dirArr.length;
+  let wins = 0;
+  let wrong = 0;
+  let daysSum = 0;
+  const byDay = new Int32Array(days);
+  for (let r = 0; r < R; r++) {
+    const dir = dirArr[r];
+    const day = isFixed ? (dir !== 0 ? days : 0) : dayArr[r];
+    const counts = dir !== 0 && (wantDir === 0 || dir === wantDir);
+    if (counts) {
+      wins += 1;
+      byDay[day - 1] += 1;
+    } else if (dir !== 0) {
+      wrong += 1;
+    }
+    daysSum += isFixed ? days : day === 0 ? days : day;
+  }
+  const cum = new Array(days);
+  let c = 0;
+  for (let d = 0; d < days; d++) {
+    c += byDay[d];
+    cum[d] = c / R;
+  }
+  const rate = wins / R;
+  return {
+    wins,
+    wrong,
+    rate,
+    se: seOf(rate, R),
+    ci95: wilson(wins, R),
+    meanDays: daysSum / R,
+    cumulative: cum,
+  };
+}
+
+function summarize(out, wantDir) {
+  const { days } = out;
+  return {
+    naive: ruleSummary(out.naiveDay, out.naiveDir, days, wantDir, false),
+    fixed: ruleSummary(null, out.fixedDir, days, wantDir, true),
+    fair: ruleSummary(out.fairDay, out.fairDir, days, wantDir, false),
+  };
+}
+
+// Paired difference in power, fair minus fixed, on the same lift runs.
+function pairedPowerGap(out) {
+  const R = out.runs;
+  let onlyFixed = 0;
+  let onlyFair = 0;
+  for (let r = 0; r < R; r++) {
+    const fx = out.fixedDir[r] === 1;
+    const fr = out.fairDir[r] === 1;
+    if (fx && !fr) onlyFixed += 1;
+    if (fr && !fx) onlyFair += 1;
+  }
+  const d = (onlyFair - onlyFixed) / R;
+  const se = Math.sqrt((onlyFair + onlyFixed) / (R * R) - ((onlyFair - onlyFixed) ** 2) / (R * R * R));
+  return { diff: d, se, ci95: [d - 1.96 * se, d + 1.96 * se], onlyFixed, onlyFair };
+}
+
+// ---------------------------------------------------------------------------
+// One full experiment: A/A runs and lift runs on the same design.
+
+function design(input = {}) {
+  const d = { ...DEFAULTS, ...input };
+  return { ...d, pB: d.pA * (1 + d.lift) };
+}
+
+// Small counts. Below SMALL_COUNT_MIN expected conversions per page on day 1,
+// the normal approximation behind the numerical values does not hold, and
+// the page says so (DECISIONS.md #28; out/small_counts.json has the gaps).
+const SMALL_COUNT_MIN = 5;
+
+function smallCounts(d) {
+  const perDay = d.n * Math.min(d.pA, 1 - d.pA, d.pB, 1 - d.pB);
+  return { perDay, small: perDay < SMALL_COUNT_MIN };
+}
+
+// The one place that picks the fair rule's boundaries for a design. The page,
+// the build and the large-run check all go through it.
+function fairBoundsFor(d) {
+  return spendingBoundaries(d.days);
+}
+
+function runExperiment(input = {}) {
+  const d = design(input);
+  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const bounds = fairBoundsFor(d);
+  const tB = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const base = { seed: d.seed, runs: d.runs, days: d.days, n: d.n };
+  const aa = simulate({ ...base, stream: STREAM_AA, pA: d.pA, pB: d.pA });
+  const lift = simulate({ ...base, stream: STREAM_LIFT, pA: d.pA, pB: d.pB });
+  const outAA = analyze(aa.observed, bounds);
+  const outLift = analyze(lift.observed, bounds);
+  const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  return {
+    design: d,
+    bounds: Array.from(bounds),
+    aa: { observed: aa.observed, out: outAA, summary: summarize(outAA, 0) },
+    lift: { observed: lift.observed, out: outLift, summary: summarize(outLift, 1) },
+    gap: pairedPowerGap(outLift),
+    timing: { boundsMs: tB - t0, runsMs: t1 - tB },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// The large-run check (C7): many A/A runs at one design, scored against the
+// numerical false-win rates. Run at build time and in tests, not on the page.
+
+function largeRunSample({ runs = LARGE_RUNS, ...input } = {}) {
+  const d = design({ ...input, runs });
+  const sim = simulate({
+    seed: d.seed,
+    stream: STREAM_LARGE,
+    runs,
+    days: d.days,
+    n: d.n,
+    pA: d.pA,
+    pB: d.pA,
+  });
+  return { design: d, observed: sim.observed };
+}
+
+function scoreFalseWins(out, ref, k = K_BAND) {
+  const R = out.runs;
+  const s = summarize(out, 0);
+  const rows = {};
+  for (const key of ['naive', 'fixed', 'fair']) {
+    const num = ref.falseWin[key];
+    const band = k * Math.sqrt((num * (1 - num)) / R);
+    const rate = s[key].rate;
+    rows[key] = {
+      wins: s[key].wins,
+      rate,
+      num,
+      lo: num - band,
+      hi: num + band,
+      pass: Math.abs(rate - num) <= band,
+    };
+  }
+  return { runs: R, rows, pass: Object.values(rows).every((r) => r.pass) };
+}
+
+function largeRunCheck({ k = K_BAND, ...input } = {}) {
+  const { design: d, observed } = largeRunSample(input);
+  const out = analyze(observed, fairBoundsFor(d));
+  return { design: d, ...scoreFalseWins(out, numericReference(d), k) };
+}
+
+// ---------------------------------------------------------------------------
+// Claims, with the pass rules fixed in PLAN.md.
+
+function evaluateClaims(exp, ref, k = K_BAND, large = null) {
+  const R = exp.design.runs;
+  const se0 = Math.sqrt((ALPHA * (1 - ALPHA)) / R);
+  const a = exp.aa.summary;
+  const l = exp.lift.summary;
+  const near = (sim, num) => Math.abs(sim - num) <= k * Math.sqrt((num * (1 - num)) / R);
+  const c6pairs = [
+    [a.naive.rate, ref.falseWin.naive],
+    [a.fixed.rate, ref.falseWin.fixed],
+    [a.fair.rate, ref.falseWin.fair],
+    [l.fixed.rate, ref.power.fixed],
+    [l.fair.rate, ref.power.fair],
+  ];
+  const claims = [
+    {
+      id: 'C1',
+      text: 'Naive daily peeking declares a false win far more often than 5 percent.',
+      rule: 'rate - k SE(rate) > 0.10',
+      value: a.naive.rate,
+      pass: a.naive.rate - k * a.naive.se > 0.1,
+    },
+    {
+      id: 'C2',
+      text: 'Looking once at the end gives about 5 percent.',
+      rule: '|rate - 0.05| <= k SE0',
+      value: a.fixed.rate,
+      pass: Math.abs(a.fixed.rate - ALPHA) <= k * se0,
+    },
+    {
+      id: 'C3',
+      text:
+        'The fair daily rule is not detectably above its stated 5 percent. Its numerical value is 5.0 percent; C7 checks it closely.',
+      rule: 'rate <= 0.05 + k SE0',
+      value: a.fair.rate,
+      pass: a.fair.rate <= ALPHA + k * se0,
+    },
+    {
+      id: 'C4',
+      text: 'The fair rule keeps nearly all of the fixed-horizon power.',
+      rule: 'power_fair >= power_fixed - 0.05',
+      value: l.fair.rate - l.fixed.rate,
+      pass: l.fair.rate >= l.fixed.rate - 0.05,
+    },
+    {
+      id: 'C5',
+      text: 'The fair rule ends tests with a real lift early on average.',
+      rule: 'mean days run <= 0.9 D',
+      value: l.fair.meanDays,
+      pass: l.fair.meanDays <= 0.9 * exp.design.days,
+    },
+    {
+      id: 'C6',
+      text: 'Each simulated rate lands near the numerical value for the design.',
+      rule: '|sim - num| <= k sqrt(num (1 - num) / R) for all five rates',
+      value: c6pairs.map(([s, n]) => s - n),
+      pass: c6pairs.every(([s, n]) => near(s, n)),
+    },
+  ];
+  if (large) {
+    claims.push({
+      id: 'C7',
+      text: `In ${large.runs.toLocaleString('en-US')} runs with no difference, each rule's false-win rate is within Monte Carlo error of its numerical value.`,
+      rule: `|sim - num| <= k sqrt(num (1 - num) / R) for naive, fixed and fair; fair band ${(100 * large.rows.fair.lo).toFixed(3)}% to ${(100 * large.rows.fair.hi).toFixed(3)}%`,
+      value: { naive: large.rows.naive.rate, fixed: large.rows.fixed.rate, fair: large.rows.fair.rate },
+      band: { lo: large.rows.fair.lo, hi: large.rows.fair.hi },
+      pass: large.pass,
+    });
+  }
+  return claims;
+}
+// ---- render.mjs ----
+// Stopped Too Soon: pure functions that turn results into HTML, SVG and CSV
+// strings. No DOM access, so node can test them. Synthetic data.
+
+const SYNTH = 'Synthetic data';
+
+const RULES = [
+  { key: 'naive', name: 'Peek daily, stop at the first p < 0.05', short: 'Daily peek', cls: 's1' },
+  { key: 'fixed', name: 'Look once, on the last day', short: 'Last day only', cls: 's2' },
+  { key: 'fair', name: 'Peek daily with the spending boundary', short: 'Fair daily peek', cls: 's3' },
+];
+
+const pct = (x, digits = 1) => `${(100 * x).toFixed(digits)}%`;
+const fmtInt = (x) => Math.round(x).toLocaleString('en-US');
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function rateCell(s, R) {
+  return `<strong>${fmtInt(s.wins)}</strong> of ${fmtInt(R)} (${pct(s.rate)})<br><span class="ci">95% interval ${pct(s.ci95[0])} to ${pct(s.ci95[1])}</span>`;
+}
+
+// Below SMALL_COUNT_MIN expected conversions per page on day 1 the numerical
+// values do not apply, and every place that prints one says so instead.
+function smallCountNote(exp) {
+  const { perDay, small } = smallCounts(exp.design);
+  if (!small) return '';
+  return `Small counts: a page expects about ${perDay.toFixed(2)} conversions on day 1, fewer than ${SMALL_COUNT_MIN}. The normal approximation behind the numerical values does not hold here, so they do not apply to this design and the table does not show them. The simulated rates are still what this design does. The Limits section gives the measured size of the gap.`;
+}
+
+function resultsTableHTML(exp, ref) {
+  const R = exp.design.runs;
+  const small = smallCounts(exp.design).small;
+  const num = (v) => (small ? 'does not apply' : pct(v));
+  const rows = RULES.map((r) => {
+    const a = exp.aa.summary[r.key];
+    const l = exp.lift.summary[r.key];
+    return `<tr><th scope="row"><span class="key ${r.cls}" aria-hidden="true"></span>${esc(r.name)}</th>
+<td data-label="False wins, no real difference">${rateCell(a, R)}</td><td class="num" data-label="Numerical value">${num(ref.falseWin[r.key])}</td>
+<td data-label="Wins with a real lift (power)">${rateCell(l, R)}</td><td class="num" data-label="Numerical value">${num(ref.power[r.key])}</td>
+<td class="num" data-label="Average days run, lift tests">${l.meanDays.toFixed(1)}</td></tr>`;
+  }).join('\n');
+  return `<table class="results">
+<caption>${SYNTH}. ${fmtInt(R)} simulated tests of each kind, seed ${exp.design.seed}. ${small ? `The numerical values do not apply here: with fewer than ${SMALL_COUNT_MIN} expected conversions per page on day 1, the normal approximation behind them does not hold.` : 'The numerical value is what the simulation should land near, from the normal approximation. The Limits section gives the measured gaps.'}</caption>
+<thead><tr><th scope="col">Rule</th><th scope="col">False wins, no real difference</th><th scope="col">Numerical value</th><th scope="col">Wins with a real ${pct(exp.design.lift, 0)} lift (power)</th><th scope="col">Numerical value</th><th scope="col">Average days run, lift tests</th></tr></thead>
+<tbody>
+${rows}
+</tbody></table>`;
+}
+
+function keyFindings(exp, ref) {
+  const d = exp.design;
+  const R = d.runs;
+  const a = exp.aa.summary;
+  const l = exp.lift.summary;
+  const g = exp.gap;
+  const pts = (x) => `${Math.abs(100 * x).toFixed(1)} points`;
+  const gapText =
+    g.diff < 0
+      ? `The boundary gave up ${pts(g.diff)} of power against the last-day test`
+      : g.diff > 0
+        ? `The boundary had ${pts(g.diff)} more power than the last-day test`
+        : 'The boundary and the last-day test had the same power';
+  const small = smallCounts(d).small;
+  const noise = (rate, num) => {
+    if (small) return 'the numerical value does not apply at these small counts';
+    const se = Math.sqrt((num * (1 - num)) / R);
+    const z = Math.abs(rate - num) / se;
+    return z <= 1.96
+      ? `this run is within Monte Carlo noise of the numerical ${pct(num)} (one standard error is ${(100 * se).toFixed(1)} points)`
+      : `this run is ${z.toFixed(1)} standard errors from the numerical ${pct(num)}`;
+  };
+  return [
+    `Peeking every day and stopping at the first p < 0.05 declared a winner in ${fmtInt(a.naive.wins)} of ${fmtInt(R)} tests where the two pages were identical (${pct(a.naive.rate)}, 95% interval ${pct(a.naive.ci95[0])} to ${pct(a.naive.ci95[1])}). ${small ? 'The numerical value does not apply at these small counts.' : `The numerical value for this design is ${pct(ref.falseWin.naive)}.`}`,
+    `Looking once, on day ${d.days}, declared a winner in ${fmtInt(a.fixed.wins)} (${pct(a.fixed.rate)}). Its stated rate is 5%; ${noise(a.fixed.rate, ref.falseWin.fixed)}.`,
+    `Peeking every day with the spending boundary declared a winner in ${fmtInt(a.fair.wins)} (${pct(a.fair.rate)}). Its stated rate is also 5%; ${noise(a.fair.rate, ref.falseWin.fair)}.`,
+    `With a real lift (${pct(d.pA)} to ${pct(d.pB, 2)}), the last-day test found it in ${fmtInt(l.fixed.wins)} of ${fmtInt(R)} tests and the boundary in ${fmtInt(l.fair.wins)}. ${gapText} (paired 95% interval ${(100 * g.ci95[0]).toFixed(1)} to ${(100 * g.ci95[1]).toFixed(1)} points), and it ended those tests after ${l.fair.meanDays.toFixed(1)} days on average instead of ${d.days}.`,
+  ];
+}
+
+// ---------------------------------------------------------------------------
+// Charts. Width is passed in so text stays legible at phone width.
+
+const PAD = { top: 34, right: 150, bottom: 40, left: 52 };
+
+function niceMax(v) {
+  if (v <= 0.06) return 0.06;
+  if (v <= 0.1) return 0.1;
+  const steps = [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1];
+  return steps.find((s) => v <= s) ?? 1;
+}
+
+function ticks(max) {
+  const step = max <= 0.06 ? 0.01 : max <= 0.1 ? 0.02 : max <= 0.4 ? 0.1 : 0.2;
+  const out = [];
+  for (let v = 0; v <= max + 1e-9; v += step) out.push(Math.round(v * 1000) / 1000);
+  return out;
+}
+
+function dayTicks(days) {
+  const step = days <= 10 ? 1 : days <= 30 ? 7 : 14;
+  const out = [1];
+  for (let d = step; d <= days; d += step) if (d !== 1) out.push(d);
+  if (out[out.length - 1] !== days) out.push(days);
+  return out;
+}
+
+// Cumulative share of tests declared a win by each day, one line per rule.
+function cumulativeChartSVG({ id, title, summary, days, width = 640, height = 300, refLine = null }) {
+  const narrow = width < 480;
+  const pad = { ...PAD, right: narrow ? 16 : PAD.right };
+  const w = Math.max(280, width);
+  const h = height;
+  const iw = w - pad.left - pad.right;
+  const ih = h - pad.top - pad.bottom;
+  const all = RULES.flatMap((r) => summary[r.key].cumulative);
+  const yMax = niceMax(Math.max(...all, refLine ?? 0));
+  const x = (d) => pad.left + (days === 1 ? 0 : ((d - 1) / (days - 1)) * iw);
+  const y = (v) => pad.top + ih - (v / yMax) * ih;
+  const parts = [];
+  parts.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" class="chart" id="${id}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="${id}-t" tabindex="0" data-days="${days}" data-x0="${pad.left}" data-iw="${iw}" data-top="${pad.top}" data-ih="${ih}">`,
+  );
+  parts.push(`<title id="${id}-t">${esc(title)}. ${SYNTH}.</title>`);
+  parts.push(`<text class="synth" x="${w - 6}" y="14" text-anchor="end">${SYNTH}</text>`);
+  for (const v of ticks(yMax)) {
+    parts.push(`<line class="grid" x1="${pad.left}" x2="${pad.left + iw}" y1="${y(v)}" y2="${y(v)}"/>`);
+    parts.push(`<text class="tick" x="${pad.left - 6}" y="${y(v) + 4}" text-anchor="end">${(100 * v).toFixed(0)}%</text>`);
+  }
+  for (const d of dayTicks(days)) {
+    parts.push(`<text class="tick" x="${x(d)}" y="${pad.top + ih + 16}" text-anchor="middle">${d}</text>`);
+  }
+  parts.push(`<text class="axis-title" x="${pad.left + iw / 2}" y="${h - 6}" text-anchor="middle">Day of the test</text>`);
+  parts.push(`<line class="axis" x1="${pad.left}" x2="${pad.left + iw}" y1="${y(0)}" y2="${y(0)}"/>`);
+  if (refLine !== null) {
+    parts.push(`<line class="ref" x1="${pad.left}" x2="${pad.left + iw}" y1="${y(refLine)}" y2="${y(refLine)}"/>`);
+    parts.push(`<text class="tick" x="${pad.left + iw * 0.4}" y="${y(refLine) - 5}">${pct(refLine, 0)} stated rate</text>`);
+  }
+  const ends = [];
+  for (const r of RULES) {
+    const vals = summary[r.key].cumulative;
+    // The last-day rule only looks once, so its line is a step on the last day.
+    const xy = r.key === 'fixed' ? [[1, 0], [days, 0], [days, vals[days - 1]]] : vals.map((v, i) => [i + 1, v]);
+    const pts = xy.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    parts.push(`<polyline class="line ${r.cls}" points="${pts}"/>`);
+    const last = vals[vals.length - 1];
+    parts.push(`<circle class="dot ${r.cls}" cx="${x(days)}" cy="${y(last)}" r="4"/>`);
+    ends.push({ r, v: last });
+  }
+  if (!narrow) {
+    // Direct labels at the line ends, nudged apart so they never overlap.
+    ends.sort((a, b) => b.v - a.v);
+    let prevY = -Infinity;
+    for (const e of ends) {
+      let ly = y(e.v) + 4;
+      if (ly - prevY < 14) ly = prevY + 14;
+      prevY = ly;
+      parts.push(`<text class="end-label" x="${x(days) + 8}" y="${ly}">${esc(e.r.short)} ${pct(e.v)}</text>`);
+    }
+  }
+  parts.push(`<line class="xhair" x1="0" x2="0" y1="${pad.top}" y2="${pad.top + ih}" visibility="hidden"/>`);
+  parts.push('</svg>');
+  return parts.join('\n');
+}
+
+// Daily z-scores of the first few A/A tests, with the 1.96 lines and the fair boundary.
+function zPathsSVG({ id, observed, bounds, count = 20, width = 640, height = 320, naiveDay = null }) {
+  const days = observed.days;
+  const pad = { top: 34, right: 16, bottom: 40, left: 44 };
+  const w = Math.max(280, width);
+  const h = height;
+  const iw = w - pad.left - pad.right;
+  const ih = h - pad.top - pad.bottom;
+  const zMax = 4.5;
+  const x = (d) => pad.left + (days === 1 ? 0 : ((d - 1) / (days - 1)) * iw);
+  const y = (z) => pad.top + ih / 2 - (Math.max(-zMax, Math.min(zMax, z)) / zMax) * (ih / 2);
+  const parts = [];
+  parts.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" class="chart" id="${id}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="${id}-t">`,
+  );
+  parts.push(
+    `<title id="${id}-t">Daily z-scores of the first ${count} tests with no real difference, with the plus and minus 1.96 lines used by the daily peeker and the spending boundary. ${SYNTH}.</title>`,
+  );
+  parts.push(`<text class="synth" x="${w - 6}" y="14" text-anchor="end">${SYNTH}</text>`);
+  for (const z of [-4, -2, 0, 2, 4]) {
+    parts.push(`<line class="grid" x1="${pad.left}" x2="${pad.left + iw}" y1="${y(z)}" y2="${y(z)}"/>`);
+    parts.push(`<text class="tick" x="${pad.left - 6}" y="${y(z) + 4}" text-anchor="end">${z}</text>`);
+  }
+  for (const d of dayTicks(days)) {
+    parts.push(`<text class="tick" x="${x(d)}" y="${pad.top + ih + 16}" text-anchor="middle">${d}</text>`);
+  }
+  parts.push(`<text class="axis-title" x="${pad.left + iw / 2}" y="${h - 6}" text-anchor="middle">Day of the test</text>`);
+  parts.push(`<text class="axis-title" x="12" y="${pad.top - 12}">z</text>`);
+  const n = Math.min(count, observed.runs);
+  for (let r = 0; r < n; r++) {
+    const z = zPath(observed, r);
+    const pts = Array.from(z, (v, i) => `${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    parts.push(`<polyline class="path" points="${pts}"/>`);
+  }
+  // The boundary is drawn solid where it fits on the chart. Days where it is
+  // above the 4.5 edge are drawn dashed along the edge and labeled, so the
+  // flat part is not read as the boundary's value.
+  const firstIn = Array.from(bounds).findIndex((b) => b <= zMax);
+  const cut = firstIn === -1 ? bounds.length - 1 : firstIn;
+  for (const s of [1, -1]) {
+    parts.push(`<line class="thresh s1" x1="${pad.left}" x2="${pad.left + iw}" y1="${y(s * Z_CRIT)}" y2="${y(s * Z_CRIT)}"/>`);
+    const pt = (b, i) => `${x(i + 1).toFixed(1)},${y(s * b).toFixed(1)}`;
+    if (cut > 0) {
+      const clipped = Array.from(bounds.slice(0, cut + 1), pt).join(' ');
+      parts.push(`<polyline class="line s3 clipped" points="${clipped}"/>`);
+    }
+    const solid = Array.from(bounds, pt).slice(cut).join(' ');
+    parts.push(`<polyline class="line s3" points="${solid}"/>`);
+  }
+  if (cut > 0) {
+    const capped = bounds[0] >= Z_CAP - 1e-9 ? ', the cap' : '';
+    const more = w < 480 ? '' : ` (day 1: ${bounds[0].toFixed(2)}${capped})`;
+    parts.push(`<text class="end-label" x="${pad.left + 4}" y="${pad.top - 4}">Boundary above 4.5 before day ${cut + 1}${more}</text>`);
+  }
+  if (naiveDay) {
+    for (let r = 0; r < n; r++) {
+      const d = naiveDay[r];
+      if (d > 0) {
+        const z = zPath(observed, r)[d - 1];
+        parts.push(`<circle class="dot s1 ring" cx="${x(d)}" cy="${y(z)}" r="4.5"/>`);
+      }
+    }
+  }
+  const label196 = w < 480 ? '1.96: daily peeker stops' : '1.96: the daily peeker stops here';
+  parts.push(`<text class="end-label halo" x="${pad.left + iw * 0.3}" y="${y(Z_CRIT) - 6}">${label196}</text>`);
+  parts.push(`<text class="end-label halo" x="${x(Math.max(2, Math.round(days * 0.3)))}" y="${pad.top + 14}">Spending boundary</text>`);
+  parts.push('</svg>');
+  return parts.join('\n');
+}
+
+// Table view of both cumulative charts.
+function perDayTableHTML(exp) {
+  const days = exp.design.days;
+  const head = RULES.map((r) => `<th scope="col">${esc(r.short)}, no difference</th>`).join('') +
+    RULES.map((r) => `<th scope="col">${esc(r.short)}, real lift</th>`).join('');
+  const rows = [];
+  for (let d = 0; d < days; d++) {
+    const cells = RULES.map((r) => `<td class="num">${pct(exp.aa.summary[r.key].cumulative[d])}</td>`).join('') +
+      RULES.map((r) => `<td class="num">${pct(exp.lift.summary[r.key].cumulative[d])}</td>`).join('');
+    const cap = exp.bounds[d] >= Z_CAP - 1e-9 ? ' (cap)' : '';
+    rows.push(`<tr><th scope="row">${d + 1}</th>${cells}<td class="num">${exp.bounds[d].toFixed(2)}${cap}</td></tr>`);
+  }
+  return `<table class="perday"><caption>${SYNTH}. Share of tests declared a win by the end of each day, and the |z| the spending boundary needs that day. Days marked cap use ${Z_CAP.toFixed(2)}; the uncapped boundary there is higher.</caption>
+<thead><tr><th scope="col">Day</th>${head}<th scope="col">Boundary |z|</th></tr></thead>
+<tbody>${rows.join('\n')}</tbody></table>`;
+}
+
+// Per-run outcomes as CSV. The first line is the synthetic-data label.
+function csvExport(exp) {
+  const d = exp.design;
+  const dir = (v) => (v === 1 ? 'B' : v === -1 ? 'A' : '');
+  const lines = [
+    `# ${SYNTH}. Stopped Too Soon, fictional Quillmoor Tea Company. Seed ${d.seed}; ${d.days} days; ${d.n} visitors per page per day; base rate ${d.pA}; lift scenario rate ${d.pB}.`,
+    'scenario,run,naive_day,naive_winner,fixed_winner,fair_day,fair_winner',
+  ];
+  for (const [name, part] of [['no_difference', exp.aa], ['real_lift', exp.lift]]) {
+    const o = part.out;
+    for (let r = 0; r < o.runs; r++) {
+      lines.push(
+        `${name},${r + 1},${o.naiveDay[r] || ''},${dir(o.naiveDir[r])},${dir(o.fixedDir[r])},${o.fairDay[r] || ''},${dir(o.fairDir[r])}`,
+      );
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+// ---------------------------------------------------------------------------
+// Form inputs. Pure, so node can test it; app.mjs applies the result.
+
+const INPUT_FIELDS = [
+  { id: 'in-rate', key: 'pA', scale: 100, limits: LIMITS.pA, label: 'Base rate' },
+  { id: 'in-visitors', key: 'n', scale: 1, limits: LIMITS.n, label: 'Visitors per page per day', int: true },
+  { id: 'in-days', key: 'days', scale: 1, limits: LIMITS.days, label: 'Test length', int: true },
+  { id: 'in-lift', key: 'lift', scale: 100, limits: LIMITS.lift, label: 'Real lift' },
+  { id: 'in-seed', key: 'seed', scale: 1, limits: LIMITS.seed, label: 'Seed', int: true },
+];
+
+const tidy = (x) => String(Number(x.toFixed(6)));
+
+// values: { [input id]: string }. Returns the parameters to run, messages for
+// anything changed, the ids that were changed, and the value each input
+// should show, so the inputs always show what was run.
+function parseInputs(values) {
+  const params = {};
+  const problems = [];
+  const invalid = new Set();
+  const shown = {};
+  for (const f of INPUT_FIELDS) {
+    const text = String(values[f.id] ?? '').trim();
+    const raw = Number(text);
+    const [lo, hi] = f.limits;
+    let v = raw / f.scale;
+    if (text === '' || !Number.isFinite(raw)) {
+      problems.push(`${f.label} needs a number; using the default.`);
+      v = DEFAULTS[f.key];
+      invalid.add(f.id);
+    } else {
+      if (f.int && !Number.isInteger(v)) {
+        v = Math.round(v);
+        problems.push(`${f.label} must be a whole number; using ${tidy(v * f.scale)}.`);
+      }
+      if (v < lo || v > hi) {
+        v = Math.min(hi, Math.max(lo, v));
+        problems.push(`${f.label} must be from ${tidy(lo * f.scale)} to ${tidy(hi * f.scale)}; using ${tidy(v * f.scale)}.`);
+        invalid.add(f.id);
+      }
+    }
+    params[f.key] = v;
+    shown[f.id] = invalid.has(f.id) || (f.int && !Number.isInteger(raw / f.scale)) ? tidy(v * f.scale) : String(values[f.id]);
+  }
+  return { params, problems, invalid, shown };
+}
+// ---- app.mjs ----
+// Stopped Too Soon: DOM wiring only. All logic lives in core.mjs and render.mjs.
+// Synthetic data.
+
+const byId = (id) => document.getElementById(id);
+let current = null;
+
+// Inputs are parsed by parseInputs in render.mjs, which node tests. The form
+// has novalidate, so the page's own messages run instead of the browser's.
+function readInputs() {
+  const raw = Object.fromEntries(INPUT_FIELDS.map((f) => [f.id, byId(f.id).value]));
+  const { params, problems, invalid, shown } = parseInputs(raw);
+  for (const f of INPUT_FIELDS) {
+    const el = byId(f.id);
+    el.setAttribute('aria-invalid', invalid.has(f.id) ? 'true' : 'false');
+    if (shown[f.id] !== el.value) el.value = shown[f.id];
+  }
+  return { params, problems };
+}
+
+function chartWidth(el) {
+  return Math.max(280, Math.min(900, Math.floor(el.clientWidth || 640)));
+}
+
+function attachHover(svg, exp, scenario) {
+  const days = Number(svg.dataset.days);
+  const x0 = Number(svg.dataset.x0);
+  const iw = Number(svg.dataset.iw);
+  const xhair = svg.querySelector('.xhair');
+  const tip = svg.closest('.chart-box').querySelector('.tip');
+  let day = days;
+  const show = (d) => {
+    day = Math.max(1, Math.min(days, d));
+    const px = x0 + (days === 1 ? 0 : ((day - 1) / (days - 1)) * iw);
+    xhair.setAttribute('x1', px);
+    xhair.setAttribute('x2', px);
+    xhair.setAttribute('visibility', 'visible');
+    const rows = RULES.map(
+      (r) =>
+        `<div><span class="key ${r.cls}" aria-hidden="true"></span>${r.short}: ${pct(exp[scenario].summary[r.key].cumulative[day - 1])}</div>`,
+    ).join('');
+    tip.innerHTML = `<div class="tip-day">By day ${day}</div>${rows}<div class="tip-synth">Synthetic data</div>`;
+    tip.hidden = false;
+    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+    const left = Math.min(px * scale + 12, svg.getBoundingClientRect().width - tip.offsetWidth - 4);
+    tip.style.left = `${Math.max(0, left)}px`;
+  };
+  const hide = () => {
+    xhair.setAttribute('visibility', 'hidden');
+    tip.hidden = true;
+  };
+  svg.addEventListener('pointermove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const scale = svg.viewBox.baseVal.width / rect.width;
+    const px = (e.clientX - rect.left) * scale;
+    show(Math.round(((px - x0) / iw) * (days - 1)) + 1);
+  });
+  svg.addEventListener('pointerleave', hide);
+  svg.addEventListener('focus', () => show(day));
+  svg.addEventListener('blur', hide);
+  svg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(day - 1);
+    else if (e.key === 'ArrowRight') show(day + 1);
+    else if (e.key === 'Escape') hide();
+    else return;
+    e.preventDefault();
+  });
+}
+
+function render() {
+  if (!current) return;
+  const { exp, ref } = current;
+  byId('findings').innerHTML = keyFindings(exp, ref)
+    .map((s) => `<li>${s}</li>`)
+    .join('');
+  byId('results-table').innerHTML = resultsTableHTML(exp, ref);
+  const note = smallCountNote(exp);
+  byId('count-note').textContent = note;
+  byId('count-note').hidden = note === '';
+  const w1 = chartWidth(byId('chart-aa').querySelector('.svg-slot'));
+  byId('chart-aa').querySelector('.svg-slot').innerHTML = cumulativeChartSVG({
+    id: 'svg-aa',
+    title: 'Share of tests with no real difference declared a win by each day',
+    summary: exp.aa.summary,
+    days: exp.design.days,
+    width: w1,
+    refLine: 0.05,
+  });
+  byId('chart-lift').querySelector('.svg-slot').innerHTML = cumulativeChartSVG({
+    id: 'svg-lift',
+    title: 'Share of tests with a real lift declared a win by each day',
+    summary: exp.lift.summary,
+    days: exp.design.days,
+    width: w1,
+  });
+  byId('chart-paths').querySelector('.svg-slot').innerHTML = zPathsSVG({
+    id: 'svg-paths',
+    observed: exp.aa.observed,
+    bounds: exp.bounds,
+    width: w1,
+    naiveDay: exp.aa.out.naiveDay,
+  });
+  attachHover(byId('svg-aa'), exp, 'aa');
+  attachHover(byId('svg-lift'), exp, 'lift');
+  byId('perday').innerHTML = perDayTableHTML(exp);
+  byId('setting').textContent =
+    `${exp.design.days} days, ${exp.design.n.toLocaleString('en-US')} visitors per page per day, ` +
+    `a true checkout rate of ${pct(exp.design.pA)} on both pages, seed ${exp.design.seed}.`;
+}
+
+function run() {
+  const { params, problems } = readInputs();
+  const status = byId('status');
+  status.textContent = 'Running 1,000 tests of each kind...';
+  byId('run').disabled = true;
+  setTimeout(() => {
+    const t0 = performance.now();
+    const exp = runExperiment(params);
+    const t1 = performance.now();
+    const ref = numericReference(design(params));
+    const t2 = performance.now();
+    current = { exp, ref };
+    render();
+    byId('timing').textContent =
+      `In this browser, 1,000 tests of each kind took ${Math.round(t1 - t0)} ms, including the boundary; ` +
+      `the numerical values took ${Math.round(t2 - t1)} ms.`;
+    status.textContent = problems.length ? problems.join(' ') : 'Done. Results updated.';
+    byId('run').disabled = false;
+  }, 30);
+}
+
+function download() {
+  if (!current) return;
+  const blob = new Blob([csvExport(current.exp)], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `stopped-too-soon-seed-${current.exp.design.seed}-synthetic.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 0);
+}
+
+function reset() {
+  byId('in-rate').value = (DEFAULTS.pA * 100).toFixed(1);
+  byId('in-visitors').value = DEFAULTS.n;
+  byId('in-days').value = DEFAULTS.days;
+  byId('in-lift').value = (DEFAULTS.lift * 100).toFixed(0);
+  byId('in-seed').value = DEFAULTS.seed;
+  run();
+}
+
+byId('controls').addEventListener('submit', (e) => {
+  e.preventDefault();
+  run();
+});
+byId('controls').addEventListener('input', () => {
+  if (current) byId('status').textContent = 'Inputs changed. Press Run to update the results.';
+});
+byId('reset').addEventListener('click', reset);
+byId('download').addEventListener('click', download);
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(render, 150);
+});
+reset();
+</script>
+</body>
+</html>

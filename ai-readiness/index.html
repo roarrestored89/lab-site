@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RX1pWr1PqYolH6eBACO/Dd2Rat8WpziEkSVdJDZuMgQ='; style-src 'sha256-Nc9ZeqLA3A7xYXP4sh6Xq//JD+LrpBMsK3tB/PumGmI=' 'sha256-Yx0qcryFVkdm3Aw9QhPZh8tW08RsKGBS4u4kSSuYU0M='; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your business ready to use AI well?</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #1a1a1a;
+  --muted: #4b4b4b;
+  --bg: #ffffff;
+  --panel: #f3f3ef;
+  --line: #b9b9b2;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --note: #7a3e00;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 1.5rem 0 0.75rem; }
+h2 { font-size: 1.375rem; line-height: 1.25; margin: 2rem 0 0.75rem; }
+h3 { font-size: 1.125rem; margin: 1.25rem 0 0.5rem; }
+p, li, legend, label { overflow-wrap: break-word; }
+.lede { font-size: 1.125rem; }
+.privacy { border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 0.75rem; }
+.limits-short, .small, footer { color: var(--muted); }
+.note { color: var(--note); }
+fieldset.q {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem 0.5rem;
+  min-width: 0;
+}
+legend { font-weight: 600; padding: 0 0.25rem; max-width: 100%; }
+.opt {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  padding: 0.5rem 0.25rem;
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+.opt:hover { background: var(--panel); }
+.opt input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; accent-color: var(--accent); }
+.opt.unsure span { color: var(--muted); }
+button {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+button.secondary { background: var(--bg); color: var(--accent); }
+button.placeholder { background: var(--bg); color: var(--ink); border: 2px dashed var(--muted); }
+button.clear {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.25rem;
+  margin: 0.25rem 0 0;
+}
+.confirm { border: 2px solid var(--accent); border-radius: 0.5rem; padding: 0 1rem; margin: 0 0 1.5rem; }
+.confirm .actions { margin: 0.75rem 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1.5rem 0; }
+#book-call-note { margin: 0; }
+#book-call-note:not(:empty) { margin: 0 0 1.5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#result-top { margin-top: 2rem; border-top: 4px solid var(--accent); }
+#result-heading { margin-top: 1rem; }
+.step { font-size: 1.125rem; background: var(--panel); padding: 0.75rem 1rem; border-left: 4px solid var(--accent); }
+ul.areas { padding-left: 1.25rem; }
+#rules ol { padding-left: 1.25rem; }
+#rules li { margin-bottom: 0.5rem; }
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 0.5rem 0; }
+footer { padding-top: 1rem; padding-bottom: 2rem; font-size: 0.9375rem; }
+</style>
+<style>a.book-call{display:inline-flex;align-items:center;box-sizing:border-box;min-height:2.75rem;padding:0.6rem 1.25rem;border:2px solid var(--accent);border-radius:0.5rem;background:var(--accent);color:var(--accent-ink);text-decoration:none}a.book-call:hover{text-decoration:underline}</style>
+</head>
+<body>
+<header>
+<h1>Is your business ready to use AI well?</h1>
+<p class="lede">Fifteen short questions on data, process, people, risk and time. You get your weakest area, why it matters, and one step for this week.</p>
+<p class="privacy">Nothing you enter leaves this page or is saved. There is no account. Close or reload the page and your answers are gone. What this cannot cover is listed under Limits, at the end of the page.</p>
+<p class="limits-short">A structured conversation starter, not a validated scale. Not legal, security or compliance advice.</p>
+<p id="script-off" class="note">The scoring has not started. It runs in your browser, so it needs JavaScript turned on, and it will not run from a copy of this page that has been edited. The rules under How the score works let you score by hand.</p>
+</header>
+<main>
+<form id="quiz" autocomplete="off" novalidate aria-describedby="skip-note">
+<p id="skip-note">You can leave any question blank or choose Not sure. Either counts as 0 points.</p>
+<section class="area" aria-labelledby="h-data">
+<h2 id="h-data">Data</h2>
+<fieldset class="q">
+<legend><span class="qn">1.</span> Where do your customer, order and invoice records live?</legend>
+<label class="opt" for="data1-0"><input type="radio" id="data1-0" name="data1" value="0"><span>Mostly on paper or in people&#x27;s heads</span></label>
+<label class="opt" for="data1-1"><input type="radio" id="data1-1" name="data1" value="1"><span>Spread across email, spreadsheets and apps, with no main copy</span></label>
+<label class="opt" for="data1-2"><input type="radio" id="data1-2" name="data1" value="2"><span>Mostly in one or two systems, with some side copies</span></label>
+<label class="opt" for="data1-3"><input type="radio" id="data1-3" name="data1" value="3"><span>In one or two systems everyone uses, with a known main copy</span></label>
+<label class="opt unsure" for="data1-unsure"><input type="radio" id="data1-unsure" name="data1" value="unsure"><span>Not sure</span></label>
+<button type="button" id="data1-clear" class="clear" aria-label="Clear answer to question 1">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">2.</span> If you needed last month&#x27;s sales by product or service, how long would it take to get?</legend>
+<label class="opt" for="data2-0"><input type="radio" id="data2-0" name="data2" value="0"><span>I could not get it</span></label>
+<label class="opt" for="data2-1"><input type="radio" id="data2-1" name="data2" value="1"><span>A day or more of digging</span></label>
+<label class="opt" for="data2-2"><input type="radio" id="data2-2" name="data2" value="2"><span>An hour or two</span></label>
+<label class="opt" for="data2-3"><input type="radio" id="data2-3" name="data2" value="3"><span>A few minutes, from a saved report or export</span></label>
+<label class="opt unsure" for="data2-unsure"><input type="radio" id="data2-unsure" name="data2" value="unsure"><span>Not sure</span></label>
+<button type="button" id="data2-clear" class="clear" aria-label="Clear answer to question 2">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">3.</span> How often do you find mistakes, gaps or duplicates in your records?</legend>
+<label class="opt" for="data3-0"><input type="radio" id="data3-0" name="data3" value="0"><span>Most weeks, and they cause real trouble</span></label>
+<label class="opt" for="data3-1"><input type="radio" id="data3-1" name="data3" value="1"><span>Often, and we work around them</span></label>
+<label class="opt" for="data3-2"><input type="radio" id="data3-2" name="data3" value="2"><span>Now and then, and someone fixes them</span></label>
+<label class="opt" for="data3-3"><input type="radio" id="data3-3" name="data3" value="3"><span>Rarely or never</span></label>
+<label class="opt unsure" for="data3-unsure"><input type="radio" id="data3-unsure" name="data3" value="unsure"><span>Not sure</span></label>
+<button type="button" id="data3-clear" class="clear" aria-label="Clear answer to question 3">Clear answer</button>
+</fieldset>
+</section>
+<section class="area" aria-labelledby="h-process">
+<h2 id="h-process">Process</h2>
+<fieldset class="q">
+<legend><span class="qn">4.</span> Are the tasks your team repeats every week written down step by step?</legend>
+<label class="opt" for="process1-0"><input type="radio" id="process1-0" name="process1" value="0"><span>No, they live in people&#x27;s heads</span></label>
+<label class="opt" for="process1-1"><input type="radio" id="process1-1" name="process1" value="1"><span>A few notes exist, but they are out of date</span></label>
+<label class="opt" for="process1-2"><input type="radio" id="process1-2" name="process1" value="2"><span>Some are written down and mostly current</span></label>
+<label class="opt" for="process1-3"><input type="radio" id="process1-3" name="process1" value="3"><span>The main ones are written down and kept current</span></label>
+<label class="opt unsure" for="process1-unsure"><input type="radio" id="process1-unsure" name="process1" value="unsure"><span>Not sure</span></label>
+<button type="button" id="process1-clear" class="clear" aria-label="Clear answer to question 4">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">5.</span> Can you name the repeated task that takes the most staff time each week?</legend>
+<label class="opt" for="process2-0"><input type="radio" id="process2-0" name="process2" value="0"><span>No</span></label>
+<label class="opt" for="process2-1"><input type="radio" id="process2-1" name="process2" value="1"><span>I have a rough guess</span></label>
+<label class="opt" for="process2-2"><input type="radio" id="process2-2" name="process2" value="2"><span>Yes, but I do not know how long it takes</span></label>
+<label class="opt" for="process2-3"><input type="radio" id="process2-3" name="process2" value="3"><span>Yes, and I know roughly how many hours a week it takes</span></label>
+<label class="opt unsure" for="process2-unsure"><input type="radio" id="process2-unsure" name="process2" value="unsure"><span>Not sure</span></label>
+<button type="button" id="process2-clear" class="clear" aria-label="Clear answer to question 5">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">6.</span> When a task is finished, how do you know it was done right?</legend>
+<label class="opt" for="process3-0"><input type="radio" id="process3-0" name="process3" value="0"><span>We usually find out when a customer complains</span></label>
+<label class="opt" for="process3-1"><input type="radio" id="process3-1" name="process3" value="1"><span>It depends on who did it</span></label>
+<label class="opt" for="process3-2"><input type="radio" id="process3-2" name="process3" value="2"><span>Someone looks over the important ones</span></label>
+<label class="opt" for="process3-3"><input type="radio" id="process3-3" name="process3" value="3"><span>The main tasks have a known check that is always used</span></label>
+<label class="opt unsure" for="process3-unsure"><input type="radio" id="process3-unsure" name="process3" value="unsure"><span>Not sure</span></label>
+<button type="button" id="process3-clear" class="clear" aria-label="Clear answer to question 6">Clear answer</button>
+</fieldset>
+</section>
+<section class="area" aria-labelledby="h-people">
+<h2 id="h-people">People</h2>
+<fieldset class="q">
+<legend><span class="qn">7.</span> Who would own trying a new tool, including the time to learn it?</legend>
+<label class="opt" for="people1-0"><input type="radio" id="people1-0" name="people1" value="0"><span>Nobody, everyone is already at full stretch</span></label>
+<label class="opt" for="people1-1"><input type="radio" id="people1-1" name="people1" value="1"><span>Maybe me, if things calm down</span></label>
+<label class="opt" for="people1-2"><input type="radio" id="people1-2" name="people1" value="2"><span>A named person, but without set time for it</span></label>
+<label class="opt" for="people1-3"><input type="radio" id="people1-3" name="people1" value="3"><span>A named person with set time each week</span></label>
+<label class="opt unsure" for="people1-unsure"><input type="radio" id="people1-unsure" name="people1" value="unsure"><span>Not sure</span></label>
+<button type="button" id="people1-clear" class="clear" aria-label="Clear answer to question 7">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">8.</span> How did your team take to the last new piece of software?</legend>
+<label class="opt" for="people2-0"><input type="radio" id="people2-0" name="people2" value="0"><span>There was pushback and we dropped it</span></label>
+<label class="opt" for="people2-1"><input type="radio" id="people2-1" name="people2" value="1"><span>People used it grudgingly and parts went unused</span></label>
+<label class="opt" for="people2-2"><input type="radio" id="people2-2" name="people2" value="2"><span>Mixed, but most people came around</span></label>
+<label class="opt" for="people2-3"><input type="radio" id="people2-3" name="people2" value="3"><span>Most people picked it up with a little help</span></label>
+<label class="opt unsure" for="people2-unsure"><input type="radio" id="people2-unsure" name="people2" value="unsure"><span>Not sure</span></label>
+<button type="button" id="people2-clear" class="clear" aria-label="Clear answer to question 8">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">9.</span> How far has your team got with AI chat or writing tools at work?</legend>
+<label class="opt" for="people3-0"><input type="radio" id="people3-0" name="people3" value="0"><span>Nobody has tried one</span></label>
+<label class="opt" for="people3-1"><input type="radio" id="people3-1" name="people3" value="1"><span>Some may have, but we have not talked about it</span></label>
+<label class="opt" for="people3-2"><input type="radio" id="people3-2" name="people3" value="2"><span>A few people use one and share tips now and then</span></label>
+<label class="opt" for="people3-3"><input type="radio" id="people3-3" name="people3" value="3"><span>Several people use one and we have agreed what it is good and bad at</span></label>
+<label class="opt unsure" for="people3-unsure"><input type="radio" id="people3-unsure" name="people3" value="unsure"><span>Not sure</span></label>
+<button type="button" id="people3-clear" class="clear" aria-label="Clear answer to question 9">Clear answer</button>
+</fieldset>
+</section>
+<section class="area" aria-labelledby="h-risk">
+<h2 id="h-risk">Risk</h2>
+<fieldset class="q">
+<legend><span class="qn">10.</span> Do you have a rule about what information may be typed or pasted into outside AI tools?</legend>
+<label class="opt" for="risk1-0"><input type="radio" id="risk1-0" name="risk1" value="0"><span>No, and we have not thought about it</span></label>
+<label class="opt" for="risk1-1"><input type="radio" id="risk1-1" name="risk1" value="1"><span>No rule, but people know to be careful</span></label>
+<label class="opt" for="risk1-2"><input type="radio" id="risk1-2" name="risk1" value="2"><span>A rough rule that is not written down</span></label>
+<label class="opt" for="risk1-3"><input type="radio" id="risk1-3" name="risk1" value="3"><span>A short written rule that everyone has seen</span></label>
+<label class="opt unsure" for="risk1-unsure"><input type="radio" id="risk1-unsure" name="risk1" value="unsure"><span>Not sure</span></label>
+<button type="button" id="risk1-clear" class="clear" aria-label="Clear answer to question 10">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">11.</span> Do you know which of your records hold personal, health or payment details?</legend>
+<label class="opt" for="risk2-0"><input type="radio" id="risk2-0" name="risk2" value="0"><span>No</span></label>
+<label class="opt" for="risk2-1"><input type="radio" id="risk2-1" name="risk2" value="1"><span>Roughly, but not where every copy is</span></label>
+<label class="opt" for="risk2-2"><input type="radio" id="risk2-2" name="risk2" value="2"><span>Yes, for most of them</span></label>
+<label class="opt" for="risk2-3"><input type="radio" id="risk2-3" name="risk2" value="3"><span>Yes, written down along with where each copy lives</span></label>
+<label class="opt unsure" for="risk2-unsure"><input type="radio" id="risk2-unsure" name="risk2" value="unsure"><span>Not sure</span></label>
+<button type="button" id="risk2-clear" class="clear" aria-label="Clear answer to question 11">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">12.</span> If an AI tool drafted something for a customer, who would check it before it went out?</legend>
+<label class="opt" for="risk3-0"><input type="radio" id="risk3-0" name="risk3" value="0"><span>Nobody, it would go out as written</span></label>
+<label class="opt" for="risk3-1"><input type="radio" id="risk3-1" name="risk3" value="1"><span>Whoever used the tool, if they had time</span></label>
+<label class="opt" for="risk3-2"><input type="radio" id="risk3-2" name="risk3" value="2"><span>A person would check most of it</span></label>
+<label class="opt" for="risk3-3"><input type="radio" id="risk3-3" name="risk3" value="3"><span>A named person would check all of it</span></label>
+<label class="opt unsure" for="risk3-unsure"><input type="radio" id="risk3-unsure" name="risk3" value="unsure"><span>Not sure</span></label>
+<button type="button" id="risk3-clear" class="clear" aria-label="Clear answer to question 12">Clear answer</button>
+</fieldset>
+</section>
+<section class="area" aria-labelledby="h-time">
+<h2 id="h-time">Time</h2>
+<fieldset class="q">
+<legend><span class="qn">13.</span> In a normal week, could someone set aside two hours to try a new way of working?</legend>
+<label class="opt" for="time1-0"><input type="radio" id="time1-0" name="time1" value="0"><span>No, we are already behind</span></label>
+<label class="opt" for="time1-1"><input type="radio" id="time1-1" name="time1" value="1"><span>Only by staying late</span></label>
+<label class="opt" for="time1-2"><input type="radio" id="time1-2" name="time1" value="2"><span>Some weeks</span></label>
+<label class="opt" for="time1-3"><input type="radio" id="time1-3" name="time1" value="3"><span>Yes, most weeks</span></label>
+<label class="opt unsure" for="time1-unsure"><input type="radio" id="time1-unsure" name="time1" value="unsure"><span>Not sure</span></label>
+<button type="button" id="time1-clear" class="clear" aria-label="Clear answer to question 13">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">14.</span> If you tried a new tool on a task, how would you know whether it saved time?</legend>
+<label class="opt" for="time2-0"><input type="radio" id="time2-0" name="time2" value="0"><span>We would not know</span></label>
+<label class="opt" for="time2-1"><input type="radio" id="time2-1" name="time2" value="1"><span>We would go by feel</span></label>
+<label class="opt" for="time2-2"><input type="radio" id="time2-2" name="time2" value="2"><span>We know roughly how long the task takes now</span></label>
+<label class="opt" for="time2-3"><input type="radio" id="time2-3" name="time2" value="3"><span>We have timed the task and would time it again</span></label>
+<label class="opt unsure" for="time2-unsure"><input type="radio" id="time2-unsure" name="time2" value="unsure"><span>Not sure</span></label>
+<button type="button" id="time2-clear" class="clear" aria-label="Clear answer to question 14">Clear answer</button>
+</fieldset>
+<fieldset class="q">
+<legend><span class="qn">15.</span> Is there a quieter stretch in the next three months when a short trial could run?</legend>
+<label class="opt" for="time3-0"><input type="radio" id="time3-0" name="time3" value="0"><span>No, we are busy the whole time</span></label>
+<label class="opt" for="time3-1"><input type="radio" id="time3-1" name="time3" value="1"><span>Maybe, but we have not looked</span></label>
+<label class="opt" for="time3-2"><input type="radio" id="time3-2" name="time3" value="2"><span>Yes, and we know roughly when</span></label>
+<label class="opt" for="time3-3"><input type="radio" id="time3-3" name="time3" value="3"><span>Yes, and it is already on the calendar</span></label>
+<label class="opt unsure" for="time3-unsure"><input type="radio" id="time3-unsure" name="time3" value="unsure"><span>Not sure</span></label>
+<button type="button" id="time3-clear" class="clear" aria-label="Clear answer to question 15">Clear answer</button>
+</fieldset>
+</section>
+<button type="submit" id="see-result">See my result</button>
+</form>
+<section id="result" aria-labelledby="result-heading">
+<div id="result-top" hidden><h2 id="result-heading" tabindex="-1">Your result</h2></div>
+<div id="result-body" role="status" aria-live="polite"></div>
+<div id="result-actions" hidden>
+<div class="actions">
+<a id="book-call" class="book-call" href="https://colossusperformance.com/contact-us/" target="_blank" rel="noopener noreferrer">Book a call</a>
+<button type="button" id="start-over" class="secondary">Start over</button>
+</div>
+<div id="confirm-start-over" class="confirm" role="group" aria-labelledby="confirm-text" hidden>
+<p id="confirm-text">Clear all your answers and the result?</p>
+<div class="actions">
+<button type="button" id="confirm-keep" class="secondary">Keep my answers</button>
+<button type="button" id="confirm-clear">Yes, clear everything</button>
+</div>
+</div>
+<p id="book-call-note" class="note" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section id="rules" aria-labelledby="rules-heading">
+<h2 id="rules-heading">How the score works</h2>
+<ol>
+<li>Points. Each question has 4 answers, worth 0, 1, 2 and 3 points in the order shown. Not sure is worth 0 points. A question left blank is worth 0 points.</li>
+<li>Areas and total. Each area has 3 questions, so an area scores 0 to 9. The total is the 5 areas added up, 0 to 45. Nothing is averaged, rounded or shown as a percentage.</li>
+<li>Weakest area. The area with the lowest score. If areas tie, the result names every tied area, and the first of them in this order is the weakest: Risk, Data, Process, People, Time. Risk comes first because a mistake there can harm customers. Data comes next because any tool works from your records. Then come Process, People and Time: how the work is done, who does it, and when there is time for it. An area can be weakest because of Not sure or blank questions; the result then says so.</li>
+<li>Band. Set by the lowest area score, which is the weakest area&#x27;s score, or 9 when every area scores 9. 0 to 3: Start with the basics; 4 to 6: Ready for one small, supervised trial; 7 to 9: Ready to widen use, with checks in place. The last, &quot;Ready to widen use, with checks in place&quot;, is the top band.</li>
+<li>Risk cap. The band &quot;Ready to widen use, with checks in place&quot; is given only when no Risk question scores 0 or 1 points. Otherwise a result that would be in that band gets &quot;Ready for one small, supervised trial&quot; instead, and the result says why.</li>
+<li>Step for this week. Inside the weakest area, take the question with the fewest points. If questions tie, the earlier one wins. With 0 or 1 points, or Not sure, or blank, it gets its first step. With 2 points, it gets its follow-up step.</li>
+<li>Every area at 9 of 9. There is no weakest area. The band is the top band, &quot;Ready to widen use, with checks in place&quot;, and the step is: Pick one repeated task for a two-week trial. Before you start, write down how long it takes now and who will check the output.</li>
+<li>Nothing answered. If every question is blank there is no result. A single Not sure is enough to get one.</li>
+<li>Not sure and blank. Both are worth 0, the lowest value, so neither can raise a score. One Not sure or blank question caps its area at 6 of 9, so the full 45 points and the top band need one of the 4 answers on every question.</li>
+</ol>
+<details aria-labelledby="all-steps">
+<summary id="all-steps">All 31 steps</summary>
+<h3>Data</h3>
+<p>An AI tool works from the records you give it. If records are scattered or wrong, the tool repeats the mistakes, only faster.</p>
+<ul>
+<li>Question 1, first step: List every place customer, order and invoice records are kept, on one page, and mark which copy is the main one.</li>
+<li>Question 1, follow-up step: Pick one side copy, such as a spreadsheet or an inbox folder, and either fold it into the main system or write down why it has to stay.</li>
+<li>Question 2, first step: Try to pull last month&#x27;s sales by product or service. Write down each place you had to look and how long it took.</li>
+<li>Question 2, follow-up step: Save the steps for pulling last month&#x27;s sales as a report or a short note, so next time it takes minutes.</li>
+<li>Question 3, first step: Pick 20 customer records at random and count the mistakes, gaps and duplicates. Write the count down.</li>
+<li>Question 3, follow-up step: Name one person to fix record mistakes and give them 30 minutes this week to clear the oldest ones.</li>
+</ul>
+<h3>Process</h3>
+<p>A task has to be clear before a tool can help with it. If the steps live in people&#x27;s heads, you cannot tell whether a tool did the job right.</p>
+<ul>
+<li>Question 4, first step: Write down, step by step, one task your team repeats every week. Keep it to one page.</li>
+<li>Question 4, follow-up step: Ask someone who did not write it to follow one written task and mark every step that was unclear.</li>
+<li>Question 5, first step: Ask each person which repeated task takes most of their week, and list the answers.</li>
+<li>Question 5, follow-up step: Time the biggest repeated task once this week, from start to finish, and write the minutes down.</li>
+<li>Question 6, first step: For one main task, write down what done right looks like as three or four checks.</li>
+<li>Question 6, follow-up step: Turn the checks for one main task into a short checklist and use it every time this week.</li>
+</ul>
+<h3>People</h3>
+<p>New tools get dropped when nobody owns them or has time to learn them. A named owner and some team experience matter more than which tool you pick.</p>
+<ul>
+<li>Question 7, first step: Name one person to own a small trial, and agree on one hour next week they will spend on it.</li>
+<li>Question 7, follow-up step: Put a fixed hour on the owner&#x27;s calendar each week for the next four weeks.</li>
+<li>Question 8, first step: Ask two people what went wrong with the last new tool, and write down what they say.</li>
+<li>Question 8, follow-up step: Ask the person who learned the last new tool fastest to show one colleague a shortcut this week.</li>
+<li>Question 9, first step: Agree one simple rule on what may go into AI tools, such as no customer or staff details and no private business figures. Then spend 20 minutes as a team trying a free AI chat tool on a made-up task that keeps to that rule.</li>
+<li>Question 9, follow-up step: Hold a 15-minute talk where each person who uses an AI tool shares one thing it got right and one it got wrong.</li>
+</ul>
+<h3>Risk</h3>
+<p>Pasting customer, health or payment details into an outside tool can expose them in ways you did not intend. Knowing what is sensitive, and who checks what goes out, should come before wider use.</p>
+<ul>
+<li>Question 10, first step: Write a three-line rule on what must never go into outside AI tools, such as customer names, payment details and passwords, and share it with everyone.</li>
+<li>Question 10, follow-up step: Write the rough rule down in a few lines and ask each person to confirm they have read it.</li>
+<li>Question 11, first step: List the records that hold personal, health or payment details, and where each one is kept.</li>
+<li>Question 11, follow-up step: For each sensitive record, add who can see it and every place a copy lives, including exports and inboxes.</li>
+<li>Question 12, first step: Decide who must read anything an AI tool drafts before it reaches a customer, and tell the team.</li>
+<li>Question 12, follow-up step: Write down, in three or four lines, who checks AI drafts and what they look for.</li>
+</ul>
+<h3>Time</h3>
+<p>A trial needs a few protected hours and a before number to compare against. Without them, you cannot tell whether a tool saved time or cost it.</p>
+<ul>
+<li>Question 13, first step: Look at next week&#x27;s calendar and protect one two-hour slot for trying something new.</li>
+<li>Question 13, follow-up step: Book the same two-hour slot every week for the next month, and keep it in busy weeks too.</li>
+<li>Question 14, first step: Pick one repeated task and time it twice this week, so you have a before number.</li>
+<li>Question 14, follow-up step: Write down the before time and a target time for one task, so a trial has a clear test.</li>
+<li>Question 15, first step: Look at the next three months and mark the quietest two weeks.</li>
+<li>Question 15, follow-up step: Put a two-week trial in the quiet stretch, with a start date, a stop date and one task.</li>
+</ul>
+<h3>Every area at 9</h3>
+<p>Pick one repeated task for a two-week trial. Before you start, write down how long it takes now and who will check the output.</p>
+</details>
+</section>
+<section id="limits" aria-labelledby="limits-heading">
+<h2 id="limits-heading">Limits</h2>
+<ul>
+<li>This is a structured conversation starter, not a validated scale. The questions, points and bands were written for this page and have not been tested against what happens to businesses that use AI.</li>
+<li>It is not legal, security or compliance advice.</li>
+<li>Blank and Not sure answers count as 0 points, so skipping lowers a score.</li>
+<li>The result is only as good as the answers. Two people in the same business may answer differently, and that difference is worth talking about.</li>
+<li>Your browser may keep its own copy of this page&#x27;s state, for the back button or to restore a closed tab. The page clears every answer whenever it loads or is shown again, but it cannot reach the browser&#x27;s own files.</li>
+<li>Browser extensions can read any page you open, this one included, and this page cannot stop them.</li>
+<li>The checks that this page sends nothing and stores nothing ran in headless Chrome on one Mac, with every outside address blocked. Other browsers and real phones were not tested.</li>
+</ul>
+</section>
+</main>
+<footer><p>This page runs entirely in your browser and loads nothing from the internet.</p></footer>
+<script type="application/json" id="content">{"areas":[{"id":"data","name":"Data","questions":[{"id":"data1","options":["Mostly on paper or in people's heads","Spread across email, spreadsheets and apps, with no main copy","Mostly in one or two systems, with some side copies","In one or two systems everyone uses, with a known main copy"],"steps":{"first":"List every place customer, order and invoice records are kept, on one page, and mark which copy is the main one.","follow-up":"Pick one side copy, such as a spreadsheet or an inbox folder, and either fold it into the main system or write down why it has to stay."},"text":"Where do your customer, order and invoice records live?"},{"id":"data2","options":["I could not get it","A day or more of digging","An hour or two","A few minutes, from a saved report or export"],"steps":{"first":"Try to pull last month's sales by product or service. Write down each place you had to look and how long it took.","follow-up":"Save the steps for pulling last month's sales as a report or a short note, so next time it takes minutes."},"text":"If you needed last month's sales by product or service, how long would it take to get?"},{"id":"data3","options":["Most weeks, and they cause real trouble","Often, and we work around them","Now and then, and someone fixes them","Rarely or never"],"steps":{"first":"Pick 20 customer records at random and count the mistakes, gaps and duplicates. Write the count down.","follow-up":"Name one person to fix record mistakes and give them 30 minutes this week to clear the oldest ones."},"text":"How often do you find mistakes, gaps or duplicates in your records?"}],"why":"An AI tool works from the records you give it. If records are scattered or wrong, the tool repeats the mistakes, only faster."},{"id":"process","name":"Process","questions":[{"id":"process1","options":["No, they live in people's heads","A few notes exist, but they are out of date","Some are written down and mostly current","The main ones are written down and kept current"],"steps":{"first":"Write down, step by step, one task your team repeats every week. Keep it to one page.","follow-up":"Ask someone who did not write it to follow one written task and mark every step that was unclear."},"text":"Are the tasks your team repeats every week written down step by step?"},{"id":"process2","options":["No","I have a rough guess","Yes, but I do not know how long it takes","Yes, and I know roughly how many hours a week it takes"],"steps":{"first":"Ask each person which repeated task takes most of their week, and list the answers.","follow-up":"Time the biggest repeated task once this week, from start to finish, and write the minutes down."},"text":"Can you name the repeated task that takes the most staff time each week?"},{"id":"process3","options":["We usually find out when a customer complains","It depends on who did it","Someone looks over the important ones","The main tasks have a known check that is always used"],"steps":{"first":"For one main task, write down what done right looks like as three or four checks.","follow-up":"Turn the checks for one main task into a short checklist and use it every time this week."},"text":"When a task is finished, how do you know it was done right?"}],"why":"A task has to be clear before a tool can help with it. If the steps live in people's heads, you cannot tell whether a tool did the job right."},{"id":"people","name":"People","questions":[{"id":"people1","options":["Nobody, everyone is already at full stretch","Maybe me, if things calm down","A named person, but without set time for it","A named person with set time each week"],"steps":{"first":"Name one person to own a small trial, and agree on one hour next week they will spend on it.","follow-up":"Put a fixed hour on the owner's calendar each week for the next four weeks."},"text":"Who would own trying a new tool, including the time to learn it?"},{"id":"people2","options":["There was pushback and we dropped it","People used it grudgingly and parts went unused","Mixed, but most people came around","Most people picked it up with a little help"],"steps":{"first":"Ask two people what went wrong with the last new tool, and write down what they say.","follow-up":"Ask the person who learned the last new tool fastest to show one colleague a shortcut this week."},"text":"How did your team take to the last new piece of software?"},{"id":"people3","options":["Nobody has tried one","Some may have, but we have not talked about it","A few people use one and share tips now and then","Several people use one and we have agreed what it is good and bad at"],"steps":{"first":"Agree one simple rule on what may go into AI tools, such as no customer or staff details and no private business figures. Then spend 20 minutes as a team trying a free AI chat tool on a made-up task that keeps to that rule.","follow-up":"Hold a 15-minute talk where each person who uses an AI tool shares one thing it got right and one it got wrong."},"text":"How far has your team got with AI chat or writing tools at work?"}],"why":"New tools get dropped when nobody owns them or has time to learn them. A named owner and some team experience matter more than which tool you pick."},{"id":"risk","name":"Risk","questions":[{"id":"risk1","options":["No, and we have not thought about it","No rule, but people know to be careful","A rough rule that is not written down","A short written rule that everyone has seen"],"steps":{"first":"Write a three-line rule on what must never go into outside AI tools, such as customer names, payment details and passwords, and share it with everyone.","follow-up":"Write the rough rule down in a few lines and ask each person to confirm they have read it."},"text":"Do you have a rule about what information may be typed or pasted into outside AI tools?"},{"id":"risk2","options":["No","Roughly, but not where every copy is","Yes, for most of them","Yes, written down along with where each copy lives"],"steps":{"first":"List the records that hold personal, health or payment details, and where each one is kept.","follow-up":"For each sensitive record, add who can see it and every place a copy lives, including exports and inboxes."},"text":"Do you know which of your records hold personal, health or payment details?"},{"id":"risk3","options":["Nobody, it would go out as written","Whoever used the tool, if they had time","A person would check most of it","A named person would check all of it"],"steps":{"first":"Decide who must read anything an AI tool drafts before it reaches a customer, and tell the team.","follow-up":"Write down, in three or four lines, who checks AI drafts and what they look for."},"text":"If an AI tool drafted something for a customer, who would check it before it went out?"}],"why":"Pasting customer, health or payment details into an outside tool can expose them in ways you did not intend. Knowing what is sensitive, and who checks what goes out, should come before wider use."},{"id":"time","name":"Time","questions":[{"id":"time1","options":["No, we are already behind","Only by staying late","Some weeks","Yes, most weeks"],"steps":{"first":"Look at next week's calendar and protect one two-hour slot for trying something new.","follow-up":"Book the same two-hour slot every week for the next month, and keep it in busy weeks too."},"text":"In a normal week, could someone set aside two hours to try a new way of working?"},{"id":"time2","options":["We would not know","We would go by feel","We know roughly how long the task takes now","We have timed the task and would time it again"],"steps":{"first":"Pick one repeated task and time it twice this week, so you have a before number.","follow-up":"Write down the before time and a target time for one task, so a trial has a clear test."},"text":"If you tried a new tool on a task, how would you know whether it saved time?"},{"id":"time3","options":["No, we are busy the whole time","Maybe, but we have not looked","Yes, and we know roughly when","Yes, and it is already on the calendar"],"steps":{"first":"Look at the next three months and mark the quietest two weeks.","follow-up":"Put a two-week trial in the quiet stretch, with a start date, a stop date and one task."},"text":"Is there a quieter stretch in the next three months when a short trial could run?"}],"why":"A trial needs a few protected hours and a before number to compare against. Without them, you cannot tell whether a tool saved time or cost it."}],"bands":[{"explain":"At least one area scores 3 of 9 or less. Groundwork there is likely to matter more than any AI tool.","id":"basics","label":"Start with the basics"},{"explain":"Every area scores at least 4 of 9, and either one scores 6 or less or a Risk answer scored 1 point or less. One small trial on one task, with a person checking the output, is a sensible next step.","id":"trial","label":"Ready for one small, supervised trial"},{"explain":"Every area scores at least 7 of 9 and no Risk answer scored 1 point or less. The basics look in place to try AI on more tasks, keeping the checks you have.","id":"widen","label":"Ready to widen use, with checks in place"}],"limits":["This is a structured conversation starter, not a validated scale. The questions, points and bands were written for this page and have not been tested against what happens to businesses that use AI.","It is not legal, security or compliance advice.","Blank and Not sure answers count as 0 points, so skipping lowers a score.","The result is only as good as the answers. Two people in the same business may answer differently, and that difference is worth talking about."],"page":{"cap_note":"Your scores would reach Ready to widen use, but a Risk answer scored 1 point or less, and wider use needs that check in place first.","clear_button":"Clear answer","clear_label":"Clear answer to question {n}","confirm_clear":"Yes, clear everything","confirm_keep":"Keep my answers","confirm_text":"Clear all your answers and the result?","empty":"You have not answered any questions yet, so there is nothing to score.","footer":"This page runs entirely in your browser and loads nothing from the internet.","lede":"Fifteen short questions on data, process, people, risk and time. You get your weakest area, why it matters, and one step for this week.","limits_short":"A structured conversation starter, not a validated scale. Not legal, security or compliance advice.","placeholder_button":"Book a call","placeholder_note":"The Colossus Performance contact page opened in a new tab. Your answers stay on this page and are not sent.","privacy":"Nothing you enter leaves this page or is saved. There is no account. Close or reload the page and your answers are gone. What this cannot cover is listed under Limits, at the end of the page.","result_heading":"Your result","script_off":"The scoring has not started. It runs in your browser, so it needs JavaScript turned on, and it will not run from a copy of this page that has been edited. The rules under How the score works let you score by hand.","skip_note":"You can leave any question blank or choose Not sure. Either counts as 0 points.","stale_note":"Your answers changed. Press See my result again.","start_over":"Start over","submit":"See my result","tie_note":"{areas} tie at {score} of {max}. {first} is named because it comes first in the tie order: {order}."},"privacy_limits":["Your browser may keep its own copy of this page's state, for the back button or to restore a closed tab. The page clears every answer whenever it loads or is shown again, but it cannot reach the browser's own files.","Browser extensions can read any page you open, this one included, and this page cannot stop them.","The checks that this page sends nothing and stores nothing ran in headless Chrome on one Mac, with every outside address blocked. Other browsers and real phones were not tested."],"title":"Is your business ready to use AI well?","top_step":"Pick one repeated task for a two-week trial. Before you start, write down how long it takes now and who will check the output.","unsure_label":"Not sure"}</script>
+<script>(() => {
+"use strict";
+/* engine:start */
+// Scoring engine for the AI readiness check. Rules: PLAN.md section 3, plus
+// the post-review cap on the widen band (DEVIATIONS.md).
+// Pure ES module with no imports and no browser APIs. The build inlines it
+// into site/index.html by dropping the "export " keywords at line starts.
+// Whole numbers only: nothing is divided, averaged or rounded.
+
+const AREAS = Object.freeze(["data", "process", "people", "risk", "time"]);
+const QUESTIONS = Object.freeze({
+  data: Object.freeze(["data1", "data2", "data3"]),
+  process: Object.freeze(["process1", "process2", "process3"]),
+  people: Object.freeze(["people1", "people2", "people3"]),
+  risk: Object.freeze(["risk1", "risk2", "risk3"]),
+  time: Object.freeze(["time1", "time2", "time3"]),
+});
+const OPTION_POINTS = Object.freeze([0, 1, 2, 3]);
+const UNSURE = "unsure";
+const UNSURE_POINTS = 0;
+const BLANK_POINTS = 0;
+const AREA_MAX = 9;
+const TOTAL_MAX = 45;
+const TIE_ORDER = Object.freeze(["risk", "data", "process", "people", "time"]);
+const BANDS = Object.freeze([
+  Object.freeze({ id: "basics", min: 0, max: 3 }),
+  Object.freeze({ id: "trial", min: 4, max: 6 }),
+  Object.freeze({ id: "widen", min: 7, max: 9 }),
+]);
+const FIRST_STEP_POINTS = Object.freeze([0, 1]);
+const FOLLOW_UP_STEP_POINTS = Object.freeze([2]);
+// Post-review rule (DEVIATIONS.md): the widen band is given only when no Risk
+// question scores 0 or 1 points; otherwise the result goes in the trial band.
+const WIDEN_CAP = Object.freeze({ area: "risk", max_points: 1, band: "widen", capped_to: "trial" });
+
+function questionIds() {
+  const out = [];
+  for (const area of AREAS) for (const q of QUESTIONS[area]) out.push(q);
+  return out;
+}
+
+// Raised for input the rules do not score (PLAN.md R19).
+class AnswerError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "AnswerError";
+  }
+}
+
+// Check the input (PLAN.md R19) and return an object with every question id.
+// Missing keys are blank (null). Only a plain object is a map here: a Map,
+// Set, Date, RegExp, array, class instance or an object with an inherited
+// prototype is rejected, so no key is ever read from a prototype.
+function checkAnswers(answers) {
+  if (answers === null || typeof answers !== "object") {
+    throw new AnswerError("answers must be a plain object of question id to value");
+  }
+  const proto = Object.getPrototypeOf(answers);
+  if (proto !== Object.prototype && proto !== null) {
+    throw new AnswerError("answers must be a plain object, not " + Object.prototype.toString.call(answers));
+  }
+  const ids = questionIds();
+  const known = new Set(ids);
+  const out = {};
+  for (const q of ids) out[q] = null;
+  for (const key of Object.keys(answers)) {
+    if (!known.has(key)) throw new AnswerError("unknown question id: " + key);
+    const v = answers[key];
+    if (v === null || v === UNSURE) {
+      out[key] = v;
+    } else if (typeof v === "number" && Number.isInteger(v) && OPTION_POINTS.includes(v)) {
+      out[key] = v;
+    } else {
+      throw new AnswerError(key + ": value must be 0, 1, 2, 3, 'unsure' or null");
+    }
+  }
+  return out;
+}
+
+function pointsOf(v) {
+  if (v === null) return BLANK_POINTS;
+  if (v === UNSURE) return UNSURE_POINTS;
+  return v;
+}
+
+function bandFor(lowest) {
+  const hit = BANDS.find((b) => lowest >= b.min && lowest <= b.max);
+  if (!hit) throw new Error("no band covers " + lowest);
+  return hit.id;
+}
+
+function score(answers) {
+  const full = checkAnswers(answers);
+  const areas = AREAS.map((id) => {
+    const qs = QUESTIONS[id];
+    let total = 0;
+    let lowest = qs[0];
+    let skipped = 0;
+    let unsure = 0;
+    let blank = 0;
+    for (const q of qs) {
+      const v = full[q];
+      total += pointsOf(v);
+      if (pointsOf(v) < pointsOf(full[lowest])) lowest = q;
+      if (v === null) blank += 1;
+      if (v === UNSURE) unsure += 1;
+    }
+    skipped = blank + unsure;
+    return { id, score: total, max: AREA_MAX, skipped, unsure, blank, lowest };
+  });
+
+  const values = Object.values(full);
+  const blank = values.filter((v) => v === null).length;
+  const unsure = values.filter((v) => v === UNSURE).length;
+  const result = {
+    status: "normal",
+    total: areas.reduce((s, a) => s + a.score, 0),
+    total_max: TOTAL_MAX,
+    answered: values.length - blank,
+    unsure,
+    blank,
+    areas,
+    weakest: null,
+    weakest_skipped: 0,
+    band: null,
+    band_capped: false,
+    step: null,
+  };
+
+  if (blank === values.length) {
+    result.status = "empty";
+    return result;
+  }
+  const lowestScore = Math.min(...areas.map((a) => a.score));
+  result.band = bandFor(lowestScore);
+  const capArea = areas.find((a) => a.id === WIDEN_CAP.area);
+  if (result.band === WIDEN_CAP.band && pointsOf(full[capArea.lowest]) <= WIDEN_CAP.max_points) {
+    result.band = WIDEN_CAP.capped_to;
+    result.band_capped = true;
+  }
+  if (lowestScore === AREA_MAX) {
+    result.status = "top";
+    result.step = "top";
+    return result;
+  }
+  // Lowest area score; ties go to the area that comes first in TIE_ORDER.
+  const byId = Object.fromEntries(areas.map((a) => [a.id, a]));
+  const weakest = TIE_ORDER.map((id) => byId[id]).find((a) => a.score === lowestScore);
+  result.weakest = weakest.id;
+  result.weakest_skipped = weakest.skipped;
+  const p = pointsOf(full[weakest.lowest]);
+  let kind;
+  if (FIRST_STEP_POINTS.includes(p)) kind = "first";
+  else if (FOLLOW_UP_STEP_POINTS.includes(p)) kind = "follow-up";
+  else throw new Error("normal status with a 3-point lowest question");
+  result.step = weakest.lowest + ":" + kind;
+  return result;
+}
+
+// PLAN.md section 5 notation: digits, "?" for Not sure, "_" for blank.
+function parsePattern(text) {
+  const chars = [...text].filter((c) => !/\s/.test(c));
+  const ids = questionIds();
+  if (chars.length !== ids.length) throw new Error("pattern needs 15 answers: " + text);
+  const out = {};
+  ids.forEach((q, i) => {
+    const c = chars[i];
+    if (c === "_") out[q] = null;
+    else if (c === "?") out[q] = UNSURE;
+    else if ("0123".includes(c)) out[q] = Number(c);
+    else throw new Error("bad pattern character " + c);
+  });
+  return out;
+}
+/* engine:end */
+// Page glue for the AI readiness check. The build places this after the
+// inlined engine, inside one function, so score() and questionIds() are in
+// scope. It reads the form, scores it, and writes the result with
+// textContent only. It stores nothing and makes no requests.
+
+const content = JSON.parse(document.getElementById("content").textContent);
+const form = document.getElementById("quiz");
+const resultBox = document.getElementById("result");
+const resultTop = document.getElementById("result-top");
+const resultBody = document.getElementById("result-body");
+const resultActions = document.getElementById("result-actions");
+const heading = document.getElementById("result-heading");
+const bookCall = document.getElementById("book-call");
+const bookNote = document.getElementById("book-call-note");
+const startOver = document.getElementById("start-over");
+const confirmBox = document.getElementById("confirm-start-over");
+const confirmKeep = document.getElementById("confirm-keep");
+const confirmClear = document.getElementById("confirm-clear");
+
+const areaById = Object.fromEntries(content.areas.map((a) => [a.id, a]));
+const questionById = {};
+for (const a of content.areas) for (const q of a.questions) questionById[q.id] = q;
+const bandById = Object.fromEntries(content.bands.map((b) => [b.id, b]));
+
+function readAnswers() {
+  const answers = {};
+  for (const q of questionIds()) {
+    const checked = form.querySelector('input[name="' + q + '"]:checked');
+    if (!checked) answers[q] = null;
+    else if (checked.value === UNSURE) answers[q] = UNSURE;
+    else answers[q] = Number(checked.value);
+  }
+  return answers;
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function plural(n, one, many) {
+  return n + " " + (n === 1 ? one : many);
+}
+
+function stepText(step) {
+  if (step === "top") return content.top_step;
+  const [qid, kind] = step.split(":");
+  return questionById[qid].steps[kind];
+}
+
+// The result calls a question "answered" only when one of its four answers
+// was chosen, "Not sure" when Not sure was chosen, and "blank" otherwise.
+function summaryLine(r) {
+  const answered = r.answered - r.unsure;
+  let text = "Total: " + r.total + " of " + r.total_max + ". ";
+  text += "Of " + (r.answered + r.blank) + " questions: " + answered + " answered, ";
+  text += r.unsure + " Not sure, " + r.blank + " blank. ";
+  text += r.unsure + r.blank ? "Not sure and blank each count as 0 points." : "";
+  return text.trim();
+}
+
+function listWords(items) {
+  return items.length === 1 ? items[0] : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+
+// When areas tie for lowest, name them all, in tie order, and say why the
+// first is the one named.
+function tieNote(r) {
+  const low = r.areas.find((x) => x.id === r.weakest).score;
+  const tied = TIE_ORDER.filter((id) => r.areas.find((x) => x.id === id).score === low);
+  if (tied.length < 2) return null;
+  const name = (id) => areaById[id].name;
+  return content.page.tie_note
+    .replace("{areas}", listWords(tied.map(name)))
+    .replace("{score}", String(low))
+    .replace("{max}", String(AREA_MAX))
+    .replace("{first}", name(tied[0]))
+    .replace("{order}", TIE_ORDER.map(name).join(", "));
+}
+
+function areaCounts(a) {
+  const parts = [];
+  if (a.blank) parts.push(a.blank + " blank");
+  if (a.unsure) parts.push(a.unsure + " Not sure");
+  return parts.length ? " (" + parts.join(", ") + ")" : "";
+}
+
+const RESULT_KEYS = ["status", "weakest", "band", "capped", "step", "total"];
+
+function clearResultData() {
+  for (const key of RESULT_KEYS) delete resultBox.dataset[key];
+}
+
+function showResultArea(show) {
+  resultTop.hidden = !show;
+  resultActions.hidden = !show;
+}
+
+// Once a result is shown, any change to the answers removes it at once, so
+// the page never shows a result its rules would not give for the answers on
+// screen. The note goes in the result's live region, so it is announced.
+function markStale() {
+  if (resultTop.hidden || resultBox.dataset.status === "stale") return;
+  clearResultData();
+  resultBox.dataset.status = "stale";
+  bookNote.textContent = "";
+  resultBody.replaceChildren(el("p", content.page.stale_note, "note"));
+}
+
+function render(r) {
+  resultBody.replaceChildren();
+  resultBox.dataset.status = r.status;
+  resultBox.dataset.weakest = r.weakest || "";
+  resultBox.dataset.band = r.band || "";
+  resultBox.dataset.capped = r.band_capped ? "1" : "";
+  resultBox.dataset.step = r.step || "";
+  resultBox.dataset.total = String(r.total);
+
+  if (r.status === "empty") {
+    resultBody.append(el("p", content.page.empty));
+    return;
+  }
+
+  const band = bandById[r.band];
+  const bandP = el("p", undefined, "band");
+  // A capped result gives the one-sentence reason in place of the band text.
+  const why = r.band_capped ? content.page.cap_note : band.explain;
+  bandP.append(el("strong", band.label + "."), document.createTextNode(" " + why));
+  resultBody.append(bandP);
+
+  if (r.status === "top") {
+    resultBody.append(el("h3", "No weak area"));
+    resultBody.append(el("p", "Every area scored " + r.areas[0].max + " of " + r.areas[0].max + "."));
+  } else {
+    const area = areaById[r.weakest];
+    const a = r.areas.find((x) => x.id === r.weakest);
+    resultBody.append(el("h3", "Weakest area: " + area.name + ", " + a.score + " of " + a.max));
+    const tie = tieNote(r);
+    if (tie) resultBody.append(el("p", tie));
+    resultBody.append(el("p", area.why));
+    if (r.weakest_skipped > 0) {
+      const one = r.weakest_skipped === 1;
+      resultBody.append(
+        el(
+          "p",
+          "This area has " + plural(r.weakest_skipped, "question", "questions") +
+            (one ? " that is" : " that are") + " Not sure or blank. Answering " +
+            (one ? "it" : "them") + " may change the result.",
+          "note",
+        ),
+      );
+    }
+  }
+
+  resultBody.append(el("h3", "One step for this week"));
+  resultBody.append(el("p", stepText(r.step), "step"));
+
+  resultBody.append(el("h3", "All areas"));
+  const list = el("ul", undefined, "areas");
+  for (const a of r.areas) {
+    list.append(el("li", areaById[a.id].name + ": " + a.score + " of " + a.max + areaCounts(a)));
+  }
+  resultBody.append(list);
+  resultBody.append(el("p", summaryLine(r)));
+  resultBody.append(el("p", "Picked by the rules under How the score works, below.", "small"));
+  resultBody.append(el("p", content.page.limits_short, "small"));
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  render(score(readAnswers()));
+  bookNote.textContent = "";
+  confirmBox.hidden = true;
+  showResultArea(true);
+  heading.focus();
+});
+
+form.addEventListener("change", markStale);
+
+// Each question's Clear answer button returns that one question to blank.
+// Unchecking in script fires no change event, so the result is marked out of
+// date here too.
+form.addEventListener("click", (event) => {
+  const button = event.target.closest("button.clear");
+  if (!button) return;
+  const q = button.id.slice(0, -"-clear".length);
+  for (const input of form.querySelectorAll('input[name="' + q + '"]')) input.checked = false;
+  markStale();
+  document.getElementById(q + "-0").focus();
+});
+
+bookCall.addEventListener("click", () => {
+  bookNote.textContent = content.page.placeholder_note;
+});
+
+// Clear every answer and the result. Unchecking each input, not only
+// form.reset(), also clears answers a browser restored on reload or on the
+// back button, whatever the markup's defaults.
+function clearAll() {
+  form.reset();
+  for (const input of form.querySelectorAll("input:checked")) input.checked = false;
+  resultBody.replaceChildren();
+  bookNote.textContent = "";
+  confirmBox.hidden = true;
+  showResultArea(false);
+  clearResultData();
+}
+
+// Start over asks first, on the page itself, with the safe choice focused.
+startOver.addEventListener("click", () => {
+  confirmBox.hidden = false;
+  confirmKeep.focus();
+});
+
+confirmKeep.addEventListener("click", () => {
+  confirmBox.hidden = true;
+  startOver.focus();
+});
+
+confirmClear.addEventListener("click", () => {
+  clearAll();
+  document.getElementById(questionIds()[0] + "-0").focus();
+});
+
+// A page brought back from the browser's back-forward cache starts empty too.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) clearAll();
+});
+
+clearAll();
+// The note saying the scoring has not started stays in the page markup, so it
+// shows whenever this script does not run: scripts off, or a script the CSP
+// blocks because the page file was edited. It is hidden only here, at the end
+// of a start that worked.
+document.getElementById("script-off").hidden = true;
+document.documentElement.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

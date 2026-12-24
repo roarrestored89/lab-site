@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Method | Thirteen Weeks</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:900px;margin:0 auto;padding:0 16px 48px;color:#1f2933;line-height:1.5}
+.banner{background:#fef3c7;border:1px solid #f59e0b;padding:6px 10px;margin:12px 0;font-weight:600}
+nav a{margin-right:14px}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:4px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.limits{background:#f3f4f6;border-left:4px solid #9ca3af;padding:6px 10px;font-size:14px}
+.planted{background:#ecfdf5;border-left:4px solid #10b981;padding:6px 10px;font-size:14px}
+section{margin:28px 0}
+svg{max-width:100%;height:auto}
+</style></head><body>
+<header><div class="banner">Synthetic data. Fictional businesses only. Not accounting or lending advice.</div><nav><a href="index.html">Answer</a> <a href="backtest.html">Back-test</a> <a href="method.html">Method</a> <a href="data.html">Data</a> <a href="forecast.html">Your CSV</a> <a href="exports/synthetic_metrics.json">Metrics</a></nav></header>
+<main>
+<h1>Method</h1>
+<p>Each forecast replays every open invoice and every invoice expected in the next 13 weeks 2,000 times. Each payment day is drawn from a lateness curve: a weighted Kaplan-Meier curve where recent invoices count more and invoices still open count as censored at their age. Each customer&#x27;s curve is the business-wide curve shrunk toward the customer&#x27;s own curve by n_eff / (n_eff + k), where n_eff is its recency-weighted invoice count.</p>
+<p>Late payers are modeled with a business-wide lateness curve, shrunk toward each customer&#x27;s own history as that history builds up. On the tuning seed the median customer&#x27;s own history carries 15 percent of the weight and 95 percent of customers stay at or under 50 percent. The 5 percent of customers whose own history carries more than half the weight hold 30 percent of open receivables (n = 48,462 customer-dates).</p>
+<p>Beyond the last day a customer&#x27;s own invoices reach, its curve follows the business-wide curve from that day on. The chance that an invoice is never paid is not read from the end of the curve, which open invoices would inflate. It is the share of the business&#x27;s invoices still open more than 180 days after their due date, starting from a prior of 0.5 percent worth 200 invoices.</p>
+<p>Invoices not yet issued come from each active customer&#x27;s share of the last 26 weeks with an invoice and its last 12 amounts. A customer whose silence would be very unlikely at its own rate counts as lost. New customers arrive at the business&#x27;s own rate. Variable bills follow invoicing at each vendor&#x27;s recent share, on that vendor&#x27;s latest terms and the business&#x27;s payment habit.</p>
+<p>Payroll, open bills, recurring costs, tax payments the owner has scheduled and known one-off items are treated as known. The owner&#x27;s credit line rule is replayed day by day, with monthly interest.</p>
+<p>For each week the page shows the 10th, 50th and 90th percentiles of the closing balance and the chance that the lowest end-of-day balance in that week is below zero. A week is flagged when that chance reaches 20 percent.</p>
+<p>The three items that matter most are found by removing one item at a time with the same random draws and measuring the change in the chance of going below zero by week 13.</p>
+<p>Baselines: same as last month (the last 28 days&#x27; net movement carried forward, with a range from its own past errors), no change (today&#x27;s balance kept flat, with a range from its own past errors, added after the independent review) and the due-date schedule (every invoice paid on its due date, scored on its median only).</p>
+<p>Settings were tuned on seed 4101 only and then frozen. Seed 7202 was scored once with the first frozen settings; after the review fixes the method was tuned again on 4101, frozen again, and scored once on a fresh seed derived from a fixed phrase.</p>
+<section class="result"><h2>What this cannot tell you</h2>
+<p>It does not foresee a lost or new major contract, a bill the owner forgot, or a broad slowdown where every customer pays later together.</p>
+<p class="limits">Limits: cash basis only, one currency, US calendar. This is a back-test on synthetic businesses, and the same person built the generator and the model, so good scores partly reflect shared assumptions. Coverage on synthetic data is not evidence of coverage on real books. Probabilities are model outputs given the inputs, not frequencies seen for any business. Not accounting or lending advice.</p></section>
+</main></body></html>

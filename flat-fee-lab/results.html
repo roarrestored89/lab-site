@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-K8vJzOdlBvE5+oXDyuhOIN6SUviEQ5pb85fZ6GdN2bc='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Flat Fee Lab: how well it works</title>
+<style>:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1a1a1a; background: #ffffff; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 12px 16px 32px; }
+header { border-bottom: 1px solid #c8c8c8; }
+h1 { font-size: 1.8rem; margin: 0.2em 0; }
+h2 { font-size: 1.3rem; margin-top: 1.8em; }
+h3 { font-size: 1.1rem; }
+a { color: #0b5394; }
+nav a { margin-right: 16px; }
+.label { display: inline-block; color: #1a1a1a; background: #ffe9a8; padding: 2px 8px; border-radius: 4px; font-weight: 600; margin: 4px 0; }
+.limits { color: #1a1a1a; background: #f2f2f2; border-left: 4px solid #6b6b6b; padding: 4px 16px; margin: 16px 0; }
+.limits h2 { margin-top: 0.6em; }
+.paste { color: #1a1a1a; background: #f4f8fc; border: 2px dashed #0b5394; padding: 24px 16px; border-radius: 6px; text-align: center; cursor: text; margin: 12px 0; }
+.paste:focus { outline: 3px solid #0b5394; outline-offset: 2px; color: #1a1a1a; background: #e3edf8; }
+button { font: inherit; color: #ffffff; background: #0b5394; border: 1px solid #0b5394; border-radius: 4px; padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+button.secondary { color: #0b5394; background: #ffffff; }
+button:disabled { color: #4a4a4a; background: #e6e6e6; border-color: #6b6b6b; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #9c4a00; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.flag { color: #5c1a00; background: #fff1e6; border-left: 4px solid #b33c00; padding: 4px 12px; margin: 8px 0; }
+.refusal { color: #5c1a00; background: #fff1e6; border-left: 4px solid #b33c00; padding: 4px 16px; margin: 12px 0; }
+.issues { margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 600; padding: 4px 0; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #dcdcdc; vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.field { margin: 12px 0; }
+.field label { display: block; font-weight: 600; }
+.inline label { display: inline; font-weight: 600; }
+input[type=range] { width: 100%; }
+input[type=text], input[type=number], select { font: inherit; color: #1a1a1a; background: #ffffff; padding: 6px 8px; border: 1px solid #6b6b6b; border-radius: 4px; max-width: 100%; }
+.error { color: #8a1c00; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { color: #1a1a1a; background: #f7f7f7; border: 1px solid #dcdcdc; border-radius: 6px; padding: 8px 12px; }
+.card p { margin: 4px 0; }
+.card-title { font-weight: 600; }
+.big { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wide { grid-column: 1 / -1; }
+.note { color: #4a4a4a; font-size: 0.95rem; }
+svg { width: 100%; height: auto; display: block; }
+svg .grid { stroke: #dcdcdc; stroke-width: 1; }
+svg .tick { fill: #4a4a4a; font-size: 12px; }
+svg .axis { fill: #1a1a1a; font-size: 13px; }
+svg .chart-label { fill: #1a1a1a; font-size: 13px; font-weight: 700; }
+svg .curve { fill: none; stroke: #0b5394; stroke-width: 2.5; }
+svg .curve-on { fill: none; stroke: #9c4a00; stroke-width: 2.5; stroke-dasharray: 6 4; }
+svg .marker { stroke: #1a1a1a; stroke-width: 1.5; }
+footer { color: #1a1a1a; border-top: 1px solid #c8c8c8; margin-top: 32px; }
+.result-pass { color: #0b5a1e; font-weight: 600; }
+.result-fail { color: #8a1c00; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="label">Synthetic data</p>
+<h1>Flat Fee Lab</h1>
+<p>The chance of losing money at any flat fee, from a firm's own closed matters.
+The built-in example is a fictional firm made of synthetic data.</p>
+<nav aria-label="Pages"><a href="index.html">The lab</a> <a href="results.html" aria-current="page">How well it works</a></nav>
+</header>
+<main>
+<section aria-labelledby="res-h">
+<h2 id="res-h">How well it works</h2>
+<p class="label">Synthetic data</p>
+<p id="headline">On simulated yearly profit, the model&#x27;s break-even floor and the plain average cost show no clear difference (model minus plain average, summed over 200 held-out synthetic firms: plus $14,674 a year, 90 percent interval -$9,322 to $38,910; the plain average earned more at 99 firms). The plain average wins against the model&#x27;s cautious floor (the fee with a 15 percent chance of loss): summed over firms, that floor earned $9,731,353 a year less, because it turns away matters that would have paid (90 percent interval of model minus plain average: -$10,302,150 to -$9,142,158). That depends on the planted market: there, offers do not depend on a matter&#x27;s cost, so the best walk-away price is the true average cost and any higher floor loses money by construction. In a market where harder matters bring higher offers, or a losing matter carries costs beyond its own, a cautious floor could do better.</p>
+<p id="sim-noise">Post hoc, after the review: redone with five other sets of simulated costs and offers, on the same firms and floors, model minus plain average ran from plus $11,806 to plus $22,929 a year; four read no clear difference and one read that the model earned more. The model came out ahead in every run, but whether that counts as a clear difference changed with the streams, so the registered reading (plus $14,674, no clear difference) sits within simulation noise of the line between the two readings. The registered reading stays as registered.</p>
+<p>The model was tuned on one seed of 40 synthetic firms (k = 16) and frozen, then scored
+once on 200 new firms from seeds 7202, 7203, 7204, 7205, 7206: 1,600 (firm, matter type) pairs.
+Every rule was written down before scoring; see PLAN.md, section 9, and DEVIATIONS.md.</p>
+</section>
+
+<section aria-labelledby="rec-h">
+<h2 id="rec-h">Recovering the planted 85th percentile of effort</h2>
+<p>A pair is recovered when the estimate is within 20 percent of the planted value for a large
+type, or within 40 percent for a small one. The model's claim holds for large types
+(91.1% recovered, bar 80%) and holds for small types
+(81.5%, bar 75%). The type's own percentile reaches 92.7%
+and 72.5%; its claim does not hold for small types. The plain
+average times 1.64 reaches 89.8% and
+77.0%.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Share of held-out (firm, type) pairs whose 85th percentile of total hours (clause off) was recovered."><table>
+<caption>Share of held-out (firm, type) pairs whose 85th percentile of total hours (clause off) was recovered. Synthetic data.</caption>
+<thead><tr><th scope="col">Matter types</th><th scope="col" class="num">Pairs</th><th scope="col" class="num">Recovered if</th><th scope="col" class="num">Model (pooled)</th><th scope="col" class="num">Type&#x27;s own 85th percentile</th><th scope="col" class="num">Plain average times a tuned markup</th><th scope="col" class="num">Bar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large types (10 or more matters)</th><td class="num">1,000</td><td class="num">within 20%</td><td class="num">91.1% (median error 7.1%)</td><td class="num">92.7% (median error 7.6%)</td><td class="num">89.8% (median error 8.6%)</td><td class="num">80%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters)</th><td class="num">600</td><td class="num">within 40%</td><td class="num">81.5% (median error 21.2%)</td><td class="num">72.5% (median error 25.3%)</td><td class="num">77.0% (median error 22.9%)</td><td class="num">75%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal)</th><td class="num">200</td><td class="num">within 20%</td><td class="num">79.0% (median error 13.7%)</td><td class="num">95.5% (median error 6.6%)</td><td class="num">89.5% (median error 9.2%)</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted)</th><td class="num">200</td><td class="num">within 40%</td><td class="num">74.5% (median error 27.7%)</td><td class="num">61.5% (median error 34.0%)</td><td class="num">65.5% (median error 27.4%)</td><td class="num">none</td></tr>
+</tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Share of held-out (firm, type) pairs whose 85th percentile of core hours (clause on, no allowance) was recovered."><table>
+<caption>Share of held-out (firm, type) pairs whose 85th percentile of core hours (clause on, no allowance) was recovered. Synthetic data.</caption>
+<thead><tr><th scope="col">Matter types</th><th scope="col" class="num">Pairs</th><th scope="col" class="num">Recovered if</th><th scope="col" class="num">Model (pooled)</th><th scope="col" class="num">Type&#x27;s own 85th percentile</th><th scope="col" class="num">Plain average times a tuned markup</th><th scope="col" class="num">Bar</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large types (10 or more matters)</th><td class="num">1,000</td><td class="num">within 20%</td><td class="num">89.5% (median error 6.5%)</td><td class="num">95.2% (median error 6.3%)</td><td class="num">91.4% (median error 9.2%)</td><td class="num">80%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters)</th><td class="num">600</td><td class="num">within 40%</td><td class="num">80.8% (median error 21.3%)</td><td class="num">74.5% (median error 25.0%)</td><td class="num">79.7% (median error 22.5%)</td><td class="num">75%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal)</th><td class="num">200</td><td class="num">within 20%</td><td class="num">60.5% (median error 17.8%)</td><td class="num">95.5% (median error 6.8%)</td><td class="num">77.0% (median error 14.9%)</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted)</th><td class="num">200</td><td class="num">within 40%</td><td class="num">70.0% (median error 29.7%)</td><td class="num">59.5% (median error 35.0%)</td><td class="num">65.5% (median error 33.1%)</td><td class="num">none</td></tr>
+</tbody></table></div>
+<p class="note">The estimate is the plug-in 85th percentile of 20,000 simulated matters. It
+ignores uncertainty in the fitted parameters.</p>
+</section>
+
+<section aria-labelledby="where-h">
+<h2 id="where-h">Where the plain baselines win</h2>
+<ul>
+<li>Large types: the type's own percentile recovered 92.7% of pairs against
+the model's 91.1%, and 95.2% against 89.5%
+for core hours. With dozens of matters, a type's own history is enough, and the model's
+lognormal shape costs a little.</li>
+<li>Contested custody, planted with two kinds of matter inside it: the own percentile recovered
+95.5% and the plain markup 89.5%,
+against the model's 79.0% (core hours:
+95.5% against 60.5%). On profit for
+custody, model minus plain average was minus $13,172 a year (interval
+-$28,781 to $1,910:
+no clear difference).</li>
+<li>The plain average earned more than the model's break-even floor at 99
+of 200 firms. Summed over firms: no clear difference.</li>
+<li>The cautious floor costs profit in this assumed market: the model's 15 percent floor minus
+the plain average floor was minus $9,731,353 a year, because it turns away matters
+that would have paid. Against the other cautious floors it was plus $2,709,128
+(own percentile) and plus $1,829,081 (plain markup). For small types alone,
+against the own percentile, it was minus $40,081
+(B85 earned more).</li>
+</ul>
+</section>
+
+<section aria-labelledby="profit-h">
+<h2 id="profit-h">Simulated yearly profit</h2>
+<p>Each floor is used as a walk-away price. Each held-out firm gets 500 simulated years
+of prospective matters, with offers from a planted market and costs from the planted effort. The
+firm takes a matter if the offer is at least the floor and is paid the offer. All floors see the
+same offers and costs. This market is assumed; the comparison depends on it.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Yearly profit under each floor, 200 firms, 500 simulated years each."><table>
+<caption>Yearly profit under each floor, 200 firms, 500 simulated years each. Synthetic data.</caption>
+<thead><tr><th scope="col">Floor</th><th scope="col" class="num">Expected yearly profit, all firms</th><th scope="col" class="num">Matters taken</th><th scope="col" class="num">Taken matters that lost money</th><th scope="col" class="num">Chance of a losing year, mean over firms</th><th scope="col" class="num">Worst one-in-ten year, mean over firms</th></tr></thead>
+<tbody>
+<tr><th scope="row">B: plain average cost</th><td class="num">$24,463,437</td><td class="num">9,346,924</td><td class="num">21.8%</td><td class="num">0.8%</td><td class="num">$78,522</td></tr>
+<tr><th scope="row">M: model break-even</th><td class="num">$24,478,111</td><td class="num">9,372,707</td><td class="num">21.8%</td><td class="num">0.9%</td><td class="num">$77,989</td></tr>
+<tr><th scope="row">B85: type&#x27;s own 85th percentile of cost</th><td class="num">$12,022,956</td><td class="num">2,928,297</td><td class="num">12.3%</td><td class="num">0.7%</td><td class="num">$36,203</td></tr>
+<tr><th scope="row">M85: model fee with a 15% chance of loss</th><td class="num">$14,732,084</td><td class="num">2,976,108</td><td class="num">12.2%</td><td class="num">0.7%</td><td class="num">$45,743</td></tr>
+<tr><th scope="row">A85: plain average cost times the tuned markup</th><td class="num">$12,903,003</td><td class="num">2,395,136</td><td class="num">11.4%</td><td class="num">0.8%</td><td class="num">$38,494</td></tr>
+</tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Difference in expected yearly profit, summed over firms, with a 90 percent firm bootstrap interval."><table>
+<caption>Difference in expected yearly profit, summed over firms, with a 90 percent firm bootstrap interval. Synthetic data.</caption>
+<thead><tr><th scope="col">Comparison</th><th scope="col" class="num">Difference</th><th scope="col" class="num">90% interval</th><th scope="col" class="num">Reading</th><th scope="col" class="num">Firms where the second earned more</th></tr></thead>
+<tbody>
+<tr><th scope="row">M minus B: All types</th><td class="num">$14,674</td><td class="num">-$9,322 to $38,910</td><td class="num">no clear difference</td><td class="num">99</td></tr>
+<tr><th scope="row">M minus B: Large types (10 or more matters)</th><td class="num">-$4,703</td><td class="num">-$27,532 to $18,149</td><td class="num">no clear difference</td><td class="num">109</td></tr>
+<tr><th scope="row">M minus B: Small types (fewer than 10 matters)</th><td class="num">$19,377</td><td class="num">$11,929 to $26,983</td><td class="num">M earned more</td><td class="num">75</td></tr>
+<tr><th scope="row">M minus B: Contested custody (planted as bimodal)</th><td class="num">-$13,172</td><td class="num">-$28,781 to $1,910</td><td class="num">no clear difference</td><td class="num">109</td></tr>
+<tr><th scope="row">M minus B: Small type with a wider spread (planted)</th><td class="num">$14,051</td><td class="num">$7,878 to $20,777</td><td class="num">M earned more</td><td class="num">66</td></tr>
+<tr><th scope="row">M85 minus B85: All types</th><td class="num">$2,709,128</td><td class="num">$2,290,393 to $3,164,759</td><td class="num">M85 earned more</td><td class="num">23</td></tr>
+<tr><th scope="row">M85 minus B85: Large types (10 or more matters)</th><td class="num">$2,749,209</td><td class="num">$2,329,282 to $3,203,416</td><td class="num">M85 earned more</td><td class="num">21</td></tr>
+<tr><th scope="row">M85 minus B85: Small types (fewer than 10 matters)</th><td class="num">-$40,081</td><td class="num">-$53,428 to -$27,131</td><td class="num">B85 earned more</td><td class="num">143</td></tr>
+<tr><th scope="row">M85 minus B85: Contested custody (planted as bimodal)</th><td class="num">$2,827,395</td><td class="num">$2,413,634 to $3,276,348</td><td class="num">M85 earned more</td><td class="num">11</td></tr>
+<tr><th scope="row">M85 minus B85: Small type with a wider spread (planted)</th><td class="num">$6,391</td><td class="num">-$1,321 to $14,961</td><td class="num">no clear difference</td><td class="num">90</td></tr>
+<tr><th scope="row">M85 minus B: All types</th><td class="num">-$9,731,353</td><td class="num">-$10,302,150 to -$9,142,158</td><td class="num">B earned more</td><td class="num">200</td></tr>
+<tr><th scope="row">M85 minus B: Large types (10 or more matters)</th><td class="num">-$9,569,170</td><td class="num">-$10,141,047 to -$8,980,655</td><td class="num">B earned more</td><td class="num">200</td></tr>
+<tr><th scope="row">M85 minus B: Small types (fewer than 10 matters)</th><td class="num">-$162,183</td><td class="num">-$179,202 to -$145,707</td><td class="num">B earned more</td><td class="num">187</td></tr>
+<tr><th scope="row">M85 minus B: Contested custody (planted as bimodal)</th><td class="num">-$6,052,654</td><td class="num">-$6,520,291 to -$5,596,678</td><td class="num">B earned more</td><td class="num">200</td></tr>
+<tr><th scope="row">M85 minus B: Small type with a wider spread (planted)</th><td class="num">-$37,996</td><td class="num">-$46,757 to -$29,489</td><td class="num">B earned more</td><td class="num">137</td></tr>
+<tr><th scope="row">M85 minus A85: All types</th><td class="num">$1,829,081</td><td class="num">$1,578,390 to $2,078,782</td><td class="num">M85 earned more</td><td class="num">26</td></tr>
+<tr><th scope="row">M85 minus A85: Large types (10 or more matters)</th><td class="num">$1,809,189</td><td class="num">$1,562,844 to $2,056,305</td><td class="num">M85 earned more</td><td class="num">25</td></tr>
+<tr><th scope="row">M85 minus A85: Small types (fewer than 10 matters)</th><td class="num">$19,893</td><td class="num">$10,377 to $30,666</td><td class="num">M85 earned more</td><td class="num">92</td></tr>
+<tr><th scope="row">M85 minus A85: Contested custody (planted as bimodal)</th><td class="num">$1,081,150</td><td class="num">$889,867 to $1,270,682</td><td class="num">M85 earned more</td><td class="num">23</td></tr>
+<tr><th scope="row">M85 minus A85: Small type with a wider spread (planted)</th><td class="num">$17,196</td><td class="num">$10,019 to $25,579</td><td class="num">M85 earned more</td><td class="num">68</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="cal-h">
+<h2 id="cal-h">Is the chance of loss right?</h2>
+<p>At the fee the model says has a 5 percent chance of loss, the true chance for small types is
+7.5%; at the type's own 95th percentile of cost it is
+18.5%. For large types: 5.7% and
+6.4%.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="True chance of loss at the fee that each method says has the stated chance."><table>
+<caption>True chance of loss at the fee that each method says has the stated chance. Synthetic data.</caption>
+<thead><tr><th scope="col">Stated chance of loss</th><th scope="col" class="num">Model</th><th scope="col" class="num">Type&#x27;s own percentile of cost</th><th scope="col" class="num">Tolerance</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large types (10 or more matters), stated 5%</th><td class="num">5.7%</td><td class="num">6.4%</td><td class="num">5 points</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 10%</th><td class="num">11.2%</td><td class="num">11.3%</td><td class="num">5 points</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 15%</th><td class="num">16.3%</td><td class="num">16.0%</td><td class="num">5 points</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 30%</th><td class="num">30.6%</td><td class="num">30.4%</td><td class="num">5 points</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 50%</th><td class="num">48.3%</td><td class="num">49.9%</td><td class="num">5 points</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 5%</th><td class="num">7.5%</td><td class="num">18.5%</td><td class="num">10 points</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 10%</th><td class="num">12.7%</td><td class="num">20.9%</td><td class="num">10 points</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 15%</th><td class="num">17.5%</td><td class="num">24.4%</td><td class="num">10 points</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 30%</th><td class="num">31.0%</td><td class="num">34.6%</td><td class="num">10 points</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 50%</th><td class="num">48.3%</td><td class="num">48.4%</td><td class="num">10 points</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 5%</th><td class="num">7.2%</td><td class="num">6.4%</td><td class="num">none</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 10%</th><td class="num">14.6%</td><td class="num">11.3%</td><td class="num">none</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 15%</th><td class="num">20.8%</td><td class="num">16.2%</td><td class="num">none</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 30%</th><td class="num">32.9%</td><td class="num">30.2%</td><td class="num">none</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 50%</th><td class="num">43.4%</td><td class="num">49.3%</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 5%</th><td class="num">11.3%</td><td class="num">18.0%</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 10%</th><td class="num">17.4%</td><td class="num">20.6%</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 15%</th><td class="num">22.4%</td><td class="num">24.6%</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 30%</th><td class="num">35.3%</td><td class="num">35.0%</td><td class="num">none</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 50%</th><td class="num">50.1%</td><td class="num">49.1%</td><td class="num">none</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="post-h">
+<h2 id="post-h">Checks added after the review (post hoc)</h2>
+<p class="label">Synthetic data</p>
+<p>Post hoc: added after the independent review, on the held-out pairs, with the frozen settings and the registered estimates. Not pre-registered. Nothing was retuned, and the registered result is unchanged. Each check uses the 1,600 held-out pairs. The true chance of a
+losing year comes from 20,000 planted years per pair, drawn from a random stream the
+registered scorer never drew from.</p>
+<p id="year-check">Post hoc, after the review: at the fee where the page states a 10 percent chance of a losing year, the true chance averaged 14.6% for large types and 14.1% for small types, and it was above 20 percent for 24.1% and 25.5% of pairs. At a stated 5 percent it averaged 8.8% and 8.6%; at a stated 15 percent, 19.9% and 18.8%. The chance of a losing year on the page runs too low, for large types as well as small ones.</p>
+<p>For one matter, the averages are the registered ones, but they hide a wide spread: at a
+stated 15 percent, the true chance ran from 11.4% to 22.1%
+across large pairs (10th to 90th percentile) and from 5.7% to
+31.7% across small pairs. For one type, the stated chance can be well off in
+either direction.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Post hoc. Chance of a losing year at the fee where the page states 5, 10 or 15 percent, on the held-out pairs."><table>
+<caption>Post hoc. Chance of a losing year at the fee where the page states 5, 10 or 15 percent, on the held-out pairs. Synthetic data.</caption>
+<thead><tr><th scope="col">Stated chance of a losing year</th><th scope="col" class="num">Stated, on the page&#x27;s own years</th><th scope="col" class="num">True, mean</th><th scope="col" class="num">True, 10th to 90th percentile of pairs</th><th scope="col" class="num">Pairs with true above twice stated</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large types (10 or more matters), stated 5%</th><td class="num">5.0%</td><td class="num">8.8%</td><td class="num">0.8% to 21.4%</td><td class="num">29.2%</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 10%</th><td class="num">10.0%</td><td class="num">14.6%</td><td class="num">2.0% to 33.1%</td><td class="num">24.1%</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 15%</th><td class="num">15.0%</td><td class="num">19.9%</td><td class="num">3.6% to 41.8%</td><td class="num">19.2%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 5%</th><td class="num">5.0%</td><td class="num">8.6%</td><td class="num">1.0% to 19.8%</td><td class="num">32.3%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 10%</th><td class="num">10.0%</td><td class="num">14.1%</td><td class="num">2.6% to 29.4%</td><td class="num">25.5%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 15%</th><td class="num">15.0%</td><td class="num">18.8%</td><td class="num">4.4% to 36.7%</td><td class="num">19.8%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 5%</th><td class="num">5.0%</td><td class="num">12.3%</td><td class="num">1.5% to 29.7%</td><td class="num">43.0%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 10%</th><td class="num">10.0%</td><td class="num">19.7%</td><td class="num">3.9% to 42.6%</td><td class="num">39.0%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 15%</th><td class="num">15.0%</td><td class="num">26.1%</td><td class="num">6.9% to 52.9%</td><td class="num">34.0%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 5%</th><td class="num">5.0%</td><td class="num">13.4%</td><td class="num">2.1% to 27.4%</td><td class="num">55.0%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 10%</th><td class="num">10.0%</td><td class="num">19.9%</td><td class="num">4.1% to 38.2%</td><td class="num">45.5%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 15%</th><td class="num">15.0%</td><td class="num">25.1%</td><td class="num">6.1% to 45.4%</td><td class="num">36.0%</td></tr>
+</tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Post hoc. Spread across pairs of the true chance of loss on one matter, at the model&#x27;s fee for each stated chance."><table>
+<caption>Post hoc. Spread across pairs of the true chance of loss on one matter, at the model&#x27;s fee for each stated chance. Synthetic data.</caption>
+<thead><tr><th scope="col">Stated chance of loss</th><th scope="col" class="num">True, mean (as registered)</th><th scope="col" class="num">True, 10th to 90th percentile of pairs</th><th scope="col" class="num">Pairs with true above twice stated</th></tr></thead>
+<tbody>
+<tr><th scope="row">Large types (10 or more matters), stated 5%</th><td class="num">5.7%</td><td class="num">3.1% to 8.7%</td><td class="num">6.4%</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 10%</th><td class="num">11.2%</td><td class="num">7.1% to 15.9%</td><td class="num">2.4%</td></tr>
+<tr><th scope="row">Large types (10 or more matters), stated 15%</th><td class="num">16.3%</td><td class="num">11.4% to 22.1%</td><td class="num">0.2%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 5%</th><td class="num">7.5%</td><td class="num">1.4% to 16.2%</td><td class="num">26.2%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 10%</th><td class="num">12.7%</td><td class="num">3.3% to 25.1%</td><td class="num">17.8%</td></tr>
+<tr><th scope="row">Small types (fewer than 10 matters), stated 15%</th><td class="num">17.5%</td><td class="num">5.7% to 31.7%</td><td class="num">11.3%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 5%</th><td class="num">7.2%</td><td class="num">4.1% to 10.8%</td><td class="num">19.5%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 10%</th><td class="num">14.6%</td><td class="num">9.6% to 19.9%</td><td class="num">9.0%</td></tr>
+<tr><th scope="row">Contested custody (planted as bimodal), stated 15%</th><td class="num">20.8%</td><td class="num">15.2% to 26.3%</td><td class="num">0.0%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 5%</th><td class="num">11.3%</td><td class="num">2.5% to 22.9%</td><td class="num">48.5%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 10%</th><td class="num">17.4%</td><td class="num">5.0% to 33.3%</td><td class="num">35.0%</td></tr>
+<tr><th scope="row">Small type with a wider spread (planted), stated 15%</th><td class="num">22.4%</td><td class="num">7.2% to 40.2%</td><td class="num">22.5%</td></tr>
+</tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Post hoc. The primary comparison, model break-even minus plain average cost, summed over the same held-out firms, with other simulated costs and offers."><table>
+<caption>Post hoc. The primary comparison, model break-even minus plain average cost, summed over the same held-out firms, with other simulated costs and offers. Synthetic data.</caption>
+<thead><tr><th scope="col">Streams</th><th scope="col" class="num">Model minus plain average, a year</th><th scope="col" class="num">90 percent interval</th><th scope="col" class="num">Reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Registered (purposes 779 and 780)</th><td class="num">$14,674</td><td class="num">-$9,322 to $38,910</td><td class="num">no clear difference</td></tr>
+<tr><th scope="row">Simulation seed 1 (purposes 1779 and 1780)</th><td class="num">$22,929</td><td class="num">$399 to $46,066</td><td class="num">M earned more</td></tr>
+<tr><th scope="row">Simulation seed 2 (purposes 2779 and 2780)</th><td class="num">$14,214</td><td class="num">-$8,469 to $38,021</td><td class="num">no clear difference</td></tr>
+<tr><th scope="row">Simulation seed 3 (purposes 3779 and 3780)</th><td class="num">$17,873</td><td class="num">-$4,856 to $41,258</td><td class="num">no clear difference</td></tr>
+<tr><th scope="row">Simulation seed 4 (purposes 4779 and 4780)</th><td class="num">$11,806</td><td class="num">-$11,817 to $36,623</td><td class="num">no clear difference</td></tr>
+<tr><th scope="row">Simulation seed 5 (purposes 5779 and 5780)</th><td class="num">$19,715</td><td class="num">-$1,934 to $42,983</td><td class="num">no clear difference</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="seed-h">
+<h2 id="seed-h">Seed by seed</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Each held-out seed on its own (40 firms each)."><table>
+<caption>Each held-out seed on its own (40 firms each). Synthetic data.</caption>
+<thead><tr><th scope="col">Seed</th><th scope="col" class="num">Large: model</th><th scope="col" class="num">Large: own percentile</th><th scope="col" class="num">Small: model</th><th scope="col" class="num">Small: own percentile</th><th scope="col" class="num">Profit, M minus B</th></tr></thead>
+<tbody>
+<tr><th scope="row">7202</th><td class="num">91.5%</td><td class="num">95.5%</td><td class="num">85.0%</td><td class="num">71.7%</td><td class="num">$2,738</td></tr>
+<tr><th scope="row">7203</th><td class="num">89.5%</td><td class="num">92.0%</td><td class="num">80.0%</td><td class="num">76.7%</td><td class="num">$444</td></tr>
+<tr><th scope="row">7204</th><td class="num">89.0%</td><td class="num">94.5%</td><td class="num">80.8%</td><td class="num">63.3%</td><td class="num">-$5,492</td></tr>
+<tr><th scope="row">7205</th><td class="num">91.5%</td><td class="num">90.0%</td><td class="num">84.2%</td><td class="num">79.2%</td><td class="num">$6,658</td></tr>
+<tr><th scope="row">7206</th><td class="num">94.0%</td><td class="num">91.5%</td><td class="num">77.5%</td><td class="num">71.7%</td><td class="num">$10,325</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="tune-h">
+<h2 id="tune-h">Tuning</h2>
+<p>Every choice was made on seed 4101. The plain markup was tuned by the same rule
+as k: 1.64 for total hours and 1.58 for core hours.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tuning on seed 4101 only: mean |ln(estimate / planted)| of the 85th percentile of total hours over 320 pairs. Lower is better."><table>
+<caption>Tuning on seed 4101 only: mean |ln(estimate / planted)| of the 85th percentile of total hours over 320 pairs. Lower is better. Synthetic data.</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col" class="num">Mean absolute log error</th></tr></thead>
+<tbody>
+<tr><th scope="row">k = 0.5</th><td class="num">0.1693</td></tr>
+<tr><th scope="row">k = 1</th><td class="num">0.1651</td></tr>
+<tr><th scope="row">k = 2</th><td class="num">0.1592</td></tr>
+<tr><th scope="row">k = 4</th><td class="num">0.1536</td></tr>
+<tr><th scope="row">k = 8</th><td class="num">0.1509</td></tr>
+<tr><th scope="row">k = 16</th><td class="num">0.1503</td></tr>
+<tr><th scope="row">k = 32</th><td class="num">0.1524</td></tr>
+<tr><th scope="row">k = 64</th><td class="num">0.1562</td></tr>
+<tr><th scope="row">Type&#x27;s own 85th percentile</th><td class="num">0.1925</td></tr>
+<tr><th scope="row">Plain average times 1.64</th><td class="num">0.1653</td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="vlim-h">
+<h2 id="vlim-h">Limits of this validation</h2>
+<ul>
+<li>The generator and the model were written by the same person, so good recovery partly reflects shared assumptions. The planted problems are the only tests of misspecification.</li>
+<li>Results on synthetic firms are not evidence about real firms.</li>
+<li>The market in the profit comparison is assumed, and the comparison depends on it. Offers there do not depend on cost, so any floor above the true average cost loses by construction.</li>
+<li>The year readouts and the spread of the calibration were checked only after the review (post hoc), and they were not pre-registered.</li>
+<li>The order of work (plan locked, generator, tuning, freeze, one score) rests on the commit order. Git shows when files were committed, not when code ran.</li>
+</ul>
+</section>
+</main>
+<footer>
+<section class="limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul>
+<li>It ignores what the market will bear. It gives a floor, not a price.</li>
+<li>Not legal, accounting or pricing advice.</li>
+<li>Past matters stand in for future ones; a change in staffing, process or clients breaks that.</li>
+<li>The model assumes each type&#x27;s core hours are lognormal and its extra hours past the milestone are lognormal. A type with two kinds of matter inside it breaks that.</li>
+<li>The chances of loss are plug-in estimates that ignore uncertainty in the fitted parameters. Checked after the review on held-out synthetic firms, the chance of a losing year was too low on average for large types as well as small ones, and the chance for one matter was off in both directions from type to type.</li>
+<li>Cost per hour is the type&#x27;s average; matter-to-matter variation in cost per hour is ignored.</li>
+<li>Work billed separately under the scope clause is counted at cost.</li>
+</ul>
+</section>
+<p><span class="label">Synthetic data</span> Every firm, matter and number on the built-in example
+is made up. A floor, not a price. Not legal, accounting or pricing advice.</p>
+</footer>
+</div>
+</body>
+</html>

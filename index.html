@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-/dBPumqHcGsk2m8cDF3Rmo3phHAT4ihengKli5m8T6Y='; img-src 'self'; script-src 'none'; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico">
+<title>Ten projects</title>
+<style>
+:root{
+  --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
+  --rule-strong:#646b74; --lamp:#f2b33d; --lamp-hover:#ffc85e;
+  --display:"Newsreader","Iowan Old Style","Times New Roman",Georgia,serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.6}
+a{color:var(--text);text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{color:var(--lamp-hover);text-decoration-color:var(--lamp-hover)}
+a:focus-visible,.skip:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--raised);color:var(--text);padding:8px 14px;z-index:2}
+.skip:focus{top:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+header{border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:22px;padding-bottom:22px}
+.wordmark{font-weight:500;font-size:16px;letter-spacing:.24em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--lamp)}
+.tag{font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--lamp)}
+.hero{padding:88px 0 56px}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(40px,6vw,80px);line-height:1.06;letter-spacing:-.015em;margin:14px 0 28px;max-width:16ch;text-wrap:balance}
+.lede{font-size:21px;line-height:1.55;color:var(--text);max-width:780px;margin:0 0 16px}
+.small{font-size:15px;line-height:1.5;color:var(--muted);max-width:780px;margin:0}
+ol.projects{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.projects>li{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:start;padding:56px 0;border-bottom:1px solid var(--rule)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin:0 0 10px}
+.num{font-weight:500;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.projects h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.01em;margin:0 0 18px}
+.q{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.1vw,28px);line-height:1.28;letter-spacing:-.006em;margin:0 0 22px;text-wrap:pretty}
+dl.facts{margin:0 0 24px;border-top:1px solid var(--rule-strong)}
+dl.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:12px 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--muted);font-weight:500;font-size:15px}
+dl.facts dd{margin:0;font-size:16px;line-height:1.55}
+.open{font-weight:500;font-size:17px}
+figure{margin:0}
+figure a{display:block;text-decoration:none}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--rule-strong);border-radius:16px;background:var(--raised)}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);padding:12px 4px 0}
+footer{padding:56px 0 72px;color:var(--muted);font-size:15px}
+footer p{max-width:780px;margin:0 0 10px}
+@media (max-width:800px){
+  .wrap{padding:0 16px}
+  .hero{padding:56px 0 40px}
+  ol.projects>li{grid-template-columns:minmax(0,1fr);gap:28px;padding:40px 0}
+  figure{order:-1}
+  dl.facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lede{font-size:19px}
+}
+@media print{
+  :root{--bg:#fff;--raised:#eaecee;--text:#15171a;--muted:#545a61;--rule:#d3d7db;--rule-strong:#81878f;--lamp:#8f5a00}
+  .skip{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the projects</a>
+<header><div class="wrap"><span class="wordmark">Matt Watkins</span></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="tag">Projects, December 2026</p>
+<h1>Ten projects, each built around one question.</h1>
+<p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses data, it is synthetic or simulated, and every business, firm and person in it is fictional.</p>
+<p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
+
+</div></section>
+<section aria-label="Projects"><div class="wrap">
+<ol class="projects" id="projects">
+<li id="regression-trap">
+  <div>
+    <p class="meta"><span class="num">01</span><span class="tag">Synthetic data</span></p>
+    <h2>Regression Trap</h2>
+    <p class="q">Pick the best sales reps from one month. How will they do the next?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On a seed the method was not tuned on, the actual month 2 average of the top 5 reps stayed within 4 standard errors of the shrinkage forecast at all five skill settings, and the shrinkage forecast had a lower typical error than the naive one every time.</dd></div>
+      <div><dt>Limit</dt><dd>The page knows the skill share because you set it. In real use it has to be estimated, and with 40 reps that estimate is rough.</dd></div>
+      <div><dt>Commit</dt><dd><code>0a3e148</code></dd></div>
+    </dl>
+    <p class="open"><a href="regression-trap/index.html">Open Regression Trap</a></p>
+  </div>
+  <figure>
+    <a href="regression-trap/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/regression-trap.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Month 1 sales by rep, highest first, with the company average. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="stopped-too-soon">
+  <div>
+    <p class="meta"><span class="num">02</span><span class="tag">Synthetic data</span></p>
+    <h2>Stopped Too Soon</h2>
+    <p class="q">If you check a test with no real difference every day and stop at the first p &lt; 0.05, how often do you declare a winner that does not exist?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On the held-out seed, daily peeking declared a false win in 293 of 1,000 tests (29.3%), the single look at the end in 55 (5.5%) and the spending boundary in 56 (5.6%).</dd></div>
+      <div><dt>Limit</dt><dd>The single look had more power than the boundary on both seeds (81.3% against 79.0% held out); the boundary&#x27;s gain is that it can stop early. The figures assume enough conversions each day.</dd></div>
+      <div><dt>Commit</dt><dd><code>f6caec5</code></dd></div>
+    </dl>
+    <p class="open"><a href="stopped-too-soon/index.html">Open Stopped Too Soon</a></p>
+  </div>
+  <figure>
+    <a href="stopped-too-soon/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/stopped-too-soon.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. False wins piling up day by day under each of the three rules. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="price-rise">
+  <div>
+    <p class="meta"><span class="num">03</span><span class="tag">Synthetic data</span></p>
+    <h2>Price Rise</h2>
+    <p class="q">If I raise my price, how large a share of my customers can leave before my profit falls?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>The answer is a closed-form formula, so the checks are hand-worked cases, published figures, dollar-level profit checks and exact agreement between the page&#x27;s JavaScript and a Python reference on 2,000 seeded scenarios.</dd></div>
+      <div><dt>Limit</dt><dd>Not checked: how many customers really leave after a price rise. The page does not estimate that, and it is not pricing or financial advice.</dd></div>
+      <div><dt>Commit</dt><dd><code>6d9db81</code></dd></div>
+    </dl>
+    <p class="open"><a href="price-rise/index.html">Open Price Rise</a></p>
+  </div>
+  <figure>
+    <a href="price-rise/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/price-rise.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The safe and danger chart for the fictional bakery example. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="ai-task-ledger">
+  <div>
+    <p class="meta"><span class="num">04</span><span class="tag">Synthetic data</span></p>
+    <h2>AI Task Ledger</h2>
+    <p class="q">Which weekly tasks are worth giving to AI once you count the minutes spent prompting, checking the output and fixing its errors?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>The page&#x27;s JavaScript is run in node and must give the same results as a Python reference on the hand-worked cases from the plan. A Chrome smoke test drives the form and CSV import and export and checks the page loaded nothing.</dd></div>
+      <div><dt>Limit</dt><dd>The answer is only as good as the estimates typed in, and people misjudge their time with AI. Errors that are never found cost nothing here, which flatters the AI.</dd></div>
+      <div><dt>Commit</dt><dd><code>f5f2940</code></dd></div>
+    </dl>
+    <p class="open"><a href="ai-task-ledger/index.html">Open AI Task Ledger</a></p>
+  </div>
+  <figure>
+    <a href="ai-task-ledger/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/ai-task-ledger.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Minutes saved per run against the error rate, for one fictional task. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="thirteen-weeks">
+  <div>
+    <p class="meta"><span class="num">05</span><span class="tag">Synthetic data</span></p>
+    <h2>Thirteen Weeks</h2>
+    <p class="q">Will we run out of cash, and when would we know?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On fresh synthetic businesses it was not tuned on, the forecast&#x27;s CRPS skill was 60 percent against same-as-last-month and 24 percent against a flat no-change forecast.</dd></div>
+      <div><dt>Limit</dt><dd>The 80 percent range held only 56 percent of the time at week 13, against 76 percent for same-as-last-month. The range is too narrow. Not accounting or lending advice.</dd></div>
+      <div><dt>Commit</dt><dd><code>86b8400</code></dd></div>
+    </dl>
+    <p class="open"><a href="thirteen-weeks/index.html">Open Thirteen Weeks</a></p>
+  </div>
+  <figure>
+    <a href="thirteen-weeks/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/thirteen-weeks.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The cash range for the next 13 weeks at one fictional business from the back-test. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="ai-readiness">
+  <div>
+    <p class="meta"><span class="num">06</span><span class="tag">Questionnaire, no data stored</span></p>
+    <h2>AI Readiness</h2>
+    <p class="q">Is my business ready to use AI well, and what comes first?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Every area pattern and every combination of area scores is checked, so skipping questions can never lift a result, and headless Chrome checks that the page sends and stores nothing.</dd></div>
+      <div><dt>Limit</dt><dd>This is a structured conversation starter, not a validated scale. The questions, points and bands have not been tested against what happens to businesses that use AI.</dd></div>
+      <div><dt>Commit</dt><dd><code>dbec599</code></dd></div>
+    </dl>
+    <p class="open"><a href="ai-readiness/index.html">Open AI Readiness</a></p>
+  </div>
+  <figure>
+    <a href="ai-readiness/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/ai-readiness.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Questionnaire, no data stored. The opening of the check and the first questions, on data. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="flat-fee-lab">
+  <div>
+    <p class="meta"><span class="num">07</span><span class="tag">Synthetic data</span></p>
+    <h2>Flat Fee Lab</h2>
+    <p class="q">What should this flat fee be?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 200 held-out synthetic firms, the model recovered the planted 85th percentile of hours for 91.1% of large and 81.5% of small matter types. On yearly profit, its break-even floor and the plain average cost showed no clear difference.</dd></div>
+      <div><dt>Limit</dt><dd>The plain average beat the model&#x27;s cautious floor in a planted market where offers do not depend on cost, and the chance of a losing year runs too low. It gives a floor, not a price.</dd></div>
+      <div><dt>Commit</dt><dd><code>57af0da</code></dd></div>
+    </dl>
+    <p class="open"><a href="flat-fee-lab/index.html">Open Flat Fee Lab</a></p>
+  </div>
+  <figure>
+    <a href="flat-fee-lab/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/flat-fee-lab.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Chance of loss on one matter type by fee, for a fictional firm. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="deadline-crunch">
+  <div>
+    <p class="meta"><span class="num">08</span><span class="tag">Synthetic data</span></p>
+    <h2>Deadline Crunch</h2>
+    <p class="q">Which weeks will bury a law firm, and who feels it first?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 24 unseen synthetic firms, the method beat all three plain baselines one week ahead on the pre-registered score (J): 0.958 against 0.850 for the closest baseline.</dd></div>
+      <div><dt>Limit</dt><dd>The method is given each task&#x27;s true spread pattern, so the score is an upper bound. Four weeks ahead that baseline beat it, and counting deadlines found more planted crunches.</dd></div>
+      <div><dt>Commit</dt><dd><code>301f50d</code></dd></div>
+    </dl>
+    <p class="open"><a href="deadline-crunch/index.html">Open Deadline Crunch</a></p>
+  </div>
+  <figure>
+    <a href="deadline-crunch/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/deadline-crunch.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Load as a share of capacity by person and week at a fictional firm. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="green-reader">
+  <div>
+    <p class="meta"><span class="num">09</span><span class="tag">Simulation</span></p>
+    <h2>Green Reader</h2>
+    <p class="q">What line does this putt really take?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>23 of 23 physics and parity checks pass, with tolerances fixed before any result. An independent closed-form check agrees on 150 putts on 10 planes.</dd></div>
+      <div><dt>Limit</dt><dd>Smooth tilted plane only: no grain, spike marks, wind, curvature or skid. Every result is a simulation; nothing is measured on a real green.</dd></div>
+      <div><dt>Commit</dt><dd><code>c2376d8</code></dd></div>
+    </dl>
+    <p class="open"><a href="green-reader/index.html">Open Green Reader</a></p>
+  </div>
+  <figure>
+    <a href="green-reader/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/green-reader.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Simulation. The simulated green seen from behind the ball, with a putt&#x27;s path. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="recovery-map">
+  <div>
+    <p class="meta"><span class="num">10</span><span class="tag">Synthetic data</span></p>
+    <h2>Recovery Map</h2>
+    <p class="q">When did I last get a real break from work?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>A command-line tool that reads a calendar export or git log on your own machine. On the held-out synthetic year it matched every planted night, weekend, day and week to the second; this preview shows its reports on synthetic files.</dd></div>
+      <div><dt>Limit</dt><dd>It only sees what the file records, and a quiet calendar is not proof of rest. The generator and the tool share an author, so a rule both read the same wrong way would not show.</dd></div>
+      <div><dt>Commit</dt><dd><code>5cf76a1</code></dd></div>
+    </dl>
+    <p class="open"><a href="recovery-map/index.html">Open Recovery Map</a></p>
+  </div>
+  <figure>
+    <a href="recovery-map/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/recovery-map.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The year picture: hours clear of work each day, from a synthetic calendar. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+</ol>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Built on 2026-12-24 from the project repositories.</p>
+<p>Type uses fonts already on this computer. The mattwatkins.co faces, Newsreader and Hanken Grotesk, are used only if installed locally; otherwise Iowan Old Style or Georgia, and Helvetica Neue or Arial.</p>
+</div></footer>
+</body>
+</html>

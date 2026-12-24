@@ -1,0 +1,1938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6mnOKY8i4tBbzkuOyU813IsnMZ/QEpglaJxDLQSzsLw='; style-src 'sha256-K8vJzOdlBvE5+oXDyuhOIN6SUviEQ5pb85fZ6GdN2bc='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Flat Fee Lab</title>
+<style>:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #1a1a1a; background: #ffffff; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 12px 16px 32px; }
+header { border-bottom: 1px solid #c8c8c8; }
+h1 { font-size: 1.8rem; margin: 0.2em 0; }
+h2 { font-size: 1.3rem; margin-top: 1.8em; }
+h3 { font-size: 1.1rem; }
+a { color: #0b5394; }
+nav a { margin-right: 16px; }
+.label { display: inline-block; color: #1a1a1a; background: #ffe9a8; padding: 2px 8px; border-radius: 4px; font-weight: 600; margin: 4px 0; }
+.limits { color: #1a1a1a; background: #f2f2f2; border-left: 4px solid #6b6b6b; padding: 4px 16px; margin: 16px 0; }
+.limits h2 { margin-top: 0.6em; }
+.paste { color: #1a1a1a; background: #f4f8fc; border: 2px dashed #0b5394; padding: 24px 16px; border-radius: 6px; text-align: center; cursor: text; margin: 12px 0; }
+.paste:focus { outline: 3px solid #0b5394; outline-offset: 2px; color: #1a1a1a; background: #e3edf8; }
+button { font: inherit; color: #ffffff; background: #0b5394; border: 1px solid #0b5394; border-radius: 4px; padding: 8px 14px; margin: 4px 8px 4px 0; cursor: pointer; }
+button.secondary { color: #0b5394; background: #ffffff; }
+button:disabled { color: #4a4a4a; background: #e6e6e6; border-color: #6b6b6b; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #9c4a00; outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.flag { color: #5c1a00; background: #fff1e6; border-left: 4px solid #b33c00; padding: 4px 12px; margin: 8px 0; }
+.refusal { color: #5c1a00; background: #fff1e6; border-left: 4px solid #b33c00; padding: 4px 16px; margin: 12px 0; }
+.issues { margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 600; padding: 4px 0; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #dcdcdc; vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.field { margin: 12px 0; }
+.field label { display: block; font-weight: 600; }
+.inline label { display: inline; font-weight: 600; }
+input[type=range] { width: 100%; }
+input[type=text], input[type=number], select { font: inherit; color: #1a1a1a; background: #ffffff; padding: 6px 8px; border: 1px solid #6b6b6b; border-radius: 4px; max-width: 100%; }
+.error { color: #8a1c00; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { color: #1a1a1a; background: #f7f7f7; border: 1px solid #dcdcdc; border-radius: 6px; padding: 8px 12px; }
+.card p { margin: 4px 0; }
+.card-title { font-weight: 600; }
+.big { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.wide { grid-column: 1 / -1; }
+.note { color: #4a4a4a; font-size: 0.95rem; }
+svg { width: 100%; height: auto; display: block; }
+svg .grid { stroke: #dcdcdc; stroke-width: 1; }
+svg .tick { fill: #4a4a4a; font-size: 12px; }
+svg .axis { fill: #1a1a1a; font-size: 13px; }
+svg .chart-label { fill: #1a1a1a; font-size: 13px; font-weight: 700; }
+svg .curve { fill: none; stroke: #0b5394; stroke-width: 2.5; }
+svg .curve-on { fill: none; stroke: #9c4a00; stroke-width: 2.5; stroke-dasharray: 6 4; }
+svg .marker { stroke: #1a1a1a; stroke-width: 1.5; }
+footer { color: #1a1a1a; border-top: 1px solid #c8c8c8; margin-top: 32px; }
+.result-pass { color: #0b5a1e; font-weight: 600; }
+.result-fail { color: #8a1c00; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="label">Synthetic data</p>
+<h1>Flat Fee Lab</h1>
+<p>The chance of losing money at any flat fee, from a firm's own closed matters.
+The built-in example is a fictional firm made of synthetic data.</p>
+<nav aria-label="Pages"><a href="index.html" aria-current="page">The lab</a> <a href="results.html">How well it works</a></nav>
+</header>
+<main>
+<section aria-labelledby="data-h">
+<h2 id="data-h">1. Closed matters</h2>
+<p id="source" class="note">No data loaded.</p>
+<button type="button" id="use-example">Use the example firm (Synthetic data)</button>
+<button type="button" id="clear" class="secondary">Clear results</button>
+<div id="paste" class="paste" tabindex="0" role="region" aria-label="Paste area for your own CSV" aria-describedby="paste-help">
+<strong>Paste your own CSV here.</strong> Click or tab to this box, then press Command V or Control V.
+</div>
+<div class="field">
+<label for="file">Or choose a CSV file on this device</label>
+<input type="file" id="file" accept=".csv,text/csv,text/plain" autocomplete="off" aria-describedby="paste-help">
+</div>
+<p id="paste-help" class="note">Pasted or chosen data is read only in this tab's memory. The page
+shows back the type names and any bad values in it, as plain text, along with the figures it
+works out from the file, such as each type's middle past fee. Nothing is uploaded, stored or sent, and the page makes no network requests at all. The
+file chooser is cleared as soon as the file is read. Closing or reloading the page forgets it.
+Pasting needs a keyboard; on a phone, choose the file instead.</p>
+<details>
+<summary>Input columns</summary>
+<p>A CSV with a header row. Columns may come in any order; names are exact and lower case. Fields
+may be in double quotes, with two double quotes for a quote inside. Money is digits with an
+optional decimal point and one or two decimals, an optional leading $, and thousands commas only
+in the pattern 1,234.56. Other money formats, such as 1.234,56 or (100), are refused rather
+than guessed. Blank lines are skipped. Extra columns are ignored and named. At most 50,000 rows.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Column</th><th scope="col">Required</th><th scope="col">Format</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>matter_id</code></th><td>yes</td><td>Text, at most 64 characters, unique in the file.</td></tr>
+<tr><th scope="row"><code>matter_type</code></th><td>yes</td><td>Text, at most 64 characters. Matched exactly after trimming spaces.</td></tr>
+<tr><th scope="row"><code>closed_on</code></th><td>yes</td><td>A real date written YYYY-MM-DD.</td></tr>
+<tr><th scope="row"><code>hours</code></th><td>yes</td><td>Hours worked, above 0, at most 2 decimals, at most 100000.</td></tr>
+<tr><th scope="row"><code>cost_per_hour</code></th><td>yes</td><td>Money, above 0, at most 10000.00. Your cost, not your rate.</td></tr>
+<tr><th scope="row"><code>fee</code></th><td>yes</td><td>Money, 0 or more, at most 10000000.00. The fee charged.</td></tr>
+<tr><th scope="row"><code>milestone_hours</code></th><td>no</td><td>Blank if the matter did not pass the scope milestone; else the hours worked up to it, above 0 and at most hours.</td></tr>
+<tr><th scope="row"><code>data_label</code></th><td>no</td><td>Is &quot;Synthetic data&quot; on the built-in example. Clear it if you edit it.</td></tr>
+</tbody>
+</table></div>
+<p>A row with any problem is not used, and every problem is listed with its line and column. No
+readouts are shown at all if unusable rows are more than 5 percent of rows, or hold more than
+5 percent of the fees or of the costs, if every row of some type has a problem, or if fewer than
+30 usable matters remain. A type with fewer than 3 usable matters is left out, and its rows
+count as unusable.</p>
+</details>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="refusal" class="refusal" role="alert" hidden></div>
+<div id="issues" class="issues" hidden></div>
+</section>
+<div id="results" hidden>
+<section aria-labelledby="types-h">
+<h2 id="types-h">2. Matter types</h2>
+<div id="overview"></div>
+</section>
+<section aria-labelledby="fee-h">
+<h2 id="fee-h">3. Choose a fee</h2>
+<div class="field">
+<label for="type">Matter type</label>
+<select id="type"></select>
+</div>
+<div class="field">
+<label for="fee-range">Fee, slider in whole dollars</label>
+<input type="range" id="fee-range" min="0" max="1" step="1" value="0">
+</div>
+<div class="field">
+<label for="fee-num">Fee in dollars and cents</label>
+<input type="text" id="fee-num" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fee-error">
+<span id="fee-error" class="error" aria-live="polite"></span>
+</div>
+<div id="named" class="field" aria-label="Named fees"></div>
+<div class="field inline">
+<input type="checkbox" id="clause" aria-describedby="clause-why">
+<label for="clause">Scope clause: the fee covers work up to the milestone plus an allowance</label>
+<p id="clause-why" class="note"></p>
+</div>
+<div class="field">
+<label for="allow">Allowance past the milestone, in hours</label>
+<input type="text" id="allow" inputmode="decimal" autocomplete="off" value="0" aria-describedby="allow-error">
+<span id="allow-error" class="error" aria-live="polite"></span>
+</div>
+<div class="field">
+<label for="volume">Matters of this type a year</label>
+<input type="number" id="volume" min="1" max="2000" step="1" aria-describedby="volume-note volume-error">
+<span id="volume-note" class="note"></span>
+<span id="volume-error" class="error" aria-live="polite"></span>
+</div>
+<p id="custody-flag" class="flag" hidden></p>
+<p id="summary" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="cards" class="cards"></div>
+<p id="cards-note" class="note"></p>
+<p id="year-check" class="note"></p>
+<div id="chart-box"></div>
+<button type="button" id="export" class="secondary">Export these readouts as CSV</button>
+</section>
+<section aria-labelledby="fit-h">
+<h2 id="fit-h">4. How the type was fitted</h2>
+<div id="fit-box"></div>
+</section>
+</div>
+</main>
+<footer>
+<section class="limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul>
+<li>It ignores what the market will bear. It gives a floor, not a price.</li>
+<li>Not legal, accounting or pricing advice.</li>
+<li>Past matters stand in for future ones; a change in staffing, process or clients breaks that.</li>
+<li>The model assumes each type&#x27;s core hours are lognormal and its extra hours past the milestone are lognormal. A type with two kinds of matter inside it breaks that.</li>
+<li>The chances of loss are plug-in estimates that ignore uncertainty in the fitted parameters. Checked after the review on held-out synthetic firms, the chance of a losing year was too low on average for large types as well as small ones, and the chance for one matter was off in both directions from type to type.</li>
+<li>Cost per hour is the type&#x27;s average; matter-to-matter variation in cost per hour is ignored.</li>
+<li>Work billed separately under the scope clause is counted at cost.</li>
+</ul>
+</section>
+<p><span class="label">Synthetic data</span> Every firm, matter and number on the built-in example
+is made up. A floor, not a price. Not legal, accounting or pricing advice.</p>
+</footer>
+</div>
+<script type="application/json" id="config">{"checks": {"custody": {"name": "Contested custody", "rec_model": "79.0%", "rec_own": "95.5%", "true15": "20.8%"}, "fee15": {"large": {"mean": "16.3%", "p10": "11.4%", "p90": "22.1%"}, "small": {"mean": "17.5%", "p10": "5.7%", "p90": "31.7%"}}, "firms": "200", "year": {"large": {"above20": "24.1%", "mean": "14.6%"}, "small": {"above20": "25.5%", "mean": "14.1%"}}}, "k": 16.0, "n_draws": 20000, "seed": 1, "years": 2000}</script>
+<script type="text/plain" id="example-csv">
+matter_id,matter_type,closed_on,hours,cost_per_hour,fee,milestone_hours,data_label
+M-0001,DUI defense,2023-01-03,27.59,94.15,2025.00,,Synthetic data
+M-0002,Commercial lease review,2023-01-06,5.52,124.49,1260.00,,Synthetic data
+M-0003,Contested custody,2023-01-07,75.14,108.19,9100.00,,Synthetic data
+M-0004,DUI defense,2023-01-07,31.59,93.82,2250.00,,Synthetic data
+M-0005,LLC formation,2023-01-08,2.46,92.12,450.00,,Synthetic data
+M-0006,Commercial lease review,2023-01-09,2.61,114.73,1260.00,,Synthetic data
+M-0007,Employment agreement review,2023-01-09,1.28,128.77,1000.00,,Synthetic data
+M-0008,LLC formation,2023-01-10,2.19,95.86,450.00,,Synthetic data
+M-0009,LLC formation,2023-01-11,3.03,94.68,450.00,,Synthetic data
+M-0010,LLC formation,2023-01-17,1.70,97.34,450.00,,Synthetic data
+M-0011,Employment agreement review,2023-01-18,7.15,99.11,1000.00,,Synthetic data
+M-0012,Contested custody,2023-01-21,36.46,103.19,9100.00,,Synthetic data
+M-0013,LLC formation,2023-01-22,3.90,102.91,405.00,2.78,Synthetic data
+M-0014,Contested custody,2023-01-24,37.57,86.41,8190.00,,Synthetic data
+M-0015,LLC formation,2023-01-25,3.60,101.97,450.00,3.26,Synthetic data
+M-0016,LLC formation,2023-01-26,1.92,97.03,450.00,,Synthetic data
+M-0017,Contested custody,2023-01-28,117.78,102.58,9100.00,,Synthetic data
+M-0018,DUI defense,2023-01-29,13.69,103.37,2250.00,,Synthetic data
+M-0019,Commercial lease review,2023-02-08,10.34,121.29,1400.00,,Synthetic data
+M-0020,LLC formation,2023-02-08,8.06,100.17,405.00,,Synthetic data
+M-0021,Contested custody,2023-02-09,88.64,97.30,8190.00,14.68,Synthetic data
+M-0022,DUI defense,2023-02-09,9.22,88.45,2250.00,,Synthetic data
+M-0023,Contested custody,2023-02-22,30.75,102.08,9100.00,,Synthetic data
+M-0024,LLC formation,2023-02-22,2.04,106.51,450.00,,Synthetic data
+M-0025,Commercial lease review,2023-02-24,5.86,132.26,1400.00,,Synthetic data
+M-0026,LLC formation,2023-02-27,4.33,98.31,450.00,,Synthetic data
+M-0027,LLC formation,2023-02-28,3.20,107.73,405.00,,Synthetic data
+M-0028,LLC formation,2023-03-04,2.82,89.77,405.00,,Synthetic data
+M-0029,LLC formation,2023-03-05,5.30,98.69,450.00,,Synthetic data
+M-0030,Commercial lease review,2023-03-06,3.82,122.74,1400.00,,Synthetic data
+M-0031,Commercial lease review,2023-03-07,1.46,101.76,1400.00,,Synthetic data
+M-0032,Employment agreement review,2023-03-08,3.22,114.63,900.00,,Synthetic data
+M-0033,LLC formation,2023-03-16,3.80,105.07,450.00,,Synthetic data
+M-0034,LLC formation,2023-03-17,5.97,100.37,450.00,,Synthetic data
+M-0035,LLC formation,2023-03-18,6.12,107.20,450.00,,Synthetic data
+M-0036,Employment agreement review,2023-03-20,4.87,118.81,900.00,,Synthetic data
+M-0037,DUI defense,2023-03-21,9.17,99.00,2250.00,,Synthetic data
+M-0038,LLC formation,2023-03-24,2.75,95.33,450.00,,Synthetic data
+M-0039,Commercial lease review,2023-03-30,9.97,115.51,1400.00,,Synthetic data
+M-0040,LLC formation,2023-03-30,6.93,94.65,405.00,,Synthetic data
+M-0041,Employment agreement review,2023-04-08,12.58,115.35,1000.00,3.06,Synthetic data
+M-0042,LLC formation,2023-04-16,3.30,108.64,450.00,,Synthetic data
+M-0043,Simple will,2023-04-17,5.13,88.10,1025.00,,Synthetic data
+M-0044,Contested custody,2023-04-26,108.64,80.33,9100.00,,Synthetic data
+M-0045,DUI defense,2023-04-27,191.33,94.75,2250.00,38.78,Synthetic data
+M-0046,Employment agreement review,2023-04-27,2.34,104.44,1000.00,,Synthetic data
+M-0047,LLC formation,2023-04-28,14.95,101.88,450.00,6.62,Synthetic data
+M-0048,Contested custody,2023-05-06,38.33,102.54,8190.00,,Synthetic data
+M-0049,LLC formation,2023-05-11,1.07,87.98,405.00,,Synthetic data
+M-0050,DUI defense,2023-05-14,23.27,88.62,2250.00,12.88,Synthetic data
+M-0051,LLC formation,2023-05-14,12.61,103.85,450.00,,Synthetic data
+M-0052,DUI defense,2023-05-19,10.86,90.00,2025.00,,Synthetic data
+M-0053,DUI defense,2023-05-21,30.28,96.56,2250.00,,Synthetic data
+M-0054,Employment agreement review,2023-05-23,4.38,128.74,1000.00,3.61,Synthetic data
+M-0055,LLC formation,2023-05-25,1.07,86.29,450.00,,Synthetic data
+M-0056,DUI defense,2023-05-29,52.36,83.60,2250.00,,Synthetic data
+M-0057,LLC formation,2023-05-30,0.24,99.32,405.00,,Synthetic data
+M-0058,LLC formation,2023-06-12,5.73,97.49,450.00,,Synthetic data
+M-0059,Commercial lease review,2023-06-18,19.74,131.57,1400.00,8.68,Synthetic data
+M-0060,Contested custody,2023-06-19,133.46,102.92,9100.00,63.37,Synthetic data
+M-0061,DUI defense,2023-06-22,50.89,95.60,2250.00,,Synthetic data
+M-0062,Employment agreement review,2023-06-23,4.49,128.39,1000.00,,Synthetic data
+M-0063,DUI defense,2023-06-28,11.07,94.57,2250.00,,Synthetic data
+M-0064,DUI defense,2023-07-05,19.15,87.41,2250.00,13.14,Synthetic data
+M-0065,DUI defense,2023-07-07,22.92,86.01,2250.00,,Synthetic data
+M-0066,DUI defense,2023-07-17,15.14,93.50,2025.00,8.10,Synthetic data
+M-0067,Employment agreement review,2023-07-20,2.86,106.53,1000.00,,Synthetic data
+M-0068,Employment agreement review,2023-07-24,25.83,124.37,1000.00,,Synthetic data
+M-0069,Commercial lease review,2023-07-25,7.29,129.57,1400.00,,Synthetic data
+M-0070,LLC formation,2023-07-25,2.23,110.08,450.00,,Synthetic data
+M-0071,Employment agreement review,2023-08-02,14.77,107.09,1000.00,,Synthetic data
+M-0072,LLC formation,2023-08-04,4.94,100.32,405.00,,Synthetic data
+M-0073,LLC formation,2023-08-08,3.80,96.89,450.00,,Synthetic data
+M-0074,LLC formation,2023-08-09,12.20,104.90,450.00,3.18,Synthetic data
+M-0075,LLC formation,2023-08-12,5.27,105.52,405.00,3.90,Synthetic data
+M-0076,Contested custody,2023-08-22,37.54,89.90,9100.00,,Synthetic data
+M-0077,Commercial lease review,2023-08-23,4.62,113.37,1400.00,,Synthetic data
+M-0078,Immigration petition,2023-08-28,13.35,107.96,3225.00,,Synthetic data
+M-0079,Commercial lease review,2023-08-31,7.27,126.97,1400.00,,Synthetic data
+M-0080,DUI defense,2023-08-31,18.09,86.13,2250.00,,Synthetic data
+M-0081,LLC formation,2023-08-31,0.88,100.01,405.00,,Synthetic data
+M-0082,DUI defense,2023-09-01,9.66,93.79,2250.00,,Synthetic data
+M-0083,Contested custody,2023-09-05,124.96,91.75,9100.00,,Synthetic data
+M-0084,DUI defense,2023-09-10,19.74,89.02,2250.00,,Synthetic data
+M-0085,Employment agreement review,2023-09-10,3.20,119.96,900.00,,Synthetic data
+M-0086,Commercial lease review,2023-09-13,8.45,113.04,1400.00,,Synthetic data
+M-0087,Employment agreement review,2023-09-13,3.16,123.93,1000.00,,Synthetic data
+M-0088,LLC formation,2023-09-13,1.96,90.35,450.00,,Synthetic data
+M-0089,Commercial lease review,2023-09-15,7.92,118.80,1400.00,,Synthetic data
+M-0090,LLC formation,2023-09-17,0.97,106.13,405.00,,Synthetic data
+M-0091,DUI defense,2023-09-18,13.38,84.17,2250.00,,Synthetic data
+M-0092,DUI defense,2023-09-19,18.80,93.87,2250.00,12.74,Synthetic data
+M-0093,Commercial lease review,2023-09-21,5.70,99.09,1400.00,3.13,Synthetic data
+M-0094,Employment agreement review,2023-09-25,2.47,122.42,1000.00,,Synthetic data
+M-0095,Employment agreement review,2023-09-30,8.32,135.40,1000.00,,Synthetic data
+M-0096,DUI defense,2023-10-08,13.53,89.16,2250.00,,Synthetic data
+M-0097,Contested custody,2023-10-11,27.86,92.37,8190.00,,Synthetic data
+M-0098,Employment agreement review,2023-10-22,1.42,113.32,1000.00,,Synthetic data
+M-0099,Contested custody,2023-10-25,35.74,98.93,8190.00,,Synthetic data
+M-0100,Employment agreement review,2023-10-27,7.28,120.71,1000.00,,Synthetic data
+M-0101,Contested custody,2023-10-31,96.75,94.76,9100.00,,Synthetic data
+M-0102,Commercial lease review,2023-11-01,1.05,122.80,1400.00,,Synthetic data
+M-0103,DUI defense,2023-11-03,17.52,96.74,2250.00,,Synthetic data
+M-0104,Commercial lease review,2023-11-06,2.30,120.75,1400.00,,Synthetic data
+M-0105,LLC formation,2023-11-09,1.23,88.00,450.00,,Synthetic data
+M-0106,DUI defense,2023-11-12,18.80,86.87,2250.00,,Synthetic data
+M-0107,Employment agreement review,2023-11-15,4.53,122.88,1000.00,,Synthetic data
+M-0108,Immigration petition,2023-11-16,9.05,127.99,3225.00,,Synthetic data
+M-0109,DUI defense,2023-11-19,19.59,79.45,2250.00,,Synthetic data
+M-0110,DUI defense,2023-11-20,16.98,96.56,2025.00,,Synthetic data
+M-0111,LLC formation,2023-11-20,2.34,103.90,450.00,,Synthetic data
+M-0112,DUI defense,2023-11-22,28.90,79.04,2250.00,14.98,Synthetic data
+M-0113,Commercial lease review,2023-11-24,4.35,110.33,1400.00,,Synthetic data
+M-0114,LLC formation,2023-12-04,1.85,96.76,450.00,,Synthetic data
+M-0115,DUI defense,2023-12-07,14.02,73.86,2025.00,,Synthetic data
+M-0116,DUI defense,2023-12-08,130.37,89.14,2250.00,17.88,Synthetic data
+M-0117,Employment agreement review,2023-12-12,7.61,102.10,1000.00,,Synthetic data
+M-0118,Commercial lease review,2023-12-13,6.07,122.30,1400.00,,Synthetic data
+M-0119,LLC formation,2023-12-19,2.41,94.48,450.00,,Synthetic data
+M-0120,LLC formation,2023-12-19,7.14,105.61,450.00,,Synthetic data
+M-0121,LLC formation,2023-12-25,2.87,95.78,405.00,1.41,Synthetic data
+M-0122,Simple will,2023-12-27,8.19,88.65,1025.00,,Synthetic data
+M-0123,Simple will,2023-12-27,13.24,99.77,1025.00,,Synthetic data
+M-0124,Contested custody,2023-12-30,27.81,92.46,8190.00,,Synthetic data
+M-0125,DUI defense,2023-12-30,10.94,87.88,2250.00,,Synthetic data
+M-0126,DUI defense,2024-01-01,13.51,95.61,2250.00,,Synthetic data
+M-0127,Contested custody,2024-01-02,99.41,87.26,9100.00,,Synthetic data
+M-0128,Employment agreement review,2024-01-02,24.45,127.48,1000.00,3.93,Synthetic data
+M-0129,LLC formation,2024-01-03,9.53,91.33,450.00,,Synthetic data
+M-0130,LLC formation,2024-01-04,2.77,112.90,450.00,,Synthetic data
+M-0131,DUI defense,2024-01-12,17.38,84.29,2250.00,,Synthetic data
+M-0132,LLC formation,2024-01-18,1.72,112.94,450.00,,Synthetic data
+M-0133,Employment agreement review,2024-01-19,3.34,119.21,900.00,,Synthetic data
+M-0134,LLC formation,2024-01-19,11.36,84.91,450.00,,Synthetic data
+M-0135,DUI defense,2024-01-20,73.66,103.45,2250.00,,Synthetic data
+M-0136,DUI defense,2024-01-24,17.41,97.53,2025.00,,Synthetic data
+M-0137,Employment agreement review,2024-01-30,6.30,119.96,1000.00,,Synthetic data
+M-0138,Employment agreement review,2024-02-02,1.97,104.46,1000.00,,Synthetic data
+M-0139,Commercial lease review,2024-02-04,6.77,133.05,1400.00,,Synthetic data
+M-0140,LLC formation,2024-02-04,1.86,92.40,450.00,,Synthetic data
+M-0141,LLC formation,2024-02-08,1.78,100.23,450.00,,Synthetic data
+M-0142,Employment agreement review,2024-02-14,2.16,124.53,1000.00,,Synthetic data
+M-0143,LLC formation,2024-02-18,1.35,96.09,450.00,,Synthetic data
+M-0144,DUI defense,2024-02-19,18.15,79.93,2250.00,,Synthetic data
+M-0145,Contested custody,2024-02-28,78.88,90.26,9100.00,,Synthetic data
+M-0146,DUI defense,2024-02-28,17.93,86.22,2250.00,,Synthetic data
+M-0147,DUI defense,2024-02-29,10.84,93.10,2025.00,,Synthetic data
+M-0148,Commercial lease review,2024-03-02,4.82,118.25,1400.00,,Synthetic data
+M-0149,LLC formation,2024-03-02,3.53,96.97,450.00,,Synthetic data
+M-0150,Employment agreement review,2024-03-04,0.79,105.80,1000.00,,Synthetic data
+M-0151,DUI defense,2024-03-06,10.12,93.54,2025.00,,Synthetic data
+M-0152,LLC formation,2024-03-06,7.51,100.62,450.00,,Synthetic data
+M-0153,Employment agreement review,2024-03-08,2.36,124.75,1000.00,,Synthetic data
+M-0154,DUI defense,2024-03-09,25.67,91.77,2025.00,,Synthetic data
+M-0155,Immigration petition,2024-03-14,10.66,100.58,3225.00,,Synthetic data
+M-0156,Commercial lease review,2024-03-17,1.77,140.43,1400.00,,Synthetic data
+M-0157,LLC formation,2024-03-18,2.88,104.12,450.00,,Synthetic data
+M-0158,LLC formation,2024-03-21,1.18,97.71,450.00,0.66,Synthetic data
+M-0159,DUI defense,2024-03-28,24.00,91.58,2250.00,14.55,Synthetic data
+M-0160,Employment agreement review,2024-04-01,11.90,106.95,1000.00,,Synthetic data
+M-0161,Immigration petition,2024-04-01,3.62,111.09,3225.00,,Synthetic data
+M-0162,Employment agreement review,2024-04-03,40.18,122.92,1000.00,14.95,Synthetic data
+M-0163,Contested custody,2024-04-04,44.76,107.15,9100.00,,Synthetic data
+M-0164,LLC formation,2024-04-10,8.58,105.91,450.00,,Synthetic data
+M-0165,LLC formation,2024-04-12,3.64,97.38,450.00,,Synthetic data
+M-0166,Commercial lease review,2024-04-13,2.58,128.05,1260.00,,Synthetic data
+M-0167,DUI defense,2024-04-14,8.64,87.94,2250.00,,Synthetic data
+M-0168,Employment agreement review,2024-04-14,2.50,105.03,1000.00,,Synthetic data
+M-0169,Commercial lease review,2024-04-18,29.25,99.45,1400.00,17.71,Synthetic data
+M-0170,Commercial lease review,2024-04-20,22.41,144.55,1400.00,9.80,Synthetic data
+M-0171,DUI defense,2024-04-23,49.18,88.00,2250.00,40.20,Synthetic data
+M-0172,Commercial lease review,2024-04-29,7.03,136.67,1400.00,3.54,Synthetic data
+M-0173,DUI defense,2024-05-01,38.25,91.20,2250.00,,Synthetic data
+M-0174,Employment agreement review,2024-05-03,7.35,110.43,1000.00,,Synthetic data
+M-0175,LLC formation,2024-05-07,4.78,99.71,450.00,,Synthetic data
+M-0176,DUI defense,2024-05-08,21.77,77.67,2250.00,15.26,Synthetic data
+M-0177,LLC formation,2024-05-08,1.89,106.45,405.00,,Synthetic data
+M-0178,Contested custody,2024-05-10,22.44,91.27,8190.00,,Synthetic data
+M-0179,Contested custody,2024-05-11,196.31,99.24,8190.00,147.71,Synthetic data
+M-0180,DUI defense,2024-05-13,24.43,77.28,2025.00,10.13,Synthetic data
+M-0181,Immigration petition,2024-05-20,20.45,92.78,3225.00,,Synthetic data
+M-0182,LLC formation,2024-05-20,3.95,92.83,450.00,,Synthetic data
+M-0183,Commercial lease review,2024-05-26,3.87,132.82,1260.00,,Synthetic data
+M-0184,Commercial lease review,2024-06-03,11.40,114.87,1400.00,,Synthetic data
+M-0185,Contested custody,2024-06-03,36.25,97.91,9100.00,,Synthetic data
+M-0186,DUI defense,2024-06-04,14.88,89.78,2250.00,,Synthetic data
+M-0187,DUI defense,2024-06-05,17.55,101.92,2025.00,,Synthetic data
+M-0188,DUI defense,2024-06-09,15.00,84.04,2250.00,,Synthetic data
+M-0189,Employment agreement review,2024-06-09,6.05,117.40,1000.00,,Synthetic data
+M-0190,Commercial lease review,2024-06-15,6.09,127.25,1400.00,,Synthetic data
+M-0191,Misdemeanor defense,2024-06-20,5.35,122.92,3550.00,,Synthetic data
+M-0192,Contested custody,2024-06-21,66.52,103.14,9100.00,39.68,Synthetic data
+M-0193,LLC formation,2024-06-26,1.88,111.37,450.00,,Synthetic data
+M-0194,DUI defense,2024-06-29,45.57,84.52,2025.00,23.94,Synthetic data
+M-0195,LLC formation,2024-07-03,5.31,97.54,450.00,,Synthetic data
+M-0196,Commercial lease review,2024-07-05,17.32,118.12,1400.00,,Synthetic data
+M-0197,DUI defense,2024-07-05,46.46,90.51,2250.00,21.55,Synthetic data
+M-0198,LLC formation,2024-07-10,7.74,86.55,450.00,,Synthetic data
+M-0199,Commercial lease review,2024-07-12,24.96,136.26,1400.00,9.41,Synthetic data
+M-0200,Commercial lease review,2024-07-16,20.51,122.30,1400.00,,Synthetic data
+M-0201,Contested custody,2024-07-16,25.15,105.30,9100.00,,Synthetic data
+M-0202,LLC formation,2024-07-16,3.03,91.41,405.00,,Synthetic data
+M-0203,Contested custody,2024-07-18,29.31,83.69,9100.00,,Synthetic data
+M-0204,DUI defense,2024-07-19,11.21,82.17,2250.00,8.99,Synthetic data
+M-0205,LLC formation,2024-07-19,3.06,102.44,450.00,,Synthetic data
+M-0206,LLC formation,2024-07-19,11.30,92.76,450.00,10.98,Synthetic data
+M-0207,Contested custody,2024-07-20,26.28,89.79,9100.00,,Synthetic data
+M-0208,DUI defense,2024-07-22,13.90,83.86,2250.00,,Synthetic data
+M-0209,Contested custody,2024-07-24,71.27,93.54,8190.00,,Synthetic data
+M-0210,DUI defense,2024-07-28,32.58,98.13,2025.00,25.74,Synthetic data
+M-0211,DUI defense,2024-08-04,11.76,84.25,2250.00,,Synthetic data
+M-0212,Contested custody,2024-08-11,36.32,102.96,9100.00,,Synthetic data
+M-0213,Contested custody,2024-08-14,57.46,88.40,9100.00,,Synthetic data
+M-0214,DUI defense,2024-08-15,16.10,90.61,2250.00,,Synthetic data
+M-0215,Commercial lease review,2024-08-16,4.65,120.57,1260.00,,Synthetic data
+M-0216,Commercial lease review,2024-08-20,3.29,119.07,1400.00,,Synthetic data
+M-0217,Commercial lease review,2024-08-21,3.24,106.05,1400.00,,Synthetic data
+M-0218,LLC formation,2024-08-24,1.96,100.69,450.00,,Synthetic data
+M-0219,Commercial lease review,2024-08-29,4.98,128.13,1400.00,,Synthetic data
+M-0220,Employment agreement review,2024-08-29,2.54,121.32,1000.00,,Synthetic data
+M-0221,DUI defense,2024-08-30,14.68,89.99,2025.00,,Synthetic data
+M-0222,Commercial lease review,2024-08-31,5.33,112.27,1400.00,,Synthetic data
+M-0223,LLC formation,2024-09-03,1.86,111.06,450.00,,Synthetic data
+M-0224,DUI defense,2024-09-06,9.72,95.20,2250.00,,Synthetic data
+M-0225,Employment agreement review,2024-09-06,3.93,117.47,900.00,,Synthetic data
+M-0226,Simple will,2024-09-06,16.81,91.78,922.50,,Synthetic data
+M-0227,Commercial lease review,2024-09-07,5.15,129.76,1400.00,3.18,Synthetic data
+M-0228,DUI defense,2024-09-09,13.05,98.44,2250.00,,Synthetic data
+M-0229,Employment agreement review,2024-09-12,19.65,122.01,1000.00,,Synthetic data
+M-0230,Commercial lease review,2024-09-13,7.10,144.01,1260.00,,Synthetic data
+M-0231,Contested custody,2024-09-14,31.26,97.90,8190.00,,Synthetic data
+M-0232,DUI defense,2024-09-16,13.28,78.93,2250.00,,Synthetic data
+M-0233,LLC formation,2024-09-17,3.74,109.41,450.00,1.46,Synthetic data
+M-0234,Simple will,2024-09-26,6.52,85.71,1025.00,,Synthetic data
+M-0235,Commercial lease review,2024-09-28,5.97,123.75,1400.00,,Synthetic data
+M-0236,Commercial lease review,2024-09-30,4.04,126.88,1400.00,,Synthetic data
+M-0237,DUI defense,2024-10-01,10.51,88.19,2250.00,,Synthetic data
+M-0238,Contested custody,2024-10-04,36.79,98.50,8190.00,,Synthetic data
+M-0239,LLC formation,2024-10-07,1.69,93.66,450.00,,Synthetic data
+M-0240,LLC formation,2024-10-10,8.62,103.22,450.00,3.49,Synthetic data
+M-0241,Contested custody,2024-10-12,124.92,90.44,8190.00,,Synthetic data
+M-0242,Commercial lease review,2024-10-13,1.69,112.01,1260.00,,Synthetic data
+M-0243,Commercial lease review,2024-10-15,4.34,115.54,1400.00,,Synthetic data
+M-0244,Employment agreement review,2024-10-17,4.10,107.70,1000.00,,Synthetic data
+M-0245,LLC formation,2024-10-17,3.07,82.63,450.00,,Synthetic data
+M-0246,DUI defense,2024-10-21,18.43,94.08,2250.00,,Synthetic data
+M-0247,Commercial lease review,2024-10-24,11.32,128.73,1400.00,,Synthetic data
+M-0248,Commercial lease review,2024-10-26,6.75,138.16,1400.00,,Synthetic data
+M-0249,Contested custody,2024-10-30,182.50,98.45,8190.00,156.65,Synthetic data
+M-0250,Employment agreement review,2024-11-01,2.91,115.45,1000.00,,Synthetic data
+M-0251,LLC formation,2024-11-01,4.55,99.55,450.00,,Synthetic data
+M-0252,LLC formation,2024-11-02,2.03,91.05,450.00,,Synthetic data
+M-0253,Employment agreement review,2024-11-04,2.14,117.98,1000.00,,Synthetic data
+M-0254,LLC formation,2024-11-04,3.53,89.47,450.00,,Synthetic data
+M-0255,Commercial lease review,2024-11-05,3.53,125.41,1260.00,,Synthetic data
+M-0256,Employment agreement review,2024-11-07,11.77,118.53,1000.00,8.46,Synthetic data
+M-0257,Commercial lease review,2024-11-10,8.39,123.36,1400.00,,Synthetic data
+M-0258,DUI defense,2024-11-10,22.41,82.64,2025.00,,Synthetic data
+M-0259,LLC formation,2024-11-10,3.24,83.67,450.00,,Synthetic data
+M-0260,Contested custody,2024-11-15,86.33,109.10,8190.00,,Synthetic data
+M-0261,Employment agreement review,2024-11-17,2.80,123.70,1000.00,,Synthetic data
+M-0262,LLC formation,2024-11-19,11.55,107.23,450.00,,Synthetic data
+M-0263,DUI defense,2024-11-20,20.73,85.85,2025.00,,Synthetic data
+M-0264,Commercial lease review,2024-11-23,4.68,128.08,1400.00,,Synthetic data
+M-0265,Commercial lease review,2024-11-26,8.77,122.03,1400.00,4.32,Synthetic data
+M-0266,Contested custody,2024-11-27,44.20,98.34,8190.00,30.48,Synthetic data
+M-0267,LLC formation,2024-11-29,3.07,99.62,450.00,,Synthetic data
+M-0268,LLC formation,2024-11-29,9.08,91.13,450.00,,Synthetic data
+M-0269,Employment agreement review,2024-11-30,3.47,124.02,900.00,,Synthetic data
+M-0270,Employment agreement review,2024-12-03,2.19,118.65,1000.00,,Synthetic data
+M-0271,Commercial lease review,2024-12-04,3.80,117.32,1260.00,,Synthetic data
+M-0272,LLC formation,2024-12-06,5.34,112.90,450.00,,Synthetic data
+M-0273,LLC formation,2024-12-07,2.14,109.47,405.00,,Synthetic data
+M-0274,Commercial lease review,2024-12-09,11.58,110.30,1400.00,,Synthetic data
+M-0275,DUI defense,2024-12-09,12.17,96.01,2250.00,,Synthetic data
+M-0276,Employment agreement review,2024-12-09,16.90,124.37,1000.00,13.55,Synthetic data
+M-0277,Commercial lease review,2024-12-14,4.27,148.06,1400.00,3.02,Synthetic data
+M-0278,Employment agreement review,2024-12-16,4.34,131.38,900.00,,Synthetic data
+M-0279,LLC formation,2024-12-18,8.72,86.48,450.00,,Synthetic data
+M-0280,LLC formation,2024-12-18,13.85,102.67,450.00,12.53,Synthetic data
+M-0281,LLC formation,2024-12-19,4.32,98.43,450.00,,Synthetic data
+M-0282,Contested custody,2024-12-21,27.85,91.11,9100.00,18.13,Synthetic data
+M-0283,LLC formation,2024-12-22,3.02,115.39,405.00,,Synthetic data
+M-0284,Contested custody,2024-12-30,178.92,90.01,8190.00,159.96,Synthetic data
+M-0285,LLC formation,2024-12-30,1.30,92.88,450.00,,Synthetic data
+M-0286,Contested custody,2025-01-11,118.51,88.72,8190.00,,Synthetic data
+M-0287,LLC formation,2025-01-15,2.76,98.33,450.00,,Synthetic data
+M-0288,Misdemeanor defense,2025-01-18,15.41,115.81,3550.00,,Synthetic data
+M-0289,Contested custody,2025-01-25,19.77,92.49,9100.00,,Synthetic data
+M-0290,DUI defense,2025-01-25,25.23,88.62,2250.00,,Synthetic data
+M-0291,Employment agreement review,2025-02-04,8.47,111.69,1000.00,,Synthetic data
+M-0292,LLC formation,2025-02-10,2.21,99.77,450.00,,Synthetic data
+M-0293,Employment agreement review,2025-02-12,3.67,115.63,1000.00,,Synthetic data
+M-0294,LLC formation,2025-02-12,6.35,86.77,450.00,4.17,Synthetic data
+M-0295,LLC formation,2025-02-15,1.72,102.63,450.00,,Synthetic data
+M-0296,Commercial lease review,2025-02-17,9.10,117.66,1260.00,,Synthetic data
+M-0297,LLC formation,2025-02-17,2.57,96.19,450.00,,Synthetic data
+M-0298,LLC formation,2025-02-19,1.07,103.18,405.00,,Synthetic data
+M-0299,Commercial lease review,2025-02-25,4.52,101.47,1400.00,,Synthetic data
+M-0300,LLC formation,2025-03-02,1.08,109.80,405.00,,Synthetic data
+M-0301,Commercial lease review,2025-03-06,6.24,105.45,1400.00,3.14,Synthetic data
+M-0302,Commercial lease review,2025-03-07,6.41,139.38,1400.00,,Synthetic data
+M-0303,DUI defense,2025-03-10,13.56,90.02,2025.00,,Synthetic data
+M-0304,Commercial lease review,2025-03-15,5.96,119.10,1400.00,,Synthetic data
+M-0305,Misdemeanor defense,2025-03-19,78.27,105.71,3550.00,,Synthetic data
+M-0306,Contested custody,2025-03-22,79.31,105.74,8190.00,,Synthetic data
+M-0307,Employment agreement review,2025-03-24,4.54,118.50,1000.00,,Synthetic data
+M-0308,Employment agreement review,2025-03-24,9.83,129.81,1000.00,,Synthetic data
+M-0309,Contested custody,2025-03-25,81.42,100.26,9100.00,,Synthetic data
+M-0310,LLC formation,2025-03-26,15.78,98.85,450.00,6.68,Synthetic data
+M-0311,DUI defense,2025-03-27,7.74,94.15,2025.00,,Synthetic data
+M-0312,DUI defense,2025-03-28,18.25,87.79,2250.00,,Synthetic data
+M-0313,Employment agreement review,2025-03-31,5.31,111.60,1000.00,,Synthetic data
+M-0314,LLC formation,2025-03-31,6.00,105.85,450.00,,Synthetic data
+M-0315,Employment agreement review,2025-04-02,11.91,100.67,1000.00,5.04,Synthetic data
+M-0316,LLC formation,2025-04-07,1.42,103.59,450.00,,Synthetic data
+M-0317,Contested custody,2025-04-11,38.93,110.59,9100.00,,Synthetic data
+M-0318,Commercial lease review,2025-04-12,4.05,111.63,1260.00,,Synthetic data
+M-0319,Simple will,2025-04-12,9.96,99.44,1025.00,,Synthetic data
+M-0320,LLC formation,2025-04-13,2.20,100.65,450.00,,Synthetic data
+M-0321,Contested custody,2025-04-14,104.15,95.88,9100.00,,Synthetic data
+M-0322,Employment agreement review,2025-04-20,3.26,125.54,900.00,,Synthetic data
+M-0323,Employment agreement review,2025-04-27,2.30,116.94,1000.00,,Synthetic data
+M-0324,Employment agreement review,2025-04-27,11.43,105.32,1000.00,,Synthetic data
+M-0325,LLC formation,2025-04-27,1.66,104.99,450.00,,Synthetic data
+M-0326,LLC formation,2025-04-30,1.51,108.19,450.00,,Synthetic data
+M-0327,Immigration petition,2025-05-01,33.44,116.86,3225.00,,Synthetic data
+M-0328,LLC formation,2025-05-03,1.33,100.75,450.00,,Synthetic data
+M-0329,Contested custody,2025-05-05,50.62,88.87,8190.00,,Synthetic data
+M-0330,DUI defense,2025-05-06,25.50,87.12,2250.00,15.08,Synthetic data
+M-0331,Contested custody,2025-05-10,23.75,96.45,9100.00,,Synthetic data
+M-0332,Commercial lease review,2025-05-11,4.22,112.80,1400.00,,Synthetic data
+M-0333,Commercial lease review,2025-05-12,1.09,113.35,1400.00,,Synthetic data
+M-0334,Employment agreement review,2025-05-12,9.72,107.38,1000.00,,Synthetic data
+M-0335,Employment agreement review,2025-05-13,2.11,137.08,1000.00,,Synthetic data
+M-0336,DUI defense,2025-05-15,9.96,93.30,2250.00,,Synthetic data
+M-0337,LLC formation,2025-05-21,1.53,86.60,450.00,,Synthetic data
+M-0338,DUI defense,2025-05-23,22.47,90.72,2250.00,,Synthetic data
+M-0339,Immigration petition,2025-05-25,26.49,116.90,3225.00,,Synthetic data
+M-0340,Contested custody,2025-05-26,30.41,86.03,9100.00,,Synthetic data
+M-0341,Contested custody,2025-05-28,44.75,84.44,8190.00,33.55,Synthetic data
+M-0342,DUI defense,2025-05-30,9.50,79.31,2250.00,,Synthetic data
+M-0343,LLC formation,2025-06-09,8.38,98.77,450.00,,Synthetic data
+M-0344,LLC formation,2025-06-12,2.43,114.58,450.00,,Synthetic data
+M-0345,Employment agreement review,2025-06-13,4.70,109.14,1000.00,,Synthetic data
+M-0346,Commercial lease review,2025-06-14,12.31,121.52,1260.00,,Synthetic data
+M-0347,DUI defense,2025-06-15,11.45,92.98,2025.00,,Synthetic data
+M-0348,LLC formation,2025-06-15,7.93,101.46,450.00,1.78,Synthetic data
+M-0349,Employment agreement review,2025-06-19,5.09,120.51,1000.00,,Synthetic data
+M-0350,Employment agreement review,2025-06-24,10.54,109.05,1000.00,,Synthetic data
+M-0351,LLC formation,2025-06-27,2.41,110.19,450.00,,Synthetic data
+M-0352,DUI defense,2025-07-01,32.36,88.19,2250.00,,Synthetic data
+M-0353,LLC formation,2025-07-05,6.50,120.39,450.00,2.50,Synthetic data
+M-0354,LLC formation,2025-07-06,7.68,116.71,450.00,,Synthetic data
+M-0355,Commercial lease review,2025-07-07,3.18,121.78,1260.00,,Synthetic data
+M-0356,Commercial lease review,2025-07-09,3.09,114.68,1400.00,,Synthetic data
+M-0357,LLC formation,2025-07-11,2.09,109.35,405.00,,Synthetic data
+M-0358,LLC formation,2025-07-11,3.30,100.68,450.00,,Synthetic data
+M-0359,Contested custody,2025-07-12,56.95,95.15,9100.00,33.70,Synthetic data
+M-0360,LLC formation,2025-07-14,3.76,97.76,405.00,,Synthetic data
+M-0361,Commercial lease review,2025-07-17,2.53,128.28,1400.00,,Synthetic data
+M-0362,Contested custody,2025-07-30,50.78,106.19,9100.00,23.06,Synthetic data
+M-0363,Employment agreement review,2025-08-01,3.64,121.76,900.00,,Synthetic data
+M-0364,LLC formation,2025-08-03,1.37,95.16,450.00,,Synthetic data
+M-0365,Misdemeanor defense,2025-08-04,28.67,108.73,3550.00,,Synthetic data
+M-0366,Employment agreement review,2025-08-08,20.04,130.05,1000.00,11.51,Synthetic data
+M-0367,DUI defense,2025-08-24,21.91,93.96,2250.00,,Synthetic data
+M-0368,LLC formation,2025-08-29,4.47,107.82,450.00,,Synthetic data
+M-0369,Employment agreement review,2025-08-30,3.76,119.09,900.00,,Synthetic data
+M-0370,Employment agreement review,2025-09-01,5.02,115.47,1000.00,,Synthetic data
+M-0371,Employment agreement review,2025-09-05,5.92,128.15,1000.00,5.06,Synthetic data
+M-0372,Commercial lease review,2025-09-07,11.83,128.84,1400.00,,Synthetic data
+M-0373,Contested custody,2025-09-10,42.46,101.00,9100.00,,Synthetic data
+M-0374,DUI defense,2025-09-11,24.69,82.71,2250.00,,Synthetic data
+M-0375,LLC formation,2025-09-18,0.58,97.67,450.00,,Synthetic data
+M-0376,Commercial lease review,2025-09-24,4.64,126.96,1260.00,,Synthetic data
+M-0377,Employment agreement review,2025-09-24,2.44,106.87,1000.00,,Synthetic data
+M-0378,Commercial lease review,2025-09-28,7.13,113.96,1400.00,,Synthetic data
+M-0379,Contested custody,2025-09-28,93.17,91.40,9100.00,,Synthetic data
+M-0380,Contested custody,2025-10-02,23.34,92.74,8190.00,,Synthetic data
+M-0381,Employment agreement review,2025-10-03,13.81,119.82,1000.00,12.55,Synthetic data
+M-0382,LLC formation,2025-10-03,8.73,97.63,450.00,,Synthetic data
+M-0383,Contested custody,2025-10-06,28.06,89.72,9100.00,,Synthetic data
+M-0384,DUI defense,2025-10-13,11.10,78.68,2025.00,,Synthetic data
+M-0385,Contested custody,2025-10-17,21.27,92.20,8190.00,,Synthetic data
+M-0386,LLC formation,2025-10-20,2.42,90.30,450.00,,Synthetic data
+M-0387,LLC formation,2025-10-24,2.29,93.08,450.00,,Synthetic data
+M-0388,Commercial lease review,2025-11-05,2.22,119.39,1400.00,,Synthetic data
+M-0389,LLC formation,2025-11-06,1.09,104.99,450.00,,Synthetic data
+M-0390,LLC formation,2025-11-07,9.89,98.71,450.00,,Synthetic data
+M-0391,LLC formation,2025-11-11,1.03,96.05,405.00,,Synthetic data
+M-0392,LLC formation,2025-11-13,1.39,95.17,450.00,,Synthetic data
+M-0393,Contested custody,2025-11-14,27.94,97.22,9100.00,,Synthetic data
+M-0394,DUI defense,2025-11-16,28.80,94.17,2250.00,,Synthetic data
+M-0395,LLC formation,2025-11-17,3.04,102.75,450.00,,Synthetic data
+M-0396,LLC formation,2025-11-20,2.20,101.92,450.00,,Synthetic data
+M-0397,Employment agreement review,2025-11-24,18.89,112.26,1000.00,9.77,Synthetic data
+M-0398,DUI defense,2025-12-06,16.17,97.06,2250.00,,Synthetic data
+M-0399,DUI defense,2025-12-06,25.31,101.41,2250.00,6.82,Synthetic data
+M-0400,LLC formation,2025-12-11,1.42,88.54,450.00,,Synthetic data
+M-0401,Employment agreement review,2025-12-13,2.04,113.87,1000.00,,Synthetic data
+M-0402,Employment agreement review,2025-12-14,1.93,109.10,1000.00,,Synthetic data
+M-0403,Contested custody,2025-12-20,35.37,93.54,9100.00,,Synthetic data
+M-0404,Contested custody,2025-12-22,79.42,91.92,8190.00,,Synthetic data
+M-0405,Contested custody,2025-12-25,24.14,86.97,9100.00,,Synthetic data
+M-0406,Immigration petition,2025-12-31,15.54,111.40,2902.50,,Synthetic data
+</script>
+<script type="module">// Flat Fee Lab engine. Synthetic data. Dependency-free ES module.
+// The page inlines this file byte for byte; node tests import it.
+// It reads only the text it is given: no network, no storage, no planted answers.
+
+// ---------------------------------------------------------------------------
+// Random numbers: Threefry-2x32 with 20 rounds (Salmon and others, 2011).
+// Key = (seed, stream), counter = (i, 0).
+
+const ROT = [13, 15, 26, 6, 17, 29, 16, 24];
+const PARITY = 0x1bd11bda;
+const TWO26 = 67108864;
+const TWO52 = 4503599627370496;
+
+function rotl(x, n) {
+  return ((x << n) | (x >>> (32 - n))) >>> 0;
+}
+
+export function threefry2x32(c0, c1, k0, k1) {
+  const ks0 = k0 >>> 0;
+  const ks1 = k1 >>> 0;
+  const ks2 = (PARITY ^ ks0 ^ ks1) >>> 0;
+  const ks = [ks0, ks1, ks2];
+  let x0 = (c0 + ks0) >>> 0;
+  let x1 = (c1 + ks1) >>> 0;
+  for (let r = 0; r < 20; r++) {
+    x0 = (x0 + x1) >>> 0;
+    x1 = rotl(x1, ROT[r % 8]);
+    x1 = (x1 ^ x0) >>> 0;
+    if (r % 4 === 3) {
+      const s = (r + 1) / 4;
+      x0 = (x0 + ks[s % 3]) >>> 0;
+      x1 = (x1 + ks[(s + 1) % 3] + s) >>> 0;
+    }
+  }
+  return [x0, x1];
+}
+
+// Draws start .. start + count - 1 of (seed, stream), each strictly between 0 and 1.
+export function uniforms(seed, stream, start, count) {
+  if (start < 0 || start + count > 4294967296) throw new Error("counter out of range");
+  const out = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
+    const [a, b] = threefry2x32((start + i) >>> 0, 0, seed, stream);
+    out[i] = ((a >>> 6) * TWO26 + (b >>> 6) + 0.5) / TWO52;
+  }
+  return out;
+}
+
+// AS241 (PPND16), Wichura (1988), Applied Statistics 37(3).
+const AS_A = [
+  3.3871328727963666080e0, 1.3314166789178437745e2, 1.9715909503065514427e3,
+  1.3731693765509461125e4, 4.5921953931549871457e4, 6.7265770927008700853e4,
+  3.3430575583588128105e4, 2.5090809287301226727e3,
+];
+const AS_B = [
+  1.0, 4.2313330701600911252e1, 6.8718700749205790830e2, 5.3941960214247511077e3,
+  2.1213794301586595867e4, 3.9307895800092710610e4, 2.8729085735721942674e4,
+  5.2264952788528545610e3,
+];
+const AS_C = [
+  1.42343711074968357734e0, 4.63033784615654529590e0, 5.76949722146069140550e0,
+  3.64784832476320460504e0, 1.27045825245236838258e0, 2.41780725177450611770e-1,
+  2.27238449892691845833e-2, 7.74545014278341407640e-4,
+];
+const AS_D = [
+  1.0, 2.05319162663775882187e0, 1.67638483018380384940e0, 6.89767334985100004550e-1,
+  1.48103976427480074590e-1, 1.51986665636164571966e-2, 5.47593808499534494600e-4,
+  1.05075007164441684324e-9,
+];
+const AS_E = [
+  6.65790464350110377720e0, 5.46378491116411436990e0, 1.78482653991729133580e0,
+  2.96560571828504891230e-1, 2.65321895265761230930e-2, 1.24266094738807843860e-3,
+  2.71155556874348757815e-5, 2.01033439929228813265e-7,
+];
+const AS_F = [
+  1.0, 5.99832206555887937690e-1, 1.36929880922735805310e-1, 1.48753612908506148525e-2,
+  7.86869131145613259100e-4, 1.84631831751005468180e-5, 1.42151175831644588870e-7,
+  2.04426310338993978564e-15,
+];
+
+function horner(c, r) {
+  let acc = c[7];
+  for (let i = 6; i >= 0; i--) acc = acc * r + c[i];
+  return acc;
+}
+
+// Standard normal quantile of u in (0, 1).
+export function normPpf(u) {
+  const q = u - 0.5;
+  if (Math.abs(q) <= 0.425) {
+    const r = 0.180625 - q * q;
+    return (q * horner(AS_A, r)) / horner(AS_B, r);
+  }
+  const p = q <= 0.0 ? u : 1.0 - u;
+  let r = Math.sqrt(-Math.log(p));
+  let x;
+  if (r <= 5.0) {
+    r = r - 1.6;
+    x = horner(AS_C, r) / horner(AS_D, r);
+  } else {
+    r = r - 5.0;
+    x = horner(AS_E, r) / horner(AS_F, r);
+  }
+  return q < 0.0 ? -x : x;
+}
+
+// ---------------------------------------------------------------------------
+// Integers and rounding.
+
+export const SAFE = 9007199254740991;
+
+// n / d rounded half to even, for safe integers n >= 0 and d > 0.
+export function rheDiv(n, d) {
+  let q = Math.floor(n / d);
+  let r = n - q * d;
+  if (r < 0) { q -= 1; r += d; }
+  if (r >= d) { q += 1; r -= d; }
+  if (2 * r > d || (2 * r === d && q % 2 === 1)) return q + 1;
+  return q;
+}
+
+// Round half to even for a non-negative float.
+export function rhe(x) {
+  const f = Math.floor(x);
+  const d = x - f;
+  if (d > 0.5) return f + 1;
+  if (d < 0.5) return f;
+  return f % 2 === 0 ? f : f + 1;
+}
+
+// Index of Q_q in a sorted array of n draws: ceil(q n / 100) - 1.
+export function qIndex(qPercent, n) {
+  return Math.floor((qPercent * n + 99) / 100) - 1;
+}
+
+// Number of values greater than x in a sorted array.
+function countAbove(sorted, x) {
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (sorted[mid] <= x) lo = mid + 1; else hi = mid;
+  }
+  return sorted.length - lo;
+}
+
+// Compare strings by Unicode code point, as Python sorts them.
+export function cmpCodePoints(a, b) {
+  const A = Array.from(a), B = Array.from(b);
+  const n = Math.min(A.length, B.length);
+  for (let i = 0; i < n; i++) {
+    const x = A[i].codePointAt(0), y = B[i].codePointAt(0);
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return A.length === B.length ? 0 : (A.length < B.length ? -1 : 1);
+}
+
+// ---------------------------------------------------------------------------
+// The CSV reader (PLAN.md section 7.1 to 7.4).
+
+export const REQUIRED = ["matter_id", "matter_type", "closed_on", "hours", "cost_per_hour", "fee"];
+export const OPTIONAL = ["milestone_hours", "data_label"];
+export const LABEL = "Synthetic data";
+export const MAX_ROWS = 50000;
+const MIN_TYPE_ROWS = 3;
+const MIN_USABLE = 30;
+const MAX_TEXT = 64;
+const MAX_HOURS_H = 10000000;
+const MAX_RATE_C = 1000000;
+const MAX_FEE_C = 1000000000;
+
+const RE_DATE = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+const RE_HOURS = /^[0-9]+(\.[0-9]{1,2})?$/;
+const RE_MONEY = /^\$?([0-9]+(\.[0-9]{1,2})?|[0-9]{1,3}(,[0-9]{3})+\.[0-9]{2})$/;
+
+// Remove leading and trailing ASCII spaces and tabs only.
+export function trim(s) {
+  let a = 0, b = s.length;
+  while (a < b && (s[a] === " " || s[a] === "\t")) a++;
+  while (b > a && (s[b - 1] === " " || s[b - 1] === "\t")) b--;
+  return s.slice(a, b);
+}
+
+function pyDiv(a, b) { return Math.floor(a / b); }
+
+export function daysFromCivil(y, m, d) {
+  y -= m <= 2 ? 1 : 0;
+  const era = pyDiv(y >= 0 ? y : y - 399, 400);
+  const yoe = y - era * 400;
+  const mp = m <= 2 ? m + 9 : m - 3;
+  const doy = pyDiv(153 * mp + 2, 5) + d - 1;
+  const doe = yoe * 365 + pyDiv(yoe, 4) - pyDiv(yoe, 100) + doy;
+  return era * 146097 + doe - 719468;
+}
+
+function daysInMonth(y, m) {
+  if (m === 2) {
+    const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    return leap ? 29 : 28;
+  }
+  return m === 4 || m === 6 || m === 9 || m === 11 ? 30 : 31;
+}
+
+export function parseDate(s) {
+  if (!RE_DATE.test(s)) return ["bad_date", null];
+  const y = Number(s.slice(0, 4)), m = Number(s.slice(5, 7)), d = Number(s.slice(8, 10));
+  if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > daysInMonth(y, m)) return ["bad_date", null];
+  return [null, daysFromCivil(y, m, d)];
+}
+
+function noLeadingZeros(digits) {
+  let i = 0;
+  while (i < digits.length - 1 && digits[i] === "0") i++;
+  return digits.slice(i);
+}
+
+function splitDot(body) {
+  const i = body.indexOf(".");
+  return i < 0 ? [body, ""] : [body.slice(0, i), body.slice(i + 1)];
+}
+
+export function parseHundredths(s, maxValue) {
+  if (!RE_HOURS.test(s)) return ["bad_number", null];
+  const [digits, frac] = splitDot(s);
+  const whole = noLeadingZeros(digits); // leading zeros are not size
+  if (whole.length > 9) return ["too_large", null];
+  const value = Number(whole) * 100 + Number((frac + "00").slice(0, 2));
+  if (value === 0) return ["not_positive", null];
+  if (value > maxValue) return ["too_large", null];
+  return [null, value];
+}
+
+export function parseMoney(s, maxValue, allowZero) {
+  if (!RE_MONEY.test(s)) return ["bad_money", null];
+  let body = s.startsWith("$") ? s.slice(1) : s;
+  body = body.split(",").join("");
+  const [digits, frac] = splitDot(body);
+  const whole = noLeadingZeros(digits); // leading zeros are not size
+  if (whole.length > 10) return ["too_large", null];
+  const value = Number(whole) * 100 + Number((frac + "00").slice(0, 2));
+  if (value === 0 && !allowZero) return ["not_positive", null];
+  if (value > maxValue) return ["too_large", null];
+  return [null, value];
+}
+
+// CSV records as {line, fields, bad}. Returns [records, fileError].
+export function splitRecords(text) {
+  if (text.startsWith("\ufeff")) text = text.slice(1);
+  text = text.split("\r\n").join("\n").split("\r").join("\n");
+  const records = [];
+  let i = 0, line = 1;
+  const n = text.length;
+  while (i < n) {
+    const recLine = line;
+    const fields = [];
+    const bad = [];
+    while (true) {
+      let value;
+      if (i < n && text[i] === '"') {
+        let j = i + 1;
+        const buf = [];
+        let closed = false;
+        while (j < n) {
+          const ch = text[j];
+          if (ch === '"') {
+            if (j + 1 < n && text[j + 1] === '"') { buf.push('"'); j += 2; continue; }
+            closed = true; j += 1; break;
+          }
+          if (ch === "\n") line += 1;
+          buf.push(ch); j += 1;
+        }
+        if (!closed) return [records, { code: "unclosed_quote", line: recLine }];
+        value = buf.join("");
+        if (j < n && text[j] !== "," && text[j] !== "\n") {
+          bad.push([fields.length, "text_after_quote"]);
+          while (j < n && text[j] !== "," && text[j] !== "\n") j += 1;
+        }
+        i = j;
+      } else {
+        let j = i;
+        while (j < n && text[j] !== "," && text[j] !== "\n") j += 1;
+        value = text.slice(i, j);
+        if (value.includes('"')) bad.push([fields.length, "quote_in_field"]);
+        i = j;
+      }
+      fields.push(value);
+      if (i < n && text[i] === ",") { i += 1; continue; }
+      if (i < n && text[i] === "\n") { i += 1; line += 1; }
+      break;
+    }
+    records.push({ line: recLine, fields, bad });
+  }
+  return [records, null];
+}
+
+function isBlank(rec) {
+  return rec.bad.length === 0 && rec.fields.every((f) => trim(f) === "");
+}
+
+function clip(s) { return Array.from(s).slice(0, 40).join(""); }
+function codePoints(s) { return Array.from(s).length; }
+
+function refused(reasons, extra) {
+  return Object.assign({
+    refused: true, reasons, file_error: null, columns: [], extra_columns: [],
+    has_milestone: false, n_rows: 0, n_usable: 0, n_unusable: 0, fee_all: 0,
+    fee_unusable: 0, cost_all: 0, cost_unusable: 0, money_lower_bound: false,
+    synthetic: false, issues: [], rows: [], span_days: null, type_all_bad: [],
+  }, extra || {});
+}
+
+function textField(add, line, fields, col, name) {
+  const raw = fields[col.get(name)];
+  const v = trim(raw);
+  if (v === "") { add(line, name, "missing", raw); return null; }
+  if (codePoints(v) > MAX_TEXT) { add(line, name, "too_long", raw); return null; }
+  return v;
+}
+
+// Read a pasted CSV of closed matters. See PLAN.md section 7.
+export function readText(text) {
+  const [all, fileError] = splitRecords(text);
+  if (fileError !== null) return refused([fileError.code], { file_error: fileError });
+  const records = all.filter((r) => !isBlank(r));
+  if (records.length === 0) return refused(["no_header"]);
+  const head = records[0];
+  if (head.bad.length) {
+    return refused(["header_unreadable"], { file_error: { code: "header_unreadable", line: head.line } });
+  }
+  const names = head.fields.map(trim);
+  const seen = new Set();
+  for (const name of names) {
+    if (seen.has(name) && name !== "") {
+      return refused(["duplicate_columns"], {
+        file_error: { code: "duplicate_columns", line: head.line, column: name }, columns: names,
+      });
+    }
+    seen.add(name);
+  }
+  const missing = REQUIRED.filter((c) => !names.includes(c));
+  if (missing.length) {
+    return refused(["missing_columns"], {
+      file_error: { code: "missing_columns", line: head.line, missing }, columns: names,
+    });
+  }
+  const known = new Set([...REQUIRED, ...OPTIONAL]);
+  const extraColumns = names.filter((c) => !known.has(c));
+  const col = new Map();
+  names.forEach((name, k) => col.set(name, k));
+  const hasMilestone = col.has("milestone_hours");
+  const data = records.slice(1);
+  const nRows = data.length;
+  if (nRows > MAX_ROWS) return refused(["too_many_rows"], { columns: names, n_rows: nRows });
+
+  const issues = [];
+  const parsed = [];
+  const firstIdLine = new Map();
+  let synthetic = col.has("data_label") && nRows > 0;
+  const add = (line, column, code, value, detail = null, colno = null) => {
+    if (colno === null) colno = col.get(column) + 1;
+    issues.push({ line, column, colno, code, value: clip(value), detail });
+  };
+
+  for (const { line, fields, bad } of data) {
+    const rec = { line, ok: true, fee: null, cost: null, type: null };
+    parsed.push(rec);
+    if (fields.length !== names.length) {
+      add(line, "(row)", "field_count", String(fields.length), names.length, 0);
+      rec.ok = false;
+      synthetic = false;
+      continue;
+    }
+    for (const [idx, code] of bad) {
+      add(line, names[idx], code, fields[idx], null, idx + 1);
+      rec.ok = false;
+    }
+    if (synthetic && trim(fields[col.get("data_label")]) !== LABEL) synthetic = false;
+
+    const mid = textField(add, line, fields, col, "matter_id");
+    const mtype = textField(add, line, fields, col, "matter_type");
+    rec.type = mtype;
+    let raw = fields[col.get("closed_on")];
+    let day = null, code;
+    if (trim(raw) === "") add(line, "closed_on", "missing", raw);
+    else {
+      [code, day] = parseDate(trim(raw));
+      if (code) add(line, "closed_on", code, raw);
+    }
+    raw = fields[col.get("hours")];
+    let hours = null;
+    if (trim(raw) === "") add(line, "hours", "missing", raw);
+    else {
+      [code, hours] = parseHundredths(trim(raw), MAX_HOURS_H);
+      if (code) add(line, "hours", code, raw);
+    }
+    raw = fields[col.get("cost_per_hour")];
+    let rate = null;
+    if (trim(raw) === "") add(line, "cost_per_hour", "missing", raw);
+    else {
+      [code, rate] = parseMoney(trim(raw), MAX_RATE_C, false);
+      if (code) add(line, "cost_per_hour", code, raw);
+    }
+    raw = fields[col.get("fee")];
+    let fee = null;
+    if (trim(raw) === "") add(line, "fee", "missing", raw);
+    else {
+      [code, fee] = parseMoney(trim(raw), MAX_FEE_C, true);
+      if (code) add(line, "fee", code, raw);
+    }
+    let milestone = null;
+    if (hasMilestone) {
+      raw = fields[col.get("milestone_hours")];
+      if (trim(raw) !== "") {
+        [code, milestone] = parseHundredths(trim(raw), MAX_HOURS_H);
+        if (code) add(line, "milestone_hours", code, raw);
+        else if (hours !== null && milestone > hours) {
+          add(line, "milestone_hours", "milestone_after_hours", raw, hours);
+          milestone = null;
+        }
+      }
+    }
+    if (mid !== null) {
+      if (firstIdLine.has(mid)) add(line, "matter_id", "duplicate_id", fields[col.get("matter_id")], firstIdLine.get(mid));
+      else firstIdLine.set(mid, line);
+    }
+    rec.fee = fee;
+    if (hours !== null && rate !== null) rec.cost = rheDiv(hours * rate, 100);
+    Object.assign(rec, { id: mid, day, date: trim(fields[col.get("closed_on")]), hours, rate, milestone });
+  }
+
+  const badLines = new Set(issues.map((x) => x.line));
+  for (const rec of parsed) if (badLines.has(rec.line)) rec.ok = false;
+
+  const usableCount = new Map();
+  const anyCount = new Map();
+  for (const rec of parsed) {
+    if (rec.type !== null) {
+      anyCount.set(rec.type, (anyCount.get(rec.type) || 0) + 1);
+      if (rec.ok) usableCount.set(rec.type, (usableCount.get(rec.type) || 0) + 1);
+    }
+  }
+  const typeAllBad = [...anyCount.keys()].filter((t) => !usableCount.get(t)).sort(cmpCodePoints);
+  for (const rec of parsed) {
+    const t = rec.type;
+    if (rec.ok && (usableCount.get(t) || 0) < MIN_TYPE_ROWS) {
+      rec.ok = false;
+      add(rec.line, "matter_type", "small_type", t, usableCount.get(t));
+    }
+  }
+
+  let feeAll = 0, feeBad = 0, costAll = 0, costBad = 0, lowerBound = false;
+  const rows = [];
+  for (const rec of parsed) {
+    if (rec.fee !== null) feeAll += rec.fee;
+    if (rec.cost !== null) costAll += rec.cost;
+    if (rec.ok) {
+      rows.push({
+        id: rec.id, type: rec.type, day: rec.day, date: rec.date, hours_h: rec.hours,
+        rate_c: rec.rate, fee_c: rec.fee, milestone_h: rec.milestone, cost_c: rec.cost,
+      });
+    } else {
+      if (rec.fee === null || rec.cost === null) lowerBound = true;
+      feeBad += rec.fee || 0;
+      costBad += rec.cost || 0;
+    }
+  }
+  const nUnusable = nRows - rows.length;
+  const reasons = [];
+  if (20 * nUnusable > nRows) reasons.push("rows_share");
+  if (20 * feeBad > feeAll) reasons.push("fee_share");
+  if (20 * costBad > costAll) reasons.push("cost_share");
+  if (typeAllBad.length) reasons.push("type_all_bad");
+  if (rows.length < MIN_USABLE) reasons.push("too_few_usable");
+  let span = null;
+  if (rows.length) {
+    let lo = rows[0].day, hi = rows[0].day;
+    for (const r of rows) { if (r.day < lo) lo = r.day; if (r.day > hi) hi = r.day; }
+    span = hi - lo + 1;
+  }
+  issues.sort((a, b) => (a.line - b.line) || (a.colno - b.colno) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+  return {
+    refused: reasons.length > 0, reasons, file_error: null, columns: names,
+    extra_columns: extraColumns, has_milestone: hasMilestone, n_rows: nRows,
+    n_usable: rows.length, n_unusable: nUnusable, fee_all: feeAll, fee_unusable: feeBad,
+    cost_all: costAll, cost_unusable: costBad, money_lower_bound: lowerBound, synthetic,
+    issues, rows, span_days: span, type_all_bad: typeAllBad,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// The effort model (PLAN.md section 4), in closed form.
+
+function total(values) {
+  let acc = 0.0;
+  for (const v of values) acc += v;
+  return acc;
+}
+
+export function fit(rows, k) {
+  const names = [...new Set(rows.map((r) => r.type))].sort(cmpCodePoints);
+  const groups = new Map(names.map((t) => [t, []]));
+  for (const r of rows) groups.get(r.type).push(r);
+  const T = names.length;
+  const per = [];
+  for (const t of names) {
+    const rs = groups.get(t);
+    const n = rs.length;
+    const ys = [], xs = [], fees = [];
+    let costSum = 0, hoursSum = 0;
+    for (const r of rs) {
+      const h = r.hours_h, mh = r.milestone_h;
+      if (mh !== null && mh < h) {
+        ys.push(Math.log(mh / 100.0));
+        xs.push(h - mh);
+      } else {
+        ys.push(Math.log(h / 100.0));
+      }
+      costSum += r.cost_c;
+      hoursSum += h;
+      fees.push(r.fee_c);
+    }
+    const ybar = total(ys) / n;
+    let ss = 0.0;
+    for (const y of ys) { const d = y - ybar; ss += d * d; }
+    fees.sort((a, b) => a - b);
+    per.push({
+      name: t, n, K: xs.length, ybar, s2: ss / (n - 1), xs,
+      r: (costSum / hoursSum) * 100, median_fee_c: fees[Math.floor((n - 1) / 2)],
+    });
+  }
+
+  let num = 0.0, df = 0;
+  for (const g of per) { num += (g.n - 1) * g.s2; df += g.n - 1; }
+  const sP2 = num / df;
+  for (const g of per) {
+    g.sigma2 = ((g.n - 1) * g.s2 + k * sP2) / (g.n - 1 + k);
+    g.v = g.sigma2 / g.n;
+  }
+
+  const m = total(per.map((g) => g.ybar)) / T;
+  let tau2 = 0.0;
+  if (T >= 2) {
+    let dev = 0.0;
+    for (const g of per) { const d = g.ybar - m; dev += d * d; }
+    tau2 = Math.max(0.0, dev / (T - 1) - total(per.map((g) => g.v)) / T);
+  }
+  for (const g of per) {
+    let w;
+    if (T === 1) w = 1.0;
+    else if (tau2 > 0.0) w = tau2 / (tau2 + g.v);
+    else w = 0.0;
+    g.w = w;
+    g.mu = m + w * (g.ybar - m);
+  }
+
+  let kAll = 0, nAll = 0;
+  for (const g of per) { kAll += g.K; nAll += g.n; }
+  const pbar = kAll / nAll;
+  for (const g of per) g.p = (g.K + k * pbar) / (g.n + k);
+
+  const withX = per.filter((g) => g.K >= 1);
+  for (const g of withX) {
+    const zs = g.xs.map((x) => Math.log(x / 100.0) - g.mu);
+    g.zbar = total(zs) / g.K;
+    if (g.K >= 2) {
+      let ssx = 0.0;
+      for (const z of zs) { const d = z - g.zbar; ssx += d * d; }
+      g.sx2 = ssx / (g.K - 1);
+    } else g.sx2 = null;
+  }
+  let numx = 0.0, dfx = 0;
+  for (const g of withX) if (g.K >= 2) { numx += (g.K - 1) * g.sx2; dfx += g.K - 1; }
+  const sPx2 = dfx > 0 ? numx / dfx : sP2;
+  for (const g of per) {
+    g.sigmax2 = g.K >= 2 ? ((g.K - 1) * g.sx2 + k * sPx2) / (g.K - 1 + k) : sPx2;
+  }
+  const Tx = withX.length;
+  const mx = Tx >= 1 ? total(withX.map((g) => g.zbar)) / Tx : 0.0;
+  for (const g of withX) g.vx = g.sigmax2 / g.K;
+  let taux2 = 0.0;
+  if (Tx >= 2) {
+    let dev = 0.0;
+    for (const g of withX) { const d = g.zbar - mx; dev += d * d; }
+    taux2 = Math.max(0.0, dev / (Tx - 1) - total(withX.map((g) => g.vx)) / Tx);
+  }
+  for (const g of per) {
+    if (g.K >= 1) {
+      const wx = taux2 > 0.0 ? taux2 / (taux2 + g.vx) : 0.0;
+      g.wx = wx;
+      g.zhat = mx + wx * (g.zbar - mx);
+    } else {
+      g.wx = 0.0; g.zhat = mx; g.zbar = null; g.sx2 = null; g.vx = null;
+    }
+    g.mux = g.mu + g.zhat;
+    g.sigma = Math.sqrt(g.sigma2);
+    g.sigmax = Math.sqrt(g.sigmax2);
+    delete g.xs;
+  }
+  return { k, T, sP2, m, tau2, pbar, Tx, sPx2, mx, taux2, no_passes: kAll === 0, types: per };
+}
+
+// ---------------------------------------------------------------------------
+// Readouts (PLAN.md sections 5 and 6).
+
+export const YEAR_STREAM = 65536;
+
+export class TooLarge extends Error {}
+
+export function simulate(g, tIndex, seed, nDraws, clause, allowanceH) {
+  const u = uniforms(seed, tIndex, 0, 3 * nDraws);
+  const cost = new Float64Array(nDraws);
+  const hours = new Float64Array(nDraws);
+  const cap = allowanceH / 100.0;
+  let maxH = 0;
+  for (let j = 0; j < nDraws; j++) {
+    const core = Math.exp(g.mu + g.sigma * normPpf(u[3 * j]));
+    const extra = u[3 * j + 1] < g.p ? Math.exp(g.mux + g.sigmax * normPpf(u[3 * j + 2])) : 0.0;
+    const h = clause ? core + Math.min(extra, cap) : core + extra;
+    if (!Number.isFinite(h)) throw new TooLarge("simulated cost too large");
+    if (h > maxH) maxH = h;
+    hours[j] = h;
+  }
+  if (maxH * g.r > SAFE) throw new TooLarge("simulated cost too large");
+  let sum = 0;
+  for (let j = 0; j < nDraws; j++) { cost[j] = rhe(hours[j] * g.r); sum += cost[j]; }
+  if (sum > SAFE) throw new TooLarge("sum of simulated costs too large");
+  cost.sort();
+  hours.sort();
+  return { cost, sum, hours, n: nDraws };
+}
+
+export function simulateYears(sim, tIndex, seed, years, volume) {
+  const n = sim.n;
+  if (sim.cost[n - 1] * volume > SAFE) throw new TooLarge("yearly cost too large");
+  const u = uniforms(seed, YEAR_STREAM + tIndex, 0, years * volume);
+  const totals = new Float64Array(years);
+  let sum = 0;
+  for (let y = 0; y < years; y++) {
+    let t = 0;
+    for (let i = 0; i < volume; i++) t += sim.cost[Math.floor(u[y * volume + i] * n)];
+    totals[y] = t;
+    sum += t;
+  }
+  if (sum > SAFE) throw new TooLarge("sum of yearly costs too large");
+  totals.sort();
+  return { totals, sum, years, volume };
+}
+
+export function readout(sim, yr, fee) {
+  const n = sim.n;
+  const out = {
+    fee, lose: countAbove(sim.cost, fee), n,
+    exp_margin: fee - rheDiv(sim.sum, n),
+    worst10: fee - sim.cost[qIndex(90, n)],
+  };
+  if (yr !== null) {
+    const y = yr.years;
+    const vf = yr.volume * fee;
+    out.lose_y = countAbove(yr.totals, vf);
+    out.exp_y = vf - rheDiv(yr.sum, y);
+    out.worst10_y = vf - yr.totals[qIndex(90, y)];
+  }
+  return out;
+}
+
+export function namedFees(sim, medianFee) {
+  return {
+    break_even: rheDiv(sim.sum, sim.n),
+    fee_15: sim.cost[qIndex(85, sim.n)],
+    current: medianFee,
+  };
+}
+
+// PLAN.md section 7.4: n x 365.25 / max(365, span), rounded half to even, at least 1.
+export function mattersAYear(nType, spanDays) {
+  return Math.max(1, rheDiv(nType * 36525, 100 * Math.max(365, spanDays)));
+}
+
+// ---------------------------------------------------------------------------
+// One call from pasted text to every readout: the surface the parity test compares.
+
+export const DEFAULTS = { k: 8.0, seed: 1, n_draws: 20000, years: 2000, allowance_h: 0 };
+const FIT_KEYS = ["k", "T", "sP2", "m", "tau2", "pbar", "Tx", "sPx2", "mx", "taux2", "no_passes"];
+const TYPE_KEYS = [
+  "name", "n", "K", "ybar", "s2", "sigma2", "v", "w", "mu", "p", "zbar", "sx2",
+  "sigmax2", "vx", "wx", "zhat", "mux", "sigma", "sigmax", "r", "median_fee_c",
+];
+
+export function feeGrid(simOff, named) {
+  const top = Math.floor((3 * simOff.cost[qIndex(99, simOff.n)]) / 2);
+  const fees = new Set();
+  for (let i = 0; i <= 40; i++) fees.add(rheDiv(i * top, 40));
+  for (const nf of named) {
+    for (const v of Object.values(nf)) { fees.add(v); fees.add(v + 1); fees.add(Math.max(0, v - 1)); }
+  }
+  return [...fees].sort((a, b) => a - b);
+}
+
+function pick(obj, keys) {
+  const out = {};
+  for (const key of keys) out[key] = obj[key] === undefined ? null : obj[key];
+  return out;
+}
+
+export function summarize(text, opts) {
+  const o = Object.assign({}, DEFAULTS, opts || {});
+  const r = readText(text);
+  const reader = {};
+  for (const [key, value] of Object.entries(r)) if (key !== "rows") reader[key] = value;
+  reader.rows_out = r.rows.length;
+  const out = { reader, fit: null, types: [], error: null };
+  if (r.refused) return out;
+  const f = fit(r.rows, o.k);
+  out.fit = pick(f, FIT_KEYS);
+  out.fit.types = f.types.map((g) => pick(g, TYPE_KEYS));
+  try {
+    f.types.forEach((g, tIndex) => {
+      const volume = mattersAYear(g.n, r.span_days);
+      const off = simulate(g, tIndex, o.seed, o.n_draws, false, 0);
+      const on = simulate(g, tIndex, o.seed, o.n_draws, true, o.allowance_h);
+      const yrOff = simulateYears(off, tIndex, o.seed, o.years, volume);
+      const yrOn = simulateYears(on, tIndex, o.seed, o.years, volume);
+      const nfOff = namedFees(off, g.median_fee_c);
+      const nfOn = namedFees(on, g.median_fee_c);
+      const grid = feeGrid(off, [nfOff, nfOn]);
+      out.types.push({
+        name: g.name,
+        volume,
+        off: { named: nfOff, q85_h: off.hours[qIndex(85, o.n_draws)], readouts: grid.map((fee) => readout(off, yrOff, fee)) },
+        on: { named: nfOn, q85_h: on.hours[qIndex(85, o.n_draws)], readouts: grid.map((fee) => readout(on, yrOn, fee)) },
+      });
+    });
+  } catch (e) {
+    if (!(e instanceof TooLarge)) throw e;
+    out.types = [];
+    out.error = "too_large";
+  }
+  return out;
+}
+
+// Page code for Flat Fee Lab. It runs after js/engine.mjs inside the same inline module, so it
+// calls the engine's functions directly. Nothing here sends, stores or keeps pasted text: the
+// paste handler reads the clipboard text, cancels the default paste, and passes the text to
+// the engine. Only derived numbers, type names and short problem values reach the page.
+{
+  const $ = (id) => document.getElementById(id);
+  const CONFIG = JSON.parse($("config").textContent);
+  const EXAMPLE = $("example-csv").textContent.replace(/^\s+/, "");
+  const MAX_SHOWN = 500;
+  const SOURCE_WORDS = { pasted: "Your pasted file", file: "Your chosen file" };
+  const MAX_VOLUME = 2000;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "text") e.textContent = v;
+      else if (k === "class") e.className = v;
+      else e.setAttribute(k, v);
+    }
+    for (const kid of kids) if (kid !== null && kid !== undefined) e.append(kid);
+    return e;
+  }
+
+  function sv(tag, attrs, text) {
+    const e = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // ---- Formatting, in integers where money is involved.
+
+  function groupDigits(s) {
+    let out = "";
+    for (let i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s[i];
+    }
+    return out;
+  }
+
+  function money(c) {
+    const a = Math.abs(c);
+    const body = "$" + groupDigits(String(Math.floor(a / 100))) + "." + String(a % 100).padStart(2, "0");
+    return c < 0 ? "-" + body : body;
+  }
+
+  function moneyPlain(c) {
+    const a = Math.abs(c);
+    const body = String(Math.floor(a / 100)) + "." + String(a % 100).padStart(2, "0");
+    return c < 0 ? "-" + body : body;
+  }
+
+  function dollars(c) {
+    const a = Math.abs(c);
+    const body = "$" + groupDigits(String(rheDiv(a, 100)));
+    return c < 0 ? "-" + body : body;
+  }
+
+  function pct(num, den) {
+    const t = rheDiv(num * 1000, den);
+    return Math.floor(t / 10) + "." + (t % 10) + "%";
+  }
+
+  function hrs(h) {
+    return (Math.round(h * 10) / 10).toFixed(1);
+  }
+
+  function share(x) {
+    return Math.round(x * 100) + "%";
+  }
+
+  // The type's own percentile of past values, with linear interpolation (numpy's default).
+  function ownPercentile(values, q) {
+    const v = [...values].sort((a, b) => a - b);
+    const pos = (q / 100) * (v.length - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.min(lo + 1, v.length - 1);
+    return v[lo] + (pos - lo) * (v[hi] - v[lo]);
+  }
+
+  // ---- Words for problems and refusals.
+
+  const PROBLEM = {
+    field_count: (i) => `has ${i.value} fields; the header has ${i.detail}`,
+    missing: () => "is empty",
+    too_long: () => "is longer than 64 characters",
+    bad_date: () => "is not a real date written YYYY-MM-DD",
+    bad_number: () => "is not a number with at most 2 decimals, like 12.5",
+    too_large: () => "is above the largest allowed value",
+    not_positive: () => "must be above 0",
+    bad_money: () => "is not an amount like 1234.56, $1,234.56 or 1234",
+    milestone_after_hours: () => "is more than the matter's hours",
+    duplicate_id: (i) => `repeats a matter id first seen on line ${i.detail}`,
+    small_type: (i) => `is a type with only ${i.detail} usable ${i.detail === 1 ? "matter" : "matters"}; at least 3 are needed`,
+    text_after_quote: () => "has text after a closing quote mark",
+    quote_in_field: () => "has a quote mark inside a field that does not start with one",
+  };
+
+  function moneyShare(bad, all, lowerBound) {
+    const p = all > 0 ? pct(bad, all) : "0.0%";
+    return lowerBound ? `at least ${p}` : p;
+  }
+
+  function reasonText(code, r) {
+    const fe = r.file_error || {};
+    switch (code) {
+      case "unclosed_quote": return `A quote mark that opens on line ${fe.line} is never closed, so the rows after it cannot be read.`;
+      case "no_header": return "There is no header row. The first line must name the columns.";
+      case "header_unreadable": return `The header row on line ${fe.line} cannot be read.`;
+      case "duplicate_columns": return `The column ${fe.column} appears twice in the header on line ${fe.line}.`;
+      case "missing_columns": return `Required columns are missing from the header on line ${fe.line}: ${fe.missing.join(", ")}.`;
+      case "too_many_rows": return `There are ${groupDigits(String(r.n_rows))} data rows; the limit is 50,000.`;
+      case "rows_share": return `${r.n_unusable} of ${r.n_rows} rows (${pct(r.n_unusable, r.n_rows)}) cannot be used. The limit is 5 percent.`;
+      case "fee_share": return `Rows that cannot be used hold ${moneyShare(r.fee_unusable, r.fee_all, r.money_lower_bound)} of the readable fees. The limit is 5 percent.`;
+      case "cost_share": return `Rows that cannot be used hold ${moneyShare(r.cost_unusable, r.cost_all, r.money_lower_bound)} of the readable costs. The limit is 5 percent.`;
+      case "type_all_bad": return `Every row of these matter types has a problem: ${r.type_all_bad.join(", ")}.`;
+      case "too_few_usable": return `Only ${r.n_usable} usable matters remain. At least 30 are needed.`;
+      case "too_large": return "The amounts are too large to add up exactly in this page.";
+      default: return code;
+    }
+  }
+
+  // ---- State. Every run starts by clearing everything from the run before.
+
+  let S = null;
+
+  // One short spoken summary per pause, not every card on every slider step.
+  let announceTimer = 0;
+  function announce(text) {
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => { $("summary").textContent = text; }, 400);
+  }
+
+  function clearResults() {
+    S = null;
+    $("results").hidden = true;
+    for (const id of ["overview", "cards", "summary", "cards-note", "year-check", "custody-flag", "chart-box", "fit-box", "clause-why", "named", "volume-note"]) {
+      $(id).replaceChildren();
+    }
+    $("type").replaceChildren();
+    $("custody-flag").hidden = true;
+    $("refusal").hidden = true;
+    $("refusal").replaceChildren();
+    $("issues").hidden = true;
+    $("issues").replaceChildren();
+    clearTimeout(announceTimer);
+    $("status").textContent = "";
+    $("source").textContent = "No data loaded.";
+  }
+
+  function showIssues(r) {
+    if (!r.issues.length) return;
+    const box = $("issues");
+    const n = r.issues.length;
+    box.append(el("h3", { text: `Problems found: ${n}` }));
+    box.append(el("p", {
+      text: `${r.n_unusable} of ${r.n_rows} data rows are not used. Each problem is listed with its line in the pasted text and its column.` +
+        (n > MAX_SHOWN ? ` The first ${MAX_SHOWN} of ${n} problems are shown.` : ""),
+    }));
+    if (r.n_unusable > 0) {
+      box.append(el("p", {
+        id: "money-share",
+        text: `Rows that cannot be used hold ${moneyShare(r.fee_unusable, r.fee_all, r.money_lower_bound)} of the readable fees and ${moneyShare(r.cost_unusable, r.cost_all, r.money_lower_bound)} of the readable costs; the limit is 5 percent of each.` +
+          (r.money_lower_bound ? " Some of those rows have no readable fee or cost, so these money shares are lower bounds." : ""),
+      }));
+    }
+    const tbody = el("tbody");
+    for (const i of r.issues.slice(0, MAX_SHOWN)) {
+      const words = (PROBLEM[i.code] || (() => i.code))(i);
+      tbody.append(el("tr", null,
+        el("td", { class: "num", text: String(i.line) }),
+        el("td", { text: i.colno ? `${i.column} (column ${i.colno})` : "whole row" }),
+        el("td", { text: i.value === "" ? "(empty)" : i.value }),
+        el("td", { text: words })));
+    }
+    box.append(el("div", { class: "scroll" }, el("table", null,
+      el("thead", null, el("tr", null,
+        el("th", { class: "num", scope: "col", text: "Line" }),
+        el("th", { scope: "col", text: "Column" }),
+        el("th", { scope: "col", text: "Value" }),
+        el("th", { scope: "col", text: "Problem" }))),
+      tbody)));
+    box.hidden = false;
+  }
+
+  function showRefusal(r, extra) {
+    const box = $("refusal");
+    const reasons = extra ? [extra] : r.reasons;
+    box.append(el("h3", { text: "No readouts: this file cannot be used as it is" }));
+    const ul = el("ul");
+    for (const code of reasons) ul.append(el("li", { text: reasonText(code, r) }));
+    box.append(ul);
+    if (r.money_lower_bound && (reasons.includes("fee_share") || reasons.includes("cost_share"))) {
+      box.append(el("p", { text: "Some unusable rows have no readable fee or cost, so the money shares are lower bounds." }));
+    }
+    box.append(el("p", { text: "Fix the rows listed below and paste the whole file again. Nothing from an earlier run is kept." }));
+    box.hidden = false;
+    $("status").textContent = "The file was refused. See the reasons and the list of problems.";
+  }
+
+  function analyze(text, source) {
+    clearResults();
+    const r = readText(text);
+    showIssues(r);
+    if (r.refused) {
+      $("source").textContent = source === "example" ? "Example firm: refused." : `${SOURCE_WORDS[source]}: refused.`;
+      showRefusal(r, null);
+      return;
+    }
+    const label = source === "example" || r.synthetic ? "Synthetic data" : "Your data";
+    try {
+      const f = fit(r.rows, CONFIG.k);
+      const types = f.types.map((g, i) => {
+        const own = r.rows.filter((x) => x.type === g.name);
+        return {
+          g, i, own,
+          volume: Math.min(MAX_VOLUME, mattersAYear(g.n, r.span_days)),
+          volumeRaw: mattersAYear(g.n, r.span_days),
+          off: simulate(g, i, CONFIG.seed, CONFIG.n_draws, false, 0),
+          on: null, yrOff: null, yrOn: null,
+        };
+      });
+      let sel = 0;
+      types.forEach((t, i) => { if (t.g.n > types[sel].g.n) sel = i; });
+      S = { r, f, types, label, source, sel, fee: 0, clause: false, allowH: 0 };
+    } catch (e) {
+      if (e instanceof TooLarge) { showRefusal(r, "too_large"); return; }
+      throw e;
+    }
+    $("source").textContent = source === "example"
+      ? `Example firm (${label}): ${r.n_usable} closed matters in ${S.types.length} types.`
+      : `${SOURCE_WORDS[source]} (${label}): ${r.n_usable} usable matters in ${S.types.length} types.`;
+    renderOverview();
+    const sel = $("type");
+    S.types.forEach((t, i) => {
+      sel.append(el("option", { value: String(i), text: `${t.g.name} (${t.g.n} matters${t.g.n < 10 ? ", few" : ""})` }));
+    });
+    sel.value = String(S.sel);
+    const clause = $("clause");
+    clause.checked = false;
+    const why = $("clause-why");
+    if (!r.has_milestone) {
+      clause.disabled = true;
+      why.textContent = "The switch is off: the file has no milestone_hours column, so the model cannot tell work before the milestone from work after it.";
+    } else if (S.f.no_passes) {
+      clause.disabled = true;
+      why.textContent = "The switch is off: no matter in the file passed the milestone, so the clause would change nothing.";
+    } else {
+      clause.disabled = false;
+      why.textContent = "With the clause on, the fee covers work up to the milestone plus the allowance. Work beyond that is billed separately and counted here at cost, so it neither adds to nor takes from the margin. If it is billed at full rates the real margin is higher; if the client does not pay it, lower.";
+    }
+    $("allow").value = "0";
+    $("year-check").textContent = yearCheckText();
+    $("results").hidden = false;
+    selectType(S.sel);
+    $("status").textContent = `Readouts ready for ${S.types.length} matter types.`;
+  }
+
+  function renderOverview() {
+    const tbody = el("tbody");
+    for (const t of S.types) {
+      const nf = namedFees(t.off, t.g.median_fee_c);
+      const ro = readout(t.off, null, t.g.median_fee_c);
+      tbody.append(el("tr", null,
+        el("th", { scope: "row", text: t.g.name }),
+        el("td", { class: "num", text: String(t.g.n) + (t.g.n < 10 ? " (few)" : "") }),
+        el("td", { class: "num", text: money(nf.break_even) }),
+        el("td", { class: "num", text: money(nf.fee_15) }),
+        el("td", { class: "num", text: money(t.g.median_fee_c) }),
+        el("td", { class: "num", text: pct(ro.lose, ro.n) })));
+    }
+    $("overview").append(
+      el("p", { class: "label", text: S.label }),
+      el("div", { class: "scroll" }, el("table", null,
+        el("caption", { text: `Floors by matter type, clause off. ${S.label}.` }),
+        el("thead", null, el("tr", null,
+          el("th", { scope: "col", text: "Matter type" }),
+          el("th", { class: "num", scope: "col", text: "Matters" }),
+          el("th", { class: "num", scope: "col", text: "Break-even fee" }),
+          el("th", { class: "num", scope: "col", text: "Fee with a 15% chance of loss" }),
+          el("th", { class: "num", scope: "col", text: "Middle past fee" }),
+          el("th", { class: "num", scope: "col", text: "Chance of loss at the middle past fee" }))),
+        tbody)),
+      el("p", { class: "note", text: "A type marked few has fewer than 10 closed matters. Its spread, its chance of passing the milestone and its extra hours are mostly borrowed from the firm's other types, so its readouts are less certain than a large type's and can be off in either direction. The middle past fee is the median of the type's past fees, or the lower of the two middle fees when the count is even." }));
+  }
+
+  function cur() {
+    return S.types[S.sel];
+  }
+
+  // ---- Held-out checks shown beside the readouts (from the build; synthetic firms only).
+
+  const CHECKS = CONFIG.checks;
+
+  function sizeWords(g) {
+    return g.n < 10 ? `small (${g.n} matters)` : `large (${g.n} matters)`;
+  }
+
+  function yearCheckText() {
+    if (!CHECKS) return "";
+    const y = CHECKS.year;
+    return `Checked after the review (post hoc) on ${CHECKS.firms} held-out synthetic firms: where this page states a 10% chance of a losing year, the true chance averaged ${y.large.mean} for large types and ${y.small.mean} for small types, and it was above 20% for ${y.large.above20} and ${y.small.above20} of firm and type pairs. So the chance of a losing year shown here is likely too low, for large types as well as small ones.`;
+  }
+
+  function fee15Text(g) {
+    if (!CHECKS) return "";
+    const f = CHECKS.fee15;
+    return ` On ${CHECKS.firms} held-out synthetic firms, at the 15% fee the true chance of loss averaged ${f.large.mean} for large types (10th to 90th percentile across firm and type pairs: ${f.large.p10} to ${f.large.p90}) and ${f.small.mean} for small types (${f.small.p10} to ${f.small.p90}). This type counts as ${sizeWords(g)}. For one type the true chance can be well off in either direction.`;
+  }
+
+  function custodyFlag(t) {
+    const box = $("custody-flag");
+    box.hidden = true;
+    box.textContent = "";
+    if (!CHECKS || S.source !== "example" || t.g.name !== CHECKS.custody.name) return;
+    const c = CHECKS.custody;
+    box.textContent = `Known failure. In the built-in example, ${c.name} is planted as two kinds of matter, which breaks the model's single lognormal. On ${CHECKS.firms} held-out synthetic firms the model recovered this type's 85th percentile of hours for ${c.rec_model} of firms, against ${c.rec_own} for the type's own past matters, and at the model's 15% fee the true chance of loss averaged ${c.true15}. The type's own past matters are the better guide here.`;
+    box.hidden = false;
+  }
+
+  function ensureSims() {
+    const t = cur();
+    if (S.clause && t.on === null) {
+      t.on = simulate(t.g, t.i, CONFIG.seed, CONFIG.n_draws, true, S.allowH);
+      t.yrOn = null;
+    }
+    if (t.yrOff === null) t.yrOff = simulateYears(t.off, t.i, CONFIG.seed, CONFIG.years, t.volume);
+    if (S.clause && t.yrOn === null) t.yrOn = simulateYears(t.on, t.i, CONFIG.seed, CONFIG.years, t.volume);
+  }
+
+  function selectType(i) {
+    S.sel = i;
+    const t = cur();
+    $("volume").value = String(t.volume);
+    $("volume-note").textContent = t.volumeRaw > MAX_VOLUME
+      ? `The file suggests ${t.volumeRaw} matters a year; year readouts here use at most ${MAX_VOLUME}.`
+      : `From the file: ${t.g.n} matters over ${S.r.span_days} days.`;
+    const top = Math.max(feeGrid(t.off, [namedFees(t.off, t.g.median_fee_c)]).at(-1), 2 * t.g.median_fee_c, 100);
+    const range = $("fee-range");
+    range.min = "0";
+    range.max = String(Math.ceil(top / 100));
+    range.step = "1";
+    renderNamed();
+    renderFit();
+    custodyFlag(t);
+    setFee(t.g.median_fee_c);
+  }
+
+  // The named fee buttons of the selected type. Rebuilt from nothing on every change of type,
+  // switch or allowance, so each label shows the very fee its button sets.
+  function renderNamed() {
+    ensureSims();
+    const t = cur();
+    const nf = namedFees(S.clause ? t.on : t.off, t.g.median_fee_c);
+    const named = $("named");
+    named.replaceChildren();
+    for (const [key, words] of [["break_even", "Break-even"], ["fee_15", "15% chance of loss"], ["current", "Middle past fee"]]) {
+      const fee = nf[key];
+      const b = el("button", { type: "button", class: "secondary", "data-fee": String(fee), text: `${words}: ${money(fee)}` });
+      b.addEventListener("click", () => setFee(fee));
+      named.append(b);
+    }
+    named.append(el("p", { class: "note", text: `Named fees for ${t.g.name}. The break-even and 15% buttons follow the switch: with the clause on they use the covered cost.${fee15Text(t.g)}` }));
+  }
+
+  function setFee(c) {
+    S.fee = Math.max(0, c);
+    $("fee-num").value = moneyPlain(S.fee);
+    $("fee-range").value = String(Math.round(S.fee / 100));
+    $("fee-error").textContent = "";
+    update();
+  }
+
+  function update() {
+    ensureSims();
+    const t = cur();
+    const sim = S.clause ? t.on : t.off;
+    const yr = S.clause ? t.yrOn : t.yrOff;
+    const ro = readout(sim, yr, S.fee);
+    const cards = $("cards");
+    cards.replaceChildren();
+    const card = (title, big, words) => el("div", { class: "card" },
+      el("p", { class: "card-title", text: title }), el("p", { class: "big", text: big }), el("p", { class: "note", text: words }));
+    cards.append(
+      card("Chance of loss on one matter", pct(ro.lose, ro.n),
+        `${groupDigits(String(ro.lose))} of ${groupDigits(String(ro.n))} simulated matters cost more than ${money(S.fee)}.`),
+      card("Expected margin on one matter", money(ro.exp_margin), "The fee minus the average simulated cost."),
+      card("Worst one-in-ten matter", money(ro.worst10), "One matter in ten does this badly or worse."),
+      card(`Chance of a losing year, ${yr.volume} matters`, pct(ro.lose_y, yr.years),
+        `Of ${groupDigits(String(yr.years))} simulated years at this fee.`),
+      card("Expected margin over a year", money(ro.exp_y), `${yr.volume} matters at ${money(S.fee)}.`),
+      card("Worst one-in-ten year", money(ro.worst10_y), "One year in ten does this badly or worse."));
+    $("fee-range").setAttribute("aria-valuetext", money(S.fee));
+    announce(`${money(S.fee)}: ${pct(ro.lose, ro.n)} chance of loss on one matter, expected margin ${money(ro.exp_margin)}.`);
+    $("cards-note").textContent = `${S.label}. ${S.clause ? `Clause on, allowance ${hrs(S.allowH / 100)} hours past the milestone.` : "Clause off: the fee covers all the work."} These are plug-in estimates from the fitted model; they ignore uncertainty in its parameters. This is a floor, not a price, and it ignores what the market will bear. Not legal, accounting or pricing advice.`;
+    drawChart();
+  }
+
+  function drawChart() {
+    const t = cur();
+    const W = 640, H = 300, L = 56, R = 16, T = 28, B = 48;
+    const top = Number($("fee-range").max) * 100;
+    const pts = 60;
+    const x = (fee) => L + ((W - L - R) * fee) / top;
+    const y = (p) => T + (H - T - B) * (1 - p);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-labelledby": "chart-title chart-desc" });
+    const lose = (sim, fee) => countLoss(sim, fee) / sim.n;
+    const at = readout(S.clause ? t.on : t.off, null, S.fee);
+    svg.append(sv("title", { id: "chart-title" }, `Chance of loss on one ${t.g.name} matter by fee. ${S.label}.`));
+    svg.append(sv("desc", { id: "chart-desc" }, `At ${money(S.fee)} the chance of loss is ${pct(at.lose, at.n)}. The curve falls from 100% at a fee of 0 to near 0 at ${dollars(top)}.`));
+    for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+      svg.append(sv("line", { x1: L, x2: W - R, y1: y(p), y2: y(p), class: "grid" }));
+      svg.append(sv("text", { x: L - 6, y: y(p) + 4, "text-anchor": "end", class: "tick" }, `${p * 100}%`));
+    }
+    for (let i = 0; i <= 4; i++) {
+      const fee = rheDiv(i * top, 4);
+      svg.append(sv("text", { x: x(fee), y: H - B + 18, "text-anchor": i === 4 ? "end" : "middle", class: "tick" }, dollars(fee)));
+    }
+    svg.append(sv("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", class: "axis" }, "Fee"));
+    svg.append(sv("text", { x: 12, y: T - 10, class: "axis" }, "Chance of loss"));
+    svg.append(sv("text", { x: W - R, y: T - 10, "text-anchor": "end", class: "chart-label" }, S.label));
+    const line = (sim, cls) => {
+      let d = "";
+      for (let i = 0; i <= pts; i++) {
+        const fee = rheDiv(i * top, pts);
+        d += `${i ? "L" : "M"}${x(fee).toFixed(1)},${y(lose(sim, fee)).toFixed(1)}`;
+      }
+      svg.append(sv("path", { d, class: cls }));
+    };
+    line(t.off, "curve");
+    if (S.clause) line(t.on, "curve-on");
+    svg.append(sv("line", { x1: x(Math.min(S.fee, top)), x2: x(Math.min(S.fee, top)), y1: T, y2: H - B, class: "marker" }));
+    const legend = el("p", { class: "note", text: S.clause
+      ? "Solid line: clause off. Dashed line: clause on. Vertical line: the fee chosen."
+      : "Solid line: chance of loss, clause off. Vertical line: the fee chosen." });
+    $("chart-box").replaceChildren(svg, legend);
+  }
+
+  function countLoss(sim, fee) {
+    return readout(sim, null, fee).lose;
+  }
+
+  function renderFit() {
+    const t = cur();
+    const g = t.g;
+    const k = S.f.k;
+    const hoursOwn = t.own.map((x) => x.hours_h / 100);
+    const q85 = t.off.hours[qIndex(85, t.off.n)];
+    const rows = [
+      ["Matters used", `${g.n}; ${g.K} passed the milestone`],
+      ["Typical core hours (median)", `own matters ${hrs(Math.exp(g.ybar))}; used ${hrs(Math.exp(g.mu))}; weight on own matters ${share(g.w)}`],
+      ["Spread of core hours (log scale)", `own ${Math.sqrt(g.s2).toFixed(2)}; used ${g.sigma.toFixed(2)}; borrowed ${share(k / (g.n - 1 + k))} from the firm`],
+      ["Chance of passing the milestone", `own ${g.n ? share(g.K / g.n) : "0%"}; used ${share(g.p)}; borrowed ${share(k / (g.n + k))} from the firm`],
+      ["Extra hours past the milestone (median)", `${hrs(Math.exp(g.mux))}; spread ${g.sigmax.toFixed(2)}${g.K < 2 ? "; spread taken from the firm" : ""}`],
+      ["Cost per hour", `${money(Math.round(g.r))} (the type's average)`],
+      ["85th percentile of total hours", `model ${hrs(q85)}; own past matters ${hrs(ownPercentile(hoursOwn, 85))}`],
+    ];
+    const tbody = el("tbody");
+    for (const [a, b] of rows) tbody.append(el("tr", null, el("th", { scope: "row", text: a }), el("td", { text: b })));
+    $("fit-box").replaceChildren(
+      el("div", { class: "scroll" }, el("table", null, el("caption", { text: `How ${g.name} was fitted. ${S.label}.` }), tbody)),
+      el("p", { class: "note", text: `The model treats core hours as lognormal and extra hours past the milestone as lognormal, and shrinks each type toward the firm with ${k} prior matters' worth of weight. That weight was tuned on synthetic firms whose types share a spread by construction; where a real firm's types differ more, borrowing helps less. A type with two kinds of matter inside it breaks the lognormal assumption.` }));
+  }
+
+  function csvCell(s) {
+    let v = String(s);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    if (/[",\n\r]/.test(v)) v = '"' + v.split('"').join('""') + '"';
+    return v;
+  }
+
+  function exportCsv() {
+    if (S === null) return;
+    ensureSims();
+    const t = cur();
+    const nfOff = namedFees(t.off, t.g.median_fee_c);
+    const named = [nfOff];
+    if (S.clause) named.push(namedFees(t.on, t.g.median_fee_c));
+    const grid = feeGrid(t.off, named);
+    if (!grid.includes(S.fee)) { grid.push(S.fee); grid.sort((a, b) => a - b); }
+    const head = ["data_label", "matter_type", "clause", "allowance_hours", "matters_a_year", "fee",
+      "chance_of_loss", "expected_margin", "worst_one_in_ten_matter", "chance_of_losing_year",
+      "expected_yearly_margin", "worst_one_in_ten_year"];
+    const lines = [head.join(",")];
+    const sets = [["off", t.off, t.yrOff]];
+    if (S.clause) sets.push(["on", t.on, t.yrOn]);
+    for (const [name, sim, yr] of sets) {
+      for (const fee of grid) {
+        const ro = readout(sim, yr, fee);
+        lines.push([csvCell(S.label), csvCell(t.g.name), name, name === "on" ? hrs(S.allowH / 100) : "",
+          String(yr.volume), moneyPlain(fee), (ro.lose / ro.n).toFixed(4), moneyPlain(ro.exp_margin),
+          moneyPlain(ro.worst10), (ro.lose_y / yr.years).toFixed(4), moneyPlain(ro.exp_y),
+          moneyPlain(ro.worst10_y)].join(","));
+      }
+    }
+    lines.push(csvCell(`${S.label}. A floor, not a price. Not legal, accounting or pricing advice.`));
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = el("a", { href: url, download: `flat-fee-lab-${S.label === "Synthetic data" ? "synthetic-data" : "your-data"}.csv` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  // ---- Controls.
+
+  $("type").addEventListener("change", (e) => selectType(Number(e.target.value)));
+  $("fee-range").addEventListener("input", (e) => setFee(Number(e.target.value) * 100));
+  $("fee-num").addEventListener("change", (e) => {
+    const [code, c] = parseMoney(trim(e.target.value), 1000000000, true);
+    if (code) {
+      $("fee-error").textContent = "Write the fee as an amount like 1500 or 1,500.00.";
+      return;
+    }
+    setFee(c);
+  });
+  $("clause").addEventListener("change", (e) => {
+    S.clause = e.target.checked;
+    renderNamed();
+    update();
+  });
+  $("allow").addEventListener("change", (e) => {
+    const v = trim(e.target.value);
+    let h = 0;
+    if (v !== "") {
+      // Zero in any form (0, 0.0, 00.00) is the default allowance, not an error.
+      const [code, x] = parseHundredths(v, 100000000);
+      if (code && code !== "not_positive") {
+        $("allow-error").textContent = "Write the allowance in hours, like 0, 2 or 2.5.";
+        return;
+      }
+      h = code ? 0 : x;
+    }
+    $("allow-error").textContent = "";
+    S.allowH = h;
+    for (const t of S.types) { t.on = null; t.yrOn = null; }
+    renderNamed();
+    update();
+  });
+  $("volume").addEventListener("change", (e) => {
+    // Digits only: 12.7 and 1e3 are refused, not rounded or read as powers of ten.
+    const raw = trim(e.target.value);
+    const v = /^[0-9]{1,6}$/.test(raw) ? Number(raw) : NaN;
+    if (!(v >= 1 && v <= MAX_VOLUME)) {
+      $("volume-error").textContent = `Matters a year must be a whole number from 1 to ${MAX_VOLUME}.`;
+      return;
+    }
+    $("volume-error").textContent = "";
+    const t = cur();
+    t.volume = v;
+    t.yrOff = null;
+    t.yrOn = null;
+    update();
+  });
+  $("export").addEventListener("click", exportCsv);
+  $("use-example").addEventListener("click", () => analyze(EXAMPLE, "example"));
+  $("clear").addEventListener("click", () => clearResults());
+
+  const zone = $("paste");
+  zone.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
+    if (!text) {
+      clearResults();
+      $("status").textContent = "The clipboard held no text to read.";
+      return;
+    }
+    analyze(text, "pasted");
+  });
+  for (const ev of ["drop", "dragover", "beforeinput", "cut"]) zone.addEventListener(ev, (e) => e.preventDefault());
+
+  // A file chosen on this device is read in the browser only, then the chooser is cleared at
+  // once, so the page keeps neither the file nor its name.
+  const MAX_FILE = 20 * 1024 * 1024;
+  $("file").addEventListener("change", async (e) => {
+    const input = e.target;
+    const f = input.files && input.files[0];
+    input.value = "";
+    if (!f) return;
+    if (f.size > MAX_FILE) {
+      clearResults();
+      $("status").textContent = "The file is larger than 20 MB, so it is not read.";
+      return;
+    }
+    const text = await f.text();
+    if (!text) {
+      clearResults();
+      $("status").textContent = "The file holds no text to read.";
+      return;
+    }
+    analyze(text, "file");
+  });
+  zone.addEventListener("click", () => zone.focus());
+
+  analyze(EXAMPLE, "example");
+}
+</script>
+</body>
+</html>
