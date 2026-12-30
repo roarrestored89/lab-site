@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace of Play (Synthetic data)</title>
+<style>
+:root { --ink:#1b2a1b; --muted:#3d4f3d; --bg:#fbfcf8; --line:#c9d3c0; --warn:#8a1c00; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 1040px; margin: 0 auto; padding: 12px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 0.4rem 0; }
+h2 { font-size: 1.2rem; margin: 1.6rem 0 0.4rem; }
+.label { font-weight: 700; }
+.note, figcaption, .cap { color: var(--muted); font-size: 0.92rem; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; }
+.field { display: flex; flex-direction: column; gap: 2px; min-width: 9rem; }
+input[type=number] { width: 7rem; font: inherit; padding: 2px 4px; }
+td input[type=number] { width: 5.5rem; }
+input[type=range] { width: min(320px, 80vw); }
+button, select { font: inherit; padding: 4px 10px; }
+[aria-invalid=true] { outline: 3px solid var(--warn); }
+.msg, #stale { color: var(--warn); font-weight: 600; }
+canvas { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
+canvas:focus { outline: 3px solid #1f4e8c; outline-offset: 2px; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; margin: 6px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 3px 8px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.chart { width: 100%; height: auto; max-width: 680px; display: block; }
+.chart .lab { font: 700 13px system-ui, sans-serif; fill: var(--ink); }
+.chart .tick { font: 11px system-ui, sans-serif; fill: var(--muted); }
+.chart .grid { stroke: #e2e8dc; }
+.chart .line { fill: none; stroke: #1f4e8c; stroke-width: 2; }
+.chart .best { stroke: #1b7a3a; stroke-width: 2; stroke-dasharray: 4 3; }
+.chart .now { stroke: #b04a00; stroke-width: 2; }
+.chart .bar { fill: #7f9b72; }
+.chart .bar3 { fill: #8a5a00; }
+.chart .p3 { fill: #8a5a00; font-weight: 700; }
+.key span { display: inline-block; width: 12px; height: 12px; border-radius: 6px; vertical-align: -1px; margin: 0 4px 0 10px; }
+.sr { position: absolute; left: -9999px; }
+details { margin: 8px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.pass { color: #1b6a2a; font-weight: 700; }
+.fail { color: var(--warn); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<p class="label">Synthetic data</p>
+<h1>Pace of Play: tee intervals and the par 3 queue</h1>
+<p>A seeded simulation of groups playing a fictional 18-hole course, Thistlewick Commons. Change the
+tee interval and watch the queues on the par 3 tees. Synthetic data: the course and every group are
+made up, and the map is schematic, not to scale. See <a href="checks.html">the checks page</a> for the
+tests behind each claim.</p>
+</header>
+
+<section aria-labelledby="h-results"><h2 id="h-results">Results from the build</h2>
+<p>The simulated best interval never did worse than the simple par 3 rule. Where it did better, the gain was one foursome, on between 5 and 14 of 21 courses depending on the seed. So the simple rule is nearly as good. On the registered held-out seed 3802 (400 days), the method served more players than the rule on 14 of 21 courses, the same on 7 and fewer on 0, a mean gain of 2.7 players a day; DECISIONS D15 reads that as a narrow win. That seed was the most favourable of the six seeds: on five more held-out seeds run after the review (9101 to 9105, post hoc, not registered) the method won on 5, 8, 13, 12 and 9 courses and lost on 0. On the default course they tied: 272 players at 8.8 minutes against 272 at the rule&#x27;s 9.1 minutes.</p>
+<p class="note">Limit: the registered win margin of 4 players is one foursome, so it filters nothing. With a margin of 8 players (two foursomes) the method wins on 0 courses on every seed. The rule rounds the slowest par 3&#x27;s time up to the next 0.1 minute; rounding down instead gives the method 9 wins on seed 3802, and rounding to the nearest 0.1 gives 13. The best interval found on the held-out seed itself served 0.6 more players than the method and 3.2 more than the rule, on average. The rule&#x27;s interval was longer than the method&#x27;s on 16 of 21 courses. The rule was never more than 4 players behind on any course of the registered seed, so on these synthetic courses it is a close shortcut.</p>
+<div class="scroll"><table><caption class="cap">Synthetic data. E1 on each held-out seed, 400 days, 21 courses, same method and rule intervals. Only seed 3802 was registered; the other five were run after the review (post hoc). Margin: a course counts as a win or loss only if the difference is at least that many players.</caption><thead><tr><th scope="col">Held-out seed</th><th scope="col">Wins / ties / losses, margin 4</th><th scope="col">Mean difference, players</th><th scope="col">Wins / ties / losses, margin 8</th></tr></thead><tbody><tr><td>3802 (registered)</td><td>14 / 7 / 0</td><td>+2.67</td><td>0 / 21 / 0</td></tr><tr><td>9101 (post hoc)</td><td>5 / 16 / 0</td><td>+0.95</td><td>0 / 21 / 0</td></tr><tr><td>9102 (post hoc)</td><td>8 / 13 / 0</td><td>+1.52</td><td>0 / 21 / 0</td></tr><tr><td>9103 (post hoc)</td><td>13 / 8 / 0</td><td>+2.48</td><td>0 / 21 / 0</td></tr><tr><td>9104 (post hoc)</td><td>12 / 9 / 0</td><td>+2.29</td><td>0 / 21 / 0</td></tr><tr><td>9105 (post hoc)</td><td>9 / 12 / 0</td><td>+1.71</td><td>0 / 21 / 0</td></tr></tbody></table></div>
+<p class="note">These results rest on the layer that turns hole length and group size into stage times. That layer is my own and unsourced (DECISIONS D6); only the foursome stage means at the reference lengths come from Choi, Fu and Whitt.</p>
+<p>On the default fictional course, Thistlewick Commons, a lone foursome takes 3 h 26 min. Sweeping intervals from 6.0 to 12.0 minutes on the tuning seed (3801, 400 days), 8.8 minutes serves the most players without a crawl: 276 (69 groups). The best whole minute is 9 (272 players). On the held-out seed, 8 minutes serves 188 and 10 minutes serves 252. The page recomputes its own sweep in the browser at 100 days and seed 38; there the best interval is 8.7 minutes (276 players). None of the 43 registered best intervals sits on the edge of the 6.0 to 12.0 minute grid, so none could be cut off by it.</p>
+<p class="note">Limits: one fictional course in a stylized model, with my own unsourced layer turning hole length and group size into stage times (D6), and a crawl rule on averages over 400 simulated days, so a sheet that meets it can still have bad days. Groups can&#x27;t play through and there is no wave-up rule. The page&#x27;s own sweep uses 100 days, so its best interval can differ.</p>
+<p>At an 8.0 minute interval the four par 3 tees hold 94 percent of all waiting (prediction Pr1: held). Going 1.0 minute below the best interval loses 116 players; going 1.0 above loses 20 (Pr2: held).</p>
+<p class="note">Limit: E1 sits outside the truth guard. Its tuning and scoring run in one node process with small public seeds. A separate process given only the tuning seed (3801) picks the same 21 intervals (js/test/tuning.test.mjs), so the method&#x27;s intervals don&#x27;t need the held-out seeds, but nothing at the operating system level stops the scoring code from reading them. The full list of limits is at the end of the page.</p>
+</section>
+
+<section aria-labelledby="h-controls"><h2 id="h-controls">Tee interval</h2>
+<p>Status: <span id="app-status">loading</span>. <span id="progress"></span></p>
+<div class="row">
+<div class="field"><label for="tau">Tee interval, minutes (4 to 20)</label><input type="number" id="tau" data-check="1" step="0.1" value="8.0" aria-describedby="tau-msg"><span class="msg" id="tau-msg" role="alert" hidden></span></div>
+<input type="range" id="tau-range" min="4" max="20" step="0.1" value="8.0" aria-label="Tee interval slider, minutes">
+<div class="field"><label for="size">Group size (1 to 5)</label><input type="number" id="size" data-check="1" step="1" value="4" aria-describedby="size-msg"><span class="msg" id="size-msg" role="alert" hidden></span></div>
+<button type="button" id="best-tau" disabled>Use the best interval (sweep running)</button>
+</div>
+<p class="note" id="size-note" hidden>Groups of 5 are outside the reference data, which is for foursomes.</p>
+<p id="stale" role="status" hidden></p>
+</section>
+
+<section aria-labelledby="h-map"><h2 id="h-map">Course map, simulated day 1</h2>
+<figure>
+<canvas id="map" width="1000" height="760" tabindex="0" role="application"
+ aria-roledescription="course map"
+ aria-label="Synthetic data. Schematic map of the fictional course with each group as a numbered dot. Arrow keys move the clock and change the tee interval; the keys are listed below the map."
+ aria-describedby="map-help"></canvas>
+<figcaption>Synthetic data. Schematic, not to scale. Blue dots are groups playing or walking; orange dots
+wait on a tee, in booked order; a red ring marks a group whose average round passes the crawl threshold.
+Par 3 tees are drawn in brown.</figcaption>
+</figure>
+<p id="map-help" class="note">Keyboard, with the map focused: Left and Right move the clock 1 minute
+(10 with Shift), Home and End jump to the start and end of the day, Space plays or pauses (steps 15
+minutes when reduced motion is on), Up and Down change the tee interval by 0.1 minute (1 with Shift).
+The clock is not read out while the day plays; the queue summary below is read when you pause or
+step.</p>
+<div class="row">
+<button type="button" id="play" aria-pressed="false">Play</button>
+<button type="button" id="step15" hidden>Step 15 minutes</button>
+<button type="button" id="start">Start of day</button>
+<button type="button" id="back10">Back 10 minutes</button>
+<button type="button" id="fwd10">Forward 10 minutes</button>
+<label for="speed">Speed</label>
+<select id="speed"><option value="5">5 min a second</option><option value="15" selected>15 min a second</option><option value="30">30 min a second</option><option value="60">60 min a second</option></select>
+<label><input type="checkbox" id="reduce"> Reduce motion</label>
+</div>
+<div class="row"><label for="scrub">Clock</label>
+<input type="range" id="scrub" min="0" max="600" step="1" value="0" aria-describedby="clock">
+<output id="clock" for="scrub" aria-live="off"></output></div>
+<p class="note" id="motion-note"></p>
+</section>
+
+<section aria-labelledby="h-summary"><h2 id="h-summary">Text summary</h2>
+<p id="summary" aria-live="polite"></p>
+<p id="queue-text" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-charts"><h2 id="h-charts">Charts</h2>
+<figure><div id="served-chart"></div><figcaption id="served-cap"></figcaption></figure>
+<figure><div id="wait-chart"></div><figcaption id="wait-cap"></figcaption></figure>
+<details><summary>Rounds by group as a table (Synthetic data)</summary>
+<div class="scroll"><table><caption class="cap">Synthetic data. Average round from booked time, minutes, and the share of simulated days on which the round passes the crawl threshold.</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Booked</th><th scope="col">Size</th><th scope="col">Average round</th><th scope="col">Days over threshold, percent</th><th scope="col">Served without a crawl</th></tr></thead>
+<tbody id="group-body"></tbody></table></div></details>
+<details><summary>Waiting by hole as a table (Synthetic data)</summary>
+<div class="scroll"><table><caption class="cap">Synthetic data. Mean wait per group, minutes.</caption>
+<thead><tr><th scope="col">Hole</th><th scope="col">Par</th><th scope="col">Wait</th></tr></thead>
+<tbody id="wait-body"></tbody></table></div></details>
+</section>
+
+<section aria-labelledby="h-inputs"><h2 id="h-inputs">Inputs</h2>
+<p class="note">Values outside a range are refused with a message, never clamped. Until every input is
+valid, the page keeps showing the last valid inputs and says so.</p>
+<details><summary>Holes: par, length and walk to the next tee</summary>
+<p class="msg" id="holes-msg" role="alert" hidden></p>
+<div class="scroll"><table><caption class="cap">Synthetic data. Fictional course. Par 3: 80 to 260 yards,
+par 4: 250 to 500, par 5: 400 to 650; walks 0 to 400 yards.</caption>
+<thead><tr><th scope="col">Hole</th><th scope="col">Par</th><th scope="col">Yards</th><th scope="col">Walk to next tee, yards</th></tr></thead>
+<tbody id="holes-body"></tbody></table></div></details>
+<details><summary>Tee sheet</summary>
+<p id="sheet-mode" class="note"></p>
+<p class="msg" id="sheet-msg" role="alert" hidden></p>
+<div class="row"><button type="button" id="sheet-add">Add a group</button>
+<button type="button" id="sheet-remove">Remove the last group</button>
+<button type="button" id="sheet-reset">Reset to the regular sheet</button></div>
+<div class="scroll"><table><caption class="cap">Synthetic data. Booked times are minutes after the first tee
+at 07:00; size 1 to 5; pace factor 0.5 to 2 multiplies every stage time.</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Booked, min</th><th scope="col">Clock</th><th scope="col">Size</th><th scope="col">Pace</th></tr></thead>
+<tbody id="sheet-body"></tbody></table></div></details>
+<details><summary>Assumptions and their sources</summary>
+<div class="scroll"><table><caption class="cap">Synthetic data. Assumptions behind every simulated time. "Assumed" means no source was found. Stage means change on this page only through hole length, group size, walking speed and shot scale.</caption>
+<thead><tr><th scope="col">Assumption</th><th scope="col">Range</th><th scope="col">Source</th></tr></thead>
+<tbody><tr><td><div class="field"><label for="walkSpeed">Walking speed, yards per minute</label><input type="number" id="walkSpeed" data-check="1" step="1" value="80" aria-describedby="walkSpeed-msg"><span class="msg" id="walkSpeed-msg" role="alert" hidden></span></div></td><td>40 to 150</td><td>assumed</td></tr><tr><td><div class="field"><label for="shotScale">Shot time scale</label><input type="number" id="shotScale" data-check="1" step="0.05" value="1" aria-describedby="shotScale-msg"><span class="msg" id="shotScale-msg" role="alert" hidden></span></div></td><td>0.5 to 2</td><td>assumed</td></tr><tr><td><div class="field"><label for="spread">Spread of each stage time, minutes</label><input type="number" id="spread" data-check="1" step="0.1" value="1.5" aria-describedby="spread-msg"><span class="msg" id="spread-msg" role="alert" hidden></span></div></td><td>0 to 3</td><td>Choi, Fu and Whitt (2017)</td></tr><tr><td><div class="field"><label for="lostP">Lost-ball chance per group per hole</label><input type="number" id="lostP" data-check="1" step="0.01" value="0.05" aria-describedby="lostP-msg"><span class="msg" id="lostP-msg" role="alert" hidden></span></div></td><td>0 to 0.3</td><td>Choi, Fu and Whitt (2017)</td></tr><tr><td><div class="field"><label for="lostDelay">Lost-ball delay, minutes</label><input type="number" id="lostDelay" data-check="1" step="0.5" value="3" aria-describedby="lostDelay-msg"><span class="msg" id="lostDelay-msg" role="alert" hidden></span></div></td><td>0 to 10</td><td>Rules of Golf 18.2a, three-minute search</td></tr><tr><td><div class="field"><label for="crawlMinutes">Crawl threshold, minutes from booked time</label><input type="number" id="crawlMinutes" data-check="1" step="5" value="270" aria-describedby="crawlMinutes-msg"><span class="msg" id="crawlMinutes-msg" role="alert" hidden></span></div></td><td>120 to 480</td><td>assumed, 30 minutes past the 4 hour target of Choi, Fu and Whitt (2017)</td></tr><tr><td><div class="field"><label for="closeMinutes">Close, minutes after the first tee</label><input type="number" id="closeMinutes" data-check="1" step="5" value="840" aria-describedby="closeMinutes-msg"><span class="msg" id="closeMinutes-msg" role="alert" hidden></span></div></td><td>300 to 960</td><td>Choi, Fu and Whitt (2017), 840 minutes</td></tr><tr><td>Foursome stage means at reference lengths, minutes: par 3 (3.5, 2, 8/3), par 4 (4, 2, 4), par 5 (4, 2, 2, 4/3, 4)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>Choi, Fu and Whitt (2017), foursome stage means, at reference lengths 150, 380 and 500 yards</td></tr><tr><td>Reference lengths 150, 380 and 500 yards; walking shares par 3 (0, 1, 0), par 4 (0.6, 0, 0.4), par 5 (0.45, 0, 0.3, 0, 0.25)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>assumed</td></tr><tr><td>Shot time grows with group size (shots times size / 4)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>assumed</td></tr><tr><td>Green-to-tee walk = distance / walking speed (distances in the hole table)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>assumed</td></tr><tr><td>First tee time 07:00 (only labels the clock)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>assumed</td></tr><tr><td>Sweep grid 6.0 to 12.0 minutes in steps of 0.1, extended to 4.0 or 20.0 only when the best lands on its edge (DEVIATIONS V10)</td><td>fixed, not editable (DEVIATIONS V3)</td><td>PLAN.md 5.3</td></tr><tr><td>Page sweep 100 days, seed 38</td><td>fixed, not editable (DEVIATIONS V3)</td><td>DECISIONS D16</td></tr></tbody></table></div></details>
+<div class="row">
+<div class="field"><label for="seed">Seed</label><input type="number" id="seed" data-check="1" step="1" value="38" aria-describedby="seed-msg"><span class="msg" id="seed-msg" role="alert" hidden></span></div>
+<div class="field"><label for="days">Simulated days (10 to 400)</label><input type="number" id="days" data-check="1" step="1" value="100" aria-describedby="days-msg"><span class="msg" id="days-msg" role="alert" hidden></span></div>
+</div>
+</section>
+
+<section aria-labelledby="h-export"><h2 id="h-export">Export</h2>
+<p><button type="button" id="export">Download simulated day 1 as CSV</button> <span id="export-note" class="note"></span></p>
+<p class="note">The CSV's first line says Synthetic data. Each row is one stage of one hole for one group.</p>
+</section>
+
+<section aria-labelledby="limits"><h2 id="limits">Limits</h2><ul><li>A stylized model. Stage times are independent draws from assumed distributions. Real groups speed up and slow down, and real courses let faster groups play through, which this model forbids by design.</li><li>The length and group size layer is my own and unsourced. The defaults follow Choi, Fu and Whitt and are quicker than the R&amp;A guide.</li><li>The crawl rule uses averages over simulated days, as the paper does. A course can meet it and still have bad days.</li><li>One fictional course, drawn not to scale, plus 20 generated courses. Results on synthetic courses are not evidence about any real course.</li><li>No wave-up, carts, no-shows, late arrivals, weather, or ranger action.</li><li>The same person built the model, the planted problems and the methods that find them, so the planted scores partly reflect shared assumptions.</li></ul></section>
+<p class="note">Synthetic data. Model: Whitt (2015) and Choi, Fu and Whitt (2017),
+<a href="https://doi.org/10.1123/ijgs.2017-0007">doi.org/10.1123/ijgs.2017-0007</a>.</p>
+
+</main>
+<script>
+const COURSE = {"name": "Thistlewick Commons", "firstTee": "07:00", "holes": [{"par": 4, "yards": 380, "toNextTee": 60}, {"par": 5, "yards": 515, "toNextTee": 40}, {"par": 3, "yards": 165, "toNextTee": 80}, {"par": 4, "yards": 405, "toNextTee": 50}, {"par": 4, "yards": 360, "toNextTee": 70}, {"par": 3, "yards": 190, "toNextTee": 45}, {"par": 5, "yards": 540, "toNextTee": 90}, {"par": 4, "yards": 395, "toNextTee": 55}, {"par": 4, "yards": 420, "toNextTee": 120}, {"par": 4, "yards": 375, "toNextTee": 50}, {"par": 3, "yards": 155, "toNextTee": 65}, {"par": 5, "yards": 525, "toNextTee": 40}, {"par": 4, "yards": 410, "toNextTee": 75}, {"par": 4, "yards": 345, "toNextTee": 60}, {"par": 3, "yards": 205, "toNextTee": 85}, {"par": 4, "yards": 390, "toNextTee": 50}, {"par": 5, "yards": 500, "toNextTee": 70}, {"par": 4, "yards": 430, "toNextTee": 0}], "params": {"mode": "course", "walkSpeed": 80, "shotScale": 1, "spread": 1.5, "lostP": 0.05, "lostDelay": 3, "lostFixed": 8, "crawlMinutes": 270, "closeMinutes": 840}, "groupSize": 4, "sources": {"means": "Choi, Fu and Whitt (2017), foursome stage means, at reference lengths 150, 380 and 500 yards", "spread": "Choi, Fu and Whitt (2017)", "lostP": "Choi, Fu and Whitt (2017)", "lostDelay": "Rules of Golf 18.2a, three-minute search", "walkSpeed": "assumed", "shotScale": "assumed", "groupSizeScaling": "assumed", "closeMinutes": "Choi, Fu and Whitt (2017), 840 minutes", "crawlMinutes": "assumed, 30 minutes past the 4 hour target of Choi, Fu and Whitt (2017)"}};
+const PAGE = {"tau": 8.0, "seed": 38, "days": 100};
+const PaceEngine = (() => {
+// Pace of Play engine: Whitt's stage model of group play, as simulated by Choi, Fu and Whitt
+// (2017), with a length and group-size layer (PLAN.md sections 2 to 5). Synthetic data.
+// src/pace_of_play/engine.py is a line-for-line Python twin; the parity tests require
+// identical doubles, so only +, -, *, /, sqrt, min, max and comparisons are used.
+
+// ------------------------------------------------------------------ hole types
+
+// release[k-1] = r(k): group n starts stage k only after group n - 1 ends stage r(k).
+// walk[k-1] = w_k: share of the hole's length walked in stage k.
+// q = cumulative walking shares, the stage boundaries on the drawn path (PLAN.md 2.6).
+const HOLE_TYPES = {
+  3: { release: [3, 0, 0], walk: [0, 1, 0], q: [0, 0, 1, 1], cap: 1 },
+  4: { release: [2, 3, 0], walk: [0.6, 0, 0.4], q: [0, 0.6, 0.6, 1], cap: 2 },
+  5: {
+    release: [2, 4, 0, 5, 0],
+    walk: [0.45, 0, 0.3, 0, 0.25],
+    q: [0, 0.45, 0.45, 0.75, 0.75, 1],
+    cap: 3,
+  },
+};
+
+// Foursome stage means of Choi, Fu and Whitt (2017), section 3.2.
+const PAPER_MEANS = {
+  3: [3.5, 2.0, 8 / 3],
+  4: [4.0, 2.0, 4.0],
+  5: [4.0, 2.0, 2.0, 4 / 3, 4.0],
+};
+const REF_LENGTH = { 3: 150, 4: 380, 5: 500 };
+const V_REF = 80;
+
+const DEFAULT_PARAMS = {
+  mode: 'course',
+  walkSpeed: 80,
+  shotScale: 1,
+  spread: 1.5,
+  lostP: 0.05,
+  lostDelay: 3,
+  lostFixed: 8,
+  crawlMinutes: 270,
+  closeMinutes: 840,
+};
+
+// ------------------------------------------------------------------ random numbers
+
+const TWO32 = 4294967296;
+
+function mix(x) {
+  x = x >>> 0;
+  x ^= x >>> 16;
+  x = Math.imul(x, 0x7feb352d);
+  x ^= x >>> 15;
+  x = Math.imul(x, 0x846ca68b);
+  x ^= x >>> 16;
+  return x >>> 0;
+}
+
+function hashKey(seed, day, group, hole, stage, stream) {
+  let h = mix(seed ^ 0x9e3779b9);
+  h = mix(h ^ day);
+  h = mix(h ^ group);
+  h = mix(h ^ hole);
+  h = mix(h ^ stage);
+  h = mix(h ^ stream);
+  return h;
+}
+
+// A uniform strictly inside (0, 1), a function of its key only.
+function uniform(seed, day, group, hole, stage, stream) {
+  return (hashKey(seed, day, group, hole, stage, stream) + 0.5) / TWO32;
+}
+
+// Symmetric triangular on [m - a, m + a] by its inverse CDF.
+function triangular(m, a, u) {
+  if (a === 0) return m;
+  if (u < 0.5) return m - a + a * Math.sqrt(2 * u);
+  return m + a - a * Math.sqrt(2 * (1 - u));
+}
+
+// ------------------------------------------------------------------ course model
+
+function shotParts(par) {
+  const t = HOLE_TYPES[par];
+  return PAPER_MEANS[par].map((m, i) => m - (t.walk[i] * REF_LENGTH[par]) / V_REF);
+}
+
+// Stage means for a group of `size` on a hole (PLAN.md 3.1 and 3.2).
+function stageMeans(par, yards, size, params) {
+  if (params.mode === 'paper') return PAPER_MEANS[par].slice();
+  const t = HOLE_TYPES[par];
+  const shots = shotParts(par);
+  return shots.map(
+    (s, i) => params.shotScale * s * (size / 4) + (t.walk[i] * yards) / params.walkSpeed,
+  );
+}
+
+function walkMinutes(course, h, params) {
+  if (params.mode === 'paper') return 0;
+  return course.holes[h].toNextTee / params.walkSpeed;
+}
+
+function holePace(course, h) {
+  const p = course.holes[h].pace;
+  return p === undefined ? 1 : p;
+}
+
+// Expected round time of a lone group with pace factor 1 (PLAN.md section 4).
+function loneRound(course, size, params) {
+  let total = 0;
+  const n = course.holes.length;
+  for (let h = 0; h < n; h++) {
+    const hole = course.holes[h];
+    const means = stageMeans(hole.par, hole.yards, size, params);
+    const hp = holePace(course, h);
+    for (let k = 0; k < means.length; k++) total += means[k] * hp;
+    if (params.lostP > 0) {
+      if (params.mode === 'paper') total += params.lostP * (params.lostFixed - means[0] * hp);
+      else total += params.lostP * params.lostDelay;
+    }
+    if (h < n - 1) total += walkMinutes(course, h, params);
+  }
+  return total;
+}
+
+// Expected playing time of a hole for a lone group (the par 3 rule uses it).
+function holeTime(course, h, size, params) {
+  const hole = course.holes[h];
+  const means = stageMeans(hole.par, hole.yards, size, params);
+  const hp = holePace(course, h);
+  let total = 0;
+  for (let k = 0; k < means.length; k++) total += means[k] * hp;
+  if (params.lostP > 0) {
+    if (params.mode === 'paper') total += params.lostP * (params.lostFixed - means[0] * hp);
+    else total += params.lostP * params.lostDelay;
+  }
+  return total;
+}
+
+// ------------------------------------------------------------------ validation
+
+class InputError extends Error {}
+
+function need(ok, msg) {
+  if (!ok) throw new InputError(msg);
+}
+
+function inRange(x, lo, hi) {
+  return typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi;
+}
+
+const YARDS = { 3: [80, 260], 4: [250, 500], 5: [400, 650] };
+
+// Refuses inputs outside PLAN.md 3.5. The page uses the default; the engine entry points pass
+// allowAfterClose = true, since the paper's 100-group sheets book past the close (V8).
+function validate(course, sheet, params, allowAfterClose = false) {
+  const p = params;
+  need(p.mode === 'course' || p.mode === 'paper', 'Mode must be course or paper');
+  need(inRange(p.walkSpeed, 40, 150), 'Walking speed must be 40 to 150 yards per minute');
+  need(inRange(p.shotScale, 0.5, 2), 'Shot scale must be 0.5 to 2');
+  need(inRange(p.spread, 0, 3), 'Spread must be 0 to 3 minutes');
+  need(inRange(p.lostP, 0, 0.3), 'Lost-ball chance must be 0 to 0.3');
+  need(inRange(p.lostDelay, 0, 10), 'Lost-ball delay must be 0 to 10 minutes');
+  need(inRange(p.crawlMinutes, 120, 480), 'Crawl threshold must be 120 to 480 minutes');
+  need(inRange(p.closeMinutes, 300, 960), 'Close must be 300 to 960 minutes after the first tee');
+  need(Array.isArray(course.holes) && course.holes.length > 0, 'The course needs holes');
+  course.holes.forEach((hole, i) => {
+    const n = i + 1;
+    need([3, 4, 5].includes(hole.par), `Hole ${n} par must be 3, 4 or 5`);
+    const [lo, hi] = YARDS[hole.par];
+    need(inRange(hole.yards, lo, hi), `Par ${hole.par} length must be ${lo} to ${hi} yards (hole ${n})`);
+    need(inRange(hole.toNextTee, 0, 400), `Green-to-tee distance must be 0 to 400 yards (hole ${n})`);
+    if (hole.pace !== undefined) need(inRange(hole.pace, 0.5, 2), `Hole pace factor must be 0.5 to 2 (hole ${n})`);
+  });
+  need(Array.isArray(sheet) && sheet.length > 0, 'The tee sheet needs at least one group');
+  let last = -Infinity;
+  sheet.forEach((g, i) => {
+    const n = i + 1;
+    if (allowAfterClose) need(inRange(g.t, 0, Infinity), `Tee times must be 0 or later (group ${n})`);
+    else need(inRange(g.t, 0, p.closeMinutes), `Tee times must be between the first tee and the close (group ${n})`);
+    need(g.t >= last, `Tee times must be in order (group ${n})`);
+    last = g.t;
+    need(Number.isInteger(g.size) && g.size >= 1 && g.size <= 5, `Group size must be 1 to 5 (group ${n})`);
+    need(inRange(g.pace, 0.5, 2), `Group pace factor must be 0.5 to 2 (group ${n})`);
+  });
+}
+
+function validateInterval(tau) {
+  need(inRange(tau, 4, 20), 'Tee interval must be 4 to 20 minutes');
+}
+
+// ------------------------------------------------------------------ tee sheets
+
+function regularSheet(course, tau, size, params) {
+  validateInterval(tau);
+  const lone = loneRound(course, size, params);
+  const out = [];
+  for (let k = 0; ; k++) {
+    const t = k * tau;
+    if (t + lone > params.closeMinutes) break;
+    out.push({ t, size, pace: 1 });
+  }
+  return out;
+}
+
+function fixedSheet(tau, count, size) {
+  const out = [];
+  for (let k = 0; k < count; k++) out.push({ t: k * tau, size, pace: 1 });
+  return out;
+}
+
+// ------------------------------------------------------------------ the recursion
+
+// Stage means, spreads and walks per hole for one group size, computed once.
+function holePlan(course, size, params) {
+  return course.holes.map((hole, h) => {
+    const means = stageMeans(hole.par, hole.yards, size, params);
+    return {
+      par: hole.par,
+      release: HOLE_TYPES[hole.par].release,
+      means,
+      spreads: means.map((m) => Math.min(params.spread, m)),
+      pace: holePace(course, h),
+      walk: walkMinutes(course, h, params),
+    };
+  });
+}
+
+// One simulated day. With record = true, returns every group's arrivals and stage starts
+// and ends; otherwise only each group's finish, round, start on hole 1 and per-hole waits.
+// The hash chain of uniform() is cached per day, group and hole; the values are the same.
+function simulateDay(course, sheet, params, seed, day, record = true) {
+  validate(course, sheet, params, true);
+  return runDay(course, sheet, params, seed, day, record);
+}
+
+function runDay(course, sheet, params, seed, day, record) {
+  const nh = course.holes.length;
+  const plans = new Map();
+  const planFor = (size) => {
+    if (!plans.has(size)) plans.set(size, holePlan(course, size, params));
+    return plans.get(size);
+  };
+  const width = course.holes.map((hole) => HOLE_TYPES[hole.par].release.length + 1);
+  let prev = width.map((w) => new Float64Array(w));
+  let cur = width.map((w) => new Float64Array(w));
+  const paper = params.mode === 'paper';
+  const lostP = params.lostP;
+  const hDay = mix(mix(seed ^ 0x9e3779b9) ^ day);
+  const groups = [];
+  for (let gi = 0; gi < sheet.length; gi++) {
+    const g = sheet[gi];
+    const n = gi + 1;
+    const plan = planFor(g.size);
+    const hGroup = mix(hDay ^ n);
+    let t = g.t;
+    const holes = record ? [] : null;
+    const waits = new Float64Array(nh);
+    let finish = t;
+    let start1 = t;
+    for (let h = 0; h < nh; h++) {
+      const hp = plan[h];
+      const K = hp.means.length;
+      const e = cur[h];
+      const pe = prev[h];
+      const hHole = mix(hGroup ^ (h + 1));
+      const starts = record ? new Array(K) : null;
+      const times = record ? new Array(K) : null;
+      const arrive = t;
+      let wait = 0;
+      for (let k = 1; k <= K; k++) {
+        const hStage = mix(hHole ^ k);
+        const u = (mix(hStage ^ 1) + 0.5) / TWO32;
+        let x = triangular(hp.means[k - 1], hp.spreads[k - 1], u) * g.pace * hp.pace;
+        if (k === 1 && lostP > 0) {
+          const ul = (mix(hStage ^ 2) + 0.5) / TWO32;
+          if (ul < lostP) x = paper ? params.lostFixed : x + params.lostDelay;
+        }
+        const ready = k === 1 ? arrive : e[k - 1];
+        const r = hp.release[k - 1];
+        const start = r > 0 && gi > 0 ? Math.max(ready, pe[r]) : ready;
+        wait += start - ready;
+        e[k] = start + x;
+        if (record) {
+          starts[k - 1] = start;
+          times[k - 1] = x;
+        }
+        if (h === 0 && k === 1) start1 = start;
+      }
+      waits[h] = wait;
+      if (record) holes.push({ arrive, starts, ends: Array.from(e.subarray(1, K + 1)), times });
+      finish = e[K];
+      t = h < nh - 1 ? finish + hp.walk : finish;
+    }
+    const swap = prev;
+    prev = cur;
+    cur = swap;
+    const rec = { t: g.t, size: g.size, pace: g.pace, finish, round: finish - g.t, start1, waits };
+    if (record) {
+      rec.holes = holes;
+      rec.waits = Array.from(waits);
+    }
+    groups.push(rec);
+  }
+  return { groups };
+}
+
+// ------------------------------------------------------------------ summaries over days
+
+function summarize(course, sheet, params, seed, days) {
+  validate(course, sheet, params, true);
+  const N = sheet.length;
+  const nh = course.holes.length;
+  const sumRound = new Float64Array(N);
+  const sumFinish = new Float64Array(N);
+  const sumRound0 = new Float64Array(N);
+  const crawlDays = new Float64Array(N);
+  const sumWaitHole = new Float64Array(nh);
+  let sumWait = 0;
+  let sumRoundAll = 0;
+  for (let d = 0; d < days; d++) {
+    const res = runDay(course, sheet, params, seed, d, false);
+    for (let i = 0; i < N; i++) {
+      const g = res.groups[i];
+      sumRound[i] += g.round;
+      sumFinish[i] += g.finish;
+      sumRound0[i] += g.finish - g.start1;
+      if (g.round > params.crawlMinutes) crawlDays[i] += 1;
+      sumRoundAll += g.round;
+      for (let h = 0; h < nh; h++) {
+        sumWaitHole[h] += g.waits[h];
+        sumWait += g.waits[h];
+      }
+    }
+  }
+  const V = Array.from(sumRound, (s) => s / days);
+  const F = Array.from(sumFinish, (s) => s / days);
+  const V0 = Array.from(sumRound0, (s) => s / days);
+  const crawlShare = Array.from(crawlDays, (c) => c / days);
+  const waitByHole = Array.from(sumWaitHole, (s) => s / (days * N));
+  let nStar = 0;
+  for (let k = 0; k < N; k++) {
+    if (V[k] > params.crawlMinutes) break;
+    if (F[k] <= params.closeMinutes) nStar = k + 1;
+  }
+  let served = 0;
+  for (let k = 0; k < nStar; k++) served += sheet[k].size;
+  let firstCrawl = 0;
+  for (let k = 0; k < N; k++) {
+    if (V[k] > params.crawlMinutes) {
+      firstCrawl = k + 1;
+      break;
+    }
+  }
+  return {
+    groups: N,
+    days,
+    V,
+    F,
+    V0,
+    crawlShare,
+    waitByHole,
+    waitShare: sumRoundAll > 0 ? sumWait / sumRoundAll : 0,
+    nStar,
+    served,
+    firstCrawl,
+  };
+}
+
+// ------------------------------------------------------------------ fully loaded hole
+
+// Every group is ready at time 0 on a single hole (PLAN.md K8, K10 to K12). Stage means
+// default to the model's foursome means at the reference length; returns departure times.
+function loadedHole(par, params, seed, count, means = null) {
+  const m = means ? means.slice() : stageMeans(par, REF_LENGTH[par], 4, params);
+  const spreads = m.map((x) => Math.min(params.spread, x));
+  const release = HOLE_TYPES[par].release;
+  const K = m.length;
+  const paper = params.mode === 'paper';
+  let prev = new Float64Array(K + 1);
+  const out = new Float64Array(count);
+  for (let gi = 0; gi < count; gi++) {
+    const n = gi + 1;
+    const e = new Float64Array(K + 1);
+    for (let k = 1; k <= K; k++) {
+      const u = uniform(seed, 0, n, 1, k, 1);
+      let x = triangular(m[k - 1], spreads[k - 1], u);
+      if (k === 1 && params.lostP > 0) {
+        const ul = uniform(seed, 0, n, 1, 1, 2);
+        if (ul < params.lostP) x = paper ? params.lostFixed : x + params.lostDelay;
+      }
+      const ready = k === 1 ? 0 : e[k - 1];
+      const r = release[k - 1];
+      const start = r > 0 && gi > 0 ? Math.max(ready, prev[r]) : ready;
+      e[k] = start + x;
+    }
+    prev = e;
+    out[gi] = e[K];
+  }
+  return out;
+}
+
+function meanGap(departures) {
+  const n = departures.length;
+  return (departures[n - 1] - departures[0]) / (n - 1);
+}
+
+// ------------------------------------------------------------------ generated courses
+
+const GEN_RANGES = { 3: [140, 215], 4: [330, 450], 5: [480, 580] };
+
+function round5(x) {
+  return Math.floor(x / 5 + 0.5) * 5;
+}
+
+// A fictional course (PLAN.md 7.3): 4 par 3s, 10 par 4s, 4 par 5s, no par 3 first.
+function generateCourse(seed, index) {
+  const pars = [3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5];
+  for (let i = pars.length - 1; i > 0; i--) {
+    const u = uniform(seed, index, 0, i, 0, 3);
+    const j = Math.floor(u * (i + 1));
+    const tmp = pars[i];
+    pars[i] = pars[j];
+    pars[j] = tmp;
+  }
+  if (pars[0] === 3) {
+    const j = pars.findIndex((p) => p !== 3);
+    pars[0] = pars[j];
+    pars[j] = 3;
+  }
+  const holes = pars.map((par, h) => {
+    const [lo, hi] = GEN_RANGES[par];
+    const yards = round5(lo + uniform(seed, index, 0, h + 1, 0, 4) * (hi - lo));
+    const toNextTee = h < 17 ? round5(30 + uniform(seed, index, 0, h + 1, 0, 5) * 90) : 0;
+    return { par, yards, toNextTee };
+  });
+  return { name: `Generated course ${index}`, holes };
+}
+
+return { HOLE_TYPES, PAPER_MEANS, REF_LENGTH, V_REF, DEFAULT_PARAMS, mix, hashKey, uniform, triangular, shotParts, stageMeans, walkMinutes, loneRound, holeTime, InputError, validate, validateInterval, regularSheet, fixedSheet, simulateDay, summarize, loadedHole, meanGap, generateCourse };
+})();
+const PacePositions = (() => {
+// Course progress of a group over time (PLAN.md 2.6), the only input the map's drawing of a
+// group's place uses besides its place in a tee queue. src/pace_of_play/positions.py is the
+// Python twin. Synthetic data.
+const { HOLE_TYPES } = PaceEngine;
+
+// Piecewise-linear segments [t0, t1) -> s0 .. s1 covering a recorded group's day from its
+// booked time to its finish. kind: 0 wait, 1 play, 2 walk between holes.
+function segments(rec, course) {
+  const t0 = [];
+  const t1 = [];
+  const s0 = [];
+  const s1 = [];
+  const kind = [];
+  const hole = [];
+  const stage = [];
+  const push = (a, b, x, y, kd, h, k) => {
+    t0.push(a);
+    t1.push(b);
+    s0.push(x);
+    s1.push(y);
+    kind.push(kd);
+    hole.push(h);
+    stage.push(k);
+  };
+  const nh = course.holes.length;
+  for (let h = 0; h < nh; h++) {
+    const q = HOLE_TYPES[course.holes[h].par].q;
+    const hr = rec.holes[h];
+    const K = hr.starts.length;
+    let prevEnd = hr.arrive;
+    for (let k = 1; k <= K; k++) {
+      const at = h + 0.9 * q[k - 1];
+      push(prevEnd, hr.starts[k - 1], at, at, 0, h + 1, k);
+      push(hr.starts[k - 1], hr.ends[k - 1], at, h + 0.9 * q[k], 1, h + 1, k);
+      prevEnd = hr.ends[k - 1];
+    }
+    if (h < nh - 1) push(prevEnd, rec.holes[h + 1].arrive, h + 0.9, h + 1, 2, h + 1, 0);
+  }
+  return { t0, t1, s0, s1, kind, hole, stage, booked: rec.t, finish: rec.finish };
+}
+
+// Index of the segment holding time t (the last one with t0 <= t), or -1 if off the course.
+function segmentAt(seg, t) {
+  if (t < seg.booked || t >= seg.finish) return -1;
+  let lo = 0;
+  let hi = seg.t0.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (seg.t0[mid] <= t) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+// Course progress s: minus infinity before the booked time, plus infinity after finishing.
+function progressAt(seg, t) {
+  if (t < seg.booked) return -Infinity;
+  if (t >= seg.finish) return Infinity;
+  const i = segmentAt(seg, t);
+  const a = seg.t0[i];
+  const b = seg.t1[i];
+  if (b > a) return seg.s0[i] + (seg.s1[i] - seg.s0[i]) * ((t - a) / (b - a));
+  return seg.s0[i];
+}
+
+// What a group is doing at time t: off (before), done, waiting, playing or walking.
+function stateAt(seg, t) {
+  if (t < seg.booked) return { mode: 'before', s: -Infinity, hole: 1, stage: 1 };
+  if (t >= seg.finish) return { mode: 'done', s: Infinity, hole: 0, stage: 0 };
+  const i = segmentAt(seg, t);
+  const mode = ['wait', 'play', 'walk'][seg.kind[i]];
+  return { mode, s: progressAt(seg, t), hole: seg.hole[i], stage: seg.stage[i] };
+}
+
+return { segments, segmentAt, progressAt, stateAt };
+})();
+const PaceSweep = (() => {
+// The interval sweep, the best interval and the par 3 rule (PLAN.md 5.3 and 7.3).
+// src/pace_of_play/sweep.py is the Python twin. Synthetic data.
+const { holeTime, regularSheet, summarize } = PaceEngine;
+
+// Grid 6.0 to 12.0 minutes in steps of 0.1, each value the double nearest its decimal.
+function grid() {
+  const out = [];
+  for (let i = 0; i <= 60; i++) out.push((60 + i) / 10);
+  return out;
+}
+
+const WHOLE_MINUTES = [6, 7, 8, 9, 10, 11, 12];
+
+// Intervals outside the registered grid, which only the page sweeps, and only when the best
+// interval lands on the grid's edge (review m3, DEVIATIONS V10). The interval limits are the
+// engine's, 4 to 20 minutes. The registered results keep the 6.0 to 12.0 grid.
+function gridBelow() {
+  const out = [];
+  for (let i = 0; i < 20; i++) out.push((40 + i) / 10);
+  return out;
+}
+
+function gridAbove() {
+  const out = [];
+  for (let i = 1; i <= 80; i++) out.push((120 + i) / 10);
+  return out;
+}
+
+const close = (a, b) => Math.abs(a - b) < 1e-9;
+
+// 'low' or 'high' when the best row is the shortest or longest interval swept, else null.
+function edge(rows) {
+  const b = best(rows);
+  const taus = rows.map((r) => r.tau);
+  if (close(b.tau, Math.min(...taus))) return 'low';
+  if (close(b.tau, Math.max(...taus))) return 'high';
+  return null;
+}
+
+// The intervals to add after the registered grid is done: below it if the best is 6.0,
+// above it if the best is 12.0, otherwise none.
+function extensionFor(rows) {
+  const e = edge(rows);
+  return e === 'low' ? gridBelow() : e === 'high' ? gridAbove() : [];
+}
+
+// After any extension: 'low' if the best is at 4.0, 'high' if at 20.0, the engine's limits,
+// so a better interval may lie beyond what can be swept; otherwise null.
+function atLimit(rows) {
+  const b = best(rows);
+  return close(b.tau, 4) ? 'low' : close(b.tau, 20) ? 'high' : null;
+}
+
+// The whole page sweep in one call, for tests: the grid, then any extension, sorted.
+function sweepWithEdges(course, params, size, seed, days) {
+  const rows = sweep(course, params, size, seed, days);
+  const extra = extensionFor(rows);
+  const all = rows.concat(sweep(course, params, size, seed, days, extra)).sort((a, b) => a.tau - b.tau);
+  return { rows: all, extended: extra.length ? edge(rows) : null, limit: extra.length ? atLimit(all) : null };
+}
+
+function par3Share(course, waitByHole) {
+  let all = 0;
+  let p3 = 0;
+  waitByHole.forEach((w, h) => {
+    all += w;
+    if (course.holes[h].par === 3) p3 += w;
+  });
+  return all > 0 ? p3 / all : 0;
+}
+
+// One row per interval: players served without a crawl and where the waiting is.
+function sweepRow(course, params, size, seed, days, tau) {
+  const sheet = regularSheet(course, tau, size, params);
+  const s = summarize(course, sheet, params, seed, days);
+  let maxV = 0;
+  let maxVGroup = 0;
+  s.V.forEach((v, i) => {
+    if (v > maxV) {
+      maxV = v;
+      maxVGroup = i + 1;
+    }
+  });
+  return {
+    tau,
+    groups: s.groups,
+    nStar: s.nStar,
+    served: s.served,
+    firstCrawl: s.firstCrawl,
+    maxV,
+    maxVGroup,
+    waitShare: s.waitShare,
+    par3Share: par3Share(course, s.waitByHole),
+    waitByHole: s.waitByHole,
+    lastFinish: s.F[s.F.length - 1],
+  };
+}
+
+function sweep(course, params, size, seed, days, taus = grid(), onRow = null) {
+  return taus.map((tau) => {
+    const r = sweepRow(course, params, size, seed, days, tau);
+    if (onRow) onRow(r);
+    return r;
+  });
+}
+
+// Most players served; ties go to the longest tied interval (PLAN.md 5.3).
+function best(rows) {
+  let b = null;
+  for (const r of rows) if (b === null || r.served > b.served || (r.served === b.served && r.tau > b.tau)) b = r;
+  return b;
+}
+
+function bestWhole(rows) {
+  return best(rows.filter((r) => WHOLE_MINUTES.includes(r.tau)));
+}
+
+function slowestPar3(course, size, params) {
+  let worst = -1;
+  let hole = 0;
+  course.holes.forEach((h, i) => {
+    if (h.par !== 3) return;
+    const t = holeTime(course, i, size, params);
+    if (t > worst) {
+      worst = t;
+      hole = i + 1;
+    }
+  });
+  return { hole, minutes: worst };
+}
+
+// The par 3 rule: the slowest par 3's expected playing time, rounded up to the 0.1 grid.
+function par3Rule(course, size, params) {
+  const { minutes } = slowestPar3(course, size, params);
+  return Math.ceil(minutes * 10 - 1e-9) / 10;
+}
+
+function rowAt(rows, tau) {
+  return rows.find((r) => Math.abs(r.tau - tau) < 1e-9) ?? null;
+}
+
+return { grid, WHOLE_MINUTES, gridBelow, gridAbove, edge, extensionFor, atLimit, sweepWithEdges, sweepRow, sweep, best, bestWhole, slowestPar3, par3Rule, rowAt };
+})();
+const PaceRender = (() => {
+// Draws the course map on a 2D canvas (PLAN.md section 9). The layout and the place of
+// each group are pure functions of the course, the group's course progress s and its place
+// in a tee queue, so they can be tested without a browser. Synthetic data.
+const { HOLE_TYPES } = PaceEngine;
+
+const W = 1000;
+const H = 760;
+const TOP = 150;
+const BOTTOM = 610;
+
+// Schematic layout: each hole is a lane; odd holes play up from the bottom, even holes down
+// from the top; the front nine runs leftwards from the middle and the back nine rightwards.
+// Lengths are scaled by yards, so the drawing changes with the hole table, but it is not a
+// map of a real place. Beyond each tee, away from the course: its label, then its queue.
+function layout(course) {
+  const maxYards = Math.max(...course.holes.map((h) => h.yards));
+  const scale = Math.min(0.9, (BOTTOM - TOP - 40) / maxYards);
+  const holes = course.holes.map((hole, i) => {
+    const n = i + 1;
+    const lane = n <= 9 ? 461 - 52 * (n - 1) : 539 + 52 * (n - 10);
+    const up = n % 2 === 1;
+    const len = hole.yards * scale;
+    const tee = [lane, up ? BOTTOM : TOP];
+    const green = [lane + (n % 4 < 2 ? 8 : -8), up ? BOTTOM - len : TOP + len];
+    const pts = [tee];
+    if (hole.par !== 3) {
+      const q = HOLE_TYPES[hole.par].q[1];
+      const side = n % 3 === 0 ? -16 : 16;
+      pts.push([lane + side, tee[1] + (green[1] - tee[1]) * q]);
+    }
+    pts.push(green);
+    const seg = [];
+    let total = 0;
+    for (let k = 1; k < pts.length; k++) {
+      const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+      seg.push(d);
+      total += d;
+    }
+    return { n, par: hole.par, yards: hole.yards, up, tee, green, pts, seg, total };
+  });
+  return { holes, scale, clubhouse: [500, H - 14] };
+}
+
+// Point a fraction f (0 to 1) of the way along a hole's drawn path.
+function alongHole(hl, f) {
+  let d = Math.max(0, Math.min(1, f)) * hl.total;
+  for (let k = 0; k < hl.seg.length; k++) {
+    if (d <= hl.seg[k] || k === hl.seg.length - 1) {
+      const a = hl.pts[k];
+      const b = hl.pts[k + 1];
+      const t = hl.seg[k] > 0 ? Math.min(1, d / hl.seg[k]) : 0;
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    }
+    d -= hl.seg[k];
+  }
+  return hl.green.slice();
+}
+
+// Canvas point for course progress s (PLAN.md 2.6): hole h covers s in [h - 1, h - 0.1]
+// and the walk to the next tee covers [h - 0.1, h].
+function pointAt(lay, s) {
+  const nh = lay.holes.length;
+  if (!Number.isFinite(s)) return null;
+  const h = Math.min(nh - 1, Math.floor(s + 1e-12));
+  const f = s - h;
+  const hl = lay.holes[h];
+  if (f <= 0.9 + 1e-12 || h === nh - 1) return alongHole(hl, f / 0.9);
+  const next = lay.holes[h + 1];
+  const t = (f - 0.9) / 0.1;
+  return [hl.green[0] + (next.tee[0] - hl.green[0]) * t, hl.green[1] + (next.tee[1] - hl.green[1]) * t];
+}
+
+// Place in a tee queue: rows of three stepping away from the course, beyond the label.
+function queueSpot(lay, hole, index) {
+  const hl = lay.holes[hole - 1];
+  const dir = hl.up ? 1 : -1;
+  const col = (index % 3) - 1;
+  const row = Math.floor(index / 3);
+  return [hl.tee[0] + col * 15, hl.tee[1] + dir * (42 + row * 15)];
+}
+
+// Where to draw each group at time t, from its state (positions.stateAt) and queue order.
+// Groups waiting before stage 1 of a hole share that hole's queue; groups booked but not yet
+// due are off the map. Returns [{index, x, y, mode, hole, queue}].
+function placeGroups(lay, states) {
+  const queues = new Map();
+  const out = [];
+  states.forEach((st, i) => {
+    if (st.mode === 'before' || st.mode === 'done') return;
+    if (st.mode === 'wait' && st.stage === 1) {
+      const q = queues.get(st.hole) ?? [];
+      q.push(i);
+      queues.set(st.hole, q);
+      return;
+    }
+    const p = pointAt(lay, st.s);
+    out.push({ index: i, x: p[0], y: p[1], mode: st.mode, hole: st.hole, queue: -1 });
+  });
+  for (const [hole, members] of queues) {
+    members.forEach((i, k) => {
+      const [x, y] = queueSpot(lay, hole, k);
+      out.push({ index: i, x, y, mode: 'queue', hole, queue: k });
+    });
+  }
+  return { placed: out, queues };
+}
+
+const C = {
+  rough: '#dfe9d3',
+  fairway: '#b9d39f',
+  par3: '#8a5a00',
+  green: '#7fb36a',
+  ink: '#1b2a1b',
+  muted: '#3d4f3d',
+  play: '#1f4e8c',
+  queue: '#b04a00',
+  crawl: '#b00020',
+  walk: '#6d7f6d',
+};
+
+function draw(ctx, lay, frame) {
+  const { placed, queues, clock, crawling, highlight } = frame;
+  ctx.save();
+  ctx.fillStyle = C.rough;
+  ctx.fillRect(0, 0, W, H);
+  ctx.lineCap = 'round';
+  // Walks between holes.
+  ctx.setLineDash([4, 6]);
+  ctx.strokeStyle = C.walk;
+  ctx.lineWidth = 1;
+  for (let i = 0; i < lay.holes.length - 1; i++) {
+    const a = lay.holes[i].green;
+    const b = lay.holes[i + 1].tee;
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (const hl of lay.holes) {
+    ctx.strokeStyle = C.fairway;
+    ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.moveTo(hl.pts[0][0], hl.pts[0][1]);
+    for (const p of hl.pts.slice(1)) ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+    ctx.fillStyle = C.green;
+    ctx.beginPath();
+    ctx.arc(hl.green[0], hl.green[1], 10, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = hl.par === 3 ? C.par3 : C.muted;
+    ctx.fillRect(hl.tee[0] - 7, hl.tee[1] - 4, 14, 8);
+    ctx.font = hl.par === 3 ? 'bold 13px system-ui, sans-serif' : '12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    const ly = hl.up ? hl.tee[1] + 17 : hl.tee[1] - 20;
+    ctx.fillStyle = hl.n === highlight ? C.crawl : hl.par === 3 ? C.par3 : C.ink;
+    ctx.fillText(String(hl.n), hl.tee[0], ly);
+    ctx.font = '10px system-ui, sans-serif';
+    ctx.fillText(`par ${hl.par}`, hl.tee[0], ly + 11);
+  }
+  // Clubhouse.
+  ctx.fillStyle = C.muted;
+  ctx.fillRect(lay.clubhouse[0] - 34, lay.clubhouse[1] - 10, 68, 20);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Clubhouse', lay.clubhouse[0], lay.clubhouse[1] + 4);
+  // Groups.
+  ctx.font = 'bold 9px system-ui, sans-serif';
+  for (const g of placed) {
+    const color = g.mode === 'queue' || g.mode === 'wait' ? C.queue : C.play;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, 7, 0, 2 * Math.PI);
+    ctx.fill();
+    if (crawling && crawling.has(g.index)) {
+      ctx.strokeStyle = C.crawl;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, 10, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(String(g.index + 1), g.x, g.y + 3);
+  }
+  // Queue counts.
+  ctx.font = 'bold 12px system-ui, sans-serif';
+  for (const [hole, members] of queues) {
+    const hl = lay.holes[hole - 1];
+    ctx.fillStyle = C.queue;
+    ctx.textAlign = 'left';
+    const y = hl.up ? hl.tee[1] - 8 : hl.tee[1] + 16;
+    ctx.fillText(`${members.length} waiting`, hl.tee[0] + 10, y);
+  }
+  // Labels required on every chart.
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, 34);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = C.ink;
+  ctx.font = 'bold 15px system-ui, sans-serif';
+  ctx.fillText('Synthetic data', 12, 23);
+  ctx.font = '13px system-ui, sans-serif';
+  ctx.fillText('Fictional course, schematic, not to scale. Front nine left, back nine right.', 132, 23);
+  ctx.textAlign = 'right';
+  ctx.font = 'bold 17px system-ui, sans-serif';
+  ctx.fillText(clock, W - 12, 24);
+  ctx.restore();
+}
+
+return { W, H, layout, alongHole, pointAt, queueSpot, placeGroups, draw };
+})();
+const PaceText = (() => {
+// Words, tables, charts and the CSV for the page (PLAN.md section 9). Pure functions of the
+// engine's output, so node can test every sentence the page shows. Synthetic data.
+
+const LABEL = 'Synthetic data';
+
+function fmt(x, d = 1) {
+  return Number.isFinite(x) ? x.toFixed(d) : 'n/a';
+}
+
+function plural(n, one, many = `${one}s`) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+// Clock time of day for minutes after the first tee ("07:00" plus t).
+function clock(firstTee, t) {
+  const [h, m] = firstTee.split(':').map(Number);
+  const total = Math.floor(h * 60 + m + t + 1e-9);
+  const hh = Math.floor(total / 60) % 24;
+  const mm = ((total % 60) + 60) % 60;
+  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
+function hoursMinutes(minutes) {
+  const m = Math.round(minutes);
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+}
+
+function topWaitHoles(course, waitByHole, n = 3) {
+  return waitByHole
+    .map((w, i) => ({ hole: i + 1, par: course.holes[i].par, wait: w }))
+    .sort((a, b) => b.wait - a.wait || a.hole - b.hole)
+    .slice(0, n);
+}
+
+function par3Share(course, waitByHole) {
+  let all = 0;
+  let p3 = 0;
+  waitByHole.forEach((w, i) => {
+    all += w;
+    if (course.holes[i].par === 3) p3 += w;
+  });
+  return all > 0 ? p3 / all : 0;
+}
+
+function crawlingGroups(summary, params) {
+  const out = [];
+  summary.V.forEach((v, i) => {
+    if (v > params.crawlMinutes) out.push(i + 1);
+  });
+  return out;
+}
+
+function listGroups(nums) {
+  if (nums.length === 0) return 'none';
+  if (nums.length <= 6) return nums.join(', ');
+  return `${nums.slice(0, 5).join(', ')} and ${nums.length - 5} more`;
+}
+
+// The text summary of a result (PLAN.md section 9). sweepBest is null while the sweep runs.
+// sweepEdge says whether the sweep went past the 6.0 to 12.0 grid (review m3, DEVIATIONS V10):
+// { lo, hi, extended: null | 'low' | 'high', limit: null | 'low' | 'high' }.
+function sweepRangeText(e) {
+  const out = [];
+  if (e.extended === 'low') out.push('The best of the 6.0 to 12.0 minute grid was 6.0, its shortest interval, so the page also swept 4.0 to 5.9 minutes.');
+  if (e.extended === 'high') out.push('The best of the 6.0 to 12.0 minute grid was 12.0, its longest interval, so the page also swept 12.1 to 20.0 minutes.');
+  if (e.limit === 'low') out.push('Flag: the best is 4.0 minutes, the shortest interval the page allows, so a shorter interval might serve more.');
+  if (e.limit === 'high') out.push('Flag: the best is 20.0 minutes, the longest interval the page allows, so a longer interval might serve more.');
+  return out.join(' ');
+}
+
+function summaryText({ course, sheet, summary, params, tau, regular, days, seed, sweepBest, sweepEdge = null }) {
+  const s = summary;
+  const players = sheet.reduce((a, g) => a + g.size, 0);
+  const crawl = crawlingGroups(s, params);
+  let longest = 0;
+  let longestGroup = 0;
+  s.V.forEach((v, i) => {
+    if (v > longest) {
+      longest = v;
+      longestGroup = i + 1;
+    }
+  });
+  const H = hoursMinutes(params.crawlMinutes);
+  const sheetWords = regular
+    ? `A tee sheet of ${plural(s.groups, 'group')} (${players} players) booked every ${fmt(tau)} minutes`
+    : `The edited tee sheet of ${plural(s.groups, 'group')} (${players} players)`;
+  const parts = [`${LABEL}. ${sheetWords}, averaged over ${plural(days, 'simulated day')} with seed ${seed}.`];
+  parts.push(
+    `${plural(s.nStar, 'group')} (${s.served} players) are served without a crawl, meaning every one of them averages ${H} or less from booked time to the 18th green and finishes by the close.`,
+  );
+  if (s.firstCrawl > 0) {
+    parts.push(
+      `The sheet crawls from group ${s.firstCrawl}: ${plural(crawl.length, 'group')} average more than ${H} (${listGroups(crawl)}).`,
+    );
+  } else if (s.nStar < s.groups) {
+    parts.push(`No group averages more than ${H}, but groups after ${s.nStar} finish after the close.`);
+  } else {
+    parts.push(`No group averages more than ${H}.`);
+  }
+  parts.push(`The longest average round is ${hoursMinutes(longest)} (group ${longestGroup}).`);
+  parts.push(crawlShareText(s, H));
+  parts.push(`Waiting takes ${fmt(100 * s.waitShare, 0)} percent of round time.`);
+  const top = topWaitHoles(course, s.waitByHole);
+  const topWords = top.map((t) => `hole ${t.hole} (par ${t.par}, ${fmt(t.wait)} min a group)`).join(', ');
+  parts.push(
+    `Most waiting: ${topWords}. Par 3 tees hold ${fmt(100 * par3Share(course, s.waitByHole), 0)} percent of all waiting.`,
+  );
+  if (sweepBest) {
+    const e = sweepEdge ?? { lo: 6, hi: 12, extended: null, limit: null };
+    parts.push(
+      `Of the regular intervals from ${fmt(e.lo)} to ${fmt(e.hi)} minutes, ${fmt(sweepBest.tau)} minutes serves the most players without a crawl: ${sweepBest.served} (${plural(sweepBest.nStar, 'group')}), same days and seed.`,
+    );
+    const note = sweepRangeText(e);
+    if (note) parts.push(note);
+  } else {
+    parts.push('The interval sweep is still running.');
+  }
+  return parts.join(' ');
+}
+
+// Averages hide bad days (PLAN.md 5.2): the share of simulated days on which a group's round
+// passes the threshold, for the last group served and for the worst group.
+function crawlShareText(summary, H) {
+  const sh = summary.crawlShare;
+  let worst = 0;
+  sh.forEach((v, i) => {
+    if (v > sh[worst]) worst = i;
+  });
+  const pc = (v) => `${fmt(100 * v, 0)} percent`;
+  // Review 2 (m4): when no group ever passes the threshold, say so rather than name a group.
+  if (sh.length === 0 || sh[worst] === 0) {
+    return `No group's round passes ${H} on any of the ${plural(summary.days, 'simulated day')}.`;
+  }
+  const last = summary.nStar > 0 ? `the last group served (group ${summary.nStar}) passes ${H} on ${pc(sh[summary.nStar - 1])} of days, and ` : '';
+  return `Averages hide bad days: ${last}the group that passes it most often (group ${worst + 1}) does so on ${pc(sh[worst])} of days.`;
+}
+
+// One sentence on the queues at clock time t (updated when paused or stepped, not in play).
+function queueText(course, states, t, firstTee) {
+  const on = states.filter((x) => x.mode !== 'before' && x.mode !== 'done').length;
+  const done = states.filter((x) => x.mode === 'done').length;
+  const queues = new Map();
+  for (const st of states) {
+    if (st.mode === 'wait' && st.stage === 1) queues.set(st.hole, (queues.get(st.hole) ?? 0) + 1);
+  }
+  const lines = [...queues.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0])
+    .map(([h, n]) => `${n} on the hole ${h} tee (par ${course.holes[h - 1].par})`);
+  const q = lines.length === 0 ? 'no group is waiting on a tee' : `waiting: ${lines.join(', ')}`;
+  return `At ${clock(firstTee, t)} on simulated day 1: ${plural(on, 'group')} on the course, ${done} finished; ${q}.`;
+}
+
+// ------------------------------------------------------------------ SVG charts
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Players served without a crawl against the tee interval.
+function servedChart(taus, served, currentTau, bestTau, caption) {
+  const w = 640;
+  const h = 300;
+  const L = 56;
+  const R = 16;
+  const T = 40;
+  const B = 44;
+  const maxY = Math.max(40, ...served.filter(Number.isFinite));
+  const top = Math.ceil(maxY / 40) * 40;
+  const x = (t) => L + ((t - taus[0]) / (taus[taus.length - 1] - taus[0])) * (w - L - R);
+  const y = (v) => h - B - (v / top) * (h - T - B);
+  const pts = taus
+    .map((t, i) => (Number.isFinite(served[i]) ? `${x(t).toFixed(1)},${y(served[i]).toFixed(1)}` : null))
+    .filter(Boolean);
+  const out = [];
+  out.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="sc-t sc-d" class="chart">`,
+  );
+  out.push(`<title id="sc-t">${LABEL}. Players served without a crawl, by tee interval</title>`);
+  out.push(`<desc id="sc-d">${esc(caption)}</desc>`);
+  out.push(`<text x="${L}" y="18" class="lab">${LABEL}</text>`);
+  for (let v = 0; v <= top; v += 40) {
+    out.push(`<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/>`);
+    out.push(`<text x="${L - 6}" y="${y(v) + 4}" class="tick" text-anchor="end">${v}</text>`);
+  }
+  for (let t = Math.ceil(taus[0]); t <= taus[taus.length - 1]; t++) {
+    out.push(`<text x="${x(t)}" y="${h - B + 18}" class="tick" text-anchor="middle">${t}</text>`);
+  }
+  out.push(`<text x="${(L + w - R) / 2}" y="${h - 6}" class="tick" text-anchor="middle">tee interval, minutes</text>`);
+  out.push(`<text x="14" y="${(T + h - B) / 2}" class="tick" text-anchor="middle" transform="rotate(-90 14 ${(T + h - B) / 2})">players served</text>`);
+  if (bestTau !== null && Number.isFinite(bestTau)) {
+    out.push(`<line x1="${x(bestTau)}" x2="${x(bestTau)}" y1="${T}" y2="${h - B}" class="best"/>`);
+    out.push(`<text x="${x(bestTau) + 4}" y="${T + 12}" class="tick">best ${fmt(bestTau)}</text>`);
+  }
+  if (Number.isFinite(currentTau) && currentTau >= taus[0] && currentTau <= taus[taus.length - 1]) {
+    out.push(`<line x1="${x(currentTau)}" x2="${x(currentTau)}" y1="${T}" y2="${h - B}" class="now"/>`);
+    out.push(`<text x="${x(currentTau) + 4}" y="${T + 26}" class="tick">now ${fmt(currentTau)}</text>`);
+  }
+  if (pts.length > 1) out.push(`<polyline points="${pts.join(' ')}" class="line"/>`);
+  out.push('</svg>');
+  return out.join('');
+}
+
+// Mean wait per group on each hole, par 3s marked.
+function waitChart(course, waitByHole, caption) {
+  const w = 640;
+  const h = 260;
+  const L = 48;
+  const R = 12;
+  const T = 40;
+  const B = 44;
+  const n = waitByHole.length;
+  const top = Math.max(1, Math.ceil(Math.max(...waitByHole) / 5) * 5);
+  const bw = (w - L - R) / n;
+  const y = (v) => h - B - (v / top) * (h - T - B);
+  const out = [];
+  out.push(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="wc-t wc-d" class="chart">`,
+  );
+  out.push(`<title id="wc-t">${LABEL}. Mean wait per group on each hole, minutes</title>`);
+  out.push(`<desc id="wc-d">${esc(caption)}</desc>`);
+  out.push(`<text x="${L}" y="18" class="lab">${LABEL}</text>`);
+  for (let v = 0; v <= top; v += top / 5) {
+    out.push(`<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" class="grid"/>`);
+    out.push(`<text x="${L - 6}" y="${y(v) + 4}" class="tick" text-anchor="end">${fmt(v, top < 5 ? 1 : 0)}</text>`);
+  }
+  waitByHole.forEach((v, i) => {
+    const par = course.holes[i].par;
+    const x0 = L + i * bw + 2;
+    out.push(
+      `<rect x="${x0.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(h - B - y(v)).toFixed(1)}" class="${par === 3 ? 'bar3' : 'bar'}"/>`,
+    );
+    out.push(`<text x="${(x0 + bw / 2 - 2).toFixed(1)}" y="${h - B + 14}" class="tick" text-anchor="middle">${i + 1}</text>`);
+    if (par === 3) out.push(`<text x="${(x0 + bw / 2 - 2).toFixed(1)}" y="${h - B + 27}" class="tick p3" text-anchor="middle">P3</text>`);
+  });
+  out.push(`<text x="${(L + w - R) / 2}" y="${h - 4}" class="tick" text-anchor="middle">hole (P3 marks a par 3)</text>`);
+  out.push('</svg>');
+  return out.join('');
+}
+
+// ------------------------------------------------------------------ CSV export
+
+function dayCsv(course, sheet, day, meta) {
+  const lines = [
+    `# ${LABEL}. Pace of Play, simulated day 1 on the fictional course ${course.name}. ${meta}`,
+    'group,booked,size,pace,hole,par,stage,arrive_tee,start,end,draw,wait_on_hole',
+  ];
+  day.groups.forEach((g, i) => {
+    g.holes.forEach((hr, h) => {
+      hr.starts.forEach((st, k) => {
+        lines.push(
+          [
+            i + 1,
+            sheet[i].t,
+            sheet[i].size,
+            sheet[i].pace,
+            h + 1,
+            course.holes[h].par,
+            k + 1,
+            fmt(hr.arrive, 3),
+            fmt(st, 3),
+            fmt(hr.ends[k], 3),
+            fmt(hr.times[k], 3),
+            fmt(g.waits[h], 3),
+          ].join(','),
+        );
+      });
+    });
+  });
+  return `${lines.join('\n')}\n`;
+}
+
+return { LABEL, fmt, plural, clock, hoursMinutes, topWaitHoles, par3Share, crawlingGroups, sweepRangeText, summaryText, crawlShareText, queueText, servedChart, waitChart, dayCsv };
+})();
+(() => {
+// The page: controls, keyboard, reduced motion, the in-browser sweep, the animated map,
+// the text summary and the CSV export (PLAN.md section 9). Runs only in the browser; the
+// build inlines it after the tested modules. COURSE and PAGE are written by the build.
+// Synthetic data.
+const { InputError, regularSheet, simulateDay, summarize, validate, validateInterval } = PaceEngine;
+const { segments, stateAt } = PacePositions;
+const { atLimit, best, edge, extensionFor, grid, sweepRow } = PaceSweep;
+const { draw, layout, placeGroups } = PaceRender;
+const { clock, crawlingGroups, dayCsv, fmt, queueText, servedChart, summaryText, sweepRangeText, topWaitHoles, waitChart } = PaceText;
+
+const $ = (id) => document.getElementById(id);
+const PARAM_IDS = ['walkSpeed', 'shotScale', 'spread', 'lostP', 'lostDelay', 'crawlMinutes', 'closeMinutes'];
+const clone = (x) => JSON.parse(JSON.stringify(x));
+
+const valid = {
+  course: clone(COURSE),
+  params: clone(COURSE.params),
+  size: COURSE.groupSize,
+  tau: PAGE.tau,
+  seed: PAGE.seed,
+  days: PAGE.days,
+  sheet: null,
+  regular: true,
+};
+let editedSheet = null; // rows typed into the tee sheet table, when edited
+const errors = new Map();
+const view = { t: 0, playing: false, reduce: false, speed: 15, last: 0, end: 600 };
+let current = null; // { sheet, summary, day, segs, crawl }
+let sweepRows = [];
+let sweepToken = 0;
+// The sweep runs the 6.0 to 12.0 grid, then, if the best is on its edge, the intervals past
+// that edge (review m3, DEVIATIONS V10). sweepEdge is set when everything is done.
+let sweepEdge = null;
+let lay = layout(valid.course);
+
+// ------------------------------------------------------------------ reading inputs
+
+function num(id) {
+  const raw = $(id).value.trim();
+  if (raw === '') return NaN;
+  const v = Number(raw);
+  return Number.isFinite(v) ? v : NaN;
+}
+
+function check(id, fn) {
+  try {
+    fn();
+    errors.delete(id);
+  } catch (e) {
+    if (!(e instanceof InputError)) throw e;
+    errors.set(id, e.message);
+  }
+}
+
+function need(ok, msg) {
+  if (!ok) throw new InputError(msg);
+}
+
+// Builds a candidate from every input and records each input's refusal message, using the
+// engine's own checks (PLAN.md 3.5 and K19). Nothing is clamped or replaced.
+function readAll() {
+  const course = clone(valid.course);
+  const params = clone(valid.params);
+  const oneGroup = [{ t: 0, size: 4, pace: 1 }];
+  for (const id of PARAM_IDS) {
+    const v = num(id);
+    check(id, () => validate(valid.course, oneGroup, { ...valid.params, [id]: v }));
+    if (!errors.has(id)) params[id] = v;
+  }
+  course.holes.forEach((hole, i) => {
+    const par = Number($(`par-${i}`).value);
+    const yards = num(`yards-${i}`);
+    const last = i === course.holes.length - 1;
+    const next = last ? hole.toNextTee : num(`next-${i}`);
+    const one = { ...valid.course, holes: valid.course.holes.map((h, j) => (j === i ? { ...h, par, yards } : h)) };
+    check(`yards-${i}`, () => validate(one, oneGroup, valid.params));
+    if (!last) {
+      const two = { ...valid.course, holes: valid.course.holes.map((h, j) => (j === i ? { ...h, toNextTee: next } : h)) };
+      check(`next-${i}`, () => validate(two, oneGroup, valid.params));
+    }
+    if (!errors.has(`yards-${i}`)) Object.assign(hole, { par, yards });
+    if (!last && !errors.has(`next-${i}`)) hole.toNextTee = next;
+  });
+  const tau = num('tau');
+  check('tau', () => validateInterval(tau));
+  const size = num('size');
+  check('size', () => validate(valid.course, [{ t: 0, size, pace: 1 }], valid.params));
+  const seed = num('seed');
+  check('seed', () => need(Number.isInteger(seed) && seed >= 0 && seed < 2 ** 32, 'Seed must be a whole number from 0 to 4294967295'));
+  const days = num('days');
+  check('days', () => need(Number.isInteger(days) && days >= 10 && days <= 400, 'Days must be a whole number from 10 to 400'));
+  const cand = {
+    course,
+    params,
+    tau: errors.has('tau') ? valid.tau : tau,
+    size: errors.has('size') ? valid.size : size,
+    seed: errors.has('seed') ? valid.seed : seed,
+    days: errors.has('days') ? valid.days : days,
+  };
+  // The tee sheet: the regular sheet from the interval, or the edited rows.
+  errors.delete('sheet');
+  errors.delete('course');
+  if (editedSheet) {
+    const rows = [...$('sheet-body').querySelectorAll('tr')].map((tr) => ({
+      t: num(tr.querySelector('.t').id),
+      size: num(tr.querySelector('.s').id),
+      pace: num(tr.querySelector('.p').id),
+    }));
+    check('sheet', () => validate(cand.course, rows, cand.params));
+    cand.sheet = rows;
+    cand.regular = false;
+  } else {
+    try {
+      cand.sheet = regularSheet(cand.course, cand.tau, cand.size, cand.params);
+      need(cand.sheet.length > 0, 'No tee time fits: a lone group could not finish by the close');
+    } catch (e) {
+      if (!(e instanceof InputError)) throw e;
+      errors.set('course', e.message);
+    }
+    cand.regular = true;
+  }
+  if (!errors.has('sheet') && !errors.has('course') && cand.sheet) {
+    check('course', () => validate(cand.course, cand.sheet, cand.params));
+  }
+  return cand;
+}
+
+function showErrors() {
+  const ids = [...document.querySelectorAll('[data-check]')].map((el) => el.id);
+  for (const id of ids) {
+    const el = $(id);
+    const msg = $(`${id}-msg`);
+    if (errors.has(id)) {
+      el.setAttribute('aria-invalid', 'true');
+      if (msg) {
+        msg.textContent = errors.get(id);
+        msg.hidden = false;
+      }
+    } else {
+      el.removeAttribute('aria-invalid');
+      if (msg) {
+        msg.textContent = '';
+        msg.hidden = true;
+      }
+    }
+  }
+  const sheetMsg = $('sheet-msg');
+  sheetMsg.textContent = errors.get('sheet') ?? '';
+  sheetMsg.hidden = !errors.has('sheet');
+  const holeErrs = [...errors.entries()].filter(([k]) => /^(yards|next)-/.test(k)).map(([, v]) => v);
+  if (errors.has('course')) holeErrs.push(errors.get('course'));
+  $('holes-msg').textContent = holeErrs.join(' ');
+  $('holes-msg').hidden = holeErrs.length === 0;
+  const stale = $('stale');
+  if (errors.size > 0) {
+    stale.textContent = `${[...new Set(errors.values())].join(' ')} The map, charts and summary still show the last valid inputs: interval ${fmt(valid.tau)} minutes, group size ${valid.size}, seed ${valid.seed}, ${valid.days} days.`;
+    stale.hidden = false;
+  } else {
+    stale.textContent = '';
+    stale.hidden = true;
+  }
+}
+
+// ------------------------------------------------------------------ computing
+
+function setStatus(s) {
+  $('app-status').textContent = s;
+}
+
+function onInputs({ resweep }) {
+  const cand = readAll();
+  showErrors();
+  if (errors.size > 0) return false;
+  const sweepChanged =
+    resweep ||
+    JSON.stringify([cand.course, cand.params, cand.size, cand.seed, cand.days]) !==
+      JSON.stringify([valid.course, valid.params, valid.size, valid.seed, valid.days]);
+  Object.assign(valid, cand);
+  lay = layout(valid.course);
+  computeCurrent();
+  if (sweepChanged) startSweep();
+  else finishText();
+  return true;
+}
+
+function computeCurrent() {
+  const { course, params, seed, days } = valid;
+  const sheet = valid.sheet;
+  const summary = summarize(course, sheet, params, seed, days);
+  const day = simulateDay(course, sheet, params, seed, 0, true);
+  const segs = day.groups.map((g) => segments(g, course));
+  const crawl = new Set(crawlingGroups(summary, params).map((n) => n - 1));
+  current = { sheet, summary, day, segs, crawl };
+  view.end = Math.ceil(Math.max(...day.groups.map((g) => g.finish)));
+  view.t = Math.min(view.t, view.end);
+  const scrub = $('scrub');
+  scrub.max = String(view.end);
+  scrub.value = String(Math.round(view.t));
+  if (!editedSheet) fillSheetTable(sheet);
+  $('sheet-mode').textContent = valid.regular
+    ? `Regular sheet: ${sheet.length} groups of ${valid.size}, every ${fmt(valid.tau)} minutes, the last one a lone group could finish by the close.`
+    : `Edited sheet: ${sheet.length} groups. Changing the interval or group size, or Reset, goes back to a regular sheet.`;
+  $('size-note').hidden = valid.size !== 5;
+  renderWaits();
+  renderGroups();
+  frame();
+}
+
+function startSweep() {
+  const token = ++sweepToken;
+  let taus = grid();
+  let extended = null;
+  sweepRows = [];
+  sweepEdge = null;
+  setStatus('computing');
+  finishText();
+  const step = (i) => {
+    if (token !== sweepToken) return;
+    if (i >= taus.length) {
+      if (extended === null) {
+        const extra = extensionFor(sweepRows);
+        if (extra.length) {
+          extended = edge(sweepRows);
+          taus = taus.concat(extra);
+          setTimeout(() => step(i), 0);
+          return;
+        }
+        extended = 'none';
+      }
+      sweepRows.sort((a, b) => a.tau - b.tau);
+      sweepEdge = {
+        lo: sweepRows[0].tau,
+        hi: sweepRows[sweepRows.length - 1].tau,
+        extended: extended === 'none' ? null : extended,
+        limit: extended === 'none' ? null : atLimit(sweepRows),
+      };
+      setStatus('ready');
+      $('progress').textContent = `Sweep done: ${taus.length} intervals, ${valid.days} days each, seed ${valid.seed}.`;
+      finishText();
+      return;
+    }
+    sweepRows.push(sweepRow(valid.course, valid.params, valid.size, valid.seed, valid.days, taus[i]));
+    $('progress').textContent = `Sweeping intervals: ${i + 1} of ${taus.length}.`;
+    if ((i + 1) % 10 === 0) renderServed();
+    setTimeout(() => step(i + 1), 0);
+  };
+  setTimeout(() => step(0), 0);
+}
+
+function sweepBest() {
+  return sweepEdge ? best(sweepRows) : null;
+}
+
+function finishText() {
+  const b = sweepBest();
+  $('summary').textContent = summaryText({
+    course: valid.course,
+    sheet: current.sheet,
+    summary: current.summary,
+    params: valid.params,
+    tau: valid.tau,
+    regular: valid.regular,
+    days: valid.days,
+    seed: valid.seed,
+    sweepBest: b,
+    sweepEdge,
+  });
+  $('best-tau').disabled = b === null;
+  $('best-tau').textContent = b === null ? 'Use the best interval (sweep running)' : `Use the best interval, ${fmt(b.tau)} minutes`;
+  renderServed();
+  updateQueueText();
+}
+
+function renderServed() {
+  const done = sweepEdge !== null;
+  const taus = done ? sweepRows.map((r) => r.tau) : grid();
+  const served = done ? sweepRows.map((r) => r.served) : taus.map((_, i) => (i < sweepRows.length ? sweepRows[i].served : NaN));
+  const b = sweepBest();
+  const range = done ? ` ${sweepRangeText(sweepEdge)}` : '';
+  const cap = `Synthetic data. Players served without a crawl at each regular interval, ${valid.days} days, seed ${valid.seed}, groups of ${valid.size}.${b ? ` Best: ${fmt(b.tau)} minutes, ${b.served} players.${range.trimEnd()}` : ' Sweep running.'}`;
+  $('served-chart').innerHTML = servedChart(taus, served, valid.tau, b ? b.tau : null, cap);
+  $('served-cap').textContent = cap;
+}
+
+function renderWaits() {
+  const w = current.summary.waitByHole;
+  const top = topWaitHoles(valid.course, w, 3).map((x) => x.hole);
+  const cap = `Synthetic data. Mean wait per group on each hole, all stages, for the current sheet over ${valid.days} days. Most waiting on holes ${top.join(', ')}.`;
+  $('wait-chart').innerHTML = waitChart(valid.course, w, cap);
+  $('wait-cap').textContent = cap;
+  const body = $('wait-body');
+  body.textContent = '';
+  w.forEach((v, i) => {
+    const tr = document.createElement('tr');
+    for (const c of [String(i + 1), String(valid.course.holes[i].par), fmt(v, 2)]) {
+      const td = document.createElement('td');
+      td.textContent = c;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  });
+}
+
+function renderGroups() {
+  const { summary, sheet } = current;
+  const body = $('group-body');
+  body.textContent = '';
+  summary.V.forEach((v, i) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      String(i + 1),
+      clock(valid.course.firstTee, sheet[i].t),
+      String(sheet[i].size),
+      fmt(v, 1),
+      fmt(100 * summary.crawlShare[i], 0),
+      i < summary.nStar ? 'yes' : 'no',
+    ];
+    for (const c of cells) {
+      const td = document.createElement('td');
+      td.textContent = c;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  });
+}
+
+// ------------------------------------------------------------------ the map
+
+function statesAt(t) {
+  return current.segs.map((s) => stateAt(s, t));
+}
+
+function frame() {
+  if (!current) return;
+  const states = statesAt(view.t);
+  const { placed, queues } = placeGroups(lay, states);
+  const top = topWaitHoles(valid.course, current.summary.waitByHole, 1)[0];
+  const ctx = $('map').getContext('2d');
+  draw(ctx, lay, {
+    placed,
+    queues,
+    clock: clock(valid.course.firstTee, view.t),
+    crawling: current.crawl,
+    highlight: top ? top.hole : 0,
+  });
+  $('clock').textContent = `${clock(valid.course.firstTee, view.t)} (minute ${Math.round(view.t)} of ${view.end})`;
+  $('scrub').value = String(Math.round(view.t));
+}
+
+function updateQueueText() {
+  if (!current) return;
+  $('queue-text').textContent = queueText(valid.course, statesAt(view.t), view.t, valid.course.firstTee);
+}
+
+function setTime(t) {
+  view.t = Math.max(0, Math.min(view.end, t));
+  frame();
+  if (!view.playing) updateQueueText();
+}
+
+function setPlaying(on) {
+  view.playing = on && !view.reduce;
+  $('play').textContent = view.playing ? 'Pause' : 'Play';
+  $('play').setAttribute('aria-pressed', String(view.playing));
+  if (view.playing) {
+    if (view.t >= view.end) view.t = 0;
+    view.last = performance.now();
+    requestAnimationFrame(tick);
+  } else {
+    updateQueueText();
+  }
+}
+
+function tick(now) {
+  if (!view.playing) return;
+  const dt = Math.min(0.25, (now - view.last) / 1000);
+  view.last = now;
+  view.t = Math.min(view.end, view.t + dt * view.speed);
+  frame();
+  if (view.t >= view.end) setPlaying(false);
+  else requestAnimationFrame(tick);
+}
+
+function setReduce(on) {
+  view.reduce = on;
+  $('reduce').checked = on;
+  if (on) setPlaying(false);
+  $('play').hidden = on;
+  $('step15').hidden = !on;
+  $('motion-note').textContent = on
+    ? 'Reduced motion is on: the map never moves by itself. Use Step 15 minutes, the time slider or the arrow keys.'
+    : 'Reduced motion is off: Play animates the day.';
+}
+
+function setTau(v) {
+  const t = Math.round(v * 10) / 10;
+  $('tau').value = fmt(t);
+  $('tau-range').value = fmt(t);
+  editedSheet = null;
+  onInputs({ resweep: false });
+}
+
+function onMapKey(e) {
+  const big = e.shiftKey;
+  let handled = true;
+  switch (e.key) {
+    case 'ArrowRight':
+      setTime(view.t + (big ? 10 : 1));
+      break;
+    case 'ArrowLeft':
+      setTime(view.t - (big ? 10 : 1));
+      break;
+    case 'Home':
+      setTime(0);
+      break;
+    case 'End':
+      setTime(view.end);
+      break;
+    case ' ':
+    case 'Spacebar':
+      if (view.reduce) setTime(view.t + 15);
+      else setPlaying(!view.playing);
+      break;
+    case 'ArrowUp':
+      setTau(Math.min(20, valid.tau + (big ? 1 : 0.1)));
+      break;
+    case 'ArrowDown':
+      setTau(Math.max(4, valid.tau - (big ? 1 : 0.1)));
+      break;
+    default:
+      handled = false;
+  }
+  if (handled) e.preventDefault();
+}
+
+// ------------------------------------------------------------------ tables
+
+function cellInput(cls, id, value, label, attrs) {
+  const inp = document.createElement('input');
+  inp.type = 'number';
+  inp.className = cls;
+  inp.id = id;
+  inp.value = String(value);
+  inp.setAttribute('aria-label', label);
+  for (const [k, v] of Object.entries(attrs)) inp.setAttribute(k, v);
+  return inp;
+}
+
+function fillHoleTable() {
+  const body = $('holes-body');
+  body.textContent = '';
+  valid.course.holes.forEach((h, i) => {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = String(i + 1);
+    tr.appendChild(th);
+    const tdPar = document.createElement('td');
+    const sel = document.createElement('select');
+    sel.id = `par-${i}`;
+    sel.setAttribute('aria-label', `Hole ${i + 1} par`);
+    for (const p of [3, 4, 5]) {
+      const o = document.createElement('option');
+      o.value = String(p);
+      o.textContent = String(p);
+      o.selected = p === h.par;
+      sel.appendChild(o);
+    }
+    tdPar.appendChild(sel);
+    tr.appendChild(tdPar);
+    const tdY = document.createElement('td');
+    const y = cellInput('y', `yards-${i}`, h.yards, `Hole ${i + 1} length, yards`, { step: '5', 'data-check': '1' });
+    tdY.appendChild(y);
+    tr.appendChild(tdY);
+    const tdN = document.createElement('td');
+    if (i < valid.course.holes.length - 1) {
+      tdN.appendChild(cellInput('n', `next-${i}`, h.toNextTee, `Walk from hole ${i + 1} green to hole ${i + 2} tee, yards`, { step: '5', 'data-check': '1' }));
+    } else {
+      tdN.textContent = 'not counted';
+    }
+    tr.appendChild(tdN);
+    body.appendChild(tr);
+  });
+}
+
+function fillSheetTable(sheet) {
+  const body = $('sheet-body');
+  body.textContent = '';
+  sheet.forEach((g, i) => addSheetRow(body, g, i));
+}
+
+function addSheetRow(body, g, i) {
+  const tr = document.createElement('tr');
+  const th = document.createElement('th');
+  th.scope = 'row';
+  th.textContent = String(i + 1);
+  tr.appendChild(th);
+  const tdT = document.createElement('td');
+  tdT.appendChild(cellInput('t', `sheet-t-${i}`, fmt(g.t, 1), `Group ${i + 1} booked time, minutes after the first tee`, { step: '0.1' }));
+  tr.appendChild(tdT);
+  const tdC = document.createElement('td');
+  tdC.className = 'c';
+  tdC.textContent = clock(valid.course.firstTee, g.t);
+  tr.appendChild(tdC);
+  const tdS = document.createElement('td');
+  tdS.appendChild(cellInput('s', `sheet-s-${i}`, g.size, `Group ${i + 1} size`, { step: '1', min: '1', max: '5' }));
+  tr.appendChild(tdS);
+  const tdP = document.createElement('td');
+  tdP.appendChild(cellInput('p', `sheet-p-${i}`, g.pace, `Group ${i + 1} pace factor`, { step: '0.05' }));
+  tr.appendChild(tdP);
+  body.appendChild(tr);
+}
+
+function fillAssumptions() {
+  for (const id of PARAM_IDS) $(id).value = String(valid.params[id]);
+}
+
+// ------------------------------------------------------------------ export
+
+function exportCsv() {
+  const meta = `Seed ${valid.seed}. ${valid.regular ? `Interval ${fmt(valid.tau)} minutes.` : 'Edited tee sheet.'} Times are minutes after the first tee at ${valid.course.firstTee}.`;
+  const text = dayCsv(valid.course, current.sheet, current.day, meta);
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pace-of-play-synthetic-day-seed${valid.seed}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('export-note').textContent = `Wrote ${a.download}, ${text.split('\n').length - 3} rows, labelled Synthetic data in its first line.`;
+}
+
+// ------------------------------------------------------------------ wiring
+
+function init() {
+  fillHoleTable();
+  fillAssumptions();
+  $('tau').value = fmt(valid.tau);
+  $('tau-range').value = fmt(valid.tau);
+  $('size').value = String(valid.size);
+  $('seed').value = String(valid.seed);
+  $('days').value = String(valid.days);
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  setReduce(Boolean(mq && mq.matches));
+  $('reduce').addEventListener('change', (e) => setReduce(e.target.checked));
+  $('play').addEventListener('click', () => setPlaying(!view.playing));
+  $('step15').addEventListener('click', () => setTime(view.t + 15));
+  $('back10').addEventListener('click', () => setTime(view.t - 10));
+  $('fwd10').addEventListener('click', () => setTime(view.t + 10));
+  $('start').addEventListener('click', () => setTime(0));
+  $('scrub').addEventListener('input', (e) => setTime(Number(e.target.value)));
+  $('speed').addEventListener('change', (e) => {
+    view.speed = Number(e.target.value);
+  });
+  $('map').addEventListener('keydown', onMapKey);
+  $('tau-range').addEventListener('input', (e) => {
+    $('tau').value = e.target.value;
+    editedSheet = null;
+    onInputs({ resweep: false });
+  });
+  $('tau').addEventListener('change', () => {
+    if (!Number.isNaN(num('tau'))) $('tau-range').value = $('tau').value;
+    editedSheet = null;
+    onInputs({ resweep: false });
+  });
+  $('size').addEventListener('change', () => {
+    editedSheet = null;
+    onInputs({ resweep: false });
+  });
+  for (const id of ['seed', 'days', ...PARAM_IDS]) $(id).addEventListener('change', () => onInputs({ resweep: false }));
+  $('holes-body').addEventListener('change', () => onInputs({ resweep: false }));
+  $('sheet-body').addEventListener('change', () => {
+    editedSheet = true;
+    onInputs({ resweep: false });
+  });
+  $('sheet-add').addEventListener('click', () => {
+    const body = $('sheet-body');
+    const rows = body.querySelectorAll('tr');
+    const lastT = rows.length ? num(rows[rows.length - 1].querySelector('.t').id) : 0;
+    addSheetRow(body, { t: Number.isFinite(lastT) ? lastT + valid.tau : 0, size: valid.size, pace: 1 }, rows.length);
+    editedSheet = true;
+    onInputs({ resweep: false });
+  });
+  $('sheet-remove').addEventListener('click', () => {
+    const rows = $('sheet-body').querySelectorAll('tr');
+    if (rows.length > 1) rows[rows.length - 1].remove();
+    editedSheet = true;
+    onInputs({ resweep: false });
+  });
+  $('sheet-reset').addEventListener('click', () => {
+    editedSheet = null;
+    onInputs({ resweep: false });
+  });
+  $('best-tau').addEventListener('click', () => {
+    const b = sweepBest();
+    if (b) setTau(b.tau);
+  });
+  $('export').addEventListener('click', exportCsv);
+  onInputs({ resweep: true });
+}
+
+init();
+})();
+</script>
+</body>
+</html>

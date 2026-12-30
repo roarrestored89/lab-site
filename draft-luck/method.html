@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method</title><style>
+:root{color-scheme:light;--surface:#ffffff;--panel:#f5f5f5;--ink:#191919;--ink2:#5c5c5c;
+--line:#d9d9d9;--blue:#257de0;--orange:#f47230;--red:#ec4647;--link:#1a5fb4;--note:#fff6e0}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--surface:#191919;--panel:#242424;
+--ink:#efefef;--ink2:#9c9c9c;--line:#3a3a3a;--blue:#338ced;--orange:#e76624;--red:#eb6263;
+--link:#84b9f3;--note:#2d2716}}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.55 system-ui,-apple-system,
+"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:980px;margin:0 auto;padding:16px}
+a{color:var(--link)} code{overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.notice{background:var(--note);border:1px solid var(--line);border-radius:6px;padding:10px 14px;
+margin:12px 0}
+.label{font-weight:700}
+.disclosure{border-left:4px solid #ec4647;padding:6px 12px;margin:12px 0}
+.tablewrap{overflow-x:auto} table{border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:12px 0} figure svg{max-width:100%;height:auto} figcaption{color:var(--ink2);
+font-size:14px} .card svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:8px;color:var(--ink2);
+font-size:14px}
+.pass{font-weight:700}
+</style></head>
+<body><nav><a href="index.html">Draft Luck</a> <a href="method.html">Method</a> <a href="checks.html">Checks</a> <a href="replay.html">2025 replay</a> <a href="synthetic.html">Synthetic league</a></nav><main>
+<h1>Method</h1>
+<div class="notice"><span class="label">Synthetic data.</span> Leagues, managers, drafts and the draft board are synthetic. Entertainment, not betting advice.</div>
+
+<h2>League format</h2>
+<p>12 teams, a 13-round snake draft, a weekly lineup of QB, two RB, two WR, TE and one FLEX
+(RB, WR or TE), full PPR scoring, weeks 1 to 14, one game a week. No kickers, defenses,
+waivers or trades. A tied game is half a win for each team.</p>
+<h2>The season split</h2>
+<p>All-play wins count, for each week, the share of the other 11 teams a score beat, ties as
+half. Then, in a fixed order:</p>
+<ul>
+<li><b>Picks</b>: all-play wins if every team started its best possible lineup every week,
+minus 7. This measures the roster the draft produced.</li>
+<li><b>Lineups</b>: all-play wins with the lineups actually started, minus the best-lineup
+all-play wins. Every team switches at once, so this is lineup choices compared with the rest
+of the league.</li>
+<li><b>Schedule</b>: actual wins minus all-play wins.</li>
+</ul>
+<p>The three add exactly to actual wins minus 7, and each sums to zero over a league. The
+arithmetic is done in whole units of 1/22 of a win, so ties are exact.</p>
+<h2>The draft comparison</h2>
+<p>For each world, 2,000 simulated drafts redraw the whole room with
+market drafters, who take the best allowed player on their own board: the draft-day rank plus
+a random spread that grows with the rank. Each real roster is compared with the
+2,000 simulated rosters from its own slot, twice: on paper (the best
+weekly lineup by the board's projections) and on results (the best weekly lineup on actual
+points). A percentile counts the simulated rosters below, ties as half.</p>
+<div class="tablewrap"><table><tr><th class="">On paper band</th><th class="">Result band</th><th class="">Card sentence</th></tr><tr><td class="">High</td><td class="">High</td><td class="">Strong on paper and strong in results.</td></tr><tr><td class="">High</td><td class="">Middle</td><td class="">Strong on paper, middling in results.</td></tr><tr><td class="">High</td><td class="">Low</td><td class="">Strong on paper, weak in results: either the draft-day board overrated this roster or the players underperformed. One season can&#x27;t say which.</td></tr><tr><td class="">Middle</td><td class="">High</td><td class="">Ordinary on paper, strong in results: either this drafter saw something the draft-day board missed or the players outperformed. One season can&#x27;t say which.</td></tr><tr><td class="">Middle</td><td class="">Middle</td><td class="">About what an average drafter gets from this slot.</td></tr><tr><td class="">Middle</td><td class="">Low</td><td class="">Ordinary on paper, weak in results.</td></tr><tr><td class="">Low</td><td class="">High</td><td class="">Low paper grade, strong results: either this drafter saw something the draft-day board missed or the players outperformed. One season can&#x27;t say which.</td></tr><tr><td class="">Low</td><td class="">Middle</td><td class="">Weak on paper, middling in results.</td></tr><tr><td class="">Low</td><td class="">Low</td><td class="">Weak on paper and weak in results.</td></tr></table></div>
+<p>High means a percentile of at least 70, Low at most 30.</p>
+<p><b>Post hoc, added after the review.</b> On set 4027, 400 of the 441 teams with a Low paper grade and a High result were planted sharp drafters, and 395 of the 421 teams with a High paper grade and a Low result were market drafters. The paper grade measures agreement with the draft-day board, not drafting skill: a drafter who knows more than the board leaves it and rates low on paper. So the sentences for a gap between the two grades name both readings and do not pick one. Synthetic data.</p>
+<h2>The synthetic world</h2>
+<p>Synthetic data. Each world has 264 players on 32 pro teams. The spread of talent,
+the week to week swings and the missed games are calibrated from real nflverse weekly stats,
+2023 to 2025, regular season weeks 1 to 14. The draft-day board estimates each player's per
+game mean with a 20% error on the log scale; that error and the rank spread are assumptions,
+because no ADP data is used (DECISIONS.md D4 and D7).</p>
+<div class="tablewrap"><table><tr><th class="">Position</th><th class="num">Pool</th><th class="num">True ppg, rank 1</th><th class="num">True ppg, replacement rank</th><th class="num">Shrink</th><th class="num">Weekly CV</th><th class="num">Missed weeks %</th><th class="num">Weekly injury chance</th></tr><tr><td class="">QB</td><td class="num">36</td><td class="num">22.25</td><td class="num">17.00</td><td class="num">0.793</td><td class="num">0.465</td><td class="num">12.2</td><td class="num">0.0535</td></tr><tr><td class="">RB</td><td class="num">84</td><td class="num">23.25</td><td class="num">11.44</td><td class="num">0.944</td><td class="num">0.690</td><td class="num">13.0</td><td class="num">0.0575</td></tr><tr><td class="">WR</td><td class="num">108</td><td class="num">22.21</td><td class="num">12.25</td><td class="num">0.886</td><td class="num">0.677</td><td class="num">13.0</td><td class="num">0.0575</td></tr><tr><td class="">TE</td><td class="num">36</td><td class="num">15.31</td><td class="num">9.96</td><td class="num">0.775</td><td class="num">0.638</td><td class="num">11.5</td><td class="num">0.0501</td></tr></table></div>
+<p>Calibration targets are real data: nflverse weekly player stats, REG weeks 1 to 14, 2023, 2024, 2025, from
+<a href="https://github.com/nflverse/nflverse-data/releases/tag/stats_player">nflverse-data</a>, retrieved
+2026-12-24, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes made: kept QB, RB, WR and TE rows from regular season weeks 1 to 14; used fantasy_points_ppr rounded to tenths; reduced 2023 to 2025 to summary statistics to calibrate the synthetic worlds; for the 2025 replay, built a draft board from shrunk 2024 points per game and scored real 2025 weekly points. Not endorsed by nflverse. Bye weeks follow
+the 2025 count of teams on bye in each of weeks 5 to 14.</p>
+<h2>What an average drafter gets from each slot</h2>
+<p>Mean over the 40 worlds of the tuning set, in points. Synthetic data.</p>
+<div class="tablewrap"><table><tr><th class="num">Slot</th><th class="num">On paper median</th><th class="num">Result median</th><th class="num">Result 10th pct</th><th class="num">Result 90th pct</th></tr><tr><td class="num">1</td><td class="num">1380.8</td><td class="num">1566.5</td><td class="num">1420.2</td><td class="num">1719.2</td></tr><tr><td class="num">2</td><td class="num">1353.8</td><td class="num">1560.4</td><td class="num">1409.5</td><td class="num">1717.8</td></tr><tr><td class="num">3</td><td class="num">1333.7</td><td class="num">1538.4</td><td class="num">1387.5</td><td class="num">1696.9</td></tr><tr><td class="num">4</td><td class="num">1322.2</td><td class="num">1535.3</td><td class="num">1383.8</td><td class="num">1694.0</td></tr><tr><td class="num">5</td><td class="num">1313.6</td><td class="num">1533.9</td><td class="num">1379.5</td><td class="num">1696.0</td></tr><tr><td class="num">6</td><td class="num">1307.7</td><td class="num">1532.1</td><td class="num">1376.9</td><td class="num">1693.4</td></tr><tr><td class="num">7</td><td class="num">1302.4</td><td class="num">1524.9</td><td class="num">1371.2</td><td class="num">1687.9</td></tr><tr><td class="num">8</td><td class="num">1298.1</td><td class="num">1521.2</td><td class="num">1366.6</td><td class="num">1684.4</td></tr><tr><td class="num">9</td><td class="num">1294.7</td><td class="num">1521.5</td><td class="num">1367.4</td><td class="num">1682.7</td></tr><tr><td class="num">10</td><td class="num">1292.9</td><td class="num">1520.5</td><td class="num">1368.9</td><td class="num">1681.1</td></tr><tr><td class="num">11</td><td class="num">1291.3</td><td class="num">1523.7</td><td class="num">1374.7</td><td class="num">1680.9</td></tr><tr><td class="num">12</td><td class="num">1289.5</td><td class="num">1525.2</td><td class="num">1378.2</td><td class="num">1677.0</td></tr></table></div>
+<h2>Managers</h2>
+<p>Drafters are market (the reference), sharp (their board is built halfway, on the log scale,
+between the board's estimate and the true mean) or reacher (2.5 times the market's spread).
+Lineup managers start the best lineup by a noisy projection that blends the board with points
+so far; attentive, average and careless managers differ in noise and in how often they skip a
+week and leave last week's lineup in place. In mixed leagues each drafter is drawn sharp with
+chance one in four, reacher one in four and market one in two. Null leagues are all market
+drafters.</p>
+<h2>Limits</h2>
+<ul><li>One season per team: the result percentile mixes drafting edge and luck. How much a High result says about skill depends on how big real drafting edges are, which this project cannot measure (see the smaller-edge table on the Checks page).</li><li>The draft board is synthetic. Its accuracy (a 20% error on the log scale) and its spread are assumptions, not measurements, and the planted edge is large. A real market and real edges could make one season tell much less.</li><li>Draft and hold: no waivers or trades, which move a lot of value in real leagues.</li><li>The reference room is all market drafters. In a room with sharp drafters, a market drafter looks better than average on paper (mean percentile 79.0 in the held-out check) and worse than average in results (mean 37.0), because the sharp drafters take the players who beat the board.</li><li>On paper value ignores depth beyond bye cover; lineup managers follow simple rules.</li><li>Entertainment, not betting advice.</li></ul>
+
+<footer><p>Synthetic data: every league, manager, draft and draft board on this site
+is synthetic. Real data: nflverse weekly player stats, <a href="https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.parquet">stats_player_week_2023.parquet</a> (retrieved 2026-12-24), <a href="https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.parquet">stats_player_week_2024.parquet</a> (retrieved 2026-12-24), <a href="https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.parquet">stats_player_week_2025.parquet</a> (retrieved 2026-12-24). License: nflverse-data is released under <a href="https://github.com/nflverse/nflverse-data/blob/master/LICENSE.md">CC BY 4.0</a>; the underlying NFL data belong to their owners. Entertainment, not betting advice. Plan sha256 <code>af2064e5f5c3816d1a92cb8e40859b86fa2b86d088bb5c3f584cfd90b01a00f8</code>.</p></footer>
+</main></body></html>

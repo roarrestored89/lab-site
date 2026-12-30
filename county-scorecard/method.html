@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Method: County Scorecard</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:980px;margin:0 auto;
+padding:0 16px 40px;color:#1d2125;line-height:1.45}
+header.site{border-bottom:1px solid #ccd;padding:10px 0;margin-bottom:12px}
+header.site a{margin-right:14px}
+h1{font-size:1.6em;margin:.4em 0}
+h2{font-size:1.2em;margin-top:1.6em;border-top:1px solid #dde;padding-top:.8em}
+a{color:#1f4f8f}
+table{border-collapse:collapse;margin:.5em 0;font-size:.92em}
+th,td{border-bottom:1px solid #e3e3ea;padding:3px 8px;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right}
+.note{color:#555;font-size:.9em}
+.unr{color:#555;font-size:.9em;font-weight:normal}
+.limit{color:#5a4a00;background:#fff8dc;padding:4px 8px;font-size:.9em}
+.lab{font-weight:600}
+.fail{color:#9b1c1c;font-weight:600}
+.pass{color:#1d6b2f;font-weight:600}
+.rank{font-weight:600}
+figure{margin:.4em 0}
+figcaption{font-size:.8em;color:#555}
+footer{border-top:1px solid #ccd;margin-top:30px;padding-top:10px;font-size:.85em;color:#333}
+#results a{display:block;padding:2px 0}
+input#q{font-size:1.1em;padding:6px;width:100%;max-width:420px}
+.synthetic{border:2px dashed #888;padding:8px 12px}</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}</style>
+</head><body><header class="site"><a href="index.html">County Scorecard: county search</a><a href="method.html">Method</a><a href="checks.html">Checks</a><a href="sources.html">Sources</a></header><h1>Method</h1>
+<p>The plan, with every rule below, was written and its sha256 hash committed before any result
+code ran (<span class="preview-doc">PLAN.md</span> (in the project repository), <span class="preview-doc">prereg.lock</span> (in the project repository)). Choices made
+along the way are in <span class="preview-doc">DECISIONS.md</span> (in the project repository); changes after results are in
+<span class="preview-doc">DEVIATIONS.md</span> (in the project repository).</p>
+<h2>Measures</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><thead><tr><th></th><th>Measure</th><th>Source</th><th>Periods</th><th>Range</th></tr></thead>
+<tbody><tr><td>M1</td><td>Unemployment rate, percent of the civilian labor force</td><td>U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics, annual averages, as republished by USDA ERS (county unemployment file, 2000 to 2023)</td><td>2019 and 2023</td><td>BLS publishes no margin of error for county unemployment rates, so none is shown and no call is made.</td></tr><tr><td>M2</td><td>People in poverty, percent, all ages</td><td>U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE)</td><td>2019 and 2025</td><td>Range: the 90 percent confidence interval published by SAIPE.</td></tr><tr><td>M3</td><td>Children under 18 in poverty, percent</td><td>U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE)</td><td>2019 and 2025</td><td>Range: the 90 percent confidence interval published by SAIPE.</td></tr><tr><td>M4</td><td>Uninsured, percent of people under 65</td><td>U.S. Census Bureau, Small Area Health Insurance Estimates (SAHIE)</td><td>2019 and 2024</td><td>Range: the estimate plus or minus the published 90 percent margin of error.</td></tr><tr><td>M5</td><td>Median household income, in 2024 dollars</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B19013 (table-based summary file)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus the published 90 percent margin of error.</td></tr><tr><td>M6</td><td>Bachelor&#x27;s degree or higher, percent of people 25 and over</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B15002 (variance replicate estimate table)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus a 90 percent margin computed from the Census Bureau&#x27;s published replicate estimates (the method Census uses for published margins; not checked against the data profile tables).</td></tr><tr><td>M7</td><td>Households with a broadband subscription of any type, percent</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B28002 (variance replicate estimate table)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus a 90 percent margin computed from the Census Bureau&#x27;s published replicate estimates (the method Census uses for published margins; not checked against the data profile tables).</td></tr><tr><td>M8</td><td>Homeownership: owner-occupied share of occupied housing units, percent</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B25003 (variance replicate estimate table)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus a 90 percent margin computed from the Census Bureau&#x27;s published replicate estimates (the method Census uses for published margins; not checked against the data profile tables).</td></tr><tr><td>M9</td><td>Renter households paying 30 percent or more of income for gross rent, percent</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B25070 (variance replicate estimate table)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus a 90 percent margin computed from the Census Bureau&#x27;s published replicate estimates (the method Census uses for published margins; not checked against the data profile tables).</td></tr><tr><td>M10</td><td>Labor force participation, percent of people 16 and over</td><td>U.S. Census Bureau, American Community Survey 5-year estimates, table B23025 (variance replicate estimate table)</td><td>2015-2019 and 2020-2024</td><td>Range: the estimate plus or minus a 90 percent margin computed from the Census Bureau&#x27;s published replicate estimates (the method Census uses for published margins; not checked against the data profile tables).</td></tr></tbody></table></div>
+<p class="limit">Limits: margins cover sampling or model error only, not nonsampling error. The ACS
+2020-2024 period includes 2020, when collection was disrupted. LAUS county rates have no published
+margin and come from the ERS copy, which ends in 2023. Margins for ACS percents come from the 80
+published replicate estimates and are not checked against the data profile tables. The income
+price index may differ slightly from Census's own comparison profiles.</p>
+<h2>How a comparison is read</h2>
+<ul>
+<li>Every figure and range is shown rounded to display precision (one decimal for percents, whole
+dollars for income). Each comparison reads both the rounded ranges and the unrounded ones.</li>
+<li>County against a peer or the nation: if the two 90 percent ranges overlap or touch, either as
+printed or before rounding, the label is "too close to call". A call needs a clear gap both ways:
+if the county's range is wholly above, "higher"; wholly below, "lower". If a source publishes no
+margin, "no margin published" and no call. If a figure is missing, "no data".</li>
+<li>Where the printed ranges show a gap but the unrounded ranges overlap, the page adds "the
+ranges overlap before rounding" beside the label. This happens 58 times. The plan
+read the rounded ranges only, so these were calls until the independent review found that rounding
+alone had separated them; the rule was tightened after results (DEVIATIONS.md R2).</li>
+<li>Percent ranges are printed within 0 to 100. A computed end below 0 or above 100 is shown as 0
+or 100, with a note; labels use the computed range, and capping changes none of them
+(DEVIATIONS.md R8). The CSV export keeps the computed ends and says so on every row.</li>
+<li>Trend: the same rule between the earlier and the latest figure gives "rose", "fell" or "too
+close to call". If the county's code is in only one of the two files, "no trend: geography
+changed".</li>
+<li>Rank: shown for a measure only if all ten peer comparisons are "higher" or "lower"; it is
+then 1 plus the number of peers the county is lower than, among 11 counties, with 1 the highest
+value. Otherwise the page says how many peers were too close to call. Unemployment never gets a
+rank. There is no rank across measures and no rank against all counties.</li>
+<li>Labels say higher or lower, never better or worse.</li>
+<li>Census's testing instructions say that overlapping intervals are not a valid significance
+test. The overlap rule is the one the brief asked for, and it decides every label. The Census
+z-test is computed beside it for every comparison and its counts are on the checks page: the
+overlap rule calls fewer differences than the z-test would.</li>
+</ul>
+<h2>Peers</h2>
+<p>For each county: the ten counties with the same 2023 Rural-Urban Continuum Code and the same
+Census region, closest in 2020 Census population on a log scale, ties broken by county code. If
+fewer than ten other counties share the code in the region, the pool is the same code
+nationwide (9 counties). Peers are chosen by size,
+urban-rural class and region only; they may differ in many other ways.</p>
+<p class="limit">Limits: the peer set depends on which population count is used. With 2025
+population estimates in place of the 2020 count, the median county keeps 8
+of its ten peers, and 80.8 percent keep six or more; the plan asked for a
+median of at least 8 and at least 90 percent (check V3a did not pass). The rule was not
+changed.</p>
+<h2>Results, by measure</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><thead><tr><th></th><th>Measure</th><th class="num">Peer comparisons too close to
+call</th><th class="num">Counties with a rank</th><th>Trend labels</th></tr></thead>
+<tbody><tr><td>M1</td><td>Unemployment rate</td><td class='num'>n/a</td><td class='num'>0</td><td>no data 10, no margin published 3,132, no trend: geography changed 2</td></tr><tr><td>M2</td><td>Poverty, all ages</td><td class='num'>70.9 percent</td><td class='num'>36</td><td>fell 34, no data 1, no trend: geography changed 11, rose 14, too close to call 3,084</td></tr><tr><td>M3</td><td>Child poverty</td><td class='num'>83.6 percent</td><td class='num'>16</td><td>fell 30, no data 1, no trend: geography changed 11, rose 4, too close to call 3,098</td></tr><tr><td>M4</td><td>Uninsured under 65</td><td class='num'>40.2 percent</td><td class='num'>160</td><td>fell 725, no data 1, no trend: geography changed 11, rose 63, too close to call 2,344</td></tr><tr><td>M5</td><td>Median household income</td><td class='num'>46.9 percent</td><td class='num'>246</td><td>fell 40, no data 1, no trend: geography changed 11, rose 608, too close to call 2,484</td></tr><tr><td>M6</td><td>Bachelor&#x27;s degree or higher</td><td class='num'>43.5 percent</td><td class='num'>363</td><td>fell 11, no data 1, no trend: geography changed 11, rose 1,068, too close to call 2,053</td></tr><tr><td>M7</td><td>Broadband subscription</td><td class='num'>60.6 percent</td><td class='num'>94</td><td>fell 1, no data 1, no trend: geography changed 11, rose 2,766, too close to call 365</td></tr><tr><td>M8</td><td>Homeownership</td><td class='num'>50.6 percent</td><td class='num'>241</td><td>fell 41, no data 1, no trend: geography changed 11, rose 458, too close to call 2,633</td></tr><tr><td>M9</td><td>Rent of 30 percent or more of income</td><td class='num'>81.1 percent</td><td class='num'>21</td><td>fell 87, no data 16, no trend: geography changed 11, rose 185, too close to call 2,845</td></tr><tr><td>M10</td><td>Labor force participation</td><td class='num'>43.1 percent</td><td class='num'>195</td><td>fell 261, no trend: geography changed 11, rose 193, too close to call 2,679</td></tr></tbody></table></div>
+<p class="note">Shares exclude comparisons with no data or no margin. Unemployment has no
+margin, so it has no share.</p>
+<h2>Universe</h2>
+<p>The 3,144 counties and county equivalents of the 50 states and DC in the 2023 Rural-Urban
+Continuum Codes, with Connecticut's nine planning regions. Puerto Rico and the island areas are
+left out. Where a source still uses Connecticut's old counties or Alaska's old Valdez-Cordova
+area, those figures are shown as no data or as a geography change, never matched by name.</p>
+<footer><p><b>Sources, retrieval dates and license notes.</b> Real public data. Every figure links to its source table. The full list of downloaded files, with URLs, retrieval times, sizes and sha256 hashes, is on the <a href="sources.html">sources page</a>.</p><ul><li><a href="https://www.ers.usda.gov/media/5497/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.csv">U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), annual averages, as republished by USDA Economic Research Service (county unemployment file)</a>. Retrieved 2026-12-24 (UTC). U.S. Bureau of Labor Statistics, Local Area Unemployment Statistics (LAUS), as republished by USDA ERS. U.S. government work. BLS publishes no margin of error for county rates. No endorsement by BLS or USDA is implied.</li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt">U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE), 2015 to 2025</a>. Retrieved 2026-12-24 (UTC). U.S. Census Bureau data. Census says its tables are freely available for public use and no permission is needed. Cite the U.S. Census Bureau; no endorsement by the Census Bureau is implied.</li><li><a href="https://www2.census.gov/programs-surveys/sahie/datasets/time-series/estimates-acs/sahie-2024-csv.zip">U.S. Census Bureau, Small Area Health Insurance Estimates (SAHIE), 2015 to 2024</a>. Retrieved 2026-12-24 (UTC). U.S. Census Bureau data. Census says its tables are freely available for public use and no permission is needed. Cite the U.S. Census Bureau; no endorsement by the Census Bureau is implied.</li><li><a href="https://www2.census.gov/programs-surveys/acs/replicate_estimates/2024/data/5-year/050/B15002.csv.zip">U.S. Census Bureau, American Community Survey 5-year estimates, 2015-2019 and 2020-2024: table-based summary files and variance replicate estimate tables</a>. Retrieved 2026-12-24 (UTC). U.S. Census Bureau data. Census says its tables are freely available for public use and no permission is needed. Cite the U.S. Census Bureau; no endorsement by the Census Bureau is implied.</li><li><a href="https://www2.census.gov/programs-surveys/demo/tables/p60/289/annual-index-value_annual-percent-change.xls">U.S. Census Bureau, P60-289 price index table (C-CPI-U, a BLS series, as published by Census), used to move 2015-2019 incomes to 2024 dollars</a>. Retrieved 2026-12-24 (UTC). U.S. Census Bureau data. Census says its tables are freely available for public use and no permission is needed. Cite the U.S. Census Bureau; no endorsement by the Census Bureau is implied.</li><li><a href="https://www.ers.usda.gov/media/5768/2023-rural-urban-continuum-codes.csv">USDA Economic Research Service, Rural-Urban Continuum Codes 2023 and 2013, with Census 2020 and 2010 population counts (peer rule)</a>. Retrieved 2026-12-24 (UTC). USDA Economic Research Service data, a U.S. government work. Cite USDA ERS; no endorsement by USDA is implied.</li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">U.S. Census Bureau, Vintage 2025 county population estimates (peer stability check)</a>. Retrieved 2026-12-24 (UTC). U.S. Census Bureau data. Census says its tables are freely available for public use and no permission is needed. Cite the U.S. Census Bureau; no endorsement by the Census Bureau is implied.</li></ul><p>Built locally from pinned files. No single figure on this site combines measures, and no county is ranked across measures.</p></footer></body></html>

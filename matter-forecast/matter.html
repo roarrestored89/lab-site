@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One matter | Matter Forecast | Synthetic data</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+color:#191919;background:#fff;margin:0;line-height:1.5}
+header,main,footer{max-width:920px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #e4e4e4;padding-top:14px;padding-bottom:10px}
+.label{display:inline-block;background:#191919;color:#fff;font-size:13px;padding:2px 8px;
+border-radius:4px;margin-right:10px}
+nav a{margin-right:16px;color:#1757ac}
+nav a[aria-current]{font-weight:bold;color:#191919}
+h1{font-size:28px;margin:24px 0 8px}h2{font-size:20px;margin:32px 0 8px}
+p.lead{font-size:17px;color:#333}
+.note{background:#f6f6f6;border-left:4px solid #191919;padding:10px 14px}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:14px}
+caption{text-align:left;font-weight:bold;padding:6px 0}
+th,td{border-bottom:1px solid #e4e4e4;padding:6px 8px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.chart{max-width:100%;height:auto;margin:8px 0}
+footer{border-top:1px solid #e4e4e4;margin-top:40px;padding-top:12px;padding-bottom:30px;
+color:#555;font-size:14px}
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><span class="label">Synthetic data</span><strong>Matter Forecast</strong>
+<nav aria-label="Pages"><a href="index.html">Summary</a> <a href="matter.html" aria-current="page">One matter</a> <a href="calibration.html">Calibration</a></nav></header>
+<main>
+
+<h1>One matter: F01-M01830</h1>
+<p class="lead">A synthetic commercial litigation matter, as of 2024-01-01. When will it be done?</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>The matter on the forecast date</caption><thead><tr><th scope="col">Fact</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Matter</th><td>F01-M01830</td></tr><tr><th scope="row">Firm</th><td>F01</td></tr><tr><th scope="row">Type</th><td>commercial_litigation</td></tr><tr><th scope="row">Court</th><td>F01-C1</td></tr><tr><th scope="row">Forecast date</th><td>2024-01-01</td></tr><tr><th scope="row">Open for</th><td>491 days (opened 2022-08-28)</td></tr><tr><th scope="row">Current stage</th><td>discovery, for 125 days</td></tr><tr><th scope="row">Closed similar matters (needs at least 30)</th><td>126</td></tr><tr><th scope="row">Of those, still open at this age (needs at least 10)</th><td>84</td></tr></tbody></table></div>
+<p class="note"><strong>This is not a promise and not legal advice.</strong> The ranges below describe how similar past matters at this synthetic firm went. They say nothing certain about this one.</p>
+<h2>Close-date ranges</h2>
+<p>The chosen method, M2, stage simulation, had the lowest pinball loss on the tuning seed, before the held-out seed existed. The other method and both baselines are shown beside it.</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 354" width="100%" role="img" aria-labelledby="matter-t matter-d" class="chart">
+<title id="matter-t">Close-date ranges for one synthetic matter, by method</title>
+<desc id="matter-d">For each method, a thin line spans the 90 percent range, a mid bar the 80 percent range and a thick bar the 50 percent range; a short vertical mark is the median. The dashed line is when the matter actually closed. Synthetic data. Not a promise and not legal advice.</desc>
+<rect x="0" y="0" width="860" height="354" fill="#ffffff"/>
+<line x1="398.2" x2="398.2" y1="30" y2="274" stroke="#e4e4e4" stroke-width="1"/>
+<text x="398.2" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2025</text>
+<line x1="506.1" x2="506.1" y1="30" y2="274" stroke="#e4e4e4" stroke-width="1"/>
+<text x="506.1" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2026</text>
+<line x1="613.9" x2="613.9" y1="30" y2="274" stroke="#e4e4e4" stroke-width="1"/>
+<text x="613.9" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2027</text>
+<line x1="721.8" x2="721.8" y1="30" y2="274" stroke="#e4e4e4" stroke-width="1"/>
+<text x="721.8" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2028</text>
+<line x1="830.0" x2="830.0" y1="30" y2="274" stroke="#e4e4e4" stroke-width="1"/>
+<text x="830.0" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2029</text>
+<text x="290.0" y="290.0" font-size="11" text-anchor="middle" fill="#666666" font-weight="normal">2024-01-01</text>
+<text x="278.0" y="72.0" font-size="12" text-anchor="end" fill="#191919" font-weight="bold">M2, stage simulation (chosen)</text>
+<line x1="352.1" x2="738.7" y1="68.0" y2="68.0" stroke="#9dc8f7" stroke-width="2"><title>M2, stage simulation: 90 percent range 2024-07-29 to 2028-02-27</title></line>
+<rect x="373.1" y="63.0" width="293.2" height="10" rx="4" fill="#519ced"><title>M2, stage simulation: 80 percent range 2024-10-08 to 2027-06-27</title></rect>
+<rect x="412.4" y="59.0" width="147.5" height="18" rx="4" fill="#1b64be"><title>M2, stage simulation: 50 percent range 2025-02-18 to 2026-07-02</title></rect>
+<line x1="470.6" x2="470.6" y1="55.0" y2="81.0" stroke="#191919" stroke-width="2"><title>M2, stage simulation: median 2025-09-03</title></line>
+<text x="278.0" y="128.0" font-size="12" text-anchor="end" fill="#191919" font-weight="normal">M1, survival model</text>
+<line x1="310.4" x2="758.2" y1="124.0" y2="124.0" stroke="#9dc8f7" stroke-width="2"><title>M1, survival model: 90 percent range 2024-03-10 to 2028-05-03</title></line>
+<rect x="337.0" y="119.0" width="380.7" height="10" rx="4" fill="#519ced"><title>M1, survival model: 80 percent range 2024-06-08 to 2027-12-18</title></rect>
+<rect x="385.5" y="115.0" width="216.4" height="18" rx="4" fill="#1b64be"><title>M1, survival model: 50 percent range 2024-11-19 to 2026-11-21</title></rect>
+<line x1="490.7" x2="490.7" y1="111.0" y2="137.0" stroke="#191919" stroke-width="2"><title>M1, survival model: median 2025-11-10</title></line>
+<text x="278.0" y="184.0" font-size="12" text-anchor="end" fill="#191919" font-weight="normal">B2, elapsed time plus median remaining</text>
+<line x1="302.4" x2="726.3" y1="180.0" y2="180.0" stroke="#9dc8f7" stroke-width="2"><title>B2, elapsed time plus median remaining: 90 percent range 2024-02-12 to 2028-01-16</title></line>
+<rect x="315.7" y="175.0" width="341.4" height="10" rx="4" fill="#519ced"><title>B2, elapsed time plus median remaining: 80 percent range 2024-03-28 to 2027-05-27</title></rect>
+<rect x="356.5" y="171.0" width="192.1" height="18" rx="4" fill="#1b64be"><title>B2, elapsed time plus median remaining: 50 percent range 2024-08-13 to 2026-05-25</title></rect>
+<line x1="436.3" x2="436.3" y1="167.0" y2="193.0" stroke="#191919" stroke-width="2"><title>B2, elapsed time plus median remaining: median 2025-05-10</title></line>
+<text x="278.0" y="240.0" font-size="12" text-anchor="end" fill="#191919" font-weight="normal">B1, median for the matter type</text>
+<line x1="290.3" x2="682.8" y1="236.0" y2="236.0" stroke="#9dc8f7" stroke-width="2"><title>B1, median for the matter type: 90 percent range 2024-01-02 to 2027-08-22</title></line>
+<rect x="290.3" y="231.0" width="317.4" height="10" rx="4" fill="#519ced"><title>B1, median for the matter type: 80 percent range 2024-01-02 to 2026-12-11</title></rect>
+<rect x="290.3" y="227.0" width="214.6" height="18" rx="4" fill="#1b64be"><title>B1, median for the matter type: 50 percent range 2024-01-02 to 2025-12-28</title></rect>
+<line x1="377.2" x2="377.2" y1="223.0" y2="249.0" stroke="#191919" stroke-width="2"><title>B1, median for the matter type: median 2024-10-22</title></line>
+<line x1="467.0" x2="467.0" y1="26" y2="274" stroke="#191919" stroke-width="2" stroke-dasharray="5 4"><title>Actual close: 2025-08-22</title></line>
+<text x="473.0" y="22.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">actual close</text>
+<line x1="290" x2="320" y1="312" y2="312" stroke="#9dc8f7" stroke-width="2"/>
+<text x="326.0" y="316.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">90 percent</text>
+<rect x="400" y="307" width="30" height="10" rx="4" fill="#519ced"/>
+<text x="436.0" y="316.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">80 percent</text>
+<rect x="510" y="303" width="30" height="18" rx="4" fill="#1b64be"/>
+<text x="546.0" y="316.0" font-size="11" text-anchor="start" fill="#191919" font-weight="normal">50 percent</text>
+<text x="8" y="348" text-anchor="start" font-size="11" fill="#666666">Not a promise and not legal advice</text>
+<text x="852" y="348" text-anchor="end" font-size="11" fill="#666666">Synthetic data</text>
+</svg>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Close-date ranges by method, and whether the actual close fell inside</caption><thead><tr><th scope="col">Method</th><th scope="col">50% range</th><th scope="col">80% range</th><th scope="col">90% range</th><th scope="col">Median</th><th scope="col">Actual close inside?</th></tr></thead><tbody><tr><th scope="row">M2, stage simulation (chosen)</th><td>2025-02-18 to 2026-07-02</td><td>2024-10-08 to 2027-06-27</td><td>2024-07-29 to 2028-02-27</td><td>2025-09-03</td><td>50: yes, 80: yes, 90: yes</td></tr><tr><th scope="row">M1, survival model</th><td>2024-11-19 to 2026-11-21</td><td>2024-06-08 to 2027-12-18</td><td>2024-03-10 to 2028-05-03</td><td>2025-11-10</td><td>50: yes, 80: yes, 90: yes</td></tr><tr><th scope="row">B2, elapsed time plus median remaining</th><td>2024-08-13 to 2026-05-25</td><td>2024-03-28 to 2027-05-27</td><td>2024-02-12 to 2028-01-16</td><td>2025-05-10</td><td>50: yes, 80: yes, 90: yes</td></tr><tr><th scope="row">B1, median for the matter type</th><td>2024-01-02 to 2025-12-28</td><td>2024-01-02 to 2026-12-11</td><td>2024-01-02 to 2027-08-22</td><td>2024-10-22</td><td>50: yes, 80: yes, 90: yes</td></tr></tbody></table></div>
+<p>B1's lower ends sit at one day after the forecast date because this matter is already older than a quarter of the firm's closed commercial litigation matters ever got. That is the weakness the survival model and the stage simulation are meant to fix.</p>
+<h2>What actually happened</h2>
+<p>The matter closed on 2025-08-22, 599 days after the forecast date. This is known here only because the data is synthetic and the generator keeps every matter's real close date. One matter is one draw: a range that holds 80 percent of the time misses one matter in five. The calibration page shows how often each range held across all 9,832 held-out forecasts.</p>
+<h2>How this matter was picked</h2>
+<p>By a rule fixed in the plan before any result: open, unrefused commercial_litigation matter whose age is closest to the median age of all such matters on seed 8803 as of 2024-01-01; ties to the smallest matter_id. There were 153 such matters, with a median age of 491 days.</p>
+<h2>A refused matter</h2>
+<p>The first refused matter on the same date, by matter id, is F01-M00957 (commercial_litigation, open 2,190 days). Reason R2: its firm had 126 closed similar matters, but only 1 of them was still open at that age, below the threshold of 10. No forecast is given.</p>
+
+</main>
+<footer>Synthetic data: fictional firms, courts and matters made by a seeded generator. This is not a promise and not legal advice.
+A forecast describes similar past matters at the same synthetic firm. Built locally; nothing here is published.</footer>
+</body>
+</html>

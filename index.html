@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
-<title>Ten projects</title>
+<title>Sixteen projects</title>
 <style>
 :root{
   --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
@@ -69,8 +69,8 @@ footer p{max-width:780px;margin:0 0 10px}
 <main>
 <section class="hero"><div class="wrap">
 <p class="tag">Projects, December 2026</p>
-<h1>Ten projects, each built around one question.</h1>
-<p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses data, it is synthetic or simulated, and every business, firm and person in it is fictional.</p>
+<h1>Sixteen projects, each built around one question.</h1>
+<p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses synthetic or simulated data, every business, firm and person in it is fictional, and its pages say so. Where it uses real public data, its card says so and its pages cite each source with a link.</p>
 <p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
 
 </div></section>
@@ -246,11 +246,113 @@ footer p{max-width:780px;margin:0 0 10px}
     <figcaption>Synthetic data. The year picture: hours clear of work each day, from a synthetic calendar. Screenshot from headless Chrome.</figcaption>
   </figure>
 </li>
+<li id="flow-audit">
+  <div>
+    <p class="meta"><span class="num">11</span><span class="tag">Synthetic data</span></p>
+    <h2>Flow Audit</h2>
+    <p class="q">From a law firm&#x27;s exports, where do matters stall, who is overloaded, and which flat fees lose money?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On a second held-out set of 5 synthetic firms, 5 of 5 passed: all four planted problems flagged and the small-sample decoy lawyer not named. On 50 fresh firms an independent review found 47 passes; all 3 misses were the losing flat fee, which the raw rate baseline found in all 50.</dd></div>
+      <div><dt>Limit</dt><dd>For each planted problem a simple baseline did as well as the method, so its detection adds nothing over a simple baseline. In 4 of those 5 firms the rule could name no lawyer at all, so not naming the decoy there proves little.</dd></div>
+      <div><dt>Commit</dt><dd><code>963ac8e</code></dd></div>
+    </dl>
+    <p class="open"><a href="flow-audit/index.html">Open Flow Audit</a></p>
+  </div>
+  <figure>
+    <a href="flow-audit/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/flow-audit.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Stall Hazard rate ratio by stage, from the report for one synthetic firm. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="matter-forecast">
+  <div>
+    <p class="meta"><span class="num">12</span><span class="tag">Synthetic data</span></p>
+    <h2>Matter Forecast</h2>
+    <p class="q">When will my case be done?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On a held-out seed (3,739 matters at 10 synthetic firms), mean pinball loss was 62.9 days for the stage simulation and 67.9 for the survival model, against 70.7 for the stronger baseline, elapsed time plus median remaining. Both methods&#x27; 50, 80 and 90 percent ranges held within 5 points.</dd></div>
+      <div><dt>Limit</dt><dd>With 1,057 refused cases scored as well, the survival model showed no clear difference from that baseline. A simple stage lookup added after the review beat the survival model and accounts for about 5.4 of the stage simulation&#x27;s 7.8-day lead. The ranges are somewhat too narrow.</dd></div>
+      <div><dt>Commit</dt><dd><code>9dcdbfb</code></dd></div>
+    </dl>
+    <p class="open"><a href="matter-forecast/index.html">Open Matter Forecast</a></p>
+  </div>
+  <figure>
+    <a href="matter-forecast/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/matter-forecast.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Mean pinball loss for the two baselines and two methods on the held-out seed, with 95 percent intervals. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="vertical-kit">
+  <div>
+    <p class="meta"><span class="num">13</span><span class="tag">Synthetic data</span></p>
+    <h2>Vertical Kit</h2>
+    <p class="q">Can one spec file describe a new industry and produce a working demo?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 14 held-out synthetic demos, the detectors&#x27; overall score (J) was 0.880 against 0.810 for a simpler baseline: no clear difference. A fresh model given only the spec docs and one industry line produced a working demo in 9 of 9 attempts, and the analyst routed 633 of 634 questions as expected.</dd></div>
+      <div><dt>Limit</dt><dd>Every rate, volume and price in the specs is invented, so the demos show method, not industry knowledge. On the Deadline Crunch project&#x27;s own firms, one week ahead, it flagged two planted crunch types in 12 and 8 of 24 cases, against 24 and 23 for that project&#x27;s own method.</dd></div>
+      <div><dt>Commit</dt><dd><code>efd3b09</code></dd></div>
+    </dl>
+    <p class="open"><a href="vertical-kit/index.html">Open Vertical Kit</a></p>
+  </div>
+  <figure>
+    <a href="vertical-kit/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/vertical-kit.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Detection score J by kind of planted problem, across all held-out demos. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="county-scorecard">
+  <div>
+    <p class="meta"><span class="num">14</span><span class="tag">Public data</span></p>
+    <h2>County Scorecard</h2>
+    <p class="q">How is this county doing, and compared with whom?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On synthetic data, the overlap rule called the wrong direction in 1.7 percent of 9,416 calls on a held-out seed, against 33.4 percent for comparing point estimates. On the real data most comparisons are too close to call: 1,372 of 28,296 county-measures (4.8 percent) get a rank among their peers.</dd></div>
+      <div><dt>Limit</dt><dd>The held-out seed replaced the registered one after results; on the registered seed the rank check failed under one reading (1 of 3). Margin replication and peer stability checks also did not pass, and the overlap rule is conservative: a z-test would call 35,596 of 163,426 too-close comparisons different.</dd></div>
+      <div><dt>Commit</dt><dd><code>25722e9</code></dd></div>
+    </dl>
+    <p class="open"><a href="county-scorecard/index.html">Open County Scorecard</a></p>
+  </div>
+  <figure>
+    <a href="county-scorecard/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/county-scorecard.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data. One county&#x27;s page: its unemployment rate, 2015 to 2023, and its ten peer counties. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="pace-of-play">
+  <div>
+    <p class="meta"><span class="num">15</span><span class="tag">Synthetic data</span></p>
+    <h2>Pace of Play</h2>
+    <p class="q">Why does a round of golf take five hours?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>At an 8.0 minute interval the four par 3 tees held 94 percent of all waiting. The interval picked by simulation never did worse than a simple rule, the slowest par 3&#x27;s time, and beat it on between 5 and 14 of 21 synthetic courses depending on the held-out seed.</dd></div>
+      <div><dt>Limit</dt><dd>The gain was one foursome, so the simple rule is nearly as good: counting only gains of two foursomes, the simulated interval wins on 0 courses on every seed. In a planted slow-group test the baseline won, 40 days to 39. Results on synthetic courses are not evidence about any real course.</dd></div>
+      <div><dt>Commit</dt><dd><code>9ede496</code></dd></div>
+    </dl>
+    <p class="open"><a href="pace-of-play/index.html">Open Pace of Play</a></p>
+  </div>
+  <figure>
+    <a href="pace-of-play/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/pace-of-play.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Schematic map of the fictional course early on simulated day 1, with groups as dots and the par 3 tees marked. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="draft-luck">
+  <div>
+    <p class="meta"><span class="num">16</span><span class="tag">Synthetic data and public data</span></p>
+    <h2>Draft Luck</h2>
+    <p class="q">Was that a great draft or a lucky one?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On a held-out set of synthetic leagues, the grade picked out planted sharp drafters with an AUC of 0.934, against 0.887 for points scored and 0.792 for actual wins. Sharp drafters reached the High result band 86.7% of the time, market drafters 16.3%.</dd></div>
+      <div><dt>Limit</dt><dd>The planted edge is large; with smaller edges one season tells much less, and this project cannot measure how big real drafting edges are. On draft day the paper grade put sharp drafters at the 21.4th percentile on average, against 79.0 for market drafters. Entertainment, not betting advice.</dd></div>
+      <div><dt>Commit</dt><dd><code>daa2bde</code></dd></div>
+    </dl>
+    <p class="open"><a href="draft-luck/index.html">Open Draft Luck</a></p>
+  </div>
+  <figure>
+    <a href="draft-luck/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/draft-luck.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data and public data. The held-out checks: the draft grade against simple baselines at picking out planted skill. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
 </ol>
 </div></section>
 </main>
 <footer><div class="wrap">
-<p>Built on 2026-12-24 from the project repositories.</p>
+<p>Built on 2026-12-30 from the project repositories.</p>
 <p>Type uses fonts already on this computer. The mattwatkins.co faces, Newsreader and Hanken Grotesk, are used only if installed locally; otherwise Iowan Old Style or Georgia, and Helvetica Neue or Arial.</p>
 </div></footer>
 </body>
