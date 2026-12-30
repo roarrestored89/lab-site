@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dispute drafts: Payout Check (Synthetic data)</title><style>
+body{font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:1100px;margin:0 auto;
+padding:0 18px 40px;color:#1d2430}
+.banner{background:#fff4d6;border:1px solid #e0c36a;padding:6px 10px;margin:12px 0;
+font-weight:600}
+nav a{margin-right:14px}
+table{border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+th,td{border:1px solid #ccd3dd;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f6}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#17663a;font-weight:600}.fail{color:#a11d1d;font-weight:600}
+.wait{color:#6b5a00;font-weight:600}
+textarea{width:100%;font:12px/1.4 Menlo,monospace}
+footer{margin-top:30px;font-size:12px;color:#555}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body>
+<nav><a href="index.html">Answer</a> <a href="findings.html">Showcase findings</a> <a href="matching.html">Matching</a> <strong>Dispute drafts</strong> <a href="checks.html">Checks</a> <a href="method.html">Method</a></nav>
+<div class="banner">Synthetic data. Untested on any real delivery app&#x27;s statements. Fictional apps, fictional restaurant.</div>
+<h1>Dispute drafts</h1>
+<p>One editable draft per app for the showcase month. Edit the text in the box and copy it out; nothing on this page is saved or sent. The restaurant's staff would check each item and submit it themselves through the app's own merchant support.</p>
+<h2>Bramblecart</h2>
+<textarea rows="26" aria-label="Dispute draft for Bramblecart"># Dispute draft: Bramblecart
+
+Draft, not sent. Synthetic data.
+
+Merchant: Larkfen Noodle House (fictional). Statements covered: 2027-02-01 to 2027-02-28. Set t01.
+
+To the Bramblecart merchant support team,
+
+We reconciled our payouts against our own order records and ask you to review the items below, 4 in all, totalling $76.93. Each item names the statement line it refers to.
+
+| # | Issue | Order or line | Where | Amount | Evidence |
+|---|---|---|---|---|---|
+| 1 | Refund charged twice | BC-53YNGU | bramblecart/payouts.csv page 1 row 104 | $14.50 | refund of $14.50 on order BC-53YNGU repeats the refund at bramblecart/payouts.csv page 1 row 84 with the same reason |
+| 2 | Promotion billed by mistake | BC-SQPUA9 | bramblecart/payouts.csv page 1 row 290 | $2.00 | promotion charge $2.00 on 2027-02-16; no opted-in campaign covers 2027-02-16: Noodle week Feb 06 (2027-02-06 to 2027-02-12) |
+| 3 | Promotion billed by mistake | BC-CBNMES | bramblecart/payouts.csv page 1 row 402 | $2.00 | promotion charge $2.00 on 2027-02-21; no opted-in campaign covers 2027-02-21: Noodle week Feb 06 (2027-02-06 to 2027-02-12) |
+| 4 | Adjustment with no reason | (none) | bramblecart/payouts.csv page 1 row 375 | $58.43 | deduction of $58.43 with reason &#x27;Misc.&#x27;, which says nothing |
+
+Total asked: $76.93
+
+Please confirm each item or tell us why it stands. Check the app&#x27;s dispute window before submitting; some items may be too old to raise.
+
+Larkfen Noodle House (fictional)
+
+Before sending: edit this text, remove any item you do not want to raise, and submit it yourself through the app&#x27;s own merchant support. This tool sends nothing.
+</textarea>
+<h2>Quillrun</h2>
+<textarea rows="25" aria-label="Dispute draft for Quillrun"># Dispute draft: Quillrun
+
+Draft, not sent. Synthetic data.
+
+Merchant: Larkfen Noodle House (fictional). Statements covered: 2027-02-01 to 2027-02-28. Set t01.
+
+To the Quillrun merchant support team,
+
+We reconciled our payouts against our own order records and ask you to review the items below, 3 in all, totalling $43.44. Each item names the statement line it refers to.
+
+| # | Issue | Order or line | Where | Amount | Evidence |
+|---|---|---|---|---|---|
+| 1 | Missing order | 5662892 | restaurant/orders_export.csv page 1 row 671 | $28.44 | POS check C039602 on 2027-02-17 12:10, delivery, food $30.50, is on no Quillrun statement and its settlement period is covered by a statement on file |
+| 2 | Refund charged twice | QR-0668226 | quillrun/adjustments.csv page 1 row 8 | $13.00 | refund of $13.00 on order QR-0668226 repeats the refund at quillrun/adjustments.csv page 1 row 6 with the same reason |
+| 3 | Promotion billed by mistake | QR-7625279 | quillrun/orders.csv page 1 row 258 | $2.00 | promotion charge $2.00 on 2027-02-23; the restaurant opted into no Quillrun campaign |
+
+Total asked: $43.44
+
+Please confirm each item or tell us why it stands. Check the app&#x27;s dispute window before submitting; some items may be too old to raise.
+
+Larkfen Noodle House (fictional)
+
+Before sending: edit this text, remove any item you do not want to raise, and submit it yourself through the app&#x27;s own merchant support. This tool sends nothing.
+</textarea>
+<h2>Owlferry</h2>
+<textarea rows="38" aria-label="Dispute draft for Owlferry"># Dispute draft: Owlferry
+
+Draft, not sent. Synthetic data.
+
+Merchant: Larkfen Noodle House (fictional). Statements covered: 2027-02-01 to 2027-02-28. Set t01.
+
+To the Owlferry merchant support team,
+
+We reconciled our payouts against our own order records and ask you to review the items below, 16 in all, totalling $73.74. Each item names the statement line it refers to.
+
+| # | Issue | Order or line | Where | Amount | Evidence |
+|---|---|---|---|---|---|
+| 1 | Wrong commission tier | OF-RFRBNP | owlferry/statement_03.pdf page 1 row 3 | $2.61 | fee $10.88 on food $43.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $8.27 |
+| 2 | Wrong commission tier | OF-X47C3W | owlferry/statement_03.pdf page 1 row 4 | $1.71 | fee $7.13 on food $28.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $5.42 |
+| 3 | Wrong commission tier | OF-USSZTE | owlferry/statement_03.pdf page 1 row 5 | $2.10 | fee $8.75 on food $35.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $6.65 |
+| 4 | Wrong commission tier | OF-W2UCPX | owlferry/statement_03.pdf page 1 row 6 | $1.65 | fee $6.88 on food $27.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $5.23 |
+| 5 | Wrong commission tier | OF-K27TBK | owlferry/statement_03.pdf page 1 row 7 | $1.02 | fee $4.25 on food $17.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.23 |
+| 6 | Wrong commission tier | OF-ASA6RR | owlferry/statement_03.pdf page 1 row 8 | $2.31 | fee $9.63 on food $38.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $7.32 |
+| 7 | Wrong commission tier | OF-2U8WGB | owlferry/statement_03.pdf page 1 row 9 | $1.20 | fee $5.00 on food $20.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.80 |
+| 8 | Wrong commission tier | OF-HPWMM6 | owlferry/statement_03.pdf page 1 row 10 | $1.11 | fee $4.63 on food $18.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.52 |
+| 9 | Wrong commission tier | OF-A868MC | owlferry/statement_03.pdf page 1 row 11 | $0.60 | fee $2.50 on food $10.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $1.90 |
+| 10 | Wrong commission tier | OF-FCYKZD | owlferry/statement_03.pdf page 1 row 12 | $2.55 | fee $10.63 on food $42.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $8.08 |
+| 11 | Wrong commission tier | OF-6PUCUS | owlferry/statement_03.pdf page 1 row 13 | $2.49 | fee $10.38 on food $41.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $7.89 |
+| 12 | Wrong commission tier | OF-D8R59N | owlferry/statement_03.pdf page 1 row 14 | $0.51 | fee $2.13 on food $8.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $1.62 |
+| 13 | Missing order | OF-L3XJGQ | restaurant/orders_export.csv page 1 row 530 | $3.64 | POS check C039461 on 2027-02-14 11:02, delivery, food $4.50, is on no Owlferry statement and its settlement period is covered by a statement on file |
+| 14 | Refund charged twice | OF-2HEY3M | owlferry/statement_02.pdf page 2 row 29 | $8.00 | refund of $8.00 on order OF-2HEY3M repeats the refund at owlferry/statement_01.pdf page 2 row 25 (reason was &#x27;Item quality: Chicken dumplings (6)&#x27;) |
+| 15 | Promotion billed by mistake | OF-PVJFZL | owlferry/statement_04.pdf page 2 row 3 | $2.00 | promotion charge $2.00 on 2027-02-25; Dumpling days Feb 08 needs food of at least $25.00 and funds up to $2.00; the order has food $6.50 |
+| 16 | Adjustment with no reason | (none) | owlferry/statement_03.pdf page 2 row 19 | $40.24 | deduction of $40.24 with reason blank, which says nothing |
+
+Total asked: $73.74
+
+Please confirm each item or tell us why it stands. Check the app&#x27;s dispute window before submitting; some items may be too old to raise.
+
+Larkfen Noodle House (fictional)
+
+Before sending: edit this text, remove any item you do not want to raise, and submit it yourself through the app&#x27;s own merchant support. This tool sends nothing.
+</textarea>
+<footer>Synthetic data. Payout Check, a portfolio demonstration. Written by the build from results/. Nothing here sends anything.</footer>
+</body></html>

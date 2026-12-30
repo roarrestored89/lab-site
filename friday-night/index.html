@@ -1,0 +1,2779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Friday Night: a fictional pizzeria's rush (synthetic data)</title>
+<style>
+:root {
+  --bg: #f7f3ec;
+  --panel: #fffdf9;
+  --soft: #f3ede3;
+  --ink: #1f1c18;
+  --muted: #625b51;
+  --line: #d6cdbf;
+  --accent: #b23c0a;
+  --teal: #0b6b63;
+  --box: #a97f45;
+  --dough: #f0d9a8;
+  --sauce: #b5241b;
+  --cheese: #f2c24a;
+  --focus: #1d4ed8;
+  --good: #166534;
+  --bad: #991b1b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130f;
+    --panel: #1d1a16;
+    --soft: #26221d;
+    --ink: #f2ede5;
+    --muted: #b1a899;
+    --line: #443e35;
+    --accent: #f08a4b;
+    --teal: #34d1c0;
+    --box: #c9a46a;
+    --dough: #e8cf98;
+    --sauce: #e0533f;
+    --cheese: #f3cb5b;
+    --focus: #93c5fd;
+    --good: #86efac;
+    --bad: #fca5a5;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--teal); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--panel); padding: 8px 12px; }
+.skip:focus { left: 8px; z-index: 10; }
+.top, main, .foot { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+.top { padding-top: 12px; }
+.badge {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 14px;
+}
+h1 { font-size: 30px; line-height: 1.15; margin: 4px 0 6px; }
+h2 { font-size: 21px; margin: 0 0 10px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+h3.small { font-size: 15px; }
+.lede { margin: 0 0 12px; max-width: 46em; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 14px;
+}
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 18px; }
+.control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; }
+.control label { font-weight: 600; }
+.control output { font-variant-numeric: tabular-nums; color: var(--muted); }
+.control input[type="range"] { grid-column: 1 / -1; width: 100%; }
+input[type="range"] { accent-color: var(--accent); min-height: 28px; }
+.seed-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seed-row label { font-weight: 600; width: 100%; }
+#seed { font-family: ui-monospace, Menlo, monospace; font-size: 14px; width: min(100%, 22em); }
+input[type="text"], input[type="number"], select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 4px 6px;
+  min-height: 36px;
+}
+input[type="number"] { width: 6.5em; }
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button:hover { background: var(--line); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.note { color: var(--muted); font-size: 14px; margin: 6px 0; }
+.error { color: var(--bad); font-weight: 600; margin: 6px 0; }
+.banner { border-left: 4px solid var(--accent); background: var(--soft); padding: 8px 12px; margin: 0 0 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; }
+.tile { background: var(--soft); border-radius: 10px; padding: 8px 12px; }
+.tile p { margin: 0; }
+.tile .k { font-size: 14px; color: var(--muted); }
+.tile .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .n { font-size: 13px; color: var(--muted); }
+.summary { font-weight: 600; margin: 10px 0; }
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; color: var(--muted); font-size: 14px; padding-bottom: 4px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td { font-variant-numeric: tabular-nums; }
+tr.held th, tr.held td { background: var(--soft); font-weight: 700; }
+table.assume { margin-bottom: 14px; min-width: 560px; }
+table.steps { min-width: 520px; }
+table.sweep { min-width: 700px; }
+table.sweep td { white-space: nowrap; }
+table.sweep th[scope="row"] { min-width: 10em; }
+table.sweep td:last-child { white-space: normal; min-width: 220px; }
+table.assume th[scope="row"] { font-weight: 400; }
+.plain { list-style: none; padding: 0; margin: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar input[type="range"] { flex: 1 1 160px; }
+.scrub-label { font-weight: 600; }
+.check { display: inline-flex; align-items: center; gap: 6px; }
+.check input { width: 20px; height: 20px; }
+.stage { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; margin-top: 8px; }
+@media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+canvas { display: block; width: 100%; border-radius: 10px; }
+#timeline-canvas { margin-top: 10px; }
+.status { color: var(--muted); font-size: 14px; min-height: 1.5em; }
+progress { width: 160px; height: 14px; accent-color: var(--accent); }
+.challenges { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.challenge { background: var(--soft); border-radius: 10px; padding: 10px 12px; }
+.challenge p { margin: 4px 0 8px; }
+.ch-status { font-weight: 600; }
+.checks li { margin-bottom: 6px; }
+.checks ul { margin: 4px 0 0; padding-left: 18px; }
+.foot { color: var(--muted); font-size: 14px; padding-bottom: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+.aside { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 12px 0; }
+.aside .checks { font-size: 14px; padding-left: 18px; margin: 4px 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the simulation</a>
+<header class="top">
+  <p class="badge" id="synthetic-badge"><strong>Synthetic data.</strong> A fictional pizzeria and fictional customers.</p>
+  <h1>Friday Night</h1>
+  <p class="lede">What holds up a pizzeria on a Friday rush, and what would fix it? Change the kitchen and watch one simulated evening from 16:00 to 22:00, or run a hundred Fridays to see what one more oven, cook, driver or phone line would do.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="h-setup" class="panel">
+    <h2 id="h-setup">Tonight's setup</h2>
+    <div id="controls-list" class="controls"></div>
+    <div class="seed-row">
+      <label for="seed">Evening seed (32 hex digits)</label>
+      <input id="seed" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="seed-help seed-error">
+      <button type="button" id="seed-new">New evening</button>
+      <button type="button" id="seed-default">Default evening</button>
+      <button type="button" id="reset-controls">Reset the setup</button>
+      <p id="seed-help" class="note">The same seed always gives the same customers. Changing the setup never changes who arrives or what they order.</p>
+      <p class="note" id="page-seed-note">The default evening uses a fixed public seed (27cdae43e01096aa30504f27d5408fa4), not the held-out seed set. Post hoc: its average wait (37.2 min) is higher than on 88% of the 400 held-out default evenings (R1), and its late deliveries (52) are higher than on 90%, so it is a rough evening.</p>
+      <p id="seed-error" class="error" hidden>A seed is 32 characters, each 0 to 9 or a to f. Nothing was rerun.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-results" class="panel">
+    <h2 id="h-results">How the evening went</h2>
+    <p id="challenge-banner" class="banner" tabindex="-1" hidden></p>
+    <button type="button" id="challenge-clear" hidden>Leave the challenge</button>
+    <p id="run-error" class="error" hidden></p>
+    <div class="tiles" aria-live="polite" aria-atomic="true">
+      <div class="tile"><p class="k">Orders lost</p><p class="v" id="r-lost"></p><p class="n" id="r-lost-note"></p></div>
+      <div class="tile"><p class="k">Average wait</p><p class="v" id="r-avg"></p><p class="n" id="r-avg-note"></p></div>
+      <div class="tile"><p class="k">Worst wait</p><p class="v" id="r-worst"></p><p class="n" id="r-worst-note"></p></div>
+      <div class="tile"><p class="k">Late deliveries</p><p class="v" id="r-late"></p><p class="n" id="r-late-note"></p></div>
+      <div class="tile"><p class="k">Profit for the evening</p><p class="v" id="r-profit"></p><p class="n" id="r-profit-note"></p></div>
+    </div>
+    <p id="r-summary" class="summary" aria-live="polite"></p>
+    <p id="r-sheet" class="note"></p>
+    <p class="note">This is one evening. Evenings vary a lot with who happens to call and when, so use "Run 100 Fridays" below, or the ranges over 400 Fridays in "How the engine was checked", before reading much into one night.</p>
+    <div class="aside" id="heldup-note">
+    <h3 class="small">The label and the ranking can point at different steps</h3>
+    <ul class="checks"><li>The step that held things up and the top of the one-more ranking can point at different steps on the same evenings.</li><li>When two steps in a row are both over capacity, the waiting-minutes rule tends to name the upstream one, because its queue takes the excess first and passes work on only at its own pace. At the defaults the make line (about 80 pizzas an hour) feeds the oven (75 an hour), and both are over capacity at the peak.</li><li>Registered: over the 400 R1 evenings the label named the make line in 321, the oven in 50, drivers in 29. On the 400 R2 evenings, one more of each step changed average wait and profit by: one more make-line person -0.9 min and -$95; one more oven deck -4.0 min and $0; one more driver -1.9 min and -$60.</li><li>Post hoc (not registered), on the same R1 evenings: with one more make-line person the label moves to the oven in 378 of 400 (average wait 27.4 min against 28.4); with one more oven deck it stays on the make line in 359 of 400 (24.7 min); with both it moves to drivers in 391 of 400 (18.7 min).</li><li>Post hoc, like for like: the label&#x27;s own pick, one more make-line person, does worse than the spreadsheet&#x27;s pick, one more driver, by $35 per evening (95% interval $33 to $38) and 1.0 minutes of average wait.</li><li>Post hoc check (not registered): does one more of the named step cut average wait more than one more of any other step, on the R2 evenings? No: one more make-line person changes it by -0.9 min, one more oven deck by -4.0 min. So the label describes where customers queued; it is not a diagnosis of what to buy. The ranking answers that.</li></ul>
+    </div>
+    <div class="two">
+      <div class="scroll">
+        <table class="steps">
+          <caption>Where customers waited (synthetic data). Waiting minutes are summed over the evening; "held things up" is the step with the most.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Waiting minutes</th><th scope="col">Busy, 18:00 to 19:00</th><th scope="col">Busy, whole night</th><th scope="col">Spreadsheet load</th></tr></thead>
+          <tbody id="r-steps"></tbody>
+        </table>
+      </div>
+      <div>
+        <h3 class="small">Lost orders by cause</h3>
+        <ul id="r-lostby" class="plain"></ul>
+        <p class="note">Wait runs from the order being placed to the food delivered, or ready on the counter for pickup. Phone hold time is counted under Phones, not in the wait. A delivery is late when its wait is longer than the quoted wait.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kitchen" class="panel">
+    <h2 id="h-kitchen">The kitchen, minute by minute</h2>
+    <div class="toolbar">
+      <button type="button" id="play" aria-pressed="false">Play</button>
+      <button type="button" id="step-back">Back 5 minutes</button>
+      <button type="button" id="step-fwd">Forward 5 minutes</button>
+      <label for="scrub" class="scrub-label">Time <span id="clock" aria-hidden="true">18:30</span></label>
+      <input id="scrub" type="range" min="0" max="400" step="1" value="150">
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="2">2 minutes a second</option>
+        <option value="5">5 minutes a second</option>
+        <option value="10" selected>10 minutes a second</option>
+        <option value="20">20 minutes a second</option>
+      </select>
+      <span class="check"><input type="checkbox" id="smooth"><label for="smooth">Smooth motion</label></span>
+    </div>
+    <p class="note">With reduced motion set on your device, or smooth motion off, Play moves in whole 5-minute steps once a second. Nothing moves until you press Play.</p>
+    <div class="stage">
+      <canvas id="kitchen-canvas" role="img" aria-label="The kitchen: phones, make line, oven, cut and box, heat rack. Synthetic data. A text version follows."></canvas>
+      <canvas id="map-canvas" role="img" aria-label="Delivery map: the shop at the centre, the delivery radius, waiting and delivered orders and drivers on the road. Synthetic data."></canvas>
+    </div>
+    <canvas id="timeline-canvas" role="img" aria-label="Orders inside the shop over the evening, with the current time marked. Synthetic data."></canvas>
+    <p class="note">Map key: the square is the shop, the dashed ring is the delivery radius, open circles are orders on the heat rack, filled circles are orders in a car, rounded bars are drivers, dots are deliveries in the last 15 minutes and crosses are customers turned away as too far.</p>
+    <p id="kitchen-status" class="status"></p>
+  </section>
+
+  <section aria-labelledby="h-sweep" class="panel">
+    <h2 id="h-sweep">What would one more ___ do?</h2>
+    <p>Each option is run on the same 100 evenings as the current setup (same customers, same orders), and the difference is taken evening by evening. The range shows the middle 80% of those differences; the interval is for the average. Costs of the extra oven, person or line are included in profit.</p>
+    <div class="toolbar">
+      <button type="button" id="sweep-run">Run 100 Fridays</button>
+      <label for="rank-by">Rank by</label>
+      <select id="rank-by">
+        <option value="profit" selected>profit</option>
+        <option value="lost">lost orders</option>
+        <option value="avgWait">average wait</option>
+        <option value="lateDeliveries">late deliveries</option>
+      </select>
+      <progress id="sweep-progress" max="1" value="0" hidden></progress>
+    </div>
+    <p id="sweep-status" class="status" aria-live="polite"></p>
+    <div class="scroll" id="sweep-table" hidden>
+      <table class="sweep">
+        <caption>One more of each, 100 synthetic Fridays (synthetic data)</caption>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Option</th><th scope="col" id="sweep-metric-head">Mean change</th><th scope="col">Middle 80% of evenings</th><th scope="col">95% interval of the mean</th><th scope="col">Other changes (means)</th></tr></thead>
+        <tbody id="sweep-rows"></tbody>
+      </table>
+      <p id="sweep-notes" class="note"></p>
+    </div>
+    <div class="aside" id="sweep-posthoc">
+    <h3 class="small">At the defaults, over 400 held-out Fridays</h3>
+    <ul class="checks"><li>The step that held things up and the top of the one-more ranking can point at different steps on the same evenings.</li><li>Registered: over the 400 R1 evenings the label named the make line in 321, the oven in 50, drivers in 29. On the 400 R2 evenings, one more of each step changed average wait and profit by: one more make-line person -0.9 min and -$95; one more oven deck -4.0 min and $0; one more driver -1.9 min and -$60.</li><li>Post hoc, out of sample (not registered): picked on the 400 tuning evenings, the first option is one more mile of radius; scored on the held-out evenings it beats one more driver by +$159 per evening (95% interval +$152 to +$166). The best capacity-only option picked on the tuning evenings, one more order taker, beats it by +$134 (+$126 to +$141).</li><li>Post hoc, like for like (not registered): the waiting-minutes label&#x27;s own pick, one more make-line person, against the spreadsheet&#x27;s pick, one more driver, on the same evenings: profit -$35 per evening (-$38 to -$33), average wait +1.0 min (+0.9 to +1.1), late deliveries +6.3 (+5.8 to +6.9).</li><li>Post hoc check (not registered): does one more of the named step cut average wait more than one more of any other step, on the R2 evenings? No: one more make-line person changes it by -0.9 min, one more oven deck by -4.0 min. So the label describes where customers queued; it is not a diagnosis of what to buy. The ranking answers that.</li></ul>
+    </div>
+    <div class="aside" id="limits">
+    <h3 class="small" id="h-limits">Limits</h3>
+    <ul class="checks"><li>Synthetic data throughout: demand, prices, wages and speeds are assumptions for a fictional shop, with a source named only where one was read. The results describe this model, not any real pizzeria.</li><li>Customers decide from the fixed quoted wait, not from how long the kitchen is really taking, so a faster kitchen shows up as shorter waits and fewer late credits, not as more orders. This is why extra kitchen capacity can cut waits a lot and still add little profit, and why a profit ranking can favor options that take more orders and make waits longer.</li><li>&quot;What held things up&quot; counts waiting minutes. When two steps in a row are both over capacity it tends to name the upstream one, and one more of it can just move the wait to the next step. It describes where customers queued, not which fix pays best.</li><li>Straight-line distances times one circuity factor, not a road network. Greedy batching, not optimized dispatch. One fixed quote, not a live quote. Pickup customers collect at once.</li><li>One evening at a time, with no learning across Fridays and no staff breaks or shift changes. One evening varies a lot; the ranges over many evenings are the result.</li><li>The spreadsheet baseline is a simple peak-hour capacity sheet with no batching or randomness, not the best analytic method available.</li><li>C1 and C1b check the phone and make-line pieces against formulas; the full kitchen has no closed form, so its checks are exact counts (C2) and expected behavior with one overloaded step (C3), not a formula match.</li><li>Built for a phone browser, checked only in desktop Chrome emulating a phone. Headless Chrome paces frames at 16.7 ms whatever the load, so the frame-interval bars catch only stalls longer than one frame; the script-time bar does the real work, and raster and GPU cost are not measured.</li></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-challenges" class="panel">
+    <h2 id="h-challenges">Challenges</h2>
+    <p>Each challenge is one fixed evening (its own seed). Load it, change the setup, and the goal check updates as you go.</p>
+    <ul id="challenge-list" class="challenges"></ul>
+  </section>
+
+  <section aria-labelledby="h-assume" class="panel">
+    <h2 id="h-assume">Assumptions</h2>
+    <details id="assume-details">
+      <summary>Every default speed, cost and price (editable, except a few fixed ones)</summary>
+      <p class="note">These numbers describe a fictional shop. A source is named where one was read; the rest are labeled "assumption". Editing a value reruns the evening. Every value is editable on the page except three fixed ones (minutes open, walk-ins who want delivery and edge of the market), which set the evening&#x27;s clock, the walk-in channel and the customer map; they have no input (DEVIATIONS.md V4).</p>
+      <p id="assume-error" class="error" hidden></p>
+      <button type="button" id="reset-assumptions">Reset all assumptions</button>
+      <div id="assumption-tables" class="scroll"></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-checks" class="panel">
+    <h2 id="h-checks">How the engine was checked</h2>
+    <p class="note">Synthetic data. Seed set: held-out.</p>
+    <ul class="checks">
+    <li><strong>C1. Make line alone against the M/M/c queue (Erlang C): pass.</strong> Bar: Within 3% of the formula, standard error at most 1% of it, share who waited within 0.01 of Erlang C; 300 replications each.<ul><li>1 server(s) at utilization 0.80: Erlang C mean wait 4.0000, simulated 3.9860 (0.35% off, standard error 0.71% of the formula); share who waited 0.7988 against 0.8000.</li><li>3 server(s) at utilization 0.85: Erlang C mean wait 1.6231, simulated 1.5998 (1.43% off, standard error 0.54% of the formula); share who waited 0.7298 against 0.7304.</li><li>5 server(s) at utilization 0.85: Erlang C mean wait 0.8726, simulated 0.8686 (0.46% off, standard error 0.47% of the formula); share who waited 0.6544 against 0.6545.</li></ul></li>
+    <li><strong>C1b. Phones alone against the exact birth and death chain: pass.</strong> Bar: Each share within 0.01 of the exact value, standard error at most 0.0033; 100 replications each.<ul><li>1 order taker(s), 1 line(s): busy signals 0.4445 against exact 0.4444; gave up on hold 0.0000 against exact 0.0000.</li><li>1 order taker(s), 3 line(s): busy signals 0.0277 against exact 0.0280; gave up on hold 0.3073 against exact 0.3077.</li><li>2 order taker(s), 4 line(s): busy signals 0.0060 against exact 0.0060; gave up on hold 0.0778 against exact 0.0778.</li><li>Post hoc bars (not registered), within 5% of the exact value and within 3 standard errors, because the registered bar of 0.01 cannot fail where the exact value is below it: 1 taker(s), 1 line(s): busy signals +0.01% from exact, 0.0 standard errors (pass); gave up cannot fail (with one line nobody can wait on hold). 1 taker(s), 3 line(s): busy signals -1.22% from exact, -1.2 standard errors (pass); gave up -0.11% from exact, -0.5 standard errors (pass). 2 taker(s), 4 line(s): busy signals +1.34% from exact, +0.5 standard errors (pass); gave up +0.01% from exact, 0.0 standard errors (pass).</li></ul></li>
+    <li><strong>C2. Every order accounted for: pass.</strong> Bar: arrived = finished + lost + still inside, exactly, at every event and every recorded minute; each wait equals the sum of its parts within 1e-9; nobody inside at the end. 7 settings, 200 replications each.<ul><li>3,055,373 events and 768,244 recorded minutes checked; 0 violations; largest wait decomposition error 0.0e+00 minutes.</li></ul></li>
+    <li><strong>C3. Extra capacity off the bottleneck barely changes output: pass.</strong> Bar: Flat demand, oven load 1.25, every other step at load 0.75 or less. The oven holds things up in at least 95% of evenings; each off-bottleneck option changes mean output by less than 1.5%; one more oven raises it by at least 10%.<ul><li>The oven held things up in 100.0% of 400 evenings. Mean output 217.3 orders by 22:00.</li><li>One more of each step off the bottleneck changed output by: a make-line cook +0.01%; a cut and box person 0.00%; a driver +0.01%; an order taker +0.58%; a phone line +0.02%.</li><li>One more oven deck changed it by +16.1%.</li></ul></li>
+    <li><strong>R3. Challenges are winnable and not already won: pass.</strong> Bar: Each start setting fails its goal, the stored reference setting passes, and a grid over the challenge&#x27;s controls finds at least one passing setting. Challenges use their own fixed public seeds by design (PLAN.md), so this check is the same on the tuning and held-out seed sets.<ul><li>Pick up the phone: the start fails, the stored reference passes, and 18 of 32 grid settings pass.</li><li>On time: the start fails, the stored reference passes, and 14 of 8448 grid settings pass.</li><li>Nobody waits 45 minutes: the start fails, the stored reference passes, and 3 of 1536 grid settings pass.</li><li>Five miles out: the start fails, the stored reference passes, and 38 of 8448 grid settings pass.</li></ul></li>
+    <li><strong>C4. Smoothness in desktop Chrome emulating a phone, keyboard and reduced motion.</strong> Built for a phone browser, checked only in desktop Chrome emulating a phone: <code>make check</code> runs headless Chrome at a 390 by 844 phone viewport with 4 times CPU throttling. Bars: median frame interval at most 17.5 ms, 95th percentile at most 25 ms, 95th percentile script time per frame at most 8 ms; every control reached and operated by keys; with reduced motion, nothing redraws until Play and Play moves in whole steps. Readings are written to an untracked file on each run.</li>
+    </ul>
+    <h3>The default evening over 400 Fridays (R1)</h3>
+    <ul class="checks"><li>Orders lost: 58.9 (10th to 90th percentile 47.9 to 70.0) of 244.5 who tried.</li><li>Average wait: 28.4 (10th to 90th percentile 20.4 to 37.7) minutes; worst wait 67.6 (10th to 90th percentile 50.2 to 86.3).</li><li>Late deliveries: 24.6 (10th to 90th percentile 3.0 to 51.0) of 89.6.</li><li>Profit for the evening: $3,767 (10th to 90th percentile $3,396 to $4,155).</li><li>Which step held things up, out of 400 evenings: the make line 321, the oven 50, drivers 29.</li><li>Baseline: a capacity spreadsheet (peak-hour load per step, no randomness, no batching) gives loads of phones 0.70, the make line 1.20, the oven 1.28, cut and box 0.80, drivers 1.56, so it names drivers as the bottleneck. They disagree: the spreadsheet names drivers, while the waiting-minutes label names the make line, where customers queued longest. That label is not a diagnosis of what to buy (see below).</li>
+    </ul>
+    <h3>One more ___ at the defaults, 400 Fridays (R2)</h3>
+    <ul class="checks"><li>Rank 1, one more mile of radius: profit +$99 on average (95% interval +$93 to +$105; middle 80% of evenings +$20 to +$185); average wait +6.6 min; late deliveries +21.3; lost orders -8.6.</li><li>Rank 2, one more order taker: profit +$74 on average (95% interval +$67 to +$81; middle 80% of evenings -$13 to +$169); average wait +4.7 min; late deliveries +12.6; lost orders -9.3.</li><li>Rank 3, one more phone line: profit +$19 on average (95% interval +$16 to +$22; middle 80% of evenings -$9 to +$59); average wait +0.6 min; late deliveries +1.4; lost orders -1.1.</li><li>Rank 4, one more oven deck: profit $0 on average (95% interval -$4 to +$4; middle 80% of evenings -$41 to +$53); average wait -4.0 min; late deliveries -7.8; lost orders 0.0.</li><li>Rank 5, one more driver: profit -$60 on average (95% interval -$62 to -$57; middle 80% of evenings -$88 to -$27); average wait -1.9 min; late deliveries -8.0; lost orders 0.0.</li><li>Rank 6, one more make-line person: profit -$95 on average (95% interval -$97 to -$93; middle 80% of evenings -$111 to -$74); average wait -0.9 min; late deliveries -1.7; lost orders 0.0.</li><li>Rank 7, one more cut and box person: profit -$104 on average (95% interval -$104 to -$104; middle 80% of evenings -$106 to -$102); average wait 0.0 min; late deliveries -0.1; lost orders 0.0.</li><li>Rank 8, five more minutes of quoted wait: profit -$126 on average (95% interval -$133 to -$118; middle 80% of evenings -$229 to -$36); average wait -2.5 min; late deliveries -12.8; lost orders +7.6.</li><li>The ranking is clear: one more mile of radius beats one more order taker by $25 on average (95% interval $16 to $33).</li><li>Baseline: the spreadsheet would pick one more driver (profit -$60). The simulation&#x27;s first option beats it by +$159 per evening on average (95% interval +$152 to +$166). The simulation&#x27;s pick does better. This comparison picks the first option and scores it on the same evenings, so it cannot come out against the simulation&#x27;s pick, and the spreadsheet can pick only capacity while the simulation can also pick radius or quote.</li><li>Post hoc, out of sample (not registered): picked on the 400 tuning evenings, the first option is one more mile of radius; scored on the held-out evenings it beats one more driver by +$159 per evening (95% interval +$152 to +$166). The best capacity-only option picked on the tuning evenings, one more order taker, beats it by +$134 (+$126 to +$141).</li><li>Post hoc, like for like (not registered): the waiting-minutes label&#x27;s own pick, one more make-line person, against the spreadsheet&#x27;s pick, one more driver, on the same evenings: profit -$35 per evening (-$38 to -$33), average wait +1.0 min (+0.9 to +1.1), late deliveries +6.3 (+5.8 to +6.9).</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">
+  <p>Synthetic data. The pizzeria, its customers and every number here are fictional. Not advice for any real business. The method, the pre-registered checks and their results are in the project README and PLAN.md.</p>
+</footer>
+<script type="application/json" id="data-assumptions">{"note":"Synthetic data. Every default for the fictional pizzeria. The engine, the page's assumption table and the README table all read this file. A source is given where one was read; everything else is an assumption.","pageSeed":"27cdae43e01096aa30504f27d5408fa4","controls":[{"key":"ovens","label":"Oven decks","value":1,"min":1,"max":4,"step":1,"unit":"decks","oneMoreLabel":"one more oven deck"},{"key":"makeStaff","label":"Make-line staff","value":2,"min":1,"max":8,"step":1,"unit":"people","oneMoreLabel":"one more make-line person"},{"key":"drivers","label":"Drivers","value":4,"min":1,"max":12,"step":1,"unit":"people","oneMoreLabel":"one more driver"},{"key":"radiusMiles","label":"Delivery radius","value":4,"min":1,"max":6,"step":0.5,"unit":"miles","oneMore":1,"oneMoreLabel":"one more mile of radius"},{"key":"quotedWaitMin","label":"Quoted wait","value":45,"min":15,"max":120,"step":5,"unit":"minutes","oneMore":5,"oneMoreLabel":"five more minutes of quoted wait"},{"key":"phoneLines","label":"Phone lines","value":2,"min":1,"max":8,"step":1,"unit":"lines","oneMoreLabel":"one more phone line"}],"assumptions":[{"key":"orderTakers","group":"Staff","label":"Order takers on the phones","value":1,"min":1,"max":4,"step":1,"unit":"people","source":"assumption","oneMoreLabel":"one more order taker"},{"key":"cutters","group":"Staff","label":"Cut and box staff","value":1,"min":1,"max":4,"step":1,"unit":"people","source":"assumption","oneMoreLabel":"one more cut and box person"},{"key":"openMin","group":"Demand","label":"Minutes open (16:00 to 22:00)","value":360,"min":360,"max":360,"step":1,"unit":"minutes","source":"assumption","fixed":true},{"key":"peakPerHour","group":"Demand","label":"Customers trying to order per hour at the peak","value":60,"min":5,"max":200,"step":1,"unit":"per hour","source":"assumption"},{"key":"profile0","group":"Demand","label":"Rate at 16:00, share of peak","value":0.35,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile1","group":"Demand","label":"Rate at 17:00, share of peak","value":0.6,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile2","group":"Demand","label":"Rate at 18:00, share of peak","value":1.0,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile3","group":"Demand","label":"Rate at 19:00, share of peak","value":1.0,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile4","group":"Demand","label":"Rate at 20:00, share of peak","value":0.7,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile5","group":"Demand","label":"Rate at 21:00, share of peak","value":0.45,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"profile6","group":"Demand","label":"Rate at 22:00, share of peak","value":0.3,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"shareWalkIn","group":"Demand","label":"Share of customers who walk in","value":0.2,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"sharePhone","group":"Demand","label":"Share who phone","value":0.35,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"shareOnline","group":"Demand","label":"Share who order online","value":0.45,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"deliveryShareWalkIn","group":"Demand","label":"Walk-ins who want delivery","value":0,"min":0,"max":0,"step":0.05,"unit":"share","source":"assumption","fixed":true},{"key":"deliverySharePhone","group":"Demand","label":"Phone customers who want delivery","value":0.6,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"deliveryShareOnline","group":"Demand","label":"Online customers who want delivery","value":0.7,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"distShape","group":"Demand","label":"Delivery distance shape (Erlang)","value":2,"min":1,"max":10,"step":1,"unit":"","source":"assumption"},{"key":"distScaleMiles","group":"Demand","label":"Delivery distance scale","value":1.25,"min":0.25,"max":5,"step":0.25,"unit":"miles","source":"assumption"},{"key":"distMaxMiles","group":"Demand","label":"Edge of the market","value":6,"min":6,"max":6,"step":1,"unit":"miles","source":"assumption","fixed":true},{"key":"pizza1","group":"Demand","label":"Chance an order has 1 pizza","value":0.4,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"pizza2","group":"Demand","label":"Chance of 2 pizzas","value":0.35,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"pizza3","group":"Demand","label":"Chance of 3 pizzas","value":0.15,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"pizza4","group":"Demand","label":"Chance of 4 pizzas","value":0.1,"min":0,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"pickupQuoteShare","group":"Quote","label":"Pickup quote as a share of the quoted wait","value":0.5,"min":0.1,"max":1,"step":0.05,"unit":"share","source":"assumption"},{"key":"delTolerance","group":"Quote","label":"Delivery quote everyone accepts","value":30,"min":0,"max":120,"step":5,"unit":"minutes","source":"assumption"},{"key":"delScale","group":"Quote","label":"Delivery quote scale (longer means fewer decline)","value":120,"min":10,"max":600,"step":10,"unit":"minutes","source":"assumption"},{"key":"pickTolerance","group":"Quote","label":"Pickup quote everyone accepts","value":15,"min":0,"max":120,"step":5,"unit":"minutes","source":"assumption"},{"key":"pickScale","group":"Quote","label":"Pickup quote scale","value":60,"min":10,"max":600,"step":5,"unit":"minutes","source":"assumption"},{"key":"talkMean","group":"Phones","label":"Talk time per call","value":2.0,"min":0.5,"max":10,"step":0.1,"unit":"minutes","source":"assumption"},{"key":"talkShape","group":"Phones","label":"Talk time shape (Erlang)","value":3,"min":1,"max":10,"step":1,"unit":"","source":"assumption"},{"key":"patienceMean","group":"Phones","label":"Mean patience on hold","value":2.0,"min":0.25,"max":20,"step":0.25,"unit":"minutes","source":"assumption"},{"key":"makeMean","group":"Kitchen","label":"Make time per pizza","value":1.5,"min":0.25,"max":10,"step":0.05,"unit":"minutes","source":"assumption"},{"key":"makeShape","group":"Kitchen","label":"Make time shape (Erlang)","value":4,"min":1,"max":10,"step":1,"unit":"","source":"assumption"},{"key":"bakeMin","group":"Kitchen","label":"Conveyor bake time","value":7.0,"min":1,"max":20,"step":0.5,"unit":"minutes","source":{"text":"Middleby Marshall PS570 service manual, worked example (7:00 bake, 16 inch pizza)","url":"https://manualsonline.com/manuals/mfg/middleby_marshall/ps570.html?p=13","retrieved":"2026-12-29"}},{"key":"ovenPerHour","group":"Kitchen","label":"Pizzas per hour per oven deck","value":75,"min":10,"max":200,"step":5,"unit":"per hour","source":{"text":"Middleby Marshall PS570 service manual, worked example (about 75 pizzas per hour)","url":"https://manualsonline.com/manuals/mfg/middleby_marshall/ps570.html?p=13","retrieved":"2026-12-29"}},{"key":"cutMean","group":"Kitchen","label":"Cut and box time per pizza","value":0.5,"min":0.1,"max":5,"step":0.05,"unit":"minutes","source":"assumption"},{"key":"cutShape","group":"Kitchen","label":"Cut and box shape (Erlang)","value":4,"min":1,"max":10,"step":1,"unit":"","source":"assumption"},{"key":"speedMph","group":"Delivery","label":"Average driving speed","value":20,"min":5,"max":50,"step":1,"unit":"mph","source":"assumption"},{"key":"circuity","group":"Delivery","label":"Road miles per straight-line mile","value":1.2,"min":1,"max":2,"step":0.05,"unit":"ratio","source":{"text":"Wikibooks, Transportation Geography and Network Science: Circuity (Newell 1980, about 1.2 in cities)","url":"https://en.wikibooks.org/wiki/Transportation_Geography_and_Network_Science/Circuity","retrieved":"2026-12-29"}},{"key":"handoffMin","group":"Delivery","label":"Hand-off time per stop","value":2.0,"min":0,"max":10,"step":0.5,"unit":"minutes","source":"assumption"},{"key":"driveShape","group":"Delivery","label":"Drive time variability shape (Erlang, higher is steadier)","value":16,"min":1,"max":50,"step":1,"unit":"","source":"assumption"},{"key":"tripMax","group":"Delivery","label":"Most orders per driver trip","value":3,"min":1,"max":6,"step":1,"unit":"orders","source":"assumption"},{"key":"bundleDeg","group":"Delivery","label":"Bundle orders within this bearing","value":45,"min":0,"max":180,"step":5,"unit":"degrees","source":"assumption"},{"key":"price","group":"Money","label":"Average price per pizza","value":18,"min":5,"max":50,"step":0.5,"unit":"dollars","source":"assumption"},{"key":"deliveryFee","group":"Money","label":"Delivery fee","value":4,"min":0,"max":15,"step":0.5,"unit":"dollars","source":"assumption"},{"key":"foodShare","group":"Money","label":"Food cost share of pizza revenue","value":0.3,"min":0,"max":0.8,"step":0.01,"unit":"share","source":"assumption"},{"key":"kitchenWage","group":"Money","label":"Kitchen wage","value":17,"min":0,"max":60,"step":0.5,"unit":"dollars per hour","source":"assumption"},{"key":"takerWage","group":"Money","label":"Order taker wage","value":16,"min":0,"max":60,"step":0.5,"unit":"dollars per hour","source":"assumption"},{"key":"driverWage","group":"Money","label":"Driver wage before tips","value":12,"min":0,"max":60,"step":0.5,"unit":"dollars per hour","source":"assumption"},{"key":"mileageRate","group":"Money","label":"Mileage paid to drivers","value":0.725,"min":0,"max":2,"step":0.005,"unit":"dollars per mile","source":{"text":"IRS 2026 business standard mileage rate, 72.5 cents per mile from 1 January 2026","url":"https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents","retrieved":"2026-12-29"}},{"key":"lateCredit","group":"Money","label":"Credit per late delivery","value":5,"min":0,"max":30,"step":0.5,"unit":"dollars","source":"assumption"},{"key":"ovenNight","group":"Money","label":"Cost of an oven deck per night (lease, gas, upkeep)","value":45,"min":0,"max":300,"step":5,"unit":"dollars","source":"assumption"},{"key":"lineNight","group":"Money","label":"Cost of a phone line per night","value":3,"min":0,"max":50,"step":0.5,"unit":"dollars","source":"assumption"}]}</script>
+<script type="application/json" id="data-challenges">{"note":"Synthetic data. Fixed-seed challenges for the fictional pizzeria. Each starts from the defaults (plus any start changes) on its own public seed. Goals were set on these seeds before the method freeze (PLAN.md).","challenges":[{"id":"phones","title":"Pick up the phone","text":"Lose at most 10 phone orders (busy signals plus callers who gave up on hold) and still make at least $4,500. You may change phone lines and order takers.","seed":"5959858e3a996b601ab0c7fe9ed68b95","start":{"controls":{},"assumptions":{}},"goal":[{"metric":"phoneLost","op":"<=","value":10},{"metric":"profit","op":">=","value":4500}],"search":["phoneLines","orderTakers"],"reference":{"controls":{"phoneLines":3},"assumptions":{"orderTakers":2}}},{"id":"ontime","title":"On time","text":"Get late deliveries down to at most 10% of deliveries and still make at least $3,300.","seed":"496e21eb2b35a61d477a3580a04b3a8c","start":{"controls":{},"assumptions":{}},"goal":[{"metric":"lateDeliveryShare","op":"<=","value":0.1},{"metric":"profit","op":">=","value":3300}],"search":["ovens","makeStaff","drivers","quotedWaitMin"],"reference":{"controls":{"ovens":2,"makeStaff":3,"drivers":6,"quotedWaitMin":40},"assumptions":{}}},{"id":"hour","title":"Nobody waits 45 minutes","text":"Keep the worst wait of the night at 45 minutes or less with at most 9 staff in all (make line, cut and box, order takers and drivers).","seed":"88964a13eeb48ec32d3e7139cb2fc760","start":{"controls":{},"assumptions":{}},"goal":[{"metric":"worstWait","op":"<=","value":45},{"metric":"staff","op":"<=","value":9}],"search":["ovens","makeStaff","drivers","cutters"],"reference":{"controls":{"makeStaff":3,"ovens":2},"assumptions":{}}},{"id":"wide","title":"Five miles out","text":"The owner wants a five-mile radius. Keep late deliveries at most 10% of deliveries and the average delivery wait at most 40 minutes, and make at least $4,100.","seed":"d4eb0fb02405c970c2b14e6171f6024a","start":{"controls":{"radiusMiles":5},"assumptions":{}},"goal":[{"metric":"lateDeliveryShare","op":"<=","value":0.1},{"metric":"avgWaitDelivery","op":"<=","value":40},{"metric":"profit","op":">=","value":4100}],"search":["ovens","makeStaff","drivers","quotedWaitMin"],"reference":{"controls":{"ovens":2,"makeStaff":3,"drivers":5},"assumptions":{}}}]}</script>
+<script type="module">
+// ---- js/rng.mjs ----
+// Seeded random numbers for the Friday Night engine. Synthetic data.
+// xoshiro128** on 32-bit words, seeded from a 128-bit hex seed plus a stream number,
+// so each random process in a run has its own stream (common random numbers).
+
+const TWO32 = 4294967296;
+
+function fmix32(h) {
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+function rotl(x, k) {
+  return ((x << k) | (x >>> (32 - k))) >>> 0;
+}
+
+function parseSeed(hex) {
+  if (typeof hex !== "string" || !/^[0-9a-f]{32}$/.test(hex)) {
+    throw new Error("A seed is 32 lowercase hex digits (128 bits).");
+  }
+  const w = new Uint32Array(4);
+  for (let k = 0; k < 4; k++) w[k] = parseInt(hex.slice(8 * k, 8 * k + 8), 16) >>> 0;
+  return w;
+}
+
+function wordsToHex(w) {
+  let s = "";
+  for (let k = 0; k < 4; k++) s += (w[k] >>> 0).toString(16).padStart(8, "0");
+  return s;
+}
+
+// Mixes four words through several rounds so every output word depends on every input.
+function mixWords(w) {
+  const out = new Uint32Array(4);
+  let a = w[0] >>> 0, b = w[1] >>> 0, c = w[2] >>> 0, d = w[3] >>> 0;
+  for (let round = 0; round < 4; round++) {
+    a = fmix32((a + Math.imul(b, 0x9e3779b1) + round) >>> 0);
+    b = fmix32((b ^ rotl(c, 7) ^ a) >>> 0);
+    c = fmix32((c + Math.imul(d, 0x85ebca77) + a) >>> 0);
+    d = fmix32((d ^ rotl(a, 13) ^ b ^ c) >>> 0);
+  }
+  out[0] = a; out[1] = b; out[2] = c; out[3] = d;
+  return out;
+}
+
+// The seed of replication `index` for a check or experiment numbered `purpose`.
+function deriveSeed(masterHex, purpose, index) {
+  const m = parseSeed(masterHex);
+  const w = new Uint32Array(4);
+  w[0] = (m[0] ^ fmix32((purpose * 0x632be5ab + 0x1b873593) >>> 0)) >>> 0;
+  w[1] = (m[1] ^ fmix32((index + 0x27d4eb2f) >>> 0)) >>> 0;
+  w[2] = (m[2] ^ fmix32((Math.imul(purpose + 1, 0x165667b1) + index) >>> 0)) >>> 0;
+  w[3] = (m[3] ^ fmix32((Math.imul(index + 1, 0xd3a2646c) ^ purpose) >>> 0)) >>> 0;
+  return wordsToHex(mixWords(w));
+}
+
+class Stream {
+  constructor(seedWords, streamId) {
+    const w = new Uint32Array(4);
+    for (let k = 0; k < 4; k++) {
+      w[k] = (seedWords[k] ^ fmix32((Math.imul(streamId + 1, 0x9e3779b1) + Math.imul(k + 1, 0x7f4a7c15)) >>> 0)) >>> 0;
+    }
+    this.s = mixWords(w);
+    if ((this.s[0] | this.s[1] | this.s[2] | this.s[3]) === 0) this.s[0] = 1;
+    for (let i = 0; i < 8; i++) this.nextU32();
+  }
+
+  nextU32() {
+    const s = this.s;
+    const result = Math.imul(rotl(Math.imul(s[1], 5) >>> 0, 7), 9) >>> 0;
+    const t = (s[1] << 9) >>> 0;
+    s[2] ^= s[0];
+    s[3] ^= s[1];
+    s[1] ^= s[2];
+    s[0] ^= s[3];
+    s[2] ^= t;
+    s[3] = rotl(s[3], 11);
+    return result;
+  }
+
+  // Uniform on (0, 1), never exactly 0 or 1.
+  uniform() {
+    return (this.nextU32() + 0.5) / TWO32;
+  }
+
+  exponential(mean) {
+    return -mean * Math.log(this.uniform());
+  }
+
+  // Erlang with integer shape k and the given mean (k = 1 is exponential).
+  erlang(shape, mean) {
+    let s = 0;
+    for (let i = 0; i < shape; i++) s += Math.log(this.uniform());
+    return (-mean / shape) * s;
+  }
+}
+// ---- js/stats.mjs ----
+// Small statistics helpers. Synthetic data.
+
+function mean(xs) {
+  if (!xs.length) return NaN;
+  let s = 0;
+  for (const x of xs) s += x;
+  return s / xs.length;
+}
+
+function sd(xs) {
+  const n = xs.length;
+  if (n < 2) return NaN;
+  const m = mean(xs);
+  let s = 0;
+  for (const x of xs) s += (x - m) * (x - m);
+  return Math.sqrt(s / (n - 1));
+}
+
+function stderr(xs) {
+  return sd(xs) / Math.sqrt(xs.length);
+}
+
+// Linear interpolation between order statistics (the common "type 7" rule).
+function percentile(xs, p) {
+  if (!xs.length) return NaN;
+  const a = Float64Array.from(xs).sort();
+  const h = (a.length - 1) * p;
+  const lo = Math.floor(h);
+  const hi = Math.min(a.length - 1, lo + 1);
+  return a[lo] + (h - lo) * (a[hi] - a[lo]);
+}
+
+// Mean, 95% interval for the mean (plus or minus 1.96 standard errors) and the
+// 10th to 90th percentile range of the values.
+function describe(xs) {
+  const m = mean(xs);
+  const se = stderr(xs);
+  return {
+    mean: m,
+    se,
+    ci95: [m - 1.96 * se, m + 1.96 * se],
+    p10: percentile(xs, 0.1),
+    p90: percentile(xs, 0.9),
+    n: xs.length,
+  };
+}
+// ---- js/engine.mjs ----
+// Friday Night engine: a seeded discrete-event simulation of a fictional pizzeria's
+// Friday rush. Synthetic data. No graphics and no DOM: the page and node both run it.
+// Time is in minutes from 16:00. PLAN.md defines every step and measure.
+
+
+const STEPS = ["phone", "make", "oven", "cut", "drivers"];
+const STEP_LABELS = {
+  phone: "Phones",
+  make: "Make line",
+  oven: "Oven",
+  cut: "Cut and box",
+  drivers: "Drivers",
+};
+const LOSS_CAUSES = ["busy", "gaveUp", "declined", "outside"];
+const LOSS_LABELS = {
+  busy: "Busy signal",
+  gaveUp: "Gave up on hold",
+  declined: "Declined the quote",
+  outside: "Outside the delivery area",
+};
+const CHANNELS = ["walk-in", "phone", "online"];
+
+const EV_ARRIVE = 0;
+const EV_TALK_END = 1;
+const EV_ABANDON = 2;
+const EV_MAKE_END = 3;
+const EV_DECK_FREE = 4;
+const EV_BAKE_END = 5;
+const EV_CUT_END = 6;
+const EV_DELIVER = 7;
+const EV_RETURN = 8;
+
+class EventHeap {
+  constructor() {
+    this.t = [];
+    this.s = [];
+    this.k = [];
+    this.p = [];
+    this.n = 0;
+  }
+  less(i, j) {
+    return this.t[i] < this.t[j] || (this.t[i] === this.t[j] && this.s[i] < this.s[j]);
+  }
+  swap(i, j) {
+    let x = this.t[i]; this.t[i] = this.t[j]; this.t[j] = x;
+    x = this.s[i]; this.s[i] = this.s[j]; this.s[j] = x;
+    x = this.k[i]; this.k[i] = this.k[j]; this.k[j] = x;
+    x = this.p[i]; this.p[i] = this.p[j]; this.p[j] = x;
+  }
+  push(t, s, k, p) {
+    let i = this.n++;
+    this.t[i] = t; this.s[i] = s; this.k[i] = k; this.p[i] = p;
+    while (i > 0) {
+      const up = (i - 1) >> 1;
+      if (!this.less(i, up)) break;
+      this.swap(i, up);
+      i = up;
+    }
+  }
+  peekT() {
+    return this.n ? this.t[0] : Infinity;
+  }
+  pop(out) {
+    out.t = this.t[0]; out.k = this.k[0]; out.p = this.p[0];
+    const last = --this.n;
+    if (last > 0) {
+      this.t[0] = this.t[last]; this.s[0] = this.s[last]; this.k[0] = this.k[last]; this.p[0] = this.p[last];
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < last && this.less(l, m)) m = l;
+        if (r < last && this.less(r, m)) m = r;
+        if (m === i) break;
+        this.swap(i, m);
+        i = m;
+      }
+    }
+    return out;
+  }
+}
+
+class Fifo {
+  constructor() {
+    this.a = [];
+    this.h = 0;
+  }
+  push(x) {
+    this.a.push(x);
+  }
+  get size() {
+    return this.a.length - this.h;
+  }
+  shift() {
+    const x = this.a[this.h++];
+    if (this.h > 1024 && this.h * 2 > this.a.length) {
+      this.a = this.a.slice(this.h);
+      this.h = 0;
+    }
+    return x;
+  }
+  forEach(fn) {
+    for (let i = this.h; i < this.a.length; i++) fn(this.a[i]);
+  }
+  toArray() {
+    return this.a.slice(this.h);
+  }
+}
+
+function intIn(x, lo, hi, name) {
+  if (!Number.isInteger(x) || x < lo || x > hi) throw new Error(name + " must be a whole number from " + lo + " to " + hi + ".");
+  return x;
+}
+
+function numIn(x, lo, hi, name) {
+  if (typeof x !== "number" || !Number.isFinite(x) || x < lo || x > hi) throw new Error(name + " must be a number from " + lo + " to " + hi + ".");
+  return x;
+}
+
+// Checks the inputs and works out the derived values the run needs.
+function buildParams(controls, a) {
+  const c = controls;
+  const P = {
+    ovens: intIn(c.ovens, 1, 1000, "Ovens"),
+    makeStaff: intIn(c.makeStaff, 1, 1000, "Make-line staff"),
+    drivers: intIn(c.drivers, 1, 1000, "Drivers"),
+    radiusMiles: numIn(c.radiusMiles, 0, 1000, "Delivery radius"),
+    quotedWaitMin: numIn(c.quotedWaitMin, 0, 1e6, "Quoted wait"),
+    phoneLines: intIn(c.phoneLines, 1, 1000, "Phone lines"),
+    orderTakers: intIn(a.orderTakers, 1, 1000, "Order takers"),
+    cutters: intIn(a.cutters, 1, 1000, "Cut and box staff"),
+    openMin: numIn(a.openMin, 1, 1e6, "Minutes open"),
+    peakPerHour: numIn(a.peakPerHour, 0, 1e6, "Peak attempts per hour"),
+  };
+  const knots = [a.profile0, a.profile1, a.profile2, a.profile3, a.profile4, a.profile5, a.profile6];
+  knots.forEach((m, i) => numIn(m, 0, 100, "Rate multiplier " + i));
+  P.knots = knots;
+  P.knotStep = P.openMin / (knots.length - 1);
+  P.mMax = Math.max(...knots);
+  const sh = [a.shareWalkIn, a.sharePhone, a.shareOnline].map((x, i) => numIn(x, 0, 1, "Share of " + CHANNELS[i]));
+  const shSum = sh[0] + sh[1] + sh[2];
+  if (!(shSum > 0)) throw new Error("Channel shares must not all be zero.");
+  P.shares = sh.map((x) => x / shSum);
+  P.delShare = [a.deliveryShareWalkIn, a.deliverySharePhone, a.deliveryShareOnline].map((x, i) =>
+    numIn(x, 0, 1, "Delivery share of " + CHANNELS[i]),
+  );
+  P.distShape = intIn(a.distShape, 1, 50, "Distance shape");
+  P.distScale = numIn(a.distScaleMiles, 0.01, 100, "Distance scale");
+  P.distMax = numIn(a.distMaxMiles, 0.1, 100, "Market edge");
+  const pc = [a.pizza1, a.pizza2, a.pizza3, a.pizza4].map((x, i) => numIn(x, 0, 1, "Chance of " + (i + 1) + " pizzas"));
+  const pcSum = pc[0] + pc[1] + pc[2] + pc[3];
+  if (!(pcSum > 0)) throw new Error("Pizza count chances must not all be zero.");
+  P.pizzaCum = [];
+  let acc = 0;
+  for (const x of pc) {
+    acc += x / pcSum;
+    P.pizzaCum.push(acc);
+  }
+  P.pizzaCum[3] = 1;
+  P.pizzaMean = pc.reduce((s, x, i) => s + (x / pcSum) * (i + 1), 0);
+  P.pickupQuoteShare = numIn(a.pickupQuoteShare, 0, 10, "Pickup quote share");
+  P.delTol = numIn(a.delTolerance, 0, 1e9, "Delivery tolerance");
+  P.delScale = numIn(a.delScale, 0.001, 1e9, "Delivery scale");
+  P.pickTol = numIn(a.pickTolerance, 0, 1e9, "Pickup tolerance");
+  P.pickScale = numIn(a.pickScale, 0.001, 1e9, "Pickup scale");
+  P.talkMean = numIn(a.talkMean, 0, 1e4, "Talk time");
+  P.talkShape = intIn(a.talkShape, 1, 50, "Talk time shape");
+  P.patienceMean = numIn(a.patienceMean, 0.001, 1e9, "Patience on hold");
+  P.makeMean = numIn(a.makeMean, 0, 1e4, "Make time");
+  P.makeShape = intIn(a.makeShape, 1, 50, "Make time shape");
+  P.bakeMin = numIn(a.bakeMin, 0, 1e4, "Bake time");
+  P.ovenPerHour = numIn(a.ovenPerHour, 0.01, 1e12, "Oven pizzas per hour");
+  P.deckGap = 60 / P.ovenPerHour;
+  P.cutMean = numIn(a.cutMean, 0, 1e4, "Cut and box time");
+  P.cutShape = intIn(a.cutShape, 1, 50, "Cut and box shape");
+  P.speedMph = numIn(a.speedMph, 0.1, 1000, "Driving speed");
+  P.circuity = numIn(a.circuity, 1, 10, "Circuity");
+  P.handoffMin = numIn(a.handoffMin, 0, 1e4, "Hand-off time");
+  P.driveShape = intIn(a.driveShape, 1, 100, "Drive time shape");
+  P.tripMax = intIn(a.tripMax, 1, 20, "Orders per trip");
+  P.bundleRad = (numIn(a.bundleDeg, 0, 180, "Bundle angle") * Math.PI) / 180;
+  P.price = numIn(a.price, 0, 1e4, "Pizza price");
+  P.deliveryFee = numIn(a.deliveryFee, 0, 1e4, "Delivery fee");
+  P.foodShare = numIn(a.foodShare, 0, 1, "Food cost share");
+  P.kitchenWage = numIn(a.kitchenWage, 0, 1e4, "Kitchen wage");
+  P.takerWage = numIn(a.takerWage, 0, 1e4, "Order taker wage");
+  P.driverWage = numIn(a.driverWage, 0, 1e4, "Driver wage");
+  P.mileageRate = numIn(a.mileageRate, 0, 100, "Mileage rate");
+  P.lateCredit = numIn(a.lateCredit, 0, 1e4, "Late credit");
+  P.ovenNight = numIn(a.ovenNight, 0, 1e6, "Oven cost per night");
+  P.lineNight = numIn(a.lineNight, 0, 1e6, "Phone line cost per night");
+  P.peakFrom = P.openMin / 3;
+  P.peakTo = P.openMin / 2;
+  return P;
+}
+
+function rateMultiplier(P, t) {
+  if (t <= 0) return P.knots[0];
+  const x = t / P.knotStep;
+  const i = Math.min(P.knots.length - 2, Math.floor(x));
+  const f = Math.min(1, x - i);
+  return P.knots[i] + f * (P.knots[i + 1] - P.knots[i]);
+}
+
+function acceptChance(quote, tol, scale) {
+  return quote <= tol ? 1 : Math.exp(-(quote - tol) / scale);
+}
+
+// Creates a run that can be advanced in chunks (the animation) or all at once.
+// opts.checkEveryEvent: census check after every event (tests).
+// opts.snapshots: record counts at every whole minute (default true).
+function createSim(controls, assumptions, seedHex, opts = {}) {
+  const P = buildParams(controls, assumptions);
+  const seed = parseSeed(seedHex);
+  const arrStream = [0, 1, 2].map((ch) => new Stream(seed, 1 + ch));
+  const attrStream = [0, 1, 2].map((ch) => new Stream(seed, 11 + ch));
+  const checkEvery = !!opts.checkEveryEvent;
+  const wantSnapshots = opts.snapshots !== false;
+
+  const heap = new EventHeap();
+  const ev = { t: 0, k: 0, p: 0 };
+  let seq = 0;
+  let now = 0;
+  let lastEventT = 0;
+  let nextTick = 0;
+  let violations = 0;
+  let events = 0;
+  const firstViolation = [];
+
+  const orders = [];
+  const pizzas = [];
+  const trips = [];
+  const snapshots = [];
+  const counts = { arrived: 0, finished: 0, lost: 0, lostBy: { busy: 0, gaveUp: 0, declined: 0, outside: 0 } };
+
+  const lines = new Array(P.phoneLines).fill(-1);
+  let linesUsed = 0;
+  const takers = new Array(P.orderTakers).fill(-1);
+  const hold = new Fifo();
+  const makeQ = new Fifo();
+  const makeSrv = new Array(P.makeStaff).fill(-1);
+  const ovenQ = new Fifo();
+  const deckBusy = new Array(P.ovens).fill(false);
+  const belt = new Set();
+  const cutQ = new Fifo();
+  const cutSrv = new Array(P.cutters).fill(-1);
+  const shelf = new Set();
+  const rack = [];
+  const driverTrip = new Array(P.drivers).fill(-1);
+  const activeTrips = new Set();
+
+  // Busy integrals for utilization: overall and in the peak hour.
+  const cap = { phone: P.orderTakers, make: P.makeStaff, oven: P.ovens, cut: P.cutters, drivers: P.drivers };
+  const busy = { phone: 0, make: 0, oven: 0, cut: 0, drivers: 0 };
+  const busyArea = { phone: 0, make: 0, oven: 0, cut: 0, drivers: 0 };
+  const busyPeak = { phone: 0, make: 0, oven: 0, cut: 0, drivers: 0 };
+  const busySince = { phone: 0, make: 0, oven: 0, cut: 0, drivers: 0 };
+  function setBusy(step, delta) {
+    const t0 = busySince[step];
+    const b = busy[step];
+    if (b > 0 && now > t0) {
+      busyArea[step] += b * (now - t0);
+      const lo = Math.max(t0, P.peakFrom);
+      const hi = Math.min(now, P.peakTo);
+      if (hi > lo) busyPeak[step] += b * (hi - lo);
+    }
+    busySince[step] = now;
+    busy[step] = b + delta;
+  }
+
+  function schedule(t, kind, payload) {
+    heap.push(t, seq++, kind, payload);
+  }
+
+  function nextArrivalTime(ch, from) {
+    const rate = (P.peakPerHour / 60) * P.shares[ch] * P.mMax;
+    if (!(rate > 0)) return null;
+    const s = arrStream[ch];
+    let t = from;
+    for (;;) {
+      t += s.exponential(1 / rate);
+      if (t >= P.openMin) return null;
+      const u = s.uniform();
+      if (u * P.mMax < rateMultiplier(P, t)) return t;
+    }
+  }
+
+  function scheduleNextArrival(ch, from) {
+    const t = nextArrivalTime(ch, from);
+    if (t !== null) schedule(t, EV_ARRIVE, ch);
+  }
+
+  function drawCustomer(ch) {
+    const s = attrStream[ch];
+    const o = {
+      id: orders.length,
+      ch,
+      tArr: now,
+      uDel: s.uniform(),
+      uBalk: s.uniform(),
+      r: 0,
+      ang: 0,
+      n: 1,
+      makeF: [0, 0, 0, 0],
+      cutF: [0, 0, 0, 0],
+      talkF: 0,
+      patience: 0,
+      driveF: 0,
+      delivery: false,
+      quote: 0,
+      fate: "inside",
+      lostCause: null,
+      tAnswer: null,
+      tTalkEnd: null,
+      holdMin: 0,
+      line: -1,
+      taker: -1,
+      tPlaced: null,
+      pizzas: [],
+      boxed: 0,
+      tComplete: null,
+      crit: -1,
+      tDepart: null,
+      trip: -1,
+      tDone: null,
+      wait: null,
+      late: false,
+    };
+    let r;
+    do {
+      r = s.erlang(P.distShape, P.distShape * P.distScale);
+    } while (r > P.distMax);
+    o.r = r;
+    o.ang = 2 * Math.PI * s.uniform();
+    const u = s.uniform();
+    o.n = u < P.pizzaCum[0] ? 1 : u < P.pizzaCum[1] ? 2 : u < P.pizzaCum[2] ? 3 : 4;
+    for (let i = 0; i < 4; i++) {
+      o.makeF[i] = s.erlang(P.makeShape, 1);
+      o.cutF[i] = s.erlang(P.cutShape, 1);
+    }
+    o.talkF = s.erlang(P.talkShape, 1);
+    o.patience = s.exponential(P.patienceMean);
+    o.driveF = s.erlang(P.driveShape, 1);
+    orders.push(o);
+    return o;
+  }
+
+  function lose(o, cause) {
+    o.fate = "lost";
+    o.lostCause = cause;
+    o.tDone = now;
+    counts.lost++;
+    counts.lostBy[cause]++;
+  }
+
+  function finish(o) {
+    o.fate = "finished";
+    o.tDone = now;
+    o.wait = now - o.tPlaced;
+    o.late = o.wait > o.quote;
+    counts.finished++;
+  }
+
+  // Area check, quote and the customer's decision; then the order is placed.
+  function decide(o) {
+    o.delivery = o.uDel < P.delShare[o.ch];
+    if (o.delivery && o.r > P.radiusMiles) {
+      lose(o, "outside");
+      return;
+    }
+    o.quote = o.delivery ? P.quotedWaitMin : P.quotedWaitMin * P.pickupQuoteShare;
+    const p = o.delivery ? acceptChance(o.quote, P.delTol, P.delScale) : acceptChance(o.quote, P.pickTol, P.pickScale);
+    if (!(o.uBalk < p)) {
+      lose(o, "declined");
+      return;
+    }
+    place(o);
+  }
+
+  function place(o) {
+    o.tPlaced = now;
+    for (let i = 0; i < o.n; i++) {
+      const pz = {
+        id: pizzas.length,
+        order: o.id,
+        idx: i,
+        makeTime: P.makeMean * o.makeF[i],
+        cutTime: P.cutMean * o.cutF[i],
+        tMakeStart: null,
+        tMakeEnd: null,
+        staff: -1,
+        tOvenIn: null,
+        deck: -1,
+        tOvenOut: null,
+        tCutStart: null,
+        tCutEnd: null,
+        cutter: -1,
+      };
+      pizzas.push(pz);
+      o.pizzas.push(pz.id);
+      makeQ.push(pz.id);
+    }
+    tryMake();
+  }
+
+  function startTalk(o, k) {
+    takers[k] = o.id;
+    o.taker = k;
+    o.tAnswer = now;
+    o.holdMin = now - o.tArr;
+    o.state = "talking";
+    setBusy("phone", 1);
+    schedule(now + P.talkMean * o.talkF, EV_TALK_END, o.id);
+  }
+
+  function phoneArrive(o) {
+    if (linesUsed >= P.phoneLines) {
+      lose(o, "busy");
+      return;
+    }
+    const line = lines.indexOf(-1);
+    lines[line] = o.id;
+    linesUsed++;
+    o.line = line;
+    const k = takers.indexOf(-1);
+    if (k >= 0) {
+      startTalk(o, k);
+    } else {
+      o.state = "hold";
+      hold.push(o.id);
+      schedule(now + o.patience, EV_ABANDON, o.id);
+    }
+  }
+
+  function freeLine(o) {
+    lines[o.line] = -1;
+    linesUsed--;
+  }
+
+  function nextFromHold() {
+    while (hold.size) {
+      const id = hold.shift();
+      const o = orders[id];
+      if (o.state === "hold") return o;
+    }
+    return null;
+  }
+
+  function onTalkEnd(id) {
+    const o = orders[id];
+    const k = o.taker;
+    takers[k] = -1;
+    setBusy("phone", -1);
+    freeLine(o);
+    o.tTalkEnd = now;
+    o.state = "done";
+    const next = nextFromHold();
+    if (next) startTalk(next, k);
+    decide(o);
+  }
+
+  function onAbandon(id) {
+    const o = orders[id];
+    if (o.state !== "hold") return;
+    o.state = "gone";
+    o.holdMin = now - o.tArr;
+    freeLine(o);
+    lose(o, "gaveUp");
+  }
+
+  function tryMake() {
+    for (let i = 0; i < makeSrv.length && makeQ.size; i++) {
+      if (makeSrv[i] >= 0) continue;
+      const pid = makeQ.shift();
+      const pz = pizzas[pid];
+      makeSrv[i] = pid;
+      pz.staff = i;
+      pz.tMakeStart = now;
+      setBusy("make", 1);
+      schedule(now + pz.makeTime, EV_MAKE_END, pid);
+    }
+  }
+
+  function onMakeEnd(pid) {
+    const pz = pizzas[pid];
+    makeSrv[pz.staff] = -1;
+    setBusy("make", -1);
+    pz.tMakeEnd = now;
+    ovenQ.push(pid);
+    tryOven();
+    tryMake();
+  }
+
+  function tryOven() {
+    for (let d = 0; d < deckBusy.length && ovenQ.size; d++) {
+      if (deckBusy[d]) continue;
+      const pid = ovenQ.shift();
+      const pz = pizzas[pid];
+      deckBusy[d] = true;
+      setBusy("oven", 1);
+      pz.deck = d;
+      pz.tOvenIn = now;
+      belt.add(pid);
+      schedule(now + P.deckGap, EV_DECK_FREE, d);
+      schedule(now + P.bakeMin, EV_BAKE_END, pid);
+    }
+  }
+
+  function onDeckFree(d) {
+    deckBusy[d] = false;
+    setBusy("oven", -1);
+    tryOven();
+  }
+
+  function onBakeEnd(pid) {
+    const pz = pizzas[pid];
+    belt.delete(pid);
+    pz.tOvenOut = now;
+    cutQ.push(pid);
+    tryCut();
+  }
+
+  function tryCut() {
+    for (let i = 0; i < cutSrv.length && cutQ.size; i++) {
+      if (cutSrv[i] >= 0) continue;
+      const pid = cutQ.shift();
+      const pz = pizzas[pid];
+      cutSrv[i] = pid;
+      pz.cutter = i;
+      pz.tCutStart = now;
+      setBusy("cut", 1);
+      schedule(now + pz.cutTime, EV_CUT_END, pid);
+    }
+  }
+
+  function onCutEnd(pid) {
+    const pz = pizzas[pid];
+    cutSrv[pz.cutter] = -1;
+    setBusy("cut", -1);
+    pz.tCutEnd = now;
+    const o = orders[pz.order];
+    o.boxed++;
+    if (o.boxed < o.n) {
+      shelf.add(pid);
+    } else {
+      for (const q of o.pizzas) shelf.delete(q);
+      complete(o);
+    }
+    tryCut();
+  }
+
+  function complete(o) {
+    o.tComplete = now;
+    let best = -1;
+    let bestT = -Infinity;
+    for (let i = 0; i < o.pizzas.length; i++) {
+      const t = pizzas[o.pizzas[i]].tCutEnd;
+      if (t > bestT) {
+        bestT = t;
+        best = i;
+      }
+    }
+    o.crit = best;
+    if (!o.delivery) {
+      finish(o);
+    } else {
+      rack.push(o.id);
+      tryDispatch();
+    }
+  }
+
+  function angDiff(a, b) {
+    const d = Math.abs(a - b) % (2 * Math.PI);
+    return d > Math.PI ? 2 * Math.PI - d : d;
+  }
+
+  function olderFirst(a, b) {
+    const oa = orders[a];
+    const ob = orders[b];
+    return oa.tPlaced - ob.tPlaced || a - b;
+  }
+
+  function tryDispatch() {
+    while (rack.length) {
+      const d = driverTrip.indexOf(-1);
+      if (d < 0) return;
+      rack.sort(olderFirst);
+      const anchor = orders[rack[0]];
+      const chosen = [anchor.id];
+      for (let i = 1; i < rack.length && chosen.length < P.tripMax; i++) {
+        if (angDiff(orders[rack[i]].ang, anchor.ang) <= P.bundleRad) chosen.push(rack[i]);
+      }
+      for (const id of chosen) rack.splice(rack.indexOf(id), 1);
+      startTrip(d, chosen);
+    }
+  }
+
+  function startTrip(d, chosen) {
+    const tripId = trips.length;
+    const remaining = chosen.slice();
+    let x = 0;
+    let y = 0;
+    let t = now;
+    let miles = 0;
+    const stops = [];
+    let last = null;
+    while (remaining.length) {
+      let bi = 0;
+      let bd = Infinity;
+      for (let i = 0; i < remaining.length; i++) {
+        const o = orders[remaining[i]];
+        const dist = Math.hypot(o.r * Math.cos(o.ang) - x, o.r * Math.sin(o.ang) - y);
+        if (dist < bd || (dist === bd && remaining[i] < remaining[bi])) {
+          bd = dist;
+          bi = i;
+        }
+      }
+      const o = orders[remaining.splice(bi, 1)[0]];
+      const road = bd * P.circuity;
+      const tArrive = t + (road / P.speedMph) * 60 * o.driveF;
+      t = tArrive + P.handoffMin;
+      miles += road;
+      stops.push({ order: o.id, tArrive, t, done: false });
+      o.tDepart = now;
+      o.trip = tripId;
+      x = o.r * Math.cos(o.ang);
+      y = o.r * Math.sin(o.ang);
+      last = o;
+    }
+    const back = Math.hypot(x, y) * P.circuity;
+    miles += back;
+    const tReturn = t + (back / P.speedMph) * 60 * last.driveF;
+    const trip = { id: tripId, driver: d, tDepart: now, stops, tReturn, miles };
+    trips.push(trip);
+    activeTrips.add(tripId);
+    driverTrip[d] = tripId;
+    setBusy("drivers", 1);
+    for (const s of stops) schedule(s.t, EV_DELIVER, s.order);
+    schedule(tReturn, EV_RETURN, d);
+  }
+
+  function onDeliver(id) {
+    const o = orders[id];
+    const trip = trips[o.trip];
+    for (const s of trip.stops) if (s.order === id) s.done = true;
+    finish(o);
+  }
+
+  function onReturn(d) {
+    activeTrips.delete(driverTrip[d]);
+    driverTrip[d] = -1;
+    setBusy("drivers", -1);
+    tryDispatch();
+  }
+
+  function onArrive(ch) {
+    scheduleNextArrival(ch, now);
+    const o = drawCustomer(ch);
+    counts.arrived++;
+    if (ch === 1) phoneArrive(o);
+    else decide(o);
+  }
+
+  // Census: distinct customers found in any station, counted without using the counters.
+  let stamp = new Int32Array(1024);
+  let stampNo = 0;
+  function census() {
+    if (stamp.length < orders.length) {
+      const bigger = new Int32Array(Math.max(orders.length, 2 * stamp.length));
+      bigger.set(stamp);
+      stamp = bigger;
+    }
+    stampNo++;
+    let n = 0;
+    const add = (id) => {
+      if (id >= 0 && stamp[id] !== stampNo) {
+        stamp[id] = stampNo;
+        n++;
+      }
+    };
+    for (const id of lines) add(id);
+    for (const id of takers) add(id);
+    hold.forEach((id) => {
+      if (orders[id].state === "hold") add(id);
+    });
+    makeQ.forEach((pid) => add(pizzas[pid].order));
+    for (const pid of makeSrv) if (pid >= 0) add(pizzas[pid].order);
+    ovenQ.forEach((pid) => add(pizzas[pid].order));
+    for (const pid of belt) add(pizzas[pid].order);
+    cutQ.forEach((pid) => add(pizzas[pid].order));
+    for (const pid of cutSrv) if (pid >= 0) add(pizzas[pid].order);
+    for (const pid of shelf) add(pizzas[pid].order);
+    for (const id of rack) add(id);
+    for (const tid of activeTrips) for (const s of trips[tid].stops) if (!s.done) add(s.order);
+    return n;
+  }
+
+  function checkIdentity(where) {
+    const inside = census();
+    if (counts.arrived !== counts.finished + counts.lost + inside) {
+      violations++;
+      if (firstViolation.length < 5) firstViolation.push({ t: now, where, ...counts, inside });
+    }
+    return inside;
+  }
+
+  function snapshot(m) {
+    const inside = checkIdentity("minute");
+    snapshots.push({
+      t: m,
+      arrived: counts.arrived,
+      finished: counts.finished,
+      lost: counts.lost,
+      inside,
+    });
+  }
+
+  const handlers = [];
+  handlers[EV_ARRIVE] = onArrive;
+  handlers[EV_TALK_END] = onTalkEnd;
+  handlers[EV_ABANDON] = onAbandon;
+  handlers[EV_MAKE_END] = onMakeEnd;
+  handlers[EV_DECK_FREE] = onDeckFree;
+  handlers[EV_BAKE_END] = onBakeEnd;
+  handlers[EV_CUT_END] = onCutEnd;
+  handlers[EV_DELIVER] = onDeliver;
+  handlers[EV_RETURN] = onReturn;
+
+  for (let ch = 0; ch < 3; ch++) scheduleNextArrival(ch, 0);
+
+  function snapshotBound() {
+    return Math.max(Math.ceil(P.openMin), Math.ceil(lastEventT));
+  }
+
+  // Processes every event at or before time T, then sets the clock to T.
+  function advanceTo(T) {
+    while (heap.n && heap.peekT() <= T) {
+      heap.pop(ev);
+      if (wantSnapshots) {
+        while (nextTick < ev.t) snapshot(nextTick++);
+      }
+      now = ev.t;
+      lastEventT = ev.t;
+      handlers[ev.k](ev.p);
+      events++;
+      if (checkEvery) checkIdentity("event");
+    }
+    if (wantSnapshots) {
+      const limit = heap.n ? T : Math.min(T, snapshotBound());
+      while (nextTick <= limit) snapshot(nextTick++);
+    }
+    if (Number.isFinite(T)) now = Math.max(now, T);
+  }
+
+  function finalize() {
+    for (const step of STEPS) setBusy(step, 0);
+  }
+
+  const sim = {
+    P,
+    controls: { ...controls },
+    get now() {
+      return now;
+    },
+    get done() {
+      return heap.n === 0;
+    },
+    advanceTo,
+    run() {
+      advanceTo(Infinity);
+      return sim;
+    },
+    census,
+    state: () => ({
+      now,
+      lines,
+      takers,
+      hold: hold.toArray().filter((id) => orders[id].state === "hold"),
+      makeQ: makeQ.toArray(),
+      makeSrv,
+      ovenQ: ovenQ.toArray(),
+      deckBusy,
+      belt,
+      cutQ: cutQ.toArray(),
+      cutSrv,
+      shelf,
+      rack,
+      driverTrip,
+      activeTrips,
+    }),
+    orders,
+    pizzas,
+    trips,
+    snapshots,
+    counts,
+    get violations() {
+      return violations;
+    },
+    get events() {
+      return events;
+    },
+    firstViolation,
+    get endTime() {
+      return lastEventT;
+    },
+    summary() {
+      if (heap.n) throw new Error("The run is not finished.");
+      finalize();
+      return summarize(sim, { busyArea, busyPeak, cap, endTime: lastEventT, violations });
+    },
+  };
+  return sim;
+}
+
+// Waiting minutes per step and the wait decomposition of one finished order.
+function orderSegments(sim, o) {
+  const pz = sim.pizzas[o.pizzas[o.crit]];
+  const seg = {
+    makeQueue: pz.tMakeStart - o.tPlaced,
+    makeWork: pz.tMakeEnd - pz.tMakeStart,
+    ovenQueue: pz.tOvenIn - pz.tMakeEnd,
+    bake: pz.tOvenOut - pz.tOvenIn,
+    cutQueue: pz.tCutStart - pz.tOvenOut,
+    cutWork: pz.tCutEnd - pz.tCutStart,
+    rack: o.delivery ? o.tDepart - o.tComplete : 0,
+    drive: o.delivery ? o.tDone - o.tDepart : 0,
+  };
+  return seg;
+}
+
+function heldUpFrom(sums) {
+  let best = null;
+  let bestV = 0;
+  for (const step of STEPS) {
+    if (sums[step] > bestV) {
+      bestV = sums[step];
+      best = step;
+    }
+  }
+  const total = STEPS.reduce((s, k) => s + sums[k], 0);
+  return { step: best, share: best ? bestV / total : 0, minutes: bestV, total };
+}
+
+function summarize(sim, extra) {
+  const P = sim.P;
+  const c = sim.controls;
+  const fin = sim.orders.filter((o) => o.fate === "finished");
+  const waits = fin.map((o) => o.wait);
+  const del = fin.filter((o) => o.delivery);
+  const pick = fin.filter((o) => !o.delivery);
+  const sums = { phone: 0, make: 0, oven: 0, cut: 0, drivers: 0 };
+  for (const o of sim.orders) if (o.ch === 1) sums.phone += o.holdMin;
+  for (const o of fin) {
+    const s = orderSegments(sim, o);
+    sums.make += s.makeQueue;
+    sums.oven += s.ovenQueue;
+    sums.cut += s.cutQueue;
+    sums.drivers += s.rack;
+  }
+  const held = heldUpFrom(sums);
+  let biggestLoss = null;
+  let bestLoss = 0;
+  for (const k of LOSS_CAUSES) {
+    if (sim.counts.lostBy[k] > bestLoss) {
+      bestLoss = sim.counts.lostBy[k];
+      biggestLoss = k;
+    }
+  }
+  let pizzasSold = 0;
+  for (const o of fin) pizzasSold += o.n;
+  let kitchenEnd = P.openMin;
+  for (const pz of sim.pizzas) if (pz.tCutEnd !== null && pz.tCutEnd > kitchenEnd) kitchenEnd = pz.tCutEnd;
+  let takersEnd = P.openMin;
+  for (const o of sim.orders) if (o.tTalkEnd !== null && o.tTalkEnd > takersEnd) takersEnd = o.tTalkEnd;
+  let driversEnd = P.openMin;
+  let miles = 0;
+  for (const tr of sim.trips) {
+    if (tr.tReturn > driversEnd) driversEnd = tr.tReturn;
+    miles += tr.miles;
+  }
+  const lateDeliveries = del.filter((o) => o.late).length;
+  const latePickups = pick.filter((o) => o.late).length;
+  const money = {
+    pizzaRevenue: P.price * pizzasSold,
+    deliveryFees: P.deliveryFee * del.length,
+    food: P.foodShare * P.price * pizzasSold,
+    kitchenWages: (c.makeStaff + P.cutters) * P.kitchenWage * (kitchenEnd / 60),
+    takerWages: P.orderTakers * P.takerWage * (takersEnd / 60),
+    driverWages: c.drivers * P.driverWage * (driversEnd / 60),
+    mileage: P.mileageRate * miles,
+    lateCredits: P.lateCredit * lateDeliveries,
+    ovenCost: c.ovens * P.ovenNight,
+    lineCost: c.phoneLines * P.lineNight,
+  };
+  money.profit =
+    money.pizzaRevenue + money.deliveryFees - money.food - money.kitchenWages - money.takerWages - money.driverWages -
+    money.mileage - money.lateCredits - money.ovenCost - money.lineCost;
+  const span = Math.max(P.openMin, extra.endTime);
+  const util = {};
+  const utilPeak = {};
+  for (const step of STEPS) {
+    util[step] = extra.busyArea[step] / (extra.cap[step] * span);
+    utilPeak[step] = extra.busyPeak[step] / (extra.cap[step] * (P.peakTo - P.peakFrom));
+  }
+  const atClose = sim.snapshots.find((s) => s.t === Math.ceil(P.openMin));
+  return {
+    arrived: sim.counts.arrived,
+    finished: sim.counts.finished,
+    lost: sim.counts.lost,
+    lostBy: { ...sim.counts.lostBy },
+    lostShare: sim.counts.arrived ? sim.counts.lost / sim.counts.arrived : 0,
+    insideAtClose: atClose ? atClose.inside : null,
+    finishedByClose: fin.filter((o) => o.tDone <= P.openMin).length,
+    avgWait: waits.length ? waits.reduce((s, x) => s + x, 0) / waits.length : 0,
+    worstWait: waits.length ? Math.max(...waits) : 0,
+    p95Wait: waits.length ? percentile(waits, 0.95) : 0,
+    avgWaitDelivery: del.length ? del.reduce((s, o) => s + o.wait, 0) / del.length : 0,
+    avgWaitPickup: pick.length ? pick.reduce((s, o) => s + o.wait, 0) / pick.length : 0,
+    deliveries: del.length,
+    lateDeliveries,
+    lateDeliveryShare: del.length ? lateDeliveries / del.length : 0,
+    pickups: pick.length,
+    latePickups,
+    holdMinutes: sums.phone,
+    waitingMinutes: sums,
+    heldUp: held.step,
+    heldUpShare: held.share,
+    biggestLoss,
+    util,
+    utilPeak,
+    pizzasSold,
+    miles,
+    endTime: extra.endTime,
+    money,
+    profit: money.profit,
+    violations: extra.violations,
+  };
+}
+
+function simulate(controls, assumptions, seedHex, opts = {}) {
+  const sim = createSim(controls, assumptions, seedHex, opts).run();
+  return { sim, summary: sim.summary() };
+}
+
+// Expected value of a truncated Erlang distance (shape k, scale s, cut at max), by
+// numerical integration. Returns the probability mass below `upTo` and the mean below it.
+function erlangPdf(x, k, s) {
+  let f = Math.exp(-x / s) / s;
+  for (let i = 1; i < k; i++) f *= x / s / i;
+  return f;
+}
+
+function distanceStats(P, upTo) {
+  const steps = 4000;
+  const h = P.distMax / steps;
+  let massAll = 0;
+  let massIn = 0;
+  let momentIn = 0;
+  for (let i = 0; i < steps; i++) {
+    const x = (i + 0.5) * h;
+    const f = erlangPdf(x, P.distShape, P.distScale) * h;
+    massAll += f;
+    if (x <= upTo) {
+      massIn += f;
+      momentIn += f * x;
+    }
+  }
+  return { pIn: massIn / massAll, meanIn: massIn > 0 ? momentIn / massIn : 0 };
+}
+
+// The rough-cut (spreadsheet) load of each step at the peak rate. PLAN.md defines it.
+function roughCut(controls, assumptions) {
+  const P = buildParams(controls, assumptions);
+  const perHour = P.peakPerHour * P.mMax;
+  const dist = distanceStats(P, P.radiusMiles);
+  const pickQ = P.quotedWaitMin * P.pickupQuoteShare;
+  const accP = acceptChance(pickQ, P.pickTol, P.pickScale);
+  const accD = acceptChance(P.quotedWaitMin, P.delTol, P.delScale);
+  let orders = 0;
+  let deliveries = 0;
+  for (let ch = 0; ch < 3; ch++) {
+    const att = perHour * P.shares[ch];
+    const d = att * P.delShare[ch] * dist.pIn * accD;
+    const p = att * (1 - P.delShare[ch]) * accP;
+    orders += d + p;
+    deliveries += d;
+  }
+  const pizzasPerHour = orders * P.pizzaMean;
+  const phoneAttempts = perHour * P.shares[1];
+  const roundTrip = ((2 * dist.meanIn * P.circuity) / P.speedMph) * 60 + P.handoffMin;
+  const load = {
+    phone: (phoneAttempts * P.talkMean) / 60 / P.orderTakers,
+    make: (pizzasPerHour * P.makeMean) / 60 / P.makeStaff,
+    oven: pizzasPerHour / (P.ovens * P.ovenPerHour),
+    cut: (pizzasPerHour * P.cutMean) / 60 / P.cutters,
+    drivers: (deliveries * roundTrip) / 60 / P.drivers,
+  };
+  let bottleneck = STEPS[0];
+  for (const step of STEPS) if (load[step] > load[bottleneck]) bottleneck = step;
+  return { load, bottleneck, ordersPerHour: orders, deliveriesPerHour: deliveries, pizzasPerHour, roundTrip, pIn: dist.pIn };
+}
+// ---- js/experiments.mjs ----
+// Experiments on top of the engine: defaults, "what would one more ___ do?", the C3
+// scenario rule, challenge goals. Synthetic data. Shared by the page and the build.
+
+
+const PURPOSE = { C1: 100, C1B: 200, C2: 300, C3: 4, R1: 5, R2: 6, PAGE: 7 };
+
+function defaultsFrom(spec) {
+  const controls = {};
+  for (const c of spec.controls) controls[c.key] = c.value;
+  const assumptions = {};
+  for (const a of spec.assumptions) assumptions[a.key] = a.value;
+  return { controls, assumptions };
+}
+
+function rangesFrom(spec) {
+  const r = {};
+  for (const x of spec.controls.concat(spec.assumptions)) r[x.key] = { min: x.min, max: x.max, step: x.step };
+  return r;
+}
+
+// The options of "what would one more ___ do?", in PLAN.md order.
+function oneMoreOptions(spec) {
+  const find = (k) => spec.controls.find((c) => c.key === k) || spec.assumptions.find((a) => a.key === k);
+  const order = ["ovens", "makeStaff", "drivers", "phoneLines", "orderTakers", "cutters", "radiusMiles", "quotedWaitMin"];
+  return order.map((key) => {
+    const item = find(key);
+    const isControl = spec.controls.some((c) => c.key === key);
+    const delta = item.oneMore || 1;
+    return {
+      key,
+      label: item.oneMoreLabel,
+      delta,
+      apply(controls, assumptions) {
+        const box = isControl ? controls : assumptions;
+        const next = Math.round((box[key] + delta) * 1000) / 1000;
+        if (next > item.max) return null;
+        const c2 = { ...controls };
+        const a2 = { ...assumptions };
+        (isControl ? c2 : a2)[key] = next;
+        return { controls: c2, assumptions: a2 };
+      },
+    };
+  });
+}
+
+const RANK_METRICS = {
+  profit: { label: "profit", better: 1 },
+  lost: { label: "lost orders", better: -1 },
+  avgWait: { label: "average wait", better: -1 },
+  lateDeliveries: { label: "late deliveries", better: -1 },
+};
+
+// A many-seed run that can be stepped one simulation at a time (the page chunks it).
+function createOneMoreJob(spec, controls, assumptions, masterSeed, n, purpose = PURPOSE.PAGE) {
+  const options = oneMoreOptions(spec).map((o) => ({ ...o, setting: o.apply(controls, assumptions) }));
+  const tasks = [];
+  for (let i = 0; i < n; i++) {
+    tasks.push({ opt: -1, i });
+    options.forEach((o, j) => {
+      if (o.setting) tasks.push({ opt: j, i });
+    });
+  }
+  const seeds = Array.from({ length: n }, (_, i) => deriveSeed(masterSeed, purpose, i));
+  const base = new Array(n);
+  const res = options.map(() => new Array(n));
+  let k = 0;
+  return {
+    total: tasks.length,
+    get done() {
+      return k >= tasks.length;
+    },
+    get progress() {
+      return k / tasks.length;
+    },
+    step() {
+      if (k >= tasks.length) return false;
+      const t = tasks[k++];
+      if (t.opt < 0) {
+        base[t.i] = pick(simulate(controls, assumptions, seeds[t.i], { snapshots: false }).summary);
+      } else {
+        const s = options[t.opt].setting;
+        res[t.opt][t.i] = pick(simulate(s.controls, s.assumptions, seeds[t.i], { snapshots: false }).summary);
+      }
+      return k < tasks.length;
+    },
+    result(rankBy = "profit") {
+      return rankOneMore(spec, controls, assumptions, options, base, res, rankBy);
+    },
+  };
+}
+
+function pick(s) {
+  return { profit: s.profit, lost: s.lost, avgWait: s.avgWait, lateDeliveries: s.lateDeliveries, heldUp: s.heldUp };
+}
+
+function rankOneMore(spec, controls, assumptions, options, base, res, rankBy = "profit") {
+  const metrics = Object.keys(RANK_METRICS);
+  const rows = options.map((o, j) => {
+    if (!o.setting) return { key: o.key, label: o.label, available: false };
+    const row = { key: o.key, label: o.label, available: true };
+    for (const m of metrics) {
+      const diffs = base.map((b, i) => res[j][i][m] - b[m]);
+      row[m] = describe(diffs);
+      row[m].diffs = diffs;
+    }
+    return row;
+  });
+  const better = RANK_METRICS[rankBy].better;
+  const ranked = rows
+    .filter((r) => r.available)
+    .sort((a, b) => better * (b[rankBy].mean - a[rankBy].mean) || options.findIndex((o) => o.key === a.key) - options.findIndex((o) => o.key === b.key));
+  let clear = null;
+  if (ranked.length >= 2) {
+    const d = ranked[0][rankBy].diffs.map((x, i) => better * (x - ranked[1][rankBy].diffs[i]));
+    const s = describe(d);
+    clear = { first: ranked[0].key, second: ranked[1].key, mean: s.mean, ci95: s.ci95, clear: s.ci95[0] > 0 };
+  }
+  const rc = roughCut(controls, assumptions);
+  const spreadsheetKey = { phone: "orderTakers", make: "makeStaff", oven: "ovens", cut: "cutters", drivers: "drivers" }[rc.bottleneck];
+  const baseline = { bottleneck: rc.bottleneck, load: rc.load, pick: spreadsheetKey };
+  const top = ranked[0];
+  const sheet = rows.find((r) => r.key === spreadsheetKey);
+  if (top && sheet && sheet.available) {
+    const d = top[rankBy].diffs.map((x, i) => better * (x - sheet[rankBy].diffs[i]));
+    baseline.vsTop = { same: top.key === spreadsheetKey, ...describe(d) };
+  }
+  const baseMeans = {};
+  for (const m of metrics) baseMeans[m] = mean(base.map((b) => b[m]));
+  return { rankBy, n: base.length, baseMeans, rows, ranked: ranked.map((r) => r.key), clear, baseline };
+}
+
+// C3 scenario by its PLAN.md rule. Returns null fields and ok = false if the rule fails.
+function c3Scenario(spec, rule) {
+  const { controls, assumptions } = defaultsFrom(spec);
+  const ranges = rangesFrom(spec);
+  const a = { ...assumptions };
+  for (let i = 0; i <= 6; i++) a["profile" + i] = 1;
+  const c = { ...controls, ovens: 1 };
+  a.peakPerHour = 1;
+  const unit = roughCut(c, a).load.oven;
+  a.peakPerHour = rule.targetOvenLoad / unit;
+  const smallest = (key, step, isControl) => {
+    const max = ranges[key].max;
+    for (let n = 1; n <= max; n++) {
+      const cc = { ...c };
+      const aa = { ...a };
+      (isControl ? cc : aa)[key] = n;
+      if (roughCut(cc, aa).load[step] <= rule.maxOtherLoad) return n;
+    }
+    return null;
+  };
+  c.makeStaff = smallest("makeStaff", "make", true);
+  a.cutters = smallest("cutters", "cut", false);
+  a.orderTakers = smallest("orderTakers", "phone", false);
+  c.drivers = smallest("drivers", "drivers", true);
+  const ok = [c.makeStaff, a.cutters, a.orderTakers, c.drivers].every((x) => x !== null);
+  if (ok) {
+    c.phoneLines = a.orderTakers + 2;
+    if (c.phoneLines > ranges.phoneLines.max) return { ok: false, controls: c, assumptions: a };
+  }
+  return { ok, controls: c, assumptions: a, load: ok ? roughCut(c, a).load : null };
+}
+
+function staffTotal(controls, assumptions) {
+  return controls.makeStaff + controls.drivers + assumptions.orderTakers + assumptions.cutters;
+}
+
+function metricValue(summary, controls, assumptions, key) {
+  if (key === "phoneLost") return summary.lostBy.busy + summary.lostBy.gaveUp;
+  if (key === "staff") return staffTotal(controls, assumptions);
+  return summary[key];
+}
+
+function goalMet(summary, controls, assumptions, goal) {
+  return goal.every((g) => {
+    const v = metricValue(summary, controls, assumptions, g.metric);
+    return g.op === "<=" ? v <= g.value : v >= g.value;
+  });
+}
+// ---- js/draw.mjs ----
+// Canvas drawing for the Friday Night page: a flow-diagram kitchen, a radial delivery map
+// and a timeline. Original simple shapes. Synthetic data. Draws from a live engine run.
+
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (k) => cs.getPropertyValue(k).trim();
+  return {
+    bg: v("--panel"),
+    ink: v("--ink"),
+    muted: v("--muted"),
+    line: v("--line"),
+    accent: v("--accent"),
+    teal: v("--teal"),
+    box: v("--box"),
+    dough: v("--dough"),
+    sauce: v("--sauce"),
+    cheese: v("--cheese"),
+    soft: v("--soft"),
+  };
+}
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function clockText(t) {
+  const m = Math.max(0, Math.floor(t));
+  const h = 16 + Math.floor(m / 60);
+  return String(h).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+}
+
+// Sizes a canvas to its CSS width and the given CSS height, at a capped pixel ratio.
+function fitCanvas(canvas, cssW, cssH) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(cssW * dpr);
+  const h = Math.round(cssH * dpr);
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+  }
+  canvas.style.height = cssH + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
+function kitchenLayout(W, P) {
+  const pad = 8;
+  const gap = 8;
+  const head = 22;
+  const deckH = 26;
+  const inner = W - 2 * pad;
+  const y1 = pad + head;
+  const ovenH = 40 + deckH * P.ovens;
+  if (W < 480) {
+    // Narrow screens: one station per row so every title and count fits.
+    const ph = { x: pad, y: y1, w: inner, h: 96 };
+    const mk = { x: pad, y: ph.y + ph.h + gap, w: inner, h: 112 };
+    const ov = { x: pad, y: mk.y + mk.h + gap, w: inner, h: ovenH, deckH };
+    const half = Math.floor((inner - gap) / 2);
+    const ct = { x: pad, y: ov.y + ov.h + gap, w: half, h: 104 };
+    const rk = { x: pad + half + gap, y: ct.y, w: inner - half - gap, h: 104 };
+    if (W < 360) {
+      rk.x = pad;
+      rk.y = ct.y + ct.h + gap;
+      ct.w = inner;
+      rk.w = inner;
+    }
+    return { W, H: rk.y + rk.h + pad, pad, phones: ph, make: mk, oven: ov, cut: ct, rack: rk };
+  }
+  const row1 = 112;
+  const row3 = 104;
+  const y2 = y1 + row1 + gap;
+  const y3 = y2 + ovenH + gap;
+  const leftW = Math.round(inner * 0.42);
+  const cutW = Math.round(inner * 0.45);
+  return {
+    W,
+    H: y3 + row3 + pad,
+    pad,
+    phones: { x: pad, y: y1, w: leftW, h: row1 },
+    make: { x: pad + leftW + gap, y: y1, w: inner - leftW - gap, h: row1 },
+    oven: { x: pad, y: y2, w: inner, h: ovenH, deckH },
+    cut: { x: pad, y: y3, w: cutW, h: row3 },
+    rack: { x: pad + cutW + gap, y: y3, w: inner - cutW - gap, h: row3 },
+  };
+}
+
+function station(ctx, C, r, title, note) {
+  ctx.fillStyle = C.soft;
+  rr(ctx, r.x, r.y, r.w, r.h, 8);
+  ctx.fill();
+  ctx.strokeStyle = C.line;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = C.ink;
+  ctx.font = "600 12px system-ui, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.fillText(title, r.x + 8, r.y + 6);
+  if (note) {
+    const tw = ctx.measureText(title).width;
+    ctx.fillStyle = C.muted;
+    ctx.font = "11px system-ui, sans-serif";
+    const w = ctx.measureText(note).width;
+    if (tw + w + 24 <= r.w) ctx.fillText(note, r.x + r.w - 8 - w, r.y + 7);
+    else ctx.fillText(note, r.x + r.w - 8 - w, r.y + r.h - 16);
+  }
+}
+
+function person(ctx, C, x, y, busy) {
+  ctx.fillStyle = busy ? C.ink : C.line;
+  ctx.beginPath();
+  ctx.arc(x, y - 15, 5, 0, Math.PI * 2);
+  ctx.fill();
+  rr(ctx, x - 7, y - 8, 14, 20, 6);
+  ctx.fill();
+}
+
+// A pizza disc; stage 0 raw dough, 1 sauced, 2 cheese, 3 topped, 4 baked.
+function pizza(ctx, C, x, y, r, stage) {
+  ctx.fillStyle = stage >= 4 ? C.box : C.dough;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  if (stage >= 1) {
+    ctx.fillStyle = C.sauce;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.78, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (stage >= 2) {
+    ctx.fillStyle = C.cheese;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (stage >= 3) {
+    ctx.fillStyle = C.sauce;
+    for (let k = 0; k < 3; k++) {
+      const a = (k * 2 * Math.PI) / 3 + 0.4;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(a) * r * 0.35, y + Math.sin(a) * r * 0.35, Math.max(1.2, r * 0.13), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function box(ctx, C, x, y, s) {
+  ctx.fillStyle = C.box;
+  ctx.fillRect(x, y, s, s);
+  ctx.strokeStyle = C.ink;
+  ctx.globalAlpha = 0.35;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(x + 2, y + 3.5);
+  ctx.lineTo(x + s - 2, y + 3.5);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function queueDiscs(ctx, C, ids, x, y, maxW, stage) {
+  const step = 11;
+  const fit = Math.max(1, Math.floor(maxW / step) - 1);
+  const shown = Math.min(ids.length, fit);
+  for (let i = 0; i < shown; i++) pizza(ctx, C, x + i * step + 5, y, 4.5, stage);
+  if (ids.length > shown) {
+    ctx.fillStyle = C.muted;
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.textBaseline = "middle";
+    ctx.fillText("+" + (ids.length - shown), x + shown * step + 2, y);
+  }
+}
+
+function drawKitchen(ctx, C, L, sim) {
+  const P = sim.P;
+  const st = sim.state();
+  const now = sim.now;
+  const pz = sim.pizzas;
+  const orders = sim.orders;
+  ctx.clearRect(0, 0, L.W, L.H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, L.W, L.H);
+  ctx.fillStyle = C.ink;
+  ctx.font = "700 14px system-ui, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.fillText(clockText(now), L.pad + 2, L.pad);
+  ctx.fillStyle = C.muted;
+  ctx.font = "11px system-ui, sans-serif";
+  const tag = "Synthetic data";
+  ctx.fillText(tag, L.W - L.pad - ctx.measureText(tag).width, L.pad + 2);
+
+  // Phones: one lamp per line, filled when talking, ringed when on hold.
+  const ph = L.phones;
+  station(ctx, C, ph, "Phones", "busy " + sim.counts.lostBy.busy + ", gave up " + sim.counts.lostBy.gaveUp);
+  const lampY = ph.y + 34;
+  const lampStep = Math.max(15, Math.min(24, (ph.w - 96) / Math.max(1, P.phoneLines)));
+  const holding = new Set(st.hold);
+  for (let i = 0; i < P.phoneLines; i++) {
+    const id = st.lines[i];
+    const x = ph.x + 16 + i * lampStep;
+    ctx.beginPath();
+    ctx.arc(x, lampY, 7, 0, Math.PI * 2);
+    if (id >= 0 && !holding.has(id)) {
+      ctx.fillStyle = C.accent;
+      ctx.fill();
+    } else {
+      ctx.fillStyle = C.bg;
+      ctx.fill();
+      ctx.lineWidth = id >= 0 ? 3 : 1;
+      ctx.strokeStyle = id >= 0 ? C.accent : C.line;
+      ctx.stroke();
+    }
+  }
+  const takerStep = Math.min(30, (ph.w - 20) / Math.max(1, P.orderTakers));
+  for (let i = 0; i < P.orderTakers; i++) person(ctx, C, ph.x + 18 + i * takerStep, ph.y + ph.h - 22, st.takers[i] >= 0);
+  ctx.fillStyle = C.muted;
+  ctx.font = "11px system-ui, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.textBaseline = "middle";
+  ctx.fillText("on hold " + st.hold.length, ph.x + 16 + (P.phoneLines - 1) * lampStep + 14, lampY);
+
+  // Make line: staff at the table, each with the pizza in hand; the queue above.
+  const mk = L.make;
+  station(ctx, C, mk, "Make line", "waiting " + st.makeQ.length);
+  queueDiscs(ctx, C, st.makeQ, mk.x + 8, mk.y + 32, mk.w - 16, 0);
+  const staffStep = Math.min(40, (mk.w - 24) / Math.max(1, P.makeStaff));
+  ctx.fillStyle = C.line;
+  ctx.fillRect(mk.x + 8, mk.y + mk.h - 38, mk.w - 16, 4);
+  for (let i = 0; i < P.makeStaff; i++) {
+    const x = mk.x + 20 + i * staffStep;
+    const pid = st.makeSrv[i];
+    person(ctx, C, x, mk.y + mk.h - 16, pid >= 0);
+    if (pid >= 0) {
+      const p = pz[pid];
+      const f = p.makeTime > 0 ? (now - p.tMakeStart) / p.makeTime : 1;
+      pizza(ctx, C, x, mk.y + mk.h - 48, 8, f < 0.3 ? 0 : f < 0.6 ? 1 : f < 0.85 ? 2 : 3);
+    }
+  }
+
+  // Oven: one belt per deck; pizzas slide through over the bake time.
+  const ov = L.oven;
+  station(ctx, C, ov, "Oven", "waiting " + st.ovenQ.length);
+  const beltX = ov.x + 70;
+  const beltW = ov.w - 86;
+  queueDiscs(ctx, C, st.ovenQ, ov.x + 8, ov.y + 34 + ov.deckH / 2 - 4, 58, 3);
+  for (let d = 0; d < P.ovens; d++) {
+    const y = ov.y + 26 + d * ov.deckH;
+    ctx.fillStyle = C.line;
+    rr(ctx, beltX, y + 2, beltW, ov.deckH - 6, 4);
+    ctx.fill();
+    ctx.fillStyle = C.ink;
+    ctx.globalAlpha = 0.12;
+    ctx.fillRect(beltX + beltW * 0.2, y + 2, beltW * 0.6, ov.deckH - 6);
+    ctx.globalAlpha = 1;
+  }
+  // Smaller pizzas when a full belt would make them overlap.
+  const onBelt = P.deckGap > 0 ? P.bakeMin / P.deckGap : 1;
+  const pr = Math.max(3, Math.min(8, ((beltW - 16) / Math.max(1, onBelt)) * 0.45));
+  for (const pid of st.belt) {
+    const p = pz[pid];
+    const f = P.bakeMin > 0 ? Math.min(1, (now - p.tOvenIn) / P.bakeMin) : 1;
+    const y = ov.y + 26 + p.deck * ov.deckH + (ov.deckH - 4) / 2;
+    pizza(ctx, C, beltX + 8 + f * (beltW - 16), y, pr, f > 0.6 ? 4 : 3);
+  }
+
+  // Cut and box.
+  const ct = L.cut;
+  station(ctx, C, ct, "Cut and box", "waiting " + st.cutQ.length);
+  queueDiscs(ctx, C, st.cutQ, ct.x + 8, ct.y + 32, ct.w - 16, 4);
+  const cutStep = Math.min(44, (ct.w - 24) / Math.max(1, P.cutters));
+  for (let i = 0; i < P.cutters; i++) {
+    const x = ct.x + 22 + i * cutStep;
+    const pid = st.cutSrv[i];
+    person(ctx, C, x, ct.y + ct.h - 16, pid >= 0);
+    if (pid >= 0) {
+      const p = pz[pid];
+      const f = p.cutTime > 0 ? (now - p.tCutStart) / p.cutTime : 1;
+      const cx = x + 18;
+      const cy = ct.y + ct.h - 40;
+      pizza(ctx, C, cx, cy, 8, 4);
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 1;
+      const cuts = Math.min(4, Math.floor(f * 4) + 1);
+      for (let k = 0; k < cuts; k++) {
+        const a = (k * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(cx - Math.cos(a) * 8, cy - Math.sin(a) * 8);
+        ctx.lineTo(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Heat rack: one stack of boxes per order waiting for a driver.
+  const rk = L.rack;
+  station(ctx, C, rk, "Heat rack", "for drivers " + st.rack.length);
+  const cols = Math.max(1, Math.floor((rk.w - 16) / 20));
+  const maxShown = cols * 3;
+  const list = st.rack.slice(0, maxShown);
+  list.forEach((oid, i) => {
+    const o = orders[oid];
+    const x = rk.x + 10 + (i % cols) * 20;
+    const yb = rk.y + 44 + Math.floor(i / cols) * 20;
+    for (let k = Math.min(o.n, 3) - 1; k >= 0; k--) box(ctx, C, x + k * 2, yb - k * 3, 14);
+  });
+  if (st.rack.length > maxShown) {
+    ctx.fillStyle = C.muted;
+    ctx.font = "11px system-ui, sans-serif";
+    ctx.fillText("+" + (st.rack.length - maxShown) + " more", rk.x + 8, rk.y + rk.h - 16);
+  }
+}
+
+// Where a driver is at time t on a trip: store, then each stop, then home.
+function driverPos(sim, trip, t) {
+  let x = 0;
+  let y = 0;
+  let t0 = trip.tDepart;
+  for (const s of trip.stops) {
+    const o = sim.orders[s.order];
+    const nx = o.r * Math.cos(o.ang);
+    const ny = o.r * Math.sin(o.ang);
+    if (t <= s.tArrive) {
+      const f = s.tArrive > t0 ? (t - t0) / (s.tArrive - t0) : 1;
+      return [x + f * (nx - x), y + f * (ny - y)];
+    }
+    x = nx;
+    y = ny;
+    if (t <= s.t) return [x, y];
+    t0 = s.t;
+  }
+  const f = trip.tReturn > t0 ? Math.min(1, (t - t0) / (trip.tReturn - t0)) : 1;
+  return [x * (1 - f), y * (1 - f)];
+}
+
+function drawMap(ctx, C, W, H, sim) {
+  const P = sim.P;
+  const now = sim.now;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  const cx = W / 2;
+  const cy = H / 2 + 6;
+  const R = Math.min(W, H - 24) / 2 - 8;
+  const k = R / P.distMax;
+  ctx.fillStyle = C.soft;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = C.line;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = C.accent;
+  ctx.beginPath();
+  ctx.arc(cx, cy, P.radiusMiles * k, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = C.ink;
+  ctx.font = "600 12px system-ui, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.fillText("Deliveries", 8, 6);
+  ctx.fillStyle = C.muted;
+  ctx.font = "11px system-ui, sans-serif";
+  const tag = "Synthetic data";
+  ctx.fillText(tag, W - 8 - ctx.measureText(tag).width, 7);
+  ctx.fillText(P.radiusMiles + " mi radius", 8, 22);
+  // Recent customers: refused for distance (x) and delivered (dot), last 15 minutes.
+  for (const o of sim.orders) {
+    if (o.tDone === null || now - o.tDone > 15 || o.tDone > now) continue;
+    const x = cx + o.r * Math.cos(o.ang) * k;
+    const y = cy + o.r * Math.sin(o.ang) * k;
+    if (o.lostCause === "outside") {
+      ctx.strokeStyle = C.muted;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x - 3, y - 3);
+      ctx.lineTo(x + 3, y + 3);
+      ctx.moveTo(x + 3, y - 3);
+      ctx.lineTo(x - 3, y + 3);
+      ctx.stroke();
+    } else if (o.fate === "finished" && o.delivery) {
+      ctx.fillStyle = C.teal;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const st = sim.state();
+  for (const oid of st.rack) {
+    const o = sim.orders[oid];
+    ctx.strokeStyle = C.accent;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx + o.r * Math.cos(o.ang) * k, cy + o.r * Math.sin(o.ang) * k, 4, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  for (const tid of st.activeTrips) {
+    const trip = sim.trips[tid];
+    for (const s of trip.stops) {
+      if (s.done) continue;
+      const o = sim.orders[s.order];
+      ctx.fillStyle = C.accent;
+      ctx.beginPath();
+      ctx.arc(cx + o.r * Math.cos(o.ang) * k, cy + o.r * Math.sin(o.ang) * k, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const [x, y] = driverPos(sim, trip, now);
+    ctx.fillStyle = C.teal;
+    rr(ctx, cx + x * k - 6, cy + y * k - 4, 12, 8, 3);
+    ctx.fill();
+  }
+  // The shop at the centre.
+  ctx.fillStyle = C.ink;
+  ctx.fillRect(cx - 6, cy - 6, 12, 12);
+  ctx.fillRect(cx + 2, cy - 10, 3, 5);
+  ctx.fillStyle = C.muted;
+  const out = st.activeTrips.size;
+  ctx.fillText("drivers out " + out + " of " + P.drivers, 8, H - 18);
+}
+
+// The static timeline: orders inside the shop over the evening.
+function drawTimelineBase(ctx, C, W, H, snapshots, openMin) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  const end = snapshots.length ? snapshots[snapshots.length - 1].t : openMin;
+  const maxIn = Math.max(1, ...snapshots.map((s) => s.inside));
+  const x0 = 8;
+  const x1 = W - 8;
+  const y0 = H - 18;
+  const y1 = 20;
+  ctx.fillStyle = C.ink;
+  ctx.font = "600 12px system-ui, sans-serif";
+  ctx.textBaseline = "top";
+  ctx.fillText("Orders inside the shop", x0, 4);
+  ctx.fillStyle = C.muted;
+  ctx.font = "11px system-ui, sans-serif";
+  const tag = "Synthetic data. Peak " + maxIn;
+  ctx.fillText(tag, x1 - ctx.measureText(tag).width, 5);
+  ctx.strokeStyle = C.line;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y0);
+  ctx.stroke();
+  const close = x0 + ((x1 - x0) * openMin) / end;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(close, y1);
+  ctx.lineTo(close, y0);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillText("16:00", x0, y0 + 3);
+  ctx.fillText("22:00", close - 14, y0 + 3);
+  ctx.strokeStyle = C.accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  snapshots.forEach((s, i) => {
+    const x = x0 + ((x1 - x0) * s.t) / end;
+    const y = y0 - ((y0 - y1) * s.inside) / maxIn;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  return { x0, x1, y0, y1, end };
+}
+
+function drawTimelineMarker(ctx, C, geo, t) {
+  const x = geo.x0 + ((geo.x1 - geo.x0) * Math.min(t, geo.end)) / geo.end;
+  ctx.strokeStyle = C.ink;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, geo.y1 - 2);
+  ctx.lineTo(x, geo.y0);
+  ctx.stroke();
+}
+// ---- js/app.mjs ----
+// The Friday Night page: controls, results, the animated kitchen, "What would one more ___
+// do?", challenges and the assumptions table. Synthetic data. The build inlines this file
+// after the engine modules, so names here must not repeat theirs.
+
+
+const SPEC = JSON.parse(document.getElementById("data-assumptions").textContent);
+const CHALLENGE_LIST = JSON.parse(document.getElementById("data-challenges").textContent).challenges;
+const DEFAULTS = defaultsFrom(SPEC);
+const SWEEP_N = 100;
+const $ = (id) => document.getElementById(id);
+
+const app = {
+  controls: { ...DEFAULTS.controls },
+  assumptions: { ...DEFAULTS.assumptions },
+  seed: SPEC.pageSeed,
+  run: null,
+  anim: null,
+  clock: 150,
+  playing: false,
+  speed: 10,
+  smooth: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  challenge: null,
+  job: null,
+  sweep: null,
+  colors: null,
+  timelineGeo: null,
+  timelineCanvas: null,
+  rafId: 0,
+  stepTimer: 0,
+  lastFrameTs: 0,
+  lastStatus: 0,
+  pending: false,
+};
+
+// Test hooks: frame counts and timings read by the browser checks.
+const fn = { frames: 0, ts: [], work: [], runs: 0 };
+window.__fn = fn;
+
+function fmtMoney(x) {
+  const s = Math.round(Math.abs(x)).toLocaleString("en-US");
+  return (x < 0 ? "-$" : "$") + s;
+}
+function fmtSigned(x, digits, unit) {
+  const v = Math.abs(x) < 0.5 * Math.pow(10, -digits) ? 0 : x;
+  const s = v.toFixed(digits);
+  return (v > 0 ? "+" : "") + s + (unit || "");
+}
+function fmtSignedMoney(x) {
+  return (x > 0.5 ? "+" : x < -0.5 ? "-" : "") + "$" + Math.round(Math.abs(x)).toLocaleString("en-US");
+}
+function pct(x) {
+  return Math.round(x * 100) + "%";
+}
+function el(tag, attrs, text) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// ---- Controls --------------------------------------------------------------------------
+
+function buildControls() {
+  const box = $("controls-list");
+  for (const c of SPEC.controls) {
+    const row = el("div", { class: "control" });
+    const id = "c-" + c.key;
+    const lab = el("label", { for: id }, c.label);
+    const out = el("output", { for: id, id: id + "-out" });
+    const input = el("input", { type: "range", id, min: c.min, max: c.max, step: c.step, value: c.value, "aria-describedby": id + "-out" });
+    input.addEventListener("input", () => {
+      app.controls[c.key] = Number(input.value);
+      showControl(c);
+      changed();
+    });
+    row.append(lab, out, input);
+    box.append(row);
+    showControl(c);
+  }
+  $("seed").value = app.seed;
+  $("seed").addEventListener("change", () => {
+    const v = $("seed").value.trim().toLowerCase();
+    try {
+      parseSeed(v);
+      app.seed = v;
+      $("seed-error").hidden = true;
+      $("seed").removeAttribute("aria-invalid");
+      changed();
+    } catch {
+      $("seed-error").hidden = false;
+      $("seed").setAttribute("aria-invalid", "true");
+    }
+  });
+  $("seed-new").addEventListener("click", () => {
+    const w = new Uint32Array(4);
+    crypto.getRandomValues(w);
+    setSeed(Array.from(w, (x) => x.toString(16).padStart(8, "0")).join(""));
+  });
+  $("seed-default").addEventListener("click", () => setSeed(SPEC.pageSeed));
+  $("reset-controls").addEventListener("click", () => {
+    app.controls = { ...DEFAULTS.controls };
+    syncControlInputs();
+    changed();
+  });
+}
+
+function setSeed(s) {
+  app.seed = s;
+  $("seed").value = s;
+  $("seed-error").hidden = true;
+  $("seed").removeAttribute("aria-invalid");
+  changed();
+}
+
+const SINGULAR = { decks: "deck", people: "person", miles: "mile", lines: "line", minutes: "minute" };
+function unitText(v, unit) {
+  return v + " " + (v === 1 && SINGULAR[unit] ? SINGULAR[unit] : unit);
+}
+
+function showControl(c) {
+  const text = unitText(app.controls[c.key], c.unit);
+  $("c-" + c.key + "-out").textContent = text;
+  $("c-" + c.key).setAttribute("aria-valuetext", text);
+}
+
+function syncControlInputs() {
+  for (const c of SPEC.controls) {
+    $("c-" + c.key).value = app.controls[c.key];
+    showControl(c);
+  }
+}
+
+// ---- Assumptions -----------------------------------------------------------------------
+
+function buildAssumptions() {
+  const host = $("assumption-tables");
+  const groups = [...new Set(SPEC.assumptions.map((a) => a.group))];
+  for (const g of groups) {
+    const table = el("table", { class: "assume" });
+    table.append(el("caption", {}, g + " (synthetic data)"));
+    const head = el("tr");
+    for (const h of ["Assumption", "Value", "Unit", "Source"]) head.append(el("th", { scope: "col" }, h));
+    const thead = el("thead");
+    thead.append(head);
+    table.append(thead);
+    const body = el("tbody");
+    for (const a of SPEC.assumptions.filter((x) => x.group === g)) {
+      const tr = el("tr");
+      const id = "a-" + a.key;
+      const th = el("th", { scope: "row" });
+      th.append(el("label", { for: id }, a.label));
+      const td = el("td");
+      if (a.fixed) {
+        td.append(el("span", { id }, String(a.value)));
+      } else {
+        const input = el("input", { type: "number", id, min: a.min, max: a.max, step: a.step, value: a.value, inputmode: "decimal" });
+        input.addEventListener("input", () => onAssumption(a, input));
+        td.append(input);
+      }
+      const src = el("td");
+      if (a.source === "assumption") src.textContent = "assumption";
+      else {
+        const link = el("a", { href: a.source.url, rel: "noopener noreferrer" }, a.source.text);
+        src.append(link, document.createTextNode(" (read " + a.source.retrieved + ")"));
+      }
+      tr.append(th, td, el("td", {}, a.unit), src);
+      body.append(tr);
+    }
+    table.append(body);
+    host.append(table);
+  }
+  $("reset-assumptions").addEventListener("click", () => {
+    app.assumptions = { ...DEFAULTS.assumptions };
+    for (const a of SPEC.assumptions) {
+      if (a.fixed) continue;
+      const input = $("a-" + a.key);
+      input.value = a.value;
+      input.removeAttribute("aria-invalid");
+    }
+    $("assume-error").hidden = true;
+    changed();
+  });
+}
+
+function onAssumption(a, input) {
+  const v = Number(input.value);
+  const ok = input.value.trim() !== "" && Number.isFinite(v) && v >= a.min && v <= a.max && (a.step < 1 || Number.isInteger(v));
+  if (!ok) {
+    input.setAttribute("aria-invalid", "true");
+    $("assume-error").textContent = a.label + ": enter a value from " + a.min + " to " + a.max + ". Nothing was rerun.";
+    $("assume-error").hidden = false;
+    return;
+  }
+  input.removeAttribute("aria-invalid");
+  if (!document.querySelector("#assumption-tables [aria-invalid=true]")) $("assume-error").hidden = true;
+  app.assumptions[a.key] = v;
+  changed();
+}
+
+// ---- The evening -----------------------------------------------------------------------
+
+function changed() {
+  if (app.pending) return;
+  app.pending = true;
+  requestAnimationFrame(() => {
+    app.pending = false;
+    recompute();
+  });
+}
+
+function recompute() {
+  let result;
+  try {
+    result = simulate(app.controls, app.assumptions, app.seed);
+  } catch (e) {
+    $("run-error").textContent = "This setting cannot run: " + e.message;
+    $("run-error").hidden = false;
+    return;
+  }
+  fn.runs++;
+  $("run-error").hidden = true;
+  app.run = result;
+  if (app.job) {
+    app.job = null;
+    $("sweep-status").textContent = "Settings changed, so the last run was stopped. Run it again for these settings.";
+  } else if (app.sweep) {
+    $("sweep-status").textContent = "Settings changed since this table was made. Run it again for these settings.";
+  }
+  showResults(result.summary);
+  showChallenge();
+  app.timelineCanvas = null;
+  const scrub = $("scrub");
+  scrub.max = Math.ceil(result.sim.endTime);
+  app.clock = Math.min(app.clock, Number(scrub.max));
+  resetAnim();
+  draw();
+}
+
+function showResults(s) {
+  $("r-lost").textContent = s.lost + " of " + s.arrived;
+  $("r-lost-note").textContent = pct(s.lostShare) + " of customers who tried";
+  $("r-avg").textContent = s.avgWait.toFixed(1) + " min";
+  $("r-avg-note").textContent = "delivery " + s.avgWaitDelivery.toFixed(1) + ", pickup " + s.avgWaitPickup.toFixed(1);
+  $("r-worst").textContent = s.worstWait.toFixed(1) + " min";
+  $("r-worst-note").textContent = "95% waited under " + s.p95Wait.toFixed(1);
+  $("r-late").textContent = s.lateDeliveries + " of " + s.deliveries;
+  $("r-late-note").textContent = pct(s.lateDeliveryShare) + " of deliveries; " + s.latePickups + " pickups late";
+  $("r-profit").textContent = fmtMoney(s.profit);
+  $("r-profit-note").textContent = "before rent and overhead";
+  const held = s.heldUp ? STEP_LABELS[s.heldUp] : "Nothing";
+  const share = s.heldUp ? " (" + pct(s.heldUpShare) + " of all waiting minutes)" : "";
+  const loss = s.biggestLoss ? LOSS_LABELS[s.biggestLoss].toLowerCase() + " (" + s.lostBy[s.biggestLoss] + ")" : "none";
+  $("r-summary").textContent =
+    "What held things up: " + held + share + ". Biggest source of lost orders: " + loss + ". " +
+    s.insideAtClose + " orders were still inside at 22:00; the last was finished at " + clockText(s.endTime) + ".";
+  const rc = roughCut(app.controls, app.assumptions);
+  $("r-sheet").textContent =
+    "Baseline: a capacity spreadsheet for the same setup (peak-hour load, no randomness, no batching) names " +
+    STEP_LABELS[rc.bottleneck].toLowerCase() + " as the bottleneck" +
+    (rc.bottleneck === s.heldUp ? ", the same step." : (s.heldUp ? "; the simulation disagrees." : "."));
+  const tbody = $("r-steps");
+  tbody.textContent = "";
+  for (const step of STEPS) {
+    const tr = el("tr");
+    tr.append(el("th", { scope: "row" }, STEP_LABELS[step]));
+    tr.append(el("td", {}, Math.round(s.waitingMinutes[step]).toLocaleString("en-US")));
+    tr.append(el("td", {}, pct(s.utilPeak[step])));
+    tr.append(el("td", {}, pct(s.util[step])));
+    tr.append(el("td", {}, rc.load[step].toFixed(2)));
+    if (step === s.heldUp) tr.className = "held";
+    tbody.append(tr);
+  }
+  const lost = $("r-lostby");
+  lost.textContent = "";
+  for (const k of LOSS_CAUSES) lost.append(el("li", {}, LOSS_LABELS[k] + ": " + s.lostBy[k]));
+}
+
+// ---- Kitchen animation -----------------------------------------------------------------
+
+function resetAnim() {
+  app.anim = createSim(app.controls, app.assumptions, app.seed, { snapshots: false });
+  app.anim.advanceTo(app.clock);
+}
+
+function seek(t) {
+  const end = app.run.sim.endTime;
+  app.clock = Math.max(0, Math.min(t, Math.ceil(end)));
+  if (app.clock < app.anim.now) resetAnim();
+  else app.anim.advanceTo(app.clock);
+}
+
+function draw() {
+  if (!app.run) return;
+  if (!app.colors) app.colors = readColors();
+  const C = app.colors;
+  const kc = $("kitchen-canvas");
+  const W = kc.clientWidth || 360;
+  const L = kitchenLayout(W, app.anim.P);
+  drawKitchen(fitCanvas(kc, W, L.H), C, L, app.anim);
+  const mc = $("map-canvas");
+  const MW = mc.clientWidth || 360;
+  const MH = Math.min(340, Math.max(240, MW * 0.8));
+  drawMap(fitCanvas(mc, MW, MH), C, MW, MH, app.anim);
+  const tc = $("timeline-canvas");
+  const TW = tc.clientWidth || 360;
+  const TH = 96;
+  const tctx = fitCanvas(tc, TW, TH);
+  if (!app.timelineCanvas || app.timelineCanvas.cssW !== TW) {
+    const off = document.createElement("canvas");
+    const octx = fitCanvas(off, TW, TH);
+    app.timelineGeo = drawTimelineBase(octx, C, TW, TH, app.run.sim.snapshots, app.run.sim.P.openMin);
+    off.cssW = TW;
+    app.timelineCanvas = off;
+  }
+  tctx.save();
+  tctx.setTransform(1, 0, 0, 1, 0, 0);
+  tctx.drawImage(app.timelineCanvas, 0, 0);
+  tctx.restore();
+  drawTimelineMarker(tctx, C, app.timelineGeo, app.clock);
+  $("scrub").value = String(Math.round(app.clock));
+  $("scrub").setAttribute("aria-valuetext", clockText(app.clock));
+  $("clock").textContent = clockText(app.clock);
+  fn.frames++;
+  const nowMs = performance.now();
+  if (!app.playing || nowMs - app.lastStatus > 1000) {
+    app.lastStatus = nowMs;
+    writeStatus();
+  }
+}
+
+function writeStatus() {
+  const st = app.anim.state();
+  const inside = app.anim.census();
+  $("kitchen-status").textContent =
+    clockText(app.clock) + ". " + inside + " orders inside: " + st.hold.length + " callers on hold, " + st.makeQ.length +
+    " pizzas waiting for the make line, " + st.ovenQ.length + " for the oven, " + st.belt.size + " baking, " +
+    st.cutQ.length + " waiting to be cut, " + st.rack.length + " orders on the rack, " + st.activeTrips.size + " drivers out.";
+}
+
+function frame(ts) {
+  const t0 = performance.now();
+  if (!app.playing || !app.smooth) return;
+  const dt = app.lastFrameTs ? Math.min(0.1, (ts - app.lastFrameTs) / 1000) : 0;
+  app.lastFrameTs = ts;
+  seek(app.clock + dt * app.speed);
+  draw();
+  if (app.clock >= Math.ceil(app.run.sim.endTime)) pause();
+  else app.rafId = requestAnimationFrame(frame);
+  fn.ts.push(ts);
+  fn.work.push(performance.now() - t0);
+  if (fn.ts.length > 2000) {
+    fn.ts.splice(0, 1000);
+    fn.work.splice(0, 1000);
+  }
+}
+
+function play() {
+  if (!app.run) return;
+  if (app.clock >= Math.ceil(app.run.sim.endTime)) seek(0);
+  app.playing = true;
+  $("play").textContent = "Pause";
+  $("play").setAttribute("aria-pressed", "true");
+  if (app.smooth) {
+    app.lastFrameTs = 0;
+    app.rafId = requestAnimationFrame(frame);
+  } else {
+    // Reduced motion: whole 5-minute steps, once a second, no in-between frames.
+    app.stepTimer = setInterval(() => {
+      seek(Math.floor(app.clock / 5) * 5 + 5);
+      draw();
+      if (app.clock >= Math.ceil(app.run.sim.endTime)) pause();
+    }, 1000);
+  }
+}
+
+function pause() {
+  app.playing = false;
+  cancelAnimationFrame(app.rafId);
+  clearInterval(app.stepTimer);
+  $("play").textContent = "Play";
+  $("play").setAttribute("aria-pressed", "false");
+  writeStatus();
+}
+
+function buildKitchen() {
+  $("play").addEventListener("click", () => (app.playing ? pause() : play()));
+  $("scrub").addEventListener("input", () => {
+    seek(Number($("scrub").value));
+    draw();
+  });
+  $("speed").addEventListener("change", () => {
+    app.speed = Number($("speed").value);
+  });
+  $("step-back").addEventListener("click", () => {
+    seek(app.clock - 5);
+    draw();
+  });
+  $("step-fwd").addEventListener("click", () => {
+    seek(app.clock + 5);
+    draw();
+  });
+  const smooth = $("smooth");
+  smooth.checked = app.smooth;
+  smooth.addEventListener("change", () => {
+    const was = app.playing;
+    if (was) pause();
+    app.smooth = smooth.checked;
+    if (was) play();
+  });
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+    smooth.checked = !e.matches;
+    smooth.dispatchEvent(new Event("change"));
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    app.colors = null;
+    app.timelineCanvas = null;
+    draw();
+  });
+  let resizeT = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(() => {
+      app.timelineCanvas = null;
+      draw();
+    }, 100);
+  });
+  fn.play = (from, speed) => {
+    pause();
+    app.speed = speed;
+    $("speed").value = String(speed);
+    seek(from);
+    draw();
+    play();
+  };
+  fn.pause = pause;
+}
+
+// ---- What would one more ___ do? -------------------------------------------------------
+
+function buildSweep() {
+  $("sweep-run").addEventListener("click", startSweep);
+  $("rank-by").addEventListener("change", () => {
+    if (app.sweep) showSweep(app.sweep.job.result($("rank-by").value));
+  });
+}
+
+function startSweep() {
+  const job = createOneMoreJob(SPEC, app.controls, app.assumptions, app.seed, SWEEP_N);
+  app.job = job;
+  $("sweep-progress").hidden = false;
+  $("sweep-progress").value = 0;
+  $("sweep-status").textContent = "Running " + SWEEP_N + " Fridays for each option...";
+  $("sweep-run").disabled = true;
+  const pump = () => {
+    if (app.job !== job) {
+      $("sweep-run").disabled = false;
+      $("sweep-progress").hidden = true;
+      return;
+    }
+    const t0 = performance.now();
+    while (performance.now() - t0 < 8 && job.step());
+    $("sweep-progress").value = job.progress;
+    if (!job.done) {
+      setTimeout(pump, 0);
+      return;
+    }
+    app.job = null;
+    app.sweep = { job };
+    $("sweep-run").disabled = false;
+    $("sweep-progress").hidden = true;
+    showSweep(job.result($("rank-by").value));
+    $("sweep-status").textContent = "Sweep done.";
+  };
+  setTimeout(pump, 0);
+}
+
+function fmtMetric(m, x) {
+  if (m === "profit") return fmtSignedMoney(x);
+  if (m === "avgWait") return fmtSigned(x, 1, " min");
+  return fmtSigned(x, 1, "");
+}
+
+function showSweep(r) {
+  const tbody = $("sweep-rows");
+  tbody.textContent = "";
+  const m = r.rankBy;
+  const byKey = Object.fromEntries(r.rows.map((x) => [x.key, x]));
+  const order = r.ranked.concat(r.rows.filter((x) => !x.available).map((x) => x.key));
+  order.forEach((key, i) => {
+    const row = byKey[key];
+    const tr = el("tr");
+    tr.append(el("td", {}, row.available ? String(i + 1) : ""));
+    tr.append(el("th", { scope: "row" }, row.label));
+    if (!row.available) {
+      const td = el("td", { colspan: "5" }, "Not available: already at the most the page allows.");
+      tr.append(td);
+    } else {
+      tr.append(el("td", {}, fmtMetric(m, row[m].mean)));
+      tr.append(el("td", {}, fmtMetric(m, row[m].p10) + " to " + fmtMetric(m, row[m].p90)));
+      tr.append(el("td", {}, fmtMetric(m, row[m].ci95[0]) + " to " + fmtMetric(m, row[m].ci95[1])));
+      const others = Object.keys(RANK_METRICS).filter((k) => k !== m);
+      tr.append(el("td", {}, others.map((k) => RANK_METRICS[k].label + " " + fmtMetric(k, row[k].mean)).join("; ")));
+    }
+    tbody.append(tr);
+  });
+  const label = RANK_METRICS[m].label;
+  $("sweep-metric-head").textContent = "Mean change in " + label;
+  const notes = [];
+  if (r.clear) {
+    const a = byKey[r.clear.first].label;
+    const b = byKey[r.clear.second].label;
+    notes.push(
+      r.clear.clear
+        ? "The ranking is clear: " + a + " beats " + b + " on " + label + " (95% interval of its advantage, where positive is better: " + fmtMetric(m, r.clear.ci95[0]) + " to " + fmtMetric(m, r.clear.ci95[1]) + ")."
+        : "The ranking is not clear: the first two options, " + a + " and " + b + ", cannot be told apart on " + label + " with " + r.n + " Fridays."
+    );
+  }
+  const b = r.baseline;
+  const sheetLabel = byKey[b.pick] ? byKey[b.pick].label : b.pick;
+  let sheet = "A capacity spreadsheet (peak-hour load, no batching or randomness) names " + STEP_LABELS[b.bottleneck].toLowerCase() + " as the bottleneck and would pick " + sheetLabel + ".";
+  if (b.vsTop) {
+    sheet += b.vsTop.same
+      ? " That is the same pick as the simulation."
+      : " On " + label + ", the simulation's first pick has an average advantage over it of " + fmtMetric(m, b.vsTop.mean) + " (95% interval " + fmtMetric(m, b.vsTop.ci95[0]) + " to " + fmtMetric(m, b.vsTop.ci95[1]) + ", positive is better)" + (b.vsTop.ci95[1] < 0 ? ". The spreadsheet's pick wins." : ".") + " The first pick is chosen and scored on the same 100 evenings, so this comparison cannot come out against it, and the spreadsheet can pick only capacity while the simulation can also pick radius or quote.";
+  }
+  notes.push(sheet);
+  $("sweep-notes").textContent = notes.join(" ");
+  $("sweep-table").hidden = false;
+}
+
+// ---- Challenges ------------------------------------------------------------------------
+
+function buildChallenges() {
+  const list = $("challenge-list");
+  for (const ch of CHALLENGE_LIST) {
+    const li = el("li", { class: "challenge" });
+    li.append(el("h3", {}, ch.title));
+    li.append(el("p", {}, ch.text));
+    li.append(el("p", { class: "note" }, "Settings that count: " + countedText(ch) + ". Changing any other control or assumption means the goal is not counted."));
+    const btn = el("button", { type: "button", id: "ch-" + ch.id }, "Try " + ch.title.toLowerCase());
+    btn.addEventListener("click", () => loadChallenge(ch));
+    const status = el("p", { class: "ch-status", id: "ch-status-" + ch.id });
+    li.append(btn, status);
+    list.append(li);
+  }
+  $("challenge-clear").addEventListener("click", () => {
+    app.challenge = null;
+    showChallenge();
+  });
+}
+
+function loadChallenge(ch) {
+  app.challenge = ch;
+  app.controls = { ...DEFAULTS.controls, ...ch.start.controls };
+  app.assumptions = { ...DEFAULTS.assumptions, ...ch.start.assumptions };
+  for (const a of SPEC.assumptions) if (!a.fixed) $("a-" + a.key).value = app.assumptions[a.key];
+  syncControlInputs();
+  app.seed = ch.seed;
+  $("seed").value = ch.seed;
+  changed();
+  $("challenge-banner").focus();
+}
+
+// A challenge counts only the controls in its search list (docs/REVIEW.md Minor 9). Any other
+// control or assumption moved away from the challenge's start voids the goal check.
+function controlLabel(key) {
+  const c = SPEC.controls.find((x) => x.key === key) || SPEC.assumptions.find((x) => x.key === key);
+  return c ? c.label.toLowerCase() : key;
+}
+
+function joinWords(words) {
+  return words.length < 2 ? words.join("") : words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
+}
+
+function countedText(ch) {
+  return joinWords(ch.search.map(controlLabel));
+}
+
+function outsideChanges(ch) {
+  const start = { controls: { ...DEFAULTS.controls, ...ch.start.controls }, assumptions: { ...DEFAULTS.assumptions, ...ch.start.assumptions } };
+  const out = [];
+  for (const c of SPEC.controls) if (!ch.search.includes(c.key) && app.controls[c.key] !== start.controls[c.key]) out.push(controlLabel(c.key));
+  for (const a of SPEC.assumptions) if (!ch.search.includes(a.key) && app.assumptions[a.key] !== start.assumptions[a.key]) out.push(a.label.toLowerCase());
+  return out;
+}
+
+const GOAL_NAMES = {
+  phoneLost: "Phone orders lost",
+  profit: "Profit",
+  lateDeliveryShare: "Late share of deliveries",
+  worstWait: "Worst wait",
+  staff: "Staff in all",
+  avgWaitDelivery: "Average delivery wait",
+};
+
+function describeGoal(ch, s) {
+  return ch.goal
+    .map((g) => {
+      const v = metricValue(s, app.controls, app.assumptions, g.metric);
+      const show = (x) => (g.metric === "profit" ? fmtMoney(x) : g.metric === "lateDeliveryShare" ? pct(x) : g.metric.includes("Wait") ? x.toFixed(1) + " min" : String(x));
+      const ok = g.op === "<=" ? v <= g.value : v >= g.value;
+      return GOAL_NAMES[g.metric] + " " + show(v) + ", goal " + (g.op === "<=" ? "at most " : "at least ") + show(g.value) + (ok ? ", met" : ", not met yet");
+    })
+    .join("; ");
+}
+
+function showChallenge() {
+  const banner = $("challenge-banner");
+  for (const ch of CHALLENGE_LIST) $("ch-status-" + ch.id).textContent = "";
+  if (!app.challenge || !app.run) {
+    banner.hidden = true;
+    $("challenge-clear").hidden = true;
+    return;
+  }
+  const ch = app.challenge;
+  const s = app.run.summary;
+  const outside = outsideChanges(ch);
+  const met = outside.length === 0 && goalMet(s, app.controls, app.assumptions, ch.goal);
+  const seedNote = app.seed === ch.seed ? "" : " The seed was changed, so this is not the challenge's evening.";
+  const outsideNote = outside.length ? " Not counted: " + joinWords(outside) + (outside.length > 1 ? " were" : " was") + " changed, and only " + countedText(ch) + " count. Reset the setup or load the challenge again." : "";
+  const text = "Challenge: " + ch.title + ". " + (met ? "Goal met. " : "Not met yet. ") + describeGoal(ch, s) + "." + outsideNote + seedNote;
+  banner.textContent = text;
+  banner.hidden = false;
+  $("challenge-clear").hidden = false;
+  $("ch-status-" + ch.id).textContent = met ? "Goal met." : "Not met yet.";
+}
+
+// ---- Start -----------------------------------------------------------------------------
+
+buildControls();
+buildAssumptions();
+buildKitchen();
+buildSweep();
+buildChallenges();
+recompute();
+document.documentElement.dataset.ready = "1";
+</script>
+</body>
+</html>

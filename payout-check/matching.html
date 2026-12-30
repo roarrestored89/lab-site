@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Matching: Payout Check (Synthetic data)</title><style>
+body{font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:1100px;margin:0 auto;
+padding:0 18px 40px;color:#1d2430}
+.banner{background:#fff4d6;border:1px solid #e0c36a;padding:6px 10px;margin:12px 0;
+font-weight:600}
+nav a{margin-right:14px}
+table{border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+th,td{border:1px solid #ccd3dd;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f6}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#17663a;font-weight:600}.fail{color:#a11d1d;font-weight:600}
+.wait{color:#6b5a00;font-weight:600}
+textarea{width:100%;font:12px/1.4 Menlo,monospace}
+footer{margin-top:30px;font-size:12px;color:#555}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body>
+<nav><a href="index.html">Answer</a> <a href="findings.html">Showcase findings</a> <strong>Matching</strong> <a href="drafts.html">Dispute drafts</a> <a href="checks.html">Checks</a> <a href="method.html">Method</a></nav>
+<div class="banner">Synthetic data. Untested on any real delivery app&#x27;s statements. Fictional apps, fictional restaurant.</div>
+<h1>Matching</h1>
+<p>Set t01, round 2's method. Tier 1 pairs equal order references after removing punctuation and the app's prefix. Tier 2 pairs a POS row with a blank reference to an order line with the same food total within 15 minutes, only when each is the other's only candidate. Ties and refs seen twice go to the review pile. A POS row still unmatched is pending if the app's settlement rule puts it after the last statement on file (round 2 asks this first); otherwise it goes to the review pile if an unmatched line is near, and is a missing order if not. Nothing is forced.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>App</th><th>Tier 1 (exact ID)</th><th>Tier 2 (amount and time)</th><th>Review pile</th><th>Pending</th><th>Missing</th><th>Lines before the month</th><th>Void POS rows</th></tr>
+<tr><td>Bramblecart</td><td class="n">491</td><td class="n">26</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">4</td></tr>
+<tr><td>Quillrun</td><td class="n">298</td><td class="n">9</td><td class="n">0</td><td class="n">7</td><td class="n">1</td><td class="n">7</td><td class="n">1</td></tr>
+<tr><td>Owlferry</td><td class="n">258</td><td class="n">37</td><td class="n">2</td><td class="n">0</td><td class="n">1</td><td class="n">1</td><td class="n">3</td></tr>
+</table></div>
+<h2>Review pile (2)</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>App</th><th>Why</th><th>Source line</th><th>Ref</th><th>Note</th></tr>
+<tr><td>Owlferry</td><td>no_pos_row</td><td>owlferry/statement_01.pdf p2 r10</td><td>OF-BLFB47</td><td>no POS row for this order line</td></tr>
+<tr><td>Owlferry</td><td>near_miss</td><td>restaurant/orders_export.csv p1 r252</td><td>(none)</td><td>an unmatched line within 15 min</td></tr>
+</table></div>
+<h2>Pending (7)</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>App</th><th>POS row</th><th>Ref</th><th>Opened (local)</th><th>Settles</th></tr>
+<tr><td>Quillrun</td><td>1122</td><td>5520726</td><td>2027-02-28 18:31</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1124</td><td>5653875</td><td>2027-02-28 18:49</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1126</td><td>1913583</td><td>2027-02-28 18:54</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1128</td><td>1785649</td><td>2027-02-28 19:01</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1130</td><td>7908369</td><td>2027-02-28 19:17</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1134</td><td>4050525</td><td>2027-02-28 19:42</td><td>2027-03-01</td></tr>
+<tr><td>Quillrun</td><td>1136</td><td>5562090</td><td>2027-02-28 19:49</td><td>2027-03-01</td></tr>
+</table></div>
+<footer>Synthetic data. Payout Check, a portfolio demonstration. Written by the build from results/. Nothing here sends anything.</footer>
+</body></html>

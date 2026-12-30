@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Method: Payout Check (Synthetic data)</title><style>
+body{font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:1100px;margin:0 auto;
+padding:0 18px 40px;color:#1d2430}
+.banner{background:#fff4d6;border:1px solid #e0c36a;padding:6px 10px;margin:12px 0;
+font-weight:600}
+nav a{margin-right:14px}
+table{border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+th,td{border:1px solid #ccd3dd;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f6}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#17663a;font-weight:600}.fail{color:#a11d1d;font-weight:600}
+.wait{color:#6b5a00;font-weight:600}
+textarea{width:100%;font:12px/1.4 Menlo,monospace}
+footer{margin-top:30px;font-size:12px;color:#555}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body>
+<nav><a href="index.html">Answer</a> <a href="findings.html">Showcase findings</a> <a href="matching.html">Matching</a> <a href="drafts.html">Dispute drafts</a> <a href="checks.html">Checks</a> <strong>Method</strong></nav>
+<div class="banner">Synthetic data. Untested on any real delivery app&#x27;s statements. Fictional apps, fictional restaurant.</div>
+<h1>Method</h1>
+<h2>Data</h2>
+<p>Everything is synthetic data, generated from a seed: one fictional restaurant, Larkfen Noodle House, one month (2027-02-01 to 2027-02-28, local time UTC-06:00) and three fictional delivery apps. The restaurant side is its POS order export (one row per app order), its contracts with each app (tier table, contracted tier, pickup rate, tax, tips, rounding and settlement rules) and the promotions it opted into. All money is integer cents inside the code.</p>
+<p>Bramblecart is a tidy CSV, one row per line with every weekly payout in one file. Quillrun is a statement split across three tables (orders, adjustments, payouts) in integer cents with UTC times. Owlferry is a weekly PDF with an orders table and an adjustments table that repeat their headers on every page.</p>
+<p>Planted per set, placed differently each time: a run of orders charged the next commission tier up, missing orders, a refund charged twice, a promotion billed by mistake and a deduction with no reason. Decoys that must not be flagged: tip changes, tax differences and tax the app remits, orders that settle the next week, void orders, pickup rates, a second refund of a different amount, promotions the restaurant opted into, and adjustments with real reasons.</p>
+<h2>PDF libraries</h2>
+<p>The Owlferry statements are generated locally with reportlab (BSD license) in its invariant mode with empty metadata, so the same statement gives the same bytes, and parsed with pypdf (BSD license, pure Python) by the position of each piece of text. No other PDF tool is used.</p>
+<h2>Ledger</h2>
+<p>A parser per app reads its layout into one ledger with one row per statement line and a pointer to the source line: file, page and row. Each parser checks the header (every page of a PDF) against the exact expected column sequence and stops on a moved, renamed, missing or extra column, naming it. Each parser adds up the lines it read and stops unless they equal the statement&#x27;s own total to the cent.</p>
+<h2>Matching</h2>
+<p>Tier 1 pairs equal order references after removing punctuation and the app&#x27;s prefix, one to one. Tier 2 pairs a POS row with a blank reference to an unmatched order line with the same food total within 15 minutes, only when each is the other&#x27;s only candidate. Ties and refs seen twice go to a review pile. Then, in round 2&#x27;s order, a POS row still unmatched is pending if the app&#x27;s own settlement rule puts it after the last statement on file; otherwise a row with an unmatched line within 15 minutes goes to the review pile as a near miss, and a row with nothing close is a missing order. Round 1 asked about near misses before pending, which is how its one C5 miss happened. Nothing is forced.</p>
+<h2>Findings</h2>
+<p>Each finding has a type, the dollars the restaurant is owed, a fixed confidence per rule, the evidence (the values compared and the rule) and the source pointer. Wrong tier: the fee is off from the contracted rate by more than a cent and within a cent of another tier. Refund charged twice: a later refund with the same order and amount. Promotion billed by mistake: a charge no opted-in campaign covers by date, minimum and amount. Adjustment with no reason: a deduction whose reason is blank or only filler words. Missing order: from the matching. Two more rules, a fee that matches no tier and a net that does not add up, are not planted and count against precision.</p>
+<h2>Dispute drafts</h2>
+<p>Each app gets a Markdown draft listing every finding with its pointer and amount and the total. It says it is a draft, not sent. The build has no network and no mail code; the site shows the drafts in plain text boxes.</p>
+<h2>Baselines and scoring</h2>
+<p>B1 flags every row left unmatched after exact-ID matching. B2 is a naive check that flags every refund, promotion charge and deduction, every POS row without an exact-ID partner and every pair whose net differs from the POS amounts less the contracted delivery fee. B1 and B2 are pre-registered. B3, added post hoc after the review, has one plain rule per type: a fee more than a cent off the contracted rate, a refund with the same order and amount as an earlier one, a promotion charge outside every campaign, a deduction whose reason is under 12 characters, and a closed POS row with no line of its ref (or, for a blank ref, of its food within 15 minutes), skipping the last day and late Owlferry holds. A finding counts when its type and its source line both equal a planted item&#x27;s. In round 1 the method was tuned on five sets, and the twenty held-out sets h01 to h20 were generated and scored once, after the source was frozen by hash. In round 2 the change was built on round 1&#x27;s sets as development data, the source was frozen again, and twenty new held-out sets, r01 to r20, are drawn only after that freeze and scored once.</p>
+<h2>What already exists</h2>
+<p>Commercial services already do this well: they connect to delivery apps and POS systems, reconcile payouts order by order, flag missing orders, fee errors and chargebacks, and file disputes for the restaurant. Restaurant accounting suites offer dispute tracking, and general reconciliation tools match by ordered rules with tolerances and leave ambiguous items for a person to review. This project does not compete with them. It is a small, open demonstration on synthetic data of the same idea with a scored test, a source pointer on every line and stated limits. PRIOR_ART.md has the details, links and retrieval dates.</p>
+<p>Pre-registration: PLAN.md (round 1), sha256 912741f1e980c7c5543bc4af10e86827e34155d05f2df7b942e5eb52fd18f936; PLAN_R2.md (round 2), sha256 194228457840861f52a62a6297bbbeb023924e0e8f093e78865385c66f019c93.</p>
+<footer>Synthetic data. Payout Check, a portfolio demonstration. Written by the build from results/. Nothing here sends anything.</footer>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Showcase findings: Payout Check (Synthetic data)</title><style>
+body{font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;max-width:1100px;margin:0 auto;
+padding:0 18px 40px;color:#1d2430}
+.banner{background:#fff4d6;border:1px solid #e0c36a;padding:6px 10px;margin:12px 0;
+font-weight:600}
+nav a{margin-right:14px}
+table{border-collapse:collapse;margin:10px 0 18px;font-size:13px}
+th,td{border:1px solid #ccd3dd;padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f6}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:#17663a;font-weight:600}.fail{color:#a11d1d;font-weight:600}
+.wait{color:#6b5a00;font-weight:600}
+textarea{width:100%;font:12px/1.4 Menlo,monospace}
+footer{margin-top:30px;font-size:12px;color:#555}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body>
+<nav><a href="index.html">Answer</a> <strong>Showcase findings</strong> <a href="matching.html">Matching</a> <a href="drafts.html">Dispute drafts</a> <a href="checks.html">Checks</a> <a href="method.html">Method</a></nav>
+<div class="banner">Synthetic data. Untested on any real delivery app&#x27;s statements. Fictional apps, fictional restaurant.</div>
+<h1>Showcase findings</h1>
+<p>Set t01, a tuning set, so the method was built on it; shown with round 2's method. Each row names the statement line it refers to: file, page and row (for a CSV file the row is the line number with the header as line 1; for a PDF it is the data row on the page, counting both tables from the top).</p>
+<h2>Bramblecart (a tidy CSV): 4 findings, $76.93</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Finding</th><th>Ref</th><th>Source line</th><th>Amount</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td>Refund charged twice</td><td>BC-53YNGU</td><td>bramblecart/payouts.csv p1 r104</td><td class="n">$14.50</td><td>0.9</td><td>refund of $14.50 on order BC-53YNGU repeats the refund at bramblecart/payouts.csv page 1 row 84 with the same reason</td></tr>
+<tr><td>Promotion billed by mistake</td><td>BC-SQPUA9</td><td>bramblecart/payouts.csv p1 r290</td><td class="n">$2.00</td><td>0.9</td><td>promotion charge $2.00 on 2027-02-16; no opted-in campaign covers 2027-02-16: Noodle week Feb 06 (2027-02-06 to 2027-02-12)</td></tr>
+<tr><td>Adjustment with no reason</td><td>(none)</td><td>bramblecart/payouts.csv p1 r375</td><td class="n">$58.43</td><td>0.7</td><td>deduction of $58.43 with reason &#x27;Misc.&#x27;, which says nothing</td></tr>
+<tr><td>Promotion billed by mistake</td><td>BC-CBNMES</td><td>bramblecart/payouts.csv p1 r402</td><td class="n">$2.00</td><td>0.9</td><td>promotion charge $2.00 on 2027-02-21; no opted-in campaign covers 2027-02-21: Noodle week Feb 06 (2027-02-06 to 2027-02-12)</td></tr>
+</table></div>
+<h2>Quillrun (a statement split across three tables): 3 findings, $43.44</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Finding</th><th>Ref</th><th>Source line</th><th>Amount</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td>Refund charged twice</td><td>QR-0668226</td><td>quillrun/adjustments.csv p1 r8</td><td class="n">$13.00</td><td>0.9</td><td>refund of $13.00 on order QR-0668226 repeats the refund at quillrun/adjustments.csv page 1 row 6 with the same reason</td></tr>
+<tr><td>Promotion billed by mistake</td><td>QR-7625279</td><td>quillrun/orders.csv p1 r258</td><td class="n">$2.00</td><td>0.9</td><td>promotion charge $2.00 on 2027-02-23; the restaurant opted into no Quillrun campaign</td></tr>
+<tr><td>Missing order</td><td>5662892</td><td>restaurant/orders_export.csv p1 r671</td><td class="n">$28.44</td><td>0.9</td><td>POS check C039602 on 2027-02-17 12:10, delivery, food $30.50, is on no Quillrun statement and its settlement period is covered by a statement on file</td></tr>
+</table></div>
+<h2>Owlferry (a PDF): 16 findings, $73.74</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Finding</th><th>Ref</th><th>Source line</th><th>Amount</th><th>Confidence</th><th>Evidence</th></tr>
+<tr><td>Refund charged twice</td><td>OF-2HEY3M</td><td>owlferry/statement_02.pdf p2 r29</td><td class="n">$8.00</td><td>0.75</td><td>refund of $8.00 on order OF-2HEY3M repeats the refund at owlferry/statement_01.pdf page 2 row 25 (reason was &#x27;Item quality: Chicken dumplings (6)&#x27;)</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-RFRBNP</td><td>owlferry/statement_03.pdf p1 r3</td><td class="n">$2.61</td><td>0.85</td><td>fee $10.88 on food $43.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $8.27</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-X47C3W</td><td>owlferry/statement_03.pdf p1 r4</td><td class="n">$1.71</td><td>0.85</td><td>fee $7.13 on food $28.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $5.42</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-USSZTE</td><td>owlferry/statement_03.pdf p1 r5</td><td class="n">$2.10</td><td>0.85</td><td>fee $8.75 on food $35.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $6.65</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-W2UCPX</td><td>owlferry/statement_03.pdf p1 r6</td><td class="n">$1.65</td><td>0.85</td><td>fee $6.88 on food $27.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $5.23</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-K27TBK</td><td>owlferry/statement_03.pdf p1 r7</td><td class="n">$1.02</td><td>0.85</td><td>fee $4.25 on food $17.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.23</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-ASA6RR</td><td>owlferry/statement_03.pdf p1 r8</td><td class="n">$2.31</td><td>0.85</td><td>fee $9.63 on food $38.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $7.32</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-2U8WGB</td><td>owlferry/statement_03.pdf p1 r9</td><td class="n">$1.20</td><td>0.85</td><td>fee $5.00 on food $20.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.80</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-HPWMM6</td><td>owlferry/statement_03.pdf p1 r10</td><td class="n">$1.11</td><td>0.85</td><td>fee $4.63 on food $18.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $3.52</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-A868MC</td><td>owlferry/statement_03.pdf p1 r11</td><td class="n">$0.60</td><td>0.85</td><td>fee $2.50 on food $10.00 is tier Soar at 25%; the contracted tier Glide at 19% gives $1.90</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-FCYKZD</td><td>owlferry/statement_03.pdf p1 r12</td><td class="n">$2.55</td><td>0.85</td><td>fee $10.63 on food $42.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $8.08</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-6PUCUS</td><td>owlferry/statement_03.pdf p1 r13</td><td class="n">$2.49</td><td>0.85</td><td>fee $10.38 on food $41.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $7.89</td></tr>
+<tr><td>Wrong commission tier</td><td>OF-D8R59N</td><td>owlferry/statement_03.pdf p1 r14</td><td class="n">$0.51</td><td>0.85</td><td>fee $2.13 on food $8.50 is tier Soar at 25%; the contracted tier Glide at 19% gives $1.62</td></tr>
+<tr><td>Adjustment with no reason</td><td>(none)</td><td>owlferry/statement_03.pdf p2 r19</td><td class="n">$40.24</td><td>0.85</td><td>deduction of $40.24 with reason blank, which says nothing</td></tr>
+<tr><td>Promotion billed by mistake</td><td>OF-PVJFZL</td><td>owlferry/statement_04.pdf p2 r3</td><td class="n">$2.00</td><td>0.8</td><td>promotion charge $2.00 on 2027-02-25; Dumpling days Feb 08 needs food of at least $25.00 and funds up to $2.00; the order has food $6.50</td></tr>
+<tr><td>Missing order</td><td>OF-L3XJGQ</td><td>restaurant/orders_export.csv p1 r530</td><td class="n">$3.64</td><td>0.9</td><td>POS check C039461 on 2027-02-14 11:02, delivery, food $4.50, is on no Owlferry statement and its settlement period is covered by a statement on file</td></tr>
+</table></div>
+<p>Confidence is a fixed number per rule set before any result (high 0.85 and up, medium 0.6 to under 0.85), not a fitted probability.</p>
+<footer>Synthetic data. Payout Check, a portfolio demonstration. Written by the build from results/. Nothing here sends anything.</footer>
+</body></html>

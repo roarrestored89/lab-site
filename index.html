@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
-<title>Sixteen projects</title>
+<title>Twenty-one projects</title>
 <style>
 :root{
   --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
@@ -69,7 +69,7 @@ footer p{max-width:780px;margin:0 0 10px}
 <main>
 <section class="hero"><div class="wrap">
 <p class="tag">Projects, December 2026</p>
-<h1>Sixteen projects, each built around one question.</h1>
+<h1>Twenty-one projects, each built around one question.</h1>
 <p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses synthetic or simulated data, every business, firm and person in it is fictional, and its pages say so. Where it uses real public data, its card says so and its pages cite each source with a link.</p>
 <p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
 
@@ -346,6 +346,91 @@ footer p{max-width:780px;margin:0 0 10px}
   <figure>
     <a href="draft-luck/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/draft-luck.jpg" width="1280" height="800" alt="" loading="lazy"></a>
     <figcaption>Synthetic data and public data. The held-out checks: the draft grade against simple baselines at picking out planted skill. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="pie-ledger">
+  <div>
+    <p class="meta"><span class="num">17</span><span class="tag">Synthetic data</span></p>
+    <h2>Pie Ledger</h2>
+    <p class="q">What did each pizza order keep, by channel, after every cost?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 16 held-out synthetic worlds, it named the planted money-losing app in 8 of 8 planted worlds, the planted item in 8 of 8 and the planted phone shift in 7 of 8. It named nothing on all 8 clean worlds.</dd></div>
+      <div><dt>Limit</dt><dd>Simple rules matched or beat it. A threshold rule added after the run matched it on the app and beat it on the shift, 8 of 8 against 7 of 8, with no false findings on clean worlds. The plants are large and leave easy tells; real shops were not tested.</dd></div>
+      <div><dt>Commit</dt><dd><code>1380e1a</code></dd></div>
+    </dl>
+    <p class="open"><a href="pie-ledger/index.html">Open Pie Ledger</a></p>
+  </div>
+  <figure>
+    <a href="pie-ledger/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/pie-ledger.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The Monday page for the fictional pizzeria: last week&#x27;s sales, owner pay, prime cost, three findings and the channel table. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="payout-check">
+  <div>
+    <p class="meta"><span class="num">18</span><span class="tag">Synthetic data</span></p>
+    <h2>Payout Check</h2>
+    <p class="q">Do the delivery app payouts match the orders, and what looks wrong, in dollars?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Round 1, scored once on 20 held-out months: it found 100.0% of 343 planted errors, and 100.0% of its flags were planted errors. But it failed pre-registered check C5: 1 of 117 orders that settle after the last statement was not classified pending. That fail stays on record.</dd></div>
+      <div><dt>Limit</dt><dd>A one-rule-per-type baseline, added after round 1, tied it on 4 of 5 error types; the planted errors carry easy tells. Round 2 changed the matching order and passed C5 on 20 new months, but no row there reached the changed step, so the change is untested on new data. Untested on real statements.</dd></div>
+      <div><dt>Commit</dt><dd><code>1eb93b3</code></dd></div>
+    </dl>
+    <p class="open"><a href="payout-check/index.html">Open Payout Check</a></p>
+  </div>
+  <figure>
+    <a href="payout-check/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/payout-check.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Round 1&#x27;s detection table on 20 held-out months: precision and recall by error type for the method and three baselines. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="friday-night">
+  <div>
+    <p class="meta"><span class="num">19</span><span class="tag">Synthetic data</span></p>
+    <h2>Friday Night</h2>
+    <p class="q">What holds up a pizzeria on a Friday rush, and what would fix it?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Every registered engine check passed: the make line&#x27;s simulated wait came within 1.43% of the Erlang C formula, and 3,055,373 events were checked with 0 violations. On 400 held-out Fridays, one more mile of delivery radius ranked first, adding $99 profit an evening on average.</dd></div>
+      <div><dt>Limit</dt><dd>The label naming what held things up is not a fix: post hoc, its pick, one more make-line person, did worse than the spreadsheet baseline&#x27;s pick, one more driver, by $35 per evening. The ranking&#x27;s registered win over it could not lose by design, though it held out of sample. Results describe this model only.</dd></div>
+      <div><dt>Commit</dt><dd><code>499ca60</code></dd></div>
+    </dl>
+    <p class="open"><a href="friday-night/index.html">Open Friday Night</a></p>
+  </div>
+  <figure>
+    <a href="friday-night/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/friday-night.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The kitchen and delivery map for one simulated evening at 18:30. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="second-location">
+  <div>
+    <p class="meta"><span class="num">20</span><span class="tag">Synthetic data and public data</span></p>
+    <h2>Second Location</h2>
+    <p class="q">Would a second location make money, or drain the first?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 200 held-out synthetic towns, customers never exceeded residents in any Huff run, twin shops split demand evenly in all 200, and the go or no go verdict flipped between the three travel assumptions in 12. The fictional town&#x27;s answer flips: it pays back within 60 months only if customers stay close.</dd></div>
+      <div><dt>Limit</dt><dd>With no real sales to test against, neither the model nor a baseline can be called right, and its checks test the code, not real shoppers. The Huff model may understate how much a close second site takes from the first. Shops on the real Vermont map are invented.</dd></div>
+      <div><dt>Commit</dt><dd><code>2028acf</code></dd></div>
+    </dl>
+    <p class="open"><a href="second-location/index.html">Open Second Location</a></p>
+  </div>
+  <figure>
+    <a href="second-location/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/second-location.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data and public data. The side-by-side table for the fictional town: two baselines and the Huff model under three travel assumptions. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="promo-truth">
+  <div>
+    <p class="meta"><span class="num">21</span><span class="tag">Synthetic data</span></p>
+    <h2>Promo Truth</h2>
+    <p class="q">Did the promotion work, or did busy people just show up?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 800 held-out simulated worlds, a random holdout claimed a win in 9 of 200 worlds where the promotion did nothing (4.5%). In the same worlds, comparing redeemers with everyone else claimed one 100.0% of the time, and difference in differences 67.5%.</dd></div>
+      <div><dt>Limit</dt><dd>At a planted lift of 3%, simply saying there was no lift was closer to the truth than the plain holdout (RMSE 0.21 against 0.30). One fictional shop: every planted setting is an assumption, and the results do not measure any real promotion.</dd></div>
+      <div><dt>Commit</dt><dd><code>dad6d33</code></dd></div>
+    </dl>
+    <p class="open"><a href="promo-truth/index.html">Open Promo Truth</a></p>
+  </div>
+  <figure>
+    <a href="promo-truth/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/promo-truth.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. Share of the zero-effect worlds where each method claims a win, on the held-out set. Screenshot from headless Chrome.</figcaption>
   </figure>
 </li>
 </ol>

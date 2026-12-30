@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterfalls | Brickmoss Pizza | Synthetic data</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<span class="label">Synthetic data</span>
+<h1>One-order waterfalls</h1>
+<div class="muted">Brickmoss Pizza, week 52. Each step is counted in whole cents, and the steps add up to the order's NCO exactly.</div>
+</header>
+<p>Every order of every world was checked the same way: 1,157,785 orders in 25 worlds, each one adding up to the cent, with every shared cost reconciled to its source table (check C6).</p>
+<p><b>Limits next to these numbers.</b> The orders, their prices and their costs are synthetic. Adding up to the cent shows the arithmetic is closed, not that each cost is right. Food is recipe grams times the price in force, with no waste or inventory count. The sponsored listing share, the driver mileage and the labor share are not costs one order caused: they are pools split by a stated rule (by subtotal within the app&#x27;s week, equally across a trip&#x27;s stops, by item count within the hour), and another rule would move cents between orders. NCO leaves out labor; the line after a labor share is shown for reference and no check uses it. App-funded promotions, app customer fees and taxes the apps collect are not modeled.</p>
+<h2>A typical Walk-in order in week 52</h2>
+<p class="muted">Order o046755, 2026-12-21 18:38, Walk-in, counter, paid by card.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$11.99</td><td>$11.99</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>$0.00</td><td>$11.99</td><td class=l></td></tr><tr><td class=l>Sponsored listing share</td><td>$0.00</td><td>$11.99</td><td class=l></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$11.99</td><td class=l></td></tr><tr><td class=l>App commission</td><td>$0.00</td><td>$11.99</td><td class=l></td></tr><tr><td class=l>Card processing</td><td>-$0.44</td><td>$11.55</td><td class=l><span class="bar neg" style="width:0.17rem"></span></td></tr><tr><td class=l>Food</td><td>-$3.55</td><td>$8.00</td><td class=l><span class="bar neg" style="width:1.33rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$0.34</td><td>$7.66</td><td class=l><span class="bar neg" style="width:0.13rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>$0.00</td><td>$7.66</td><td class=l></td></tr><tr><td class=l>Driver mileage</td><td>$0.00</td><td>$7.66</td><td class=l></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>$7.66</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$4.32</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>$3.34</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Wings 8 Piece</td><td>1</td><td>$11.99</td><td>$7.66</td></tr>
+</table></div>
+<h2>A typical Phone order in week 52</h2>
+<p class="muted">Order o046898, 2026-12-22 21:11, Phone, pickup, paid by card.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$26.48</td><td>$26.48</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>$0.00</td><td>$26.48</td><td class=l></td></tr><tr><td class=l>Sponsored listing share</td><td>$0.00</td><td>$26.48</td><td class=l></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$26.48</td><td class=l></td></tr><tr><td class=l>App commission</td><td>$0.00</td><td>$26.48</td><td class=l></td></tr><tr><td class=l>Card processing</td><td>-$0.98</td><td>$25.50</td><td class=l><span class="bar neg" style="width:0.17rem"></span></td></tr><tr><td class=l>Food</td><td>-$5.15</td><td>$20.35</td><td class=l><span class="bar neg" style="width:0.88rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$1.11</td><td>$19.24</td><td class=l><span class="bar neg" style="width:0.19rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>$0.00</td><td>$19.24</td><td class=l></td></tr><tr><td class=l>Driver mileage</td><td>$0.00</td><td>$19.24</td><td class=l></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>$19.24</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$7.45</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>$11.79</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Margherita Pizza</td><td>1</td><td>$17.99</td><td>$13.00</td></tr><tr><td class=l>Caesar Salad</td><td>1</td><td>$8.49</td><td>$6.24</td></tr>
+</table></div>
+<h2>A typical Own website order in week 52</h2>
+<p class="muted">Order o046749, 2026-12-21 18:11, Own website, pickup, paid by online.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$30.48</td><td>$30.48</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>$0.00</td><td>$30.48</td><td class=l></td></tr><tr><td class=l>Sponsored listing share</td><td>$0.00</td><td>$30.48</td><td class=l></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$30.48</td><td class=l></td></tr><tr><td class=l>App commission</td><td>$0.00</td><td>$30.48</td><td class=l></td></tr><tr><td class=l>Card processing</td><td>-$1.25</td><td>$29.23</td><td class=l><span class="bar neg" style="width:0.18rem"></span></td></tr><tr><td class=l>Food</td><td>-$7.60</td><td>$21.63</td><td class=l><span class="bar neg" style="width:1.12rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$1.10</td><td>$20.53</td><td class=l><span class="bar neg" style="width:0.16rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>$0.00</td><td>$20.53</td><td class=l></td></tr><tr><td class=l>Driver mileage</td><td>$0.00</td><td>$20.53</td><td class=l></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>$20.53</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$8.64</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>$11.89</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Pepperoni Pizza</td><td>1</td><td>$18.49</td><td>$12.99</td></tr><tr><td class=l>Wings 8 Piece</td><td>1</td><td>$11.99</td><td>$7.54</td></tr>
+</table></div>
+<h2>A typical Fernway (app) order in week 52</h2>
+<p class="muted">Order o047443, 2026-12-26 19:05, Fernway (app), delivery, paid by app.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$29.37</td><td>$29.37</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>$0.00</td><td>$29.37</td><td class=l></td></tr><tr><td class=l>Sponsored listing share</td><td>-$0.24</td><td>$29.13</td><td class=l><span class="bar neg" style="width:0.04rem"></span></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$29.13</td><td class=l></td></tr><tr><td class=l>App commission</td><td>-$7.70</td><td>$21.43</td><td class=l><span class="bar neg" style="width:1.18rem"></span></td></tr><tr><td class=l>Card processing</td><td>$0.00</td><td>$21.43</td><td class=l></td></tr><tr><td class=l>Food</td><td>-$5.83</td><td>$15.60</td><td class=l><span class="bar neg" style="width:0.89rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$1.03</td><td>$14.57</td><td class=l><span class="bar neg" style="width:0.16rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>$0.00</td><td>$14.57</td><td class=l></td></tr><tr><td class=l>Driver mileage</td><td>$0.00</td><td>$14.57</td><td class=l></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>$14.57</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$4.20</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>$10.37</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Garlic Knots</td><td>1</td><td>$6.77</td><td>$3.82</td></tr><tr><td class=l>Supreme Pizza</td><td>1</td><td>$22.60</td><td>$10.75</td></tr>
+</table></div>
+<h2>A typical Pebblerun (app) order in week 52</h2>
+<p class="muted">Order o047206, 2026-12-25 14:03, Pebblerun (app), delivery, paid by app.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$28.20</td><td>$28.20</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>-$12.82</td><td>$15.38</td><td class=l><span class="bar neg" style="width:2.05rem"></span></td></tr><tr><td class=l>Sponsored listing share</td><td>-$2.68</td><td>$12.70</td><td class=l><span class="bar neg" style="width:0.43rem"></span></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$12.70</td><td class=l></td></tr><tr><td class=l>App commission</td><td>-$4.37</td><td>$8.33</td><td class=l><span class="bar neg" style="width:0.7rem"></span></td></tr><tr><td class=l>Card processing</td><td>-$1.12</td><td>$7.21</td><td class=l><span class="bar neg" style="width:0.18rem"></span></td></tr><tr><td class=l>Food</td><td>-$7.10</td><td>$0.11</td><td class=l><span class="bar neg" style="width:1.13rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$0.87</td><td>-$0.76</td><td class=l><span class="bar neg" style="width:0.14rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>-$3.50</td><td>-$4.26</td><td class=l><span class="bar neg" style="width:0.56rem"></span></td></tr><tr><td class=l>Driver mileage</td><td>-$2.52</td><td>-$6.78</td><td class=l><span class="bar neg" style="width:0.4rem"></span></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>-$6.78</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$11.97</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>-$18.75</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Wings 8 Piece</td><td>2</td><td>$28.20</td><td>-$6.78</td></tr>
+</table></div>
+<h2>A week 52 delivery order with Cheese Pizza</h2>
+<p class="muted">Order o047281, 2026-12-25 19:37, Own website, delivery, paid by online.</p>
+<div class="scroll"><table>
+<tr><th class=l>Step</th><th>Amount</th><th>Running</th><th class=l></th></tr>
+<tr><td class=l>Menu sales</td><td>$19.47</td><td>$19.47</td><td class=l><span class="bar pos" style="width:4.5rem"></span></td></tr><tr><td class=l>Discount (shop funded)</td><td>$0.00</td><td>$19.47</td><td class=l></td></tr><tr><td class=l>Sponsored listing share</td><td>$0.00</td><td>$19.47</td><td class=l></td></tr><tr><td class=l>Refunds</td><td>$0.00</td><td>$19.47</td><td class=l></td></tr><tr><td class=l>App commission</td><td>$0.00</td><td>$19.47</td><td class=l></td></tr><tr><td class=l>Card processing</td><td>-$0.99</td><td>$18.48</td><td class=l><span class="bar neg" style="width:0.23rem"></span></td></tr><tr><td class=l>Food</td><td>-$5.21</td><td>$13.27</td><td class=l><span class="bar neg" style="width:1.2rem"></span></td></tr><tr><td class=l>Packaging</td><td>-$2.54</td><td>$10.73</td><td class=l><span class="bar neg" style="width:0.59rem"></span></td></tr><tr><td class=l>Driver stop pay</td><td>-$3.50</td><td>$7.23</td><td class=l><span class="bar neg" style="width:0.81rem"></span></td></tr><tr><td class=l>Driver mileage</td><td>-$4.53</td><td>$2.70</td><td class=l><span class="bar neg" style="width:1.05rem"></span></td></tr><tr><td class=l><b>Net Contribution (NCO)</b></td><td><b>$2.70</b></td><td></td><td></td></tr><tr><td class=l>Labor share (the hour's labor, split by item count)</td><td>-$6.06</td><td></td><td></td></tr><tr><td class=l>After a labor share</td><td>-$3.36</td><td></td><td></td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th class=l>Line</th><th>Qty</th><th>Line total</th><th>Line NCO</th></tr>
+<tr><td class=l>Cheese Pizza</td><td>1</td><td>$12.49</td><td>$1.63</td></tr><tr><td class=l>Soda 2 Liter</td><td>1</td><td>$3.49</td><td>$1.07</td></tr>
+</table></div>
+<nav><a href="index.html">Monday page</a><a href="waterfall.html">Waterfalls</a><a href="checks.html">Checks</a><a href="method.html">Method and limits</a></nav>
+<footer>Synthetic data. Brickmoss Pizza, Fernway and Pebblerun are fictional.</footer>
+</main>
+</body>
+</html>

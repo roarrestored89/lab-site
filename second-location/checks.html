@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Location: checks</title>
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { border-bottom: 1px solid #e6e6e6; padding: 0.6rem 1.2rem; display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; }
+header .label { font-weight: 600; background: #fff3cd; padding: 0.1rem 0.5rem; border-radius: 4px; }
+nav a { margin-right: 1rem; color: #191919; }
+main { max-width: 980px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 2.2rem; }
+.headline { font-size: 1.15rem; border-left: 4px solid #191919; padding-left: 0.8rem; }
+.limit { border-left: 4px solid #666666; padding-left: 0.8rem; }
+.note { color: #666666; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8rem 0; }
+th, td { border-bottom: 1px solid #e6e6e6; padding: 0.35rem 0.5rem; text-align: right; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 2px solid #191919; }
+td.go { font-weight: 600; }
+.figure { margin: 1rem 0; overflow-x: auto; }
+.pair { display: flex; gap: 1rem; flex-wrap: wrap; }
+code { font-size: 0.9em; }
+footer { color: #666666; font-size: 0.85rem; max-width: 980px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><span class="label">Synthetic data</span><nav><a href="index.html">Synthetic town</a> <a href="real.html">Real map</a> <a href="checks.html" aria-current=page>Checks</a> <a href="method.html">Method and assumptions</a></nav></header>
+<main>
+
+<h1>Checks</h1>
+<p class="note">Synthetic data. The three checks pre-registered in PLAN.md section 8, with their thresholds. C2 holds by construction in the formula, and C1 holds whenever the calibrated spending per resident is below what one customer spends; both check the code and the inputs, not the world. Each has a control in the tests that makes it fail.</p>
+<h2>Headline town and real map</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><thead><tr><th>Place</th><th>Model</th><th>C1 worst customers per resident (at most 1)</th><th>C1</th><th>C2 sales imbalance (at most 1e-9)</th><th>C2</th><th>Twin pair sells this much more than the first shop alone</th><th>Verdict</th></tr></thead>
+<tbody><tr><td>Alderford (synthetic)</td><td>Travel farther</td><td>0.310</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>64.8%</td><td>No go</td></tr><tr><td>Alderford (synthetic)</td><td>Middle</td><td>0.297</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>59.2%</td><td>No go</td></tr><tr><td>Alderford (synthetic)</td><td>Stay close</td><td>0.288</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>54.2%</td><td>Go</td></tr><tr><td>Alderford (synthetic)</td><td>Nearest shop</td><td>0.334</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>1.1%</td><td>Go</td></tr><tr><td>Chittenden County, Vermont (real population)</td><td>Travel farther</td><td>0.107</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>56.0%</td><td>No go</td></tr><tr><td>Chittenden County, Vermont (real population)</td><td>Middle</td><td>0.109</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>48.5%</td><td>No go</td></tr><tr><td>Chittenden County, Vermont (real population)</td><td>Stay close</td><td>0.111</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>42.1%</td><td>No go</td></tr><tr><td>Chittenden County, Vermont (real population)</td><td>Nearest shop</td><td>0.140</td><td>passes</td><td>0.0e+00</td><td>passes</td><td>0.0%</td><td>Go</td></tr></tbody></table></div>
+<div class="limits">
+<h3>Limits, next to these verdicts</h3>
+<ul><li>Each Go or No go comes from assumed costs and rates and an assumed rule for where customers go; none is fitted to real customers or sales.</li><li>Nothing is scored against a right answer, so a check that passes says the code and inputs behave, not that a verdict is right.</li><li>On the real map the shops are invented, so real competitors are missing.</li><li>The sets of towns describe this generator&#x27;s towns, not real towns.</li></ul>
+</div>
+<p>Under the nearest-shop rule the twin pair can sell slightly more than the first shop alone: a zone equally near the first shop and a competitor splits its spending two ways before the twin opens and three ways after, two of them to the pair.</p>
+<p>C3: the side-by-side tables are on the <a href="index.html">town</a> and <a href="real.html">real map</a> pages. Alderford: the verdict flips. Real map: no flip. When it flips, the headline's first sentence says so (a test checks the rule both ways).</p>
+<h2>Sets of synthetic towns</h2>
+<p class="note">The tuning set (seeds 2501 to 2530) is the towns the code was developed on; nothing was fitted to them. The held-out set is 200 towns from 128-bit seeds drawn after the freeze and run once. There is no hidden answer in any town, so nothing is scored: the sets show whether the checks hold on other layouts and how often three plausible travel assumptions disagree. That rate depends on how the towns were drawn and says nothing about real towns.</p>
+<h3>Tuning set, 30 towns</h3>
+<ul>
+<li>C1, customers never exceed residents: all Huff runs pass in 30 of 30 towns; with the nearest-shop runs too, 30 of 30.</li>
+<li>C2, twins split evenly: 30 of 30 towns under all three Huff assumptions; nearest-shop tie rule 30 of 30. C2 holds by construction in the formula, so this checks the code, not anything about the towns.</li>
+<li>C3, the verdict flips between the three travel assumptions in 3 of 30 towns.</li>
+<li>Towns where the second site pays back within 60 months: Travel farther (exponent 1.5): 3, Middle (exponent 2): 5, Stay close (exponent 2.5): 6; clone baseline 24 (the clone&#x27;s verdict is only a threshold on the first shop&#x27;s sales: it says go whenever the first shop sells about $733,000 a year or more, so its count mostly restates how those sales were drawn, from $600,000 to $1,200,000); nearest-shop baseline 10.</li>
+<li>Towns where the clone baseline says go but the middle assumption says no go: 19 of 30; that count too mostly follows the clone's sales threshold.</li>
+<li>Share of the second site's sales taken from the first shop: Travel farther (exponent 1.5): median 16.8%, 8.0% to 27.3%; Middle (exponent 2): median 17.3%, 5.9% to 32.8%; Stay close (exponent 2.5): median 16.5%, 4.3% to 37.9%.</li>
+<li>The site rule puts the candidate at the inner edge of its 1.5 to 4.0 mile band: median 1.58 miles from the first shop, exactly 1.5 miles in 5 of 30 towns and under 1.8 miles in 26 of 30. The cannibalization shares and flip counts depend on this rule.</li>
+</ul>
+<h3>Held-out set, 200 towns</h3>
+<ul>
+<li>C1, customers never exceed residents: all Huff runs pass in 200 of 200 towns; with the nearest-shop runs too, 197 of 200.</li>
+<li>C2, twins split evenly: 200 of 200 towns under all three Huff assumptions; nearest-shop tie rule 200 of 200. C2 holds by construction in the formula, so this checks the code, not anything about the towns.</li>
+<li>C3, the verdict flips between the three travel assumptions in 12 of 200 towns.</li>
+<li>Towns where the second site pays back within 60 months: Travel farther (exponent 1.5): 23, Middle (exponent 2): 30, Stay close (exponent 2.5): 35; clone baseline 154 (the clone&#x27;s verdict is only a threshold on the first shop&#x27;s sales: it says go whenever the first shop sells about $733,000 a year or more, so its count mostly restates how those sales were drawn, from $600,000 to $1,200,000); nearest-shop baseline 62 (H062, H072 and H094 are among these 62 go towns and break C1: there the nearest-shop rule needs more customers than residents in some zone).</li>
+<li>Towns where the clone baseline says go but the middle assumption says no go: 124 of 200; that count too mostly follows the clone's sales threshold.</li>
+<li>Share of the second site's sales taken from the first shop: Travel farther (exponent 1.5): median 16.6%, 6.9% to 32.3%; Middle (exponent 2): median 16.4%, 4.7% to 36.8%; Stay close (exponent 2.5): median 15.8%, 3.1% to 40.0%.</li>
+<li>The site rule puts the candidate at the inner edge of its 1.5 to 4.0 mile band: median 1.60 miles from the first shop, exactly 1.5 miles in 38 of 200 towns and under 1.8 miles in 149 of 200. The cannibalization shares and flip counts depend on this rule.</li>
+</ul>
+<h2>Controls (in the tests)</h2>
+<ul>
+<li>C1: with the first shop's stated sales at 10 times the registered value, the check fails.</li>
+<li>C2: with the second site half a mile from the first, the split is uneven and the check fails.</li>
+<li>C3: made-up results with and without a flip produce the two headline forms.</li>
+</ul>
+
+</main>
+<footer><p>Synthetic data. Second Location is a what-if model with stated assumptions, not a forecast for any real place and not financial advice. Shops and businesses are fictional. Built by <code>make demo</code>.</p></footer>
+</body>
+</html>

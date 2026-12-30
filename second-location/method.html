@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Location: method and assumptions</title>
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { border-bottom: 1px solid #e6e6e6; padding: 0.6rem 1.2rem; display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; }
+header .label { font-weight: 600; background: #fff3cd; padding: 0.1rem 0.5rem; border-radius: 4px; }
+nav a { margin-right: 1rem; color: #191919; }
+main { max-width: 980px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 2.2rem; }
+.headline { font-size: 1.15rem; border-left: 4px solid #191919; padding-left: 0.8rem; }
+.limit { border-left: 4px solid #666666; padding-left: 0.8rem; }
+.note { color: #666666; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8rem 0; }
+th, td { border-bottom: 1px solid #e6e6e6; padding: 0.35rem 0.5rem; text-align: right; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 2px solid #191919; }
+td.go { font-weight: 600; }
+.figure { margin: 1rem 0; overflow-x: auto; }
+.pair { display: flex; gap: 1rem; flex-wrap: wrap; }
+code { font-size: 0.9em; }
+footer { color: #666666; font-size: 0.85rem; max-width: 980px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><span class="label">Synthetic data</span><nav><a href="index.html">Synthetic town</a> <a href="real.html">Real map</a> <a href="checks.html">Checks</a> <a href="method.html" aria-current=page>Method and assumptions</a></nav></header>
+<main>
+
+<h1>Method and assumptions</h1>
+<p class="note">Synthetic data in the town and in every shop and sales figure. The full pre-registration is PLAN.md; prior art is PRIOR_ART.md.</p>
+<h2>Where customers go</h2>
+<p>Each zone's spending is split between the shops and an "elsewhere" option by the Huff model: a shop's pull is its attractiveness times its distance to the power minus the exponent, and its share is its pull over the sum of all pulls. Elsewhere pulls like a standard shop 3 miles from every zone; distances under 0.25 mile count as 0.25 mile. The first shop competes with the second site, exactly as Esri's Huff tool advises for your own existing stores.</p>
+<p>The three travel-distance assumptions are exponents 1.5, 2, 2.5 (Esri's convenience goods range and its midpoint). In words: a shop twice as far away pulls 35%, 25%, 18% as hard.</p>
+<p>The model is calibrated to the first shop's stated sales: the yearly spending per resident is set so the modeled first shop sells exactly that, before the second site opens. Then the second site is added and everything is computed again. The first shop's loss is its cannibalization.</p>
+<p>Baselines: the clone (the second site sells what the first does and takes nothing from it), and the nearest shop (each zone spends everything at its nearest shop within 3 miles, else elsewhere).</p>
+<p>Each baseline is calibrated on its own. The nearest-shop rule gets its own spending per resident, set so the first shop sells its stated sales under that rule: $100.22 a resident in Alderford, against $86.48 to $93.84 for the three Huff runs. So it differs from the Huff runs in market size as well as in the rule. The clone needs no calibration.</p>
+<h2>Where the shops go</h2>
+<p>The site rules are fixed in PLAN.md section 6 and <code>config.py</code>; they are not costs or rates, so they are not in <code>assumptions.toml</code>. The first shop goes at the zone point with the most people within 0.5 mile. The candidate goes, among points 1.5 to 4.0 miles from the first shop, at the one with the most people within 1 mile. Six competitors are drawn in proportion to population, each at least 0.5 mile from the other shops. The candidate rule picks the most populous ring next to downtown, so it usually lands near the inner edge of its band. The site rule puts the candidate at the inner edge of its 1.5 to 4.0 mile band: median 1.60 miles from the first shop, exactly 1.5 miles in 38 of 200 towns and under 1.8 miles in 149 of 200. The cannibalization shares and flip counts depend on this rule.</p>
+<h2>Money</h2>
+<p>Month 0 is the upfront outlay ($380,000). Each month after: margin times (second site's sales minus the first shop's loss) over 12, times the ramp, minus the fixed costs ($23,000 a month). The ramp starts at 60% of mature sales and reaches 100% in month 12. Payback is the first month cumulative cash is at least zero; the lowest cash point is the most cash needed. Go means payback within 60 months. The payback range covers 27 money cases: fixed costs at 85%, 100%, 115% of base, outlay at 85%, 100%, 115% of base, margin 0.45, 0.5, 0.55.</p>
+<h2>Every assumption</h2>
+<p>From <code>assumptions.toml</code>. Edit it and run <code>make demo</code> to rerun everything.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><thead><tr><th>Name</th><th>Value</th><th>Unit</th><th>Source</th><th>Note</th></tr></thead><tbody><tr><td><code>distance_exponents</code></td><td>1.5, 2, 2.5</td><td>power of distance in the Huff model</td><td>https://doc.esri.com/en/arcgis-pro/latest/tool-reference/business-analyst/how-huff-equal-probability-trade-areas-work.html (retrieved 2026-12-29): convenience goods distance exponent -1.5 to -2.5; the middle value is the midpoint</td><td></td></tr><tr><td><code>min_distance</code></td><td>0.25</td><td>miles</td><td>assumption</td><td>A zone on top of a shop is treated as this far away, so the pull stays finite.</td></tr><tr><td><code>elsewhere_attractiveness</code></td><td>1</td><td>attractiveness, same scale as a shop</td><td>assumption</td><td>Spending that goes to shops outside the model, online or nowhere.</td></tr><tr><td><code>elsewhere_distance</code></td><td>3</td><td>miles</td><td>assumption</td><td>Elsewhere pulls like a standard shop this far from every zone.</td></tr><tr><td><code>existing_attractiveness</code></td><td>1</td><td>attractiveness</td><td>assumption</td><td></td></tr><tr><td><code>candidate_attractiveness</code></td><td>1</td><td>attractiveness</td><td>assumption</td><td>Same format as the existing shop.</td></tr><tr><td><code>competitor_attractiveness</code></td><td>0.7, 1, 1.3</td><td>attractiveness, one drawn per competitor with equal chance</td><td>assumption</td><td></td></tr><tr><td><code>competitor_count</code></td><td>6</td><td>shops</td><td>assumption</td><td></td></tr><tr><td><code>existing_sales</code></td><td>900,000</td><td>dollars per year, the existing shop&#x27;s sales before the second one opens</td><td>assumption</td><td>The fictional business&#x27;s own books. Used for the headline town and the real map.</td></tr><tr><td><code>other_town_existing_sales</code></td><td>600,000, 1,200,000</td><td>dollars per year, drawn uniformly for every town but the headline town</td><td>assumption</td><td></td></tr><tr><td><code>spend_per_customer</code></td><td>300</td><td>dollars per customer per year</td><td>assumption</td><td>About 40 visits at $7.50.</td></tr><tr><td><code>contribution_margin</code></td><td>0.5</td><td>share of sales left after ingredients, packaging, card fees and hourly labor</td><td>assumption</td><td></td></tr><tr><td><code>rent</code></td><td>6,000</td><td>dollars per month</td><td>assumption</td><td></td></tr><tr><td><code>fixed_staff</code></td><td>14,000</td><td>dollars per month</td><td>assumption</td><td>A manager and the smallest crew that can open the doors.</td></tr><tr><td><code>other_fixed</code></td><td>3,000</td><td>dollars per month</td><td>assumption</td><td>Utilities, insurance, upkeep, software.</td></tr><tr><td><code>fit_out</code></td><td>320,000</td><td>dollars, once</td><td>assumption</td><td>Build-out and equipment.</td></tr><tr><td><code>pre_opening</code></td><td>45,000</td><td>dollars, once</td><td>assumption</td><td>Hiring, training, opening marketing, rent during the build-out.</td></tr><tr><td><code>working_capital</code></td><td>15,000</td><td>dollars, once</td><td>assumption</td><td>Opening stock and cash float, not recovered within the horizon.</td></tr><tr><td><code>ramp_start</code></td><td>0.6</td><td>share of mature sales in month 1</td><td>assumption</td><td></td></tr><tr><td><code>ramp_months</code></td><td>12</td><td>months to reach mature sales, linear</td><td>assumption</td><td></td></tr><tr><td><code>go_months</code></td><td>60</td><td>months; go if payback is within this</td><td>assumption</td><td></td></tr><tr><td><code>horizon_months</code></td><td>120</td><td>months</td><td>assumption</td><td></td></tr><tr><td><code>grid_fixed</code></td><td>0.85, 1, 1.15</td><td>multipliers on fixed costs per month</td><td>assumption</td><td></td></tr><tr><td><code>grid_outlay</code></td><td>0.85, 1, 1.15</td><td>multipliers on the upfront outlay</td><td>assumption</td><td></td></tr><tr><td><code>grid_margin</code></td><td>0.45, 0.5, 0.55</td><td>contribution margin</td><td>assumption</td><td></td></tr></tbody></table></div>
+<div class="limits">
+<h3>Limits</h3>
+<ul><li>The rule for where customers go is the Huff model with assumed distance exponents, not fitted to any real customers.</li><li>The Huff model counts a second shop next to the first as a full second pull, so close sites likely take more from the first shop in practice than shown (see the twin check).</li><li>One spending figure per resident: no income, age or daytime population differences. Straight-line distance.</li><li>No discounting, taxes, financing or inflation. The first shop&#x27;s fixed costs do not change. Working capital is not recovered within the horizon.</li><li>Every cost and rate is an assumption (method page). No real shop&#x27;s sales were used to check any of this.</li></ul>
+</div>
+<h2>What already does this well</h2>
+<p>Esri Business Analyst's Huff Model tool does the model with calibration and counts your own stores as competitors of a new one; REAT in R computes Huff shares, and the <code>huff</code> Python package also estimates parameters from data. Placer.ai measures how much trade areas overlap from where visitors live and work, and SiteZeus sells a product that estimates sales shift from mobile location data. This project is a small open worked example joining the model, the money and the three-assumption comparison; PRIOR_ART.md has the links.</p>
+
+</main>
+<footer><p>Synthetic data. Second Location is a what-if model with stated assumptions, not a forecast for any real place and not financial advice. Shops and businesses are fictional. Built by <code>make demo</code>.</p></footer>
+</body>
+</html>

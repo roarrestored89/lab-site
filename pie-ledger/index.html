@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday page | Brickmoss Pizza | Synthetic data</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<span class="label">Synthetic data</span>
+<h1>Brickmoss Pizza: the Monday page</h1>
+<div class="muted">Monday 28 December 2026, for week 52 (21 to 27 December)</div>
+</header>
+
+<h2>Last week</h2>
+<p><span class="big">$28,077</span> net sales from 972 orders.
+NCO, kept after every cost but labor: <b>$13,414</b> (four-week average $13,133).</p>
+
+<h2>Owner pay</h2>
+<p>Left for the owner after labor and fixed costs, 52 weeks: <b class=bad>-$78,509</b>
+against a $65,000 target (-121%). Last 13 weeks: -184% of target.</p>
+
+<h2>Prime cost</h2>
+<p>December so far: <b class=bad>68.1%</b> of net sales, on pace for 68.1% at month end. Target 60.0%.</p>
+
+<h2>Findings</h2>
+<ul class="find"><li><b>Pebblerun (app)</b>: net sales up 74% (weeks 40 to 52 against 1 to 13), yet it lost <span class=bad>$17,740</span> over the last 13 weeks, -$7.01 an order.</li><li><b>Cheese Pizza</b>: loses <span class=bad>$2.97</span> a unit on delivery, keeps $7.29 a unit at the counter and on pickup.</li><li><b>Thursday dinner</b>, weeks 29 to 36: unanswered phones, with the counter staffed 8 hours a week against a usual 12. Lost Call Demand $914 to $1,829 in net sales (Modeled).</li></ul>
+
+<h2>Channels, last 13 weeks</h2>
+<div class="scroll"><table>
+<tr><th>Channel</th><th>Net sales</th><th>NCO/order</th><th>NCO</th></tr>
+<tr><td>Walk-in</td><td>$51,750</td><td>$10.74</td><td>$37,613</td></tr><tr><td>Phone</td><td>$88,850</td><td>$23.04</td><td>$55,914</td></tr><tr><td>Own website</td><td>$106,634</td><td>$23.65</td><td>$65,549</td></tr><tr><td>Fernway (app)</td><td>$58,298</td><td>$18.05</td><td>$26,169</td></tr><tr><td>Pebblerun (app)</td><td>$60,031</td><td class=bad>-$7.01</td><td class=bad>-$17,740</td></tr>
+</table></div>
+<p><label for="share">If a channel were cut, what share of its orders would come back through the others? <b id="share-value">50%</b></label>
+<input id="share" type="range" min="0" max="100" step="5" value="50" aria-label="Share of a cut channel's orders that come back"></p>
+<div class="scroll"><table>
+<tr><th>Cut</th><th>Change in NCO</th><th>Break-even</th></tr>
+<tr><td>Walk-in</td><td id=cut-walk_in>-$12,835</td><td>75.9%</td></tr><tr><td>Phone</td><td id=cut-phone>-$42,708</td><td>never</td></tr><tr><td>Own website</td><td id=cut-web>-$51,288</td><td>never</td></tr><tr><td>Fernway (app)</td><td id=cut-fernway>-$17,045</td><td>never</td></tr><tr><td>Pebblerun (app)</td><td id=cut-pebblerun>$40,824</td><td>any share</td></tr>
+</table></div>
+<p class="muted">You set the share; nothing here assumes one. Break-even is the share at which cutting stops costing money. Labor and fixed costs stay as they are.</p>
+
+<h2>Cheese</h2>
+<p>Synthetic cheese index: 169 cents a pound this week (162 to 205 this year).
+Each 10 cent move changes a year's food cost by $5,191.</p>
+
+<h2>Phones, 52 weeks</h2>
+<p>887 callers never got through. Lost Call Demand: <b>$11,322 to $22,644 in net sales (Modeled)</b></p>
+<script type="application/json" id="cut-data">[{"channel": "fernway", "nco_cents": 2616870, "orders": 1450, "others_nco_cents": 14133697, "others_orders": 11231}, {"channel": "pebblerun", "nco_cents": -1773955, "orders": 2530, "others_nco_cents": 18524522, "others_orders": 10151}, {"channel": "phone", "nco_cents": 5591444, "orders": 2427, "others_nco_cents": 11159123, "others_orders": 10254}, {"channel": "walk_in", "nco_cents": 3761334, "orders": 3502, "others_nco_cents": 12989233, "others_orders": 9179}, {"channel": "web", "nco_cents": 6554874, "orders": 2772, "others_nco_cents": 10195693, "others_orders": 9909}]</script>
+<nav><a href="index.html">Monday page</a><a href="waterfall.html">Waterfalls</a><a href="checks.html">Checks</a><a href="method.html">Method and limits</a></nav>
+<footer>Synthetic data. Brickmoss Pizza, Fernway and Pebblerun are fictional.</footer>
+</main>
+<script>
+// The cut-channel what-if on the Monday page (PLAN.md section 6.6). Synthetic data.
+//
+// For a channel with N orders and total NCO T over the last 13 weeks, where the other
+// channels had ON orders and total NCO OT (so their mean NCO is m = OT / ON), cutting the
+// channel changes contribution by -T + s x N x m, for a share s of its orders that come back
+// through the other channels. s is the reader's input, from 0 to 100 percent. The
+// break-even share is T / (N x m), in basis points. Integer cents throughout, rounded half
+// away from zero, the same as the analysis (metrics.rdiv).
+(function (root) {
+  "use strict";
+
+  function rdiv(num, den) {
+    // num and den are BigInt; den is not zero.
+    if (den < 0n) {
+      num = -num;
+      den = -den;
+    }
+    const neg = num < 0n;
+    const a = neg ? -num : num;
+    const q = (2n * a + den) / (2n * den);
+    return neg ? -q : q;
+  }
+
+  function change(T, N, ON, OT, sPercent) {
+    const t = BigInt(T), n = BigInt(N), on = BigInt(ON), ot = BigInt(OT), s = BigInt(sPercent);
+    if (on === 0n) return Number(-t);
+    return Number(rdiv(-t * 100n * on + s * n * ot, 100n * on));
+  }
+
+  function breakEvenBp(T, N, ON, OT) {
+    const t = BigInt(T), n = BigInt(N), on = BigInt(ON), ot = BigInt(OT);
+    if (on === 0n || n * ot === 0n) return null;
+    return Number(rdiv(t * on * 10000n, n * ot));
+  }
+
+  function dollars(cents) {
+    const neg = cents < 0;
+    const whole = Math.round(Math.abs(cents) / 100);
+    const text = "$" + whole.toLocaleString("en-US");
+    return neg ? "-" + text : text;
+  }
+
+  function render(doc) {
+    const data = JSON.parse(doc.getElementById("cut-data").textContent);
+    const slider = doc.getElementById("share");
+    const shown = doc.getElementById("share-value");
+    function update() {
+      const s = Number(slider.value);
+      shown.textContent = s + "%";
+      for (const r of data) {
+        const cell = doc.getElementById("cut-" + r.channel);
+        cell.textContent = dollars(change(r.nco_cents, r.orders, r.others_orders, r.others_nco_cents, s));
+      }
+    }
+    slider.addEventListener("input", update);
+    update();
+  }
+
+  const api = { rdiv, change, breakEvenBp, dollars, render };
+  root.PieWhatIf = api;
+  if (typeof document !== "undefined" && document.getElementById("cut-data")) {
+    render(document);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The synthetic shop | Promo Truth (Synthetic data)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+color:#191919;background:#fff;margin:0;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:0 20px 40px}
+header{border-bottom:1px solid #e3e3e3;background:#fafafa}
+header .in{max-width:860px;margin:0 auto;padding:12px 20px}
+header a{color:#1757ac;margin-right:14px;text-decoration:none}
+header a.on{font-weight:600;color:#191919}
+.label{display:inline-block;background:#fff4d6;border:1px solid #f2a600;border-radius:4px;
+padding:2px 8px;font-size:0.85em;margin:8px 0}
+h1{font-size:1.6em;margin:18px 0 6px}h2{font-size:1.2em;margin-top:28px}
+table{border-collapse:collapse;margin:10px 0;font-size:0.92em;width:100%}
+th,td{border-bottom:1px solid #e3e3e3;padding:5px 8px;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;background:#fafafa}
+td.base{color:#666}.pass{color:#0a7a1e;font-weight:600}.fail{color:#b3261e;font-weight:600}
+.note{color:#666;font-size:0.9em}.lim{border-left:3px solid #e3e3e3;padding-left:10px;
+color:#444}figure{margin:16px 0}figcaption{color:#666;font-size:0.88em}
+footer{max-width:860px;margin:0 auto;padding:16px 20px;color:#666;font-size:0.85em;
+border-top:1px solid #e3e3e3}code{background:#f3f3f3;padding:0 3px;border-radius:3px}
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><div class="in"><strong>Promo Truth</strong> &nbsp; <a href="index.html">Answer</a><a href="methods.html">Methods</a><a href="checks.html">Checks</a><a href="guide.html">Guide</a><a href="world.html" class=on>The synthetic shop</a></div></header>
+<main>
+<div class="label">Synthetic data. Kettle Row Coffee is a fictional coffee shop; its customers are numbers, not people.</div>
+
+<h1>The synthetic shop</h1>
+<p>Kettle Row Coffee is fictional. Each simulated world has 6,000 loyalty customers watched for 12 weeks: weeks 1 to 8 before the offer, weeks 9 to 12 with it. The full specification is PLAN.md section 2; in plain words:</p>
+<ul>
+<li><strong>Busy customers.</strong> Each customer has a usual visit rate, from rare to ten visits a week; the median is one visit a week.</li>
+<li><strong>Who gets the offer.</strong> Busier customers opt in to marketing more often, and so do customers whose visits are rising. A random fifth of those who opt in are held out.</li>
+<li><strong>Who redeems.</strong> Redeeming needs a visit. Busy and attentive customers redeem more; a customer who came because of the offer nearly always redeems.</li>
+<li><strong>The effect.</strong> The offer adds visits in proportion to a customer's usual visits, but busy customers get a smaller relative lift: many of their visits would have happened anyway.</li>
+<li><strong>Things that are not the offer.</strong> A shop-wide season makes the promotion weeks busier or quieter (between 3% quieter and 9% busier), shared weekly shocks move everyone together, and some customers drift up or down over the 12 weeks.</li>
+</ul>
+<p>The planted lift is 0, 3%, 6% or 12% of the offered customers' visits without the offer, 200 worlds each, in a random order; the files say nothing about which world has which lift. The planted answers sit in a git-ignored folder that only the generator writes and only the scorer reads, and every analysis job ran in a sandbox that could not reach it. The independent review found that test code running outside the sandboxes could have passed them in through the interpreter's startup file, though no committed result used that route (docs/REVIEW.md, B1); the route is now closed, and the README's guard section lists what the guard still trusts.</p>
+<h2>Planted values (held-out set)</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Planted lift</th><th>Worlds</th><th>Visits per offered customer without the offer, weeks 9 to 12</th><th>Planted effect (extra visits)</th><th>Redemptions in weeks with no extra visit</th><th>Mean season factor</th></tr><tr><td>0%</td><td>200</td><td>6.92</td><td>0.000</td><td>100.0%</td><td>1.027</td></tr><tr><td>3%</td><td>200</td><td>6.95</td><td>0.209</td><td>87.9%</td><td>1.030</td></tr><tr><td>6%</td><td>200</td><td>6.94</td><td>0.417</td><td>77.9%</td><td>1.028</td></tr><tr><td>12%</td><td>200</td><td>6.93</td><td>0.831</td><td>62.2%</td><td>1.029</td></tr></table></div>
+<p class="note">These settings are assumptions chosen before any result to be ordinary, not measurements of any shop.</p>
+
+</main>
+<footer>Synthetic data. Every number here comes from simulated customers of a fictional shop, with a planted true effect. It does not measure any real promotion. Plan locked by sha256 2ec2535eeea9cb52f636acfd205fc8f58bcaa910e906b9b7561dfd1eaffbbb26 (prereg.lock). The method was frozen before the held-out set was drawn: the sha256 of the 17 files frozen then is in results/method_frozen.json, beside the 39 files it holds now; every file changed after the held-out results is in DEVIATIONS.md.</footer>
+</body>
+</html>

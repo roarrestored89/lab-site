@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Location: real map</title>
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #ffffff; color: #191919; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { border-bottom: 1px solid #e6e6e6; padding: 0.6rem 1.2rem; display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; }
+header .label { font-weight: 600; background: #fff3cd; padding: 0.1rem 0.5rem; border-radius: 4px; }
+nav a { margin-right: 1rem; color: #191919; }
+main { max-width: 980px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 2.2rem; }
+.headline { font-size: 1.15rem; border-left: 4px solid #191919; padding-left: 0.8rem; }
+.limit { border-left: 4px solid #666666; padding-left: 0.8rem; }
+.note { color: #666666; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; margin: 0.8rem 0; }
+th, td { border-bottom: 1px solid #e6e6e6; padding: 0.35rem 0.5rem; text-align: right; vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { border-bottom: 2px solid #191919; }
+td.go { font-weight: 600; }
+.figure { margin: 1rem 0; overflow-x: auto; }
+.pair { display: flex; gap: 1rem; flex-wrap: wrap; }
+code { font-size: 0.9em; }
+footer { color: #666666; font-size: 0.85rem; max-width: 980px; margin: 0 auto; padding: 0 1.2rem 2rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><span class="label">Synthetic data</span><nav><a href="index.html">Synthetic town</a> <a href="real.html" aria-current=page>Real map</a> <a href="checks.html">Checks</a> <a href="method.html">Method and assumptions</a></nav></header>
+<main>
+
+<h1>Real map: Chittenden County, Vermont</h1>
+<p class="note">Synthetic data for the shops and their sales: the bakery cafe, its candidate site and the six competitors are fictional, placed on block group population centers by the same rules as the synthetic towns. They are points, not addresses. The population is real.</p>
+<p>Population: U.S. Census Bureau, 2020 Census centers of population by block group, file <code>CenPop2020_Mean_BG50.txt</code> from <a href="https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG50.txt">https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG50.txt</a> (source page <a href="https://www.census.gov/geographies/reference-files/2020/geo/2020-centers-population.html">https://www.census.gov/geographies/reference-files/2020/geo/2020-centers-population.html</a>), retrieved 2026-12-29, sha256 <code>c9d9888ee3a78cabf2a49ef41667302d8ff6ab1d246d1ec66ac4675410655d61</code>. License: A work of the U.S. government: public domain by default under 17 U.S.C. 105 (https://resources.data.gov/open-licenses/). Changes: Kept STATEFP 50 and COUNTYFP 007 (Chittenden County, Vermont); dropped block groups with population 0; joined the codes into a 12-digit block group id. 118 block groups, 168,323 people. The candidate is 1.67 miles from the first shop, near the inner edge of the 1.5 to 4.0 mile band the site rule allows (method page).</p>
+<h2>The answer for the real map</h2>
+
+<p class="headline">Under all three travel-distance assumptions the second site does not pay back within 60 months (none pays back within 120 months). Under the Huff model it takes 17.6% to 17.9% of its sales from the first shop, which loses $106,000 to $112,000 a year (11.8% to 12.5% of its sales).</p>
+<p class="limit"><strong>Limit next to this answer:</strong> The shops are invented, so real competitors are missing: a real second bakery here would face the cafes and bakeries that exist in the county, which this map does not have. This answer is about fictional shops on real population points, not a forecast for a real shop.</p>
+<p>Beside it, the clone baseline (the second site sells what the first does and takes nothing from it) pays back in 33 months, and the nearest-shop baseline in 52 months. With no real sales to test against, no model here can be called right; the baselines show how much the answer depends on the model.</p>
+<p class="note">Context only, not a check: one published study of a real retail chain (Pancras, Sriram and Kumar, 2012) found that on average 86.7% of a store&#x27;s sales were new to the chain, so about 13.3% came from its other stores nearby; the Huff runs here take 17.6% to 17.9% from the first shop. That was one chain in one category, so it is not a benchmark for this model.</p>
+<p class="note">Checks on this place: C1 (customers never exceed residents) passes; C2 (twins split evenly) passes; C3 (three assumptions side by side, flip stated first) is this table and the sentence above. Details on the <a href="checks.html">checks page</a>.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption class="note">Synthetic data. Columns: two baselines, then the Huff model under the three travel-distance assumptions. Base money case unless the row says otherwise.</caption><thead><tr><th scope=col>For the second site</th><th scope=col>Clone of the first shop</th><th scope=col>Nearest shop</th><th scope=col>Travel farther (exponent 1.5)</th><th scope=col>Middle (exponent 2)</th><th scope=col>Stay close (exponent 2.5)</th></tr></thead><tbody><tr><th scope=row>Second site&#x27;s yearly sales</th><td>$900,000</td><td>$767,000</td><td>$630,000</td><td>$610,000</td><td>$603,000</td></tr><tr><th scope=row>Taken from the first shop</th><td>$0</td><td>$0</td><td>$112,000</td><td>$109,000</td><td>$106,000</td></tr><tr><th scope=row>Share of the second site&#x27;s sales taken from the first</th><td>0.0%</td><td>0.0%</td><td>17.9%</td><td>17.9%</td><td>17.6%</td></tr><tr><th scope=row>First shop&#x27;s sales lost</th><td>0.0%</td><td>0.0%</td><td>12.5%</td><td>12.1%</td><td>11.8%</td></tr><tr><th scope=row>Taken from competitors</th><td>not modeled</td><td>$596,000</td><td>$391,000</td><td>$375,000</td><td>$375,000</td></tr><tr><th scope=row>New to the town&#x27;s shops (from elsewhere)</th><td>not modeled</td><td>$170,000</td><td>$127,000</td><td>$126,000</td><td>$122,000</td></tr><tr><th scope=row>Net new sales for the business</th><td>$900,000</td><td>$767,000</td><td>$518,000</td><td>$501,000</td><td>$497,000</td></tr><tr><th scope=row>Payback, base case</th><td>33 months</td><td>52 months</td><td>not within 120 months</td><td>not within 120 months</td><td>not within 120 months</td></tr><tr><th scope=row>Most cash needed (month)</th><td>$380,500 (month 1)</td><td>$388,300 (month 4)</td><td>$604,100 by month 120, still falling</td><td>$687,400 by month 120, still falling</td><td>$702,500 by month 120, still falling</td></tr><tr><th scope=row>Verdict (go if payback within 60 months)</th><td class="go">Go</td><td class="go">Go</td><td class="go">No go</td><td class="go">No go</td><td class="go">No go</td></tr><tr><th scope=row>Payback range, 27 money cases</th><td>20 to 71 months</td><td>27 months to beyond 120 months</td><td>92 months to beyond 120 months</td><td>112 months to beyond 120 months</td><td>117 months to beyond 120 months</td></tr><tr><th scope=row>Money cases that pay back within 60 months</th><td>25 of 27</td><td>18 of 27</td><td>0 of 27</td><td>0 of 27</td><td>0 of 27</td></tr><tr><th scope=row>Most cash needed, 27 money cases</th><td>$323,000 to $455,800</td><td>$323,000 to $482,100</td><td>$342,100 to $1,328,700, still falling at month 120</td><td>$346,000 to $1,403,700, still falling at month 120</td><td>$346,700 to $1,417,300, still falling at month 120</td></tr><tr><th scope=row>Payback if the first shop&#x27;s loss were ignored</th><td>same as above</td><td>52 months</td><td>not within 120 months</td><td>not within 120 months</td><td>not within 120 months</td></tr><tr><th scope=row>Most customers per resident in any zone (C1, must be at most 1)</th><td>n/a</td><td>0.140</td><td>0.107</td><td>0.109</td><td>0.111</td></tr></tbody></table></div>
+<div class="limits">
+<h3>Limits, next to the results</h3>
+<ul><li>The shops are invented, so real competitors are missing: a real second bakery here would face the cafes and bakeries that exist in the county, which this map does not have. This answer is about fictional shops on real population points, not a forecast for a real shop.</li><li>No road network, income or daytime population: only where people live.</li><li>The rule for where customers go is the Huff model with assumed distance exponents, not fitted to any real customers.</li><li>The Huff model counts a second shop next to the first as a full second pull, so close sites likely take more from the first shop in practice than shown (see the twin check).</li><li>One spending figure per resident: no income, age or daytime population differences. Straight-line distance.</li><li>No discounting, taxes, financing or inflation. The first shop&#x27;s fixed costs do not change. Working capital is not recovered within the horizon.</li><li>Every cost and rate is an assumption (method page). No real shop&#x27;s sales were used to check any of this.</li></ul>
+</div>
+<h2>Maps</h2>
+<p class="note">Synthetic data. Circle size shows people. Colors show the second site's share of each zone's spending once it is open, under the middle assumption (Middle). Hover a zone for its numbers.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 622" width="634" height="622" role="img">
+<title>Share of each block group&#x27;s spending at the second site, Middle. Synthetic data for the shops and sales; population from the 2020 Census.</title>
+<rect x="0" y="0" width="634" height="622" fill="#ffffff"/>
+<circle cx="98.0" cy="305.6" r="10.0" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070039004: 4,444 people, 6.0%</title></circle>
+<circle cx="138.1" cy="219.7" r="8.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070022022: 2,898 people, 6.5%</title></circle>
+<circle cx="81.8" cy="451.9" r="8.5" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070034011: 2,857 people, 11.8%</title></circle>
+<circle cx="269.7" cy="232.5" r="8.4" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070027021: 2,716 people, 4.0%</title></circle>
+<circle cx="133.6" cy="365.8" r="8.3" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070033012: 2,697 people, 23.5%</title></circle>
+<circle cx="187.9" cy="76.3" r="8.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021031: 2,548 people, 4.0%</title></circle>
+<circle cx="247.9" cy="273.3" r="8.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070027022: 2,535 people, 1.8%</title></circle>
+<circle cx="87.6" cy="404.9" r="8.1" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070034012: 2,486 people, 20.4%</title></circle>
+<circle cx="41.0" cy="195.4" r="8.1" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023033: 2,437 people, 8.0%</title></circle>
+<circle cx="16.0" cy="198.3" r="7.9" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023031: 2,291 people, 8.2%</title></circle>
+<circle cx="111.5" cy="368.7" r="7.7" fill="#2370cd" stroke="#ffffff" stroke-width="1"><title>Block group 500070033011: 2,154 people, 30.4%</title></circle>
+<circle cx="326.9" cy="391.6" r="7.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070030002: 2,137 people, 3.9%</title></circle>
+<circle cx="194.3" cy="333.0" r="7.7" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070031014: 2,128 people, 10.2%</title></circle>
+<circle cx="210.3" cy="271.9" r="7.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070026023: 2,109 people, 1.7%</title></circle>
+<circle cx="205.3" cy="387.5" r="7.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070031021: 2,101 people, 8.7%</title></circle>
+<circle cx="140.8" cy="181.4" r="7.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070022021: 2,069 people, 6.5%</title></circle>
+<circle cx="302.7" cy="97.0" r="7.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070029001: 2,062 people, 3.2%</title></circle>
+<circle cx="303.9" cy="433.5" r="7.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070030001: 2,030 people, 3.6%</title></circle>
+<circle cx="171.8" cy="281.3" r="7.5" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070026013: 2,014 people, 8.3%</title></circle>
+<circle cx="388.6" cy="168.0" r="7.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070029002: 1,989 people, 2.8%</title></circle>
+<circle cx="130.8" cy="306.0" r="7.5" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070040021: 1,978 people, 14.3%</title></circle>
+<circle cx="348.9" cy="243.7" r="7.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070028004: 1,969 people, 3.6%</title></circle>
+<circle cx="337.3" cy="548.0" r="7.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035031: 1,963 people, 0.0%</title></circle>
+<circle cx="83.8" cy="302.0" r="7.5" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070009001: 1,961 people, 14.2%</title></circle>
+<circle cx="133.7" cy="322.6" r="7.5" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070040022: 1,961 people, 20.9%</title></circle>
+<circle cx="91.3" cy="286.2" r="7.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070006003: 1,942 people, 2.1%</title></circle>
+<circle cx="84.6" cy="287.8" r="7.4" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070042001: 1,925 people, 1.9%</title></circle>
+<circle cx="92.5" cy="354.4" r="7.4" fill="#1757ac" stroke="#ffffff" stroke-width="1"><title>Block group 500070033041: 1,896 people, 46.2%</title></circle>
+<circle cx="170.1" cy="248.7" r="7.3" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070027012: 1,850 people, 6.8%</title></circle>
+<circle cx="48.8" cy="248.4" r="7.3" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070001001: 1,826 people, 9.6%</title></circle>
+<circle cx="88.8" cy="335.5" r="7.3" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070033044: 1,798 people, 77.0%</title></circle>
+<circle cx="81.0" cy="314.6" r="7.2" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070008001: 1,780 people, 54.4%</title></circle>
+<circle cx="211.9" cy="335.4" r="7.2" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070031015: 1,780 people, 8.4%</title></circle>
+<circle cx="226.4" cy="273.1" r="7.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070027013: 1,775 people, 0.2%</title></circle>
+<circle cx="330.9" cy="316.3" r="7.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070028002: 1,770 people, 4.1%</title></circle>
+<circle cx="233.5" cy="327.2" r="7.2" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070031013: 1,761 people, 6.3%</title></circle>
+<circle cx="109.3" cy="319.1" r="7.2" fill="#2370cd" stroke="#ffffff" stroke-width="1"><title>Block group 500070036003: 1,757 people, 31.4%</title></circle>
+<circle cx="82.6" cy="278.4" r="7.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070003005: 1,717 people, 2.9%</title></circle>
+<circle cx="30.6" cy="243.3" r="7.1" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070002002: 1,648 people, 10.3%</title></circle>
+<circle cx="208.7" cy="60.1" r="7.0" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021032: 1,608 people, 3.6%</title></circle>
+<circle cx="108.4" cy="287.6" r="7.0" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070006001: 1,596 people, 3.4%</title></circle>
+<circle cx="149.3" cy="94.6" r="7.0" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021041: 1,594 people, 4.7%</title></circle>
+<circle cx="92.2" cy="199.0" r="7.0" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023042: 1,583 people, 7.2%</title></circle>
+<circle cx="20.7" cy="234.2" r="7.0" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070002001: 1,582 people, 9.9%</title></circle>
+<circle cx="91.1" cy="304.8" r="7.0" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070039001: 1,568 people, 9.4%</title></circle>
+<circle cx="79.7" cy="335.2" r="6.9" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070011001: 1,555 people, 69.4%</title></circle>
+<circle cx="41.4" cy="254.4" r="6.9" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070002005: 1,550 people, 10.5%</title></circle>
+<circle cx="26.5" cy="549.9" r="6.9" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070035013: 1,537 people, 5.3%</title></circle>
+<circle cx="120.7" cy="317.6" r="6.9" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070036002: 1,511 people, 22.9%</title></circle>
+<circle cx="77.9" cy="288.1" r="6.9" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070042002: 1,502 people, 2.6%</title></circle>
+<circle cx="227.6" cy="243.4" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070027014: 1,492 people, 3.0%</title></circle>
+<circle cx="89.2" cy="576.0" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035011: 1,480 people, 4.4%</title></circle>
+<circle cx="133.2" cy="267.3" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070022011: 1,455 people, 4.2%</title></circle>
+<circle cx="114.3" cy="275.3" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070025021: 1,444 people, 0.7%</title></circle>
+<circle cx="180.3" cy="317.5" r="6.8" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070031011: 1,442 people, 11.0%</title></circle>
+<circle cx="117.8" cy="266.4" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070025011: 1,439 people, 0.8%</title></circle>
+<circle cx="85.2" cy="293.8" r="6.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070041002: 1,436 people, 3.0%</title></circle>
+<circle cx="128.9" cy="334.7" r="6.8" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070036001: 1,435 people, 27.0%</title></circle>
+<circle cx="32.1" cy="231.7" r="6.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070001003: 1,427 people, 9.6%</title></circle>
+<circle cx="78.3" cy="299.5" r="6.7" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070010003: 1,408 people, 12.3%</title></circle>
+<circle cx="174.9" cy="23.2" r="6.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021012: 1,407 people, 3.3%</title></circle>
+<circle cx="98.2" cy="269.3" r="6.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070024001: 1,386 people, 2.3%</title></circle>
+<circle cx="208.4" cy="513.4" r="6.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035024: 1,385 people, 1.5%</title></circle>
+<circle cx="117.1" cy="16.0" r="6.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021011: 1,382 people, 3.3%</title></circle>
+<circle cx="48.2" cy="445.2" r="6.7" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070034021: 1,379 people, 12.4%</title></circle>
+<circle cx="192.8" cy="261.9" r="6.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070026012: 1,375 people, 5.1%</title></circle>
+<circle cx="103.1" cy="122.6" r="6.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023011: 1,369 people, 5.6%</title></circle>
+<circle cx="77.6" cy="282.4" r="6.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070003001: 1,368 people, 3.1%</title></circle>
+<circle cx="160.2" cy="66.0" r="6.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021042: 1,355 people, 4.0%</title></circle>
+<circle cx="90.8" cy="373.5" r="6.6" fill="#2370cd" stroke="#ffffff" stroke-width="1"><title>Block group 500070033043: 1,355 people, 32.3%</title></circle>
+<circle cx="325.0" cy="254.6" r="6.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070028001: 1,351 people, 4.0%</title></circle>
+<circle cx="70.0" cy="282.3" r="6.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070003002: 1,349 people, 6.7%</title></circle>
+<circle cx="180.2" cy="274.8" r="6.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070026014: 1,341 people, 7.2%</title></circle>
+<circle cx="42.0" cy="236.3" r="6.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070001002: 1,320 people, 9.5%</title></circle>
+<circle cx="184.7" cy="539.6" r="6.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035021: 1,320 people, 3.0%</title></circle>
+<circle cx="177.7" cy="264.5" r="6.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070026011: 1,319 people, 6.9%</title></circle>
+<circle cx="82.9" cy="236.0" r="6.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023041: 1,312 people, 6.7%</title></circle>
+<circle cx="439.9" cy="409.1" r="6.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070029005: 1,295 people, 2.4%</title></circle>
+<circle cx="143.6" cy="259.6" r="6.5" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070022014: 1,258 people, 5.8%</title></circle>
+<circle cx="200.4" cy="276.0" r="6.5" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070026022: 1,238 people, 3.9%</title></circle>
+<circle cx="192.5" cy="283.0" r="6.4" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070026021: 1,216 people, 5.9%</title></circle>
+<circle cx="438.5" cy="220.4" r="6.3" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070029006: 1,140 people, 2.5%</title></circle>
+<circle cx="103.1" cy="265.4" r="6.3" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070024003: 1,121 people, 1.6%</title></circle>
+<circle cx="212.6" cy="206.2" r="6.3" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070027011: 1,114 people, 5.3%</title></circle>
+<circle cx="211.7" cy="481.5" r="6.2" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035025: 1,102 people, 0.1%</title></circle>
+<circle cx="22.9" cy="252.0" r="6.0" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070002003: 951 people, 11.1%</title></circle>
+<circle cx="108.0" cy="266.0" r="5.9" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070024002: 934 people, 0.6%</title></circle>
+<circle cx="75.4" cy="355.8" r="5.9" fill="#1757ac" stroke="#ffffff" stroke-width="1"><title>Block group 500070033042: 934 people, 43.0%</title></circle>
+<circle cx="66.8" cy="334.8" r="5.9" fill="#1757ac" stroke="#ffffff" stroke-width="1"><title>Block group 500070011002: 931 people, 49.8%</title></circle>
+<circle cx="72.6" cy="400.2" r="5.9" fill="#338ced" stroke="#ffffff" stroke-width="1"><title>Block group 500070034023: 904 people, 21.6%</title></circle>
+<circle cx="93.6" cy="508.5" r="5.9" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070035012: 895 people, 6.8%</title></circle>
+<circle cx="233.3" cy="344.6" r="5.9" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070031012: 891 people, 7.1%</title></circle>
+<circle cx="254.6" cy="514.2" r="5.9" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070035023: 891 people, 2.1%</title></circle>
+<circle cx="103.6" cy="275.9" r="5.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070025022: 876 people, 1.3%</title></circle>
+<circle cx="98.3" cy="295.8" r="5.8" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070039003: 868 people, 5.4%</title></circle>
+<circle cx="75.0" cy="316.2" r="5.8" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070010001: 851 people, 50.1%</title></circle>
+<circle cx="177.9" cy="58.0" r="5.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070021043: 829 people, 3.8%</title></circle>
+<circle cx="89.3" cy="324.0" r="5.7" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070008002: 815 people, 88.8%</title></circle>
+<circle cx="85.4" cy="282.0" r="5.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070003004: 813 people, 1.6%</title></circle>
+<circle cx="111.8" cy="270.4" r="5.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070025012: 813 people, 0.6%</title></circle>
+<circle cx="89.0" cy="293.8" r="5.7" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070041001: 795 people, 3.9%</title></circle>
+<circle cx="177.2" cy="446.3" r="5.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070035022: 794 people, 5.2%</title></circle>
+<circle cx="84.9" cy="309.6" r="5.6" fill="#2370cd" stroke="#ffffff" stroke-width="1"><title>Block group 500070009002: 781 people, 33.0%</title></circle>
+<circle cx="73.1" cy="287.5" r="5.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070042003: 774 people, 5.6%</title></circle>
+<circle cx="100.7" cy="282.3" r="5.6" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070006002: 768 people, 1.6%</title></circle>
+<circle cx="141.4" cy="283.5" r="5.4" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070040023: 673 people, 7.7%</title></circle>
+<circle cx="74.8" cy="292.5" r="5.4" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070010002: 647 people, 6.5%</title></circle>
+<circle cx="57.4" cy="174.2" r="5.0" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070023032: 487 people, 7.2%</title></circle>
+<circle cx="100.7" cy="286.6" r="4.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070039005: 433 people, 1.9%</title></circle>
+<circle cx="60.5" cy="271.1" r="4.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070002004: 370 people, 9.2%</title></circle>
+<circle cx="110.6" cy="230.2" r="4.6" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070022013: 346 people, 5.8%</title></circle>
+<circle cx="151.7" cy="329.5" r="3.8" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070040024: 143 people, 17.4%</title></circle>
+<circle cx="31.7" cy="435.7" r="3.6" fill="#6aabf1" stroke="#ffffff" stroke-width="1"><title>Block group 500070034022: 91 people, 12.8%</title></circle>
+<circle cx="96.4" cy="317.5" r="3.1" fill="#0e3d7e" stroke="#ffffff" stroke-width="1"><title>Block group 500070039002: 30 people, 54.0%</title></circle>
+<circle cx="382.1" cy="334.9" r="2.9" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070028003: 14 people, 3.3%</title></circle>
+<circle cx="69.8" cy="252.3" r="2.9" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070003003: 12 people, 7.5%</title></circle>
+<circle cx="448.2" cy="327.6" r="2.8" fill="#cce3fd" stroke="#ffffff" stroke-width="1"><title>Block group 500070029004: 6 people, 2.5%</title></circle>
+<circle cx="133.9" cy="246.5" r="2.7" fill="#9dc8f7" stroke="#ffffff" stroke-width="1"><title>Block group 500070022012: 3 people, 5.2%</title></circle>
+<circle cx="84.6" cy="287.8" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"><title>Shop A (first shop, fictional)</title></circle>
+<text x="74.6" y="279.8" font-size="12" font-weight="600" text-anchor="end" fill="#191919" stroke="#ffffff" stroke-width="3" paint-order="stroke">First shop</text>
+<circle cx="89.3" cy="324.0" r="6" fill="#ffffff" stroke="#191919" stroke-width="3"><title>Shop B (candidate, fictional)</title></circle>
+<text x="99.3" y="340.0" font-size="12" font-weight="600" fill="#191919" stroke="#ffffff" stroke-width="3" paint-order="stroke">Second site</text>
+<rect x="221.9" y="268.6" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 226.4 273.1)"><title>Competitor 1 (competitor, fictional, attractiveness 0.7)</title></rect>
+<rect x="207.2" y="477.0" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 211.7 481.5)"><title>Competitor 2 (competitor, fictional, attractiveness 1)</title></rect>
+<rect x="332.8" y="543.5" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 337.3 548.0)"><title>Competitor 3 (competitor, fictional, attractiveness 0.7)</title></rect>
+<rect x="96.2" y="277.8" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 100.7 282.3)"><title>Competitor 4 (competitor, fictional, attractiveness 0.7)</title></rect>
+<rect x="93.5" y="301.1" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 98.0 305.6)"><title>Competitor 5 (competitor, fictional, attractiveness 1)</title></rect>
+<rect x="107.3" y="265.9" width="9" height="9" fill="#666666" stroke="#ffffff" stroke-width="2" transform="rotate(45 111.8 270.4)"><title>Competitor 6 (competitor, fictional, attractiveness 1.3)</title></rect>
+<line x1="24" y1="602" x2="67.8" y2="602" stroke="#191919" stroke-width="2"/>
+<text x="73.8" y="606" font-size="11" fill="#666666">2 miles</text>
+<text x="470" y="28" font-size="12" font-weight="600" fill="#191919">Second site&#x27;s share</text>
+<rect x="470" y="40" width="14" height="14" rx="2" fill="#cce3fd"/>
+<text x="490" y="51" font-size="11" fill="#191919">0.0% to 5.0%</text>
+<rect x="470" y="58" width="14" height="14" rx="2" fill="#9dc8f7"/>
+<text x="490" y="69" font-size="11" fill="#191919">5.0% to 10.0%</text>
+<rect x="470" y="76" width="14" height="14" rx="2" fill="#6aabf1"/>
+<text x="490" y="87" font-size="11" fill="#191919">10.0% to 20.0%</text>
+<rect x="470" y="94" width="14" height="14" rx="2" fill="#338ced"/>
+<text x="490" y="105" font-size="11" fill="#191919">20.0% to 30.0%</text>
+<rect x="470" y="112" width="14" height="14" rx="2" fill="#2370cd"/>
+<text x="490" y="123" font-size="11" fill="#191919">30.0% to 40.0%</text>
+<rect x="470" y="130" width="14" height="14" rx="2" fill="#1757ac"/>
+<text x="490" y="141" font-size="11" fill="#191919">40.0% to 50.0%</text>
+<rect x="470" y="148" width="14" height="14" rx="2" fill="#0e3d7e"/>
+<text x="490" y="159" font-size="11" fill="#191919">50.0% or more</text>
+<circle cx="477" cy="182" r="6" fill="#191919"/>
+<text x="490" y="186" font-size="11" fill="#191919">First shop</text>
+<circle cx="477" cy="202" r="5" fill="#ffffff" stroke="#191919" stroke-width="3"/>
+<text x="490" y="206" font-size="11" fill="#191919">Second site</text>
+<rect x="473" y="218" width="8" height="8" fill="#666666" transform="rotate(45 477 222)"/>
+<text x="490" y="226" font-size="11" fill="#191919">Competitor</text>
+<text x="470" y="250" font-size="11" fill="#666666">Circle size: people</text>
+<text x="628" y="616" font-size="11" text-anchor="end" fill="#666666">Synthetic data (shops). Census 2020 (people).</text>
+</svg></div>
+<h2>Cash over time</h2>
+<p class="note">Cumulative cash for the decision, base money case: the upfront outlay, then each month's contribution from the second site's sales less the first shop's loss, less the second site's fixed costs. The lowest point is the most cash needed. Hover for monthly values; the table above has the same numbers.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 466" width="760" height="466" role="img" aria-labelledby="cash-title">
+<title id="cash-title">Cumulative cash by month. Synthetic data.</title>
+<defs><clipPath id="plot"><rect x="76" y="66" width="660" height="300"/></clipPath></defs>
+<rect x="0" y="0" width="760" height="466" fill="#ffffff"/>
+<line x1="76" y1="22" x2="94" y2="22" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<text x="100" y="26" font-size="12" fill="#191919">Travel farther (exponent 1.5)</text>
+<line x1="297.4" y1="22" x2="315.4" y2="22" stroke="#f47230" stroke-width="3" stroke-linecap="round"/>
+<text x="321.4" y="26" font-size="12" fill="#191919">Middle (exponent 2)</text>
+<line x1="452.79999999999995" y1="22" x2="470.79999999999995" y2="22" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+<text x="476.79999999999995" y="26" font-size="12" fill="#191919">Stay close (exponent 2.5)</text>
+<line x1="76" y1="42" x2="94" y2="42" stroke="#f2a600" stroke-width="3" stroke-linecap="round"/>
+<text x="100" y="46" font-size="12" fill="#191919">Clone of the first shop</text>
+<line x1="257.79999999999995" y1="42" x2="275.79999999999995" y2="42" stroke="#ee7fac" stroke-width="3" stroke-linecap="round"/>
+<text x="281.79999999999995" y="46" font-size="12" fill="#191919">Nearest shop</text>
+<line x1="76" y1="366.0" x2="736" y2="366.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="370.0" font-size="12" text-anchor="end" fill="#666666">-$1M</text>
+<line x1="76" y1="306.0" x2="736" y2="306.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="310.0" font-size="12" text-anchor="end" fill="#666666">-$500K</text>
+<line x1="76" y1="246.0" x2="736" y2="246.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="250.0" font-size="12" text-anchor="end" fill="#666666">$0</text>
+<line x1="76" y1="186.0" x2="736" y2="186.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="190.0" font-size="12" text-anchor="end" fill="#666666">$500K</text>
+<line x1="76" y1="126.0" x2="736" y2="126.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="130.0" font-size="12" text-anchor="end" fill="#666666">$1M</text>
+<line x1="76" y1="66.0" x2="736" y2="66.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="70.0" font-size="12" text-anchor="end" fill="#666666">$1.5M</text>
+<text x="76.0" y="384" font-size="12" text-anchor="middle" fill="#666666">0</text>
+<text x="142.0" y="384" font-size="12" text-anchor="middle" fill="#666666">12</text>
+<text x="208.0" y="384" font-size="12" text-anchor="middle" fill="#666666">24</text>
+<text x="274.0" y="384" font-size="12" text-anchor="middle" fill="#666666">36</text>
+<text x="340.0" y="384" font-size="12" text-anchor="middle" fill="#666666">48</text>
+<text x="406.0" y="384" font-size="12" text-anchor="middle" fill="#666666">60</text>
+<text x="472.0" y="384" font-size="12" text-anchor="middle" fill="#666666">72</text>
+<text x="538.0" y="384" font-size="12" text-anchor="middle" fill="#666666">84</text>
+<text x="604.0" y="384" font-size="12" text-anchor="middle" fill="#666666">96</text>
+<text x="670.0" y="384" font-size="12" text-anchor="middle" fill="#666666">108</text>
+<text x="736.0" y="384" font-size="12" text-anchor="middle" fill="#666666">120</text>
+<text x="406.0" y="402" font-size="12" text-anchor="middle" fill="#666666">Months after opening</text>
+<line x1="76" y1="246.0" x2="736" y2="246.0" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="82" y="240.0" font-size="12" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">Break even, $0</text>
+<line x1="406.0" y1="66" x2="406.0" y2="366" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="412.0" y="80" font-size="12" fill="#666666" stroke="#ffffff" stroke-width="3" paint-order="stroke">Go rule, 60 months</text>
+<polyline points="76.0,291.6 81.5,292.8 87.0,293.9 92.5,294.9 98.0,295.9 103.5,296.7 109.0,297.4 114.5,298.1 120.0,298.6 125.5,299.1 131.0,299.4 136.5,299.7 142.0,299.9 147.5,300.1 153.0,300.2 158.5,300.4 164.0,300.6 169.5,300.7 175.0,300.9 180.5,301.1 186.0,301.3 191.5,301.4 197.0,301.6 202.5,301.8 208.0,301.9 213.5,302.1 219.0,302.3 224.5,302.5 230.0,302.6 235.5,302.8 241.0,303.0 246.5,303.2 252.0,303.3 257.5,303.5 263.0,303.7 268.5,303.8 274.0,304.0 279.5,304.2 285.0,304.4 290.5,304.5 296.0,304.7 301.5,304.9 307.0,305.0 312.5,305.2 318.0,305.4 323.5,305.6 329.0,305.7 334.5,305.9 340.0,306.1 345.5,306.3 351.0,306.4 356.5,306.6 362.0,306.8 367.5,306.9 373.0,307.1 378.5,307.3 384.0,307.5 389.5,307.6 395.0,307.8 400.5,308.0 406.0,308.2 411.5,308.3 417.0,308.5 422.5,308.7 428.0,308.8 433.5,309.0 439.0,309.2 444.5,309.4 450.0,309.5 455.5,309.7 461.0,309.9 466.5,310.0 472.0,310.2 477.5,310.4 483.0,310.6 488.5,310.7 494.0,310.9 499.5,311.1 505.0,311.3 510.5,311.4 516.0,311.6 521.5,311.8 527.0,311.9 532.5,312.1 538.0,312.3 543.5,312.5 549.0,312.6 554.5,312.8 560.0,313.0 565.5,313.1 571.0,313.3 576.5,313.5 582.0,313.7 587.5,313.8 593.0,314.0 598.5,314.2 604.0,314.4 609.5,314.5 615.0,314.7 620.5,314.9 626.0,315.0 631.5,315.2 637.0,315.4 642.5,315.6 648.0,315.7 653.5,315.9 659.0,316.1 664.5,316.2 670.0,316.4 675.5,316.6 681.0,316.8 686.5,316.9 692.0,317.1 697.5,317.3 703.0,317.5 708.5,317.6 714.0,317.8 719.5,318.0 725.0,318.1 730.5,318.3 736.0,318.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"><title>Travel farther (exponent 1.5)</title></polyline>
+<polyline points="76.0,291.6 81.5,292.9 87.0,294.0 92.5,295.1 98.0,296.1 103.5,297.0 109.0,297.8 114.5,298.5 120.0,299.1 125.5,299.6 131.0,300.1 136.5,300.4 142.0,300.7 147.5,301.0 153.0,301.2 158.5,301.5 164.0,301.7 169.5,302.0 175.0,302.2 180.5,302.5 186.0,302.8 191.5,303.0 197.0,303.3 202.5,303.5 208.0,303.8 213.5,304.0 219.0,304.3 224.5,304.6 230.0,304.8 235.5,305.1 241.0,305.3 246.5,305.6 252.0,305.8 257.5,306.1 263.0,306.4 268.5,306.6 274.0,306.9 279.5,307.1 285.0,307.4 290.5,307.6 296.0,307.9 301.5,308.2 307.0,308.4 312.5,308.7 318.0,308.9 323.5,309.2 329.0,309.4 334.5,309.7 340.0,310.0 345.5,310.2 351.0,310.5 356.5,310.7 362.0,311.0 367.5,311.2 373.0,311.5 378.5,311.8 384.0,312.0 389.5,312.3 395.0,312.5 400.5,312.8 406.0,313.0 411.5,313.3 417.0,313.6 422.5,313.8 428.0,314.1 433.5,314.3 439.0,314.6 444.5,314.9 450.0,315.1 455.5,315.4 461.0,315.6 466.5,315.9 472.0,316.1 477.5,316.4 483.0,316.7 488.5,316.9 494.0,317.2 499.5,317.4 505.0,317.7 510.5,317.9 516.0,318.2 521.5,318.5 527.0,318.7 532.5,319.0 538.0,319.2 543.5,319.5 549.0,319.7 554.5,320.0 560.0,320.3 565.5,320.5 571.0,320.8 576.5,321.0 582.0,321.3 587.5,321.5 593.0,321.8 598.5,322.1 604.0,322.3 609.5,322.6 615.0,322.8 620.5,323.1 626.0,323.3 631.5,323.6 637.0,323.9 642.5,324.1 648.0,324.4 653.5,324.6 659.0,324.9 664.5,325.1 670.0,325.4 675.5,325.7 681.0,325.9 686.5,326.2 692.0,326.4 697.5,326.7 703.0,326.9 708.5,327.2 714.0,327.5 719.5,327.7 725.0,328.0 730.5,328.2 736.0,328.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"><title>Middle (exponent 2)</title></polyline>
+<polyline points="76.0,291.6 81.5,292.9 87.0,294.0 92.5,295.1 98.0,296.1 103.5,297.0 109.0,297.8 114.5,298.6 120.0,299.2 125.5,299.8 131.0,300.2 136.5,300.6 142.0,300.8 147.5,301.1 153.0,301.4 158.5,301.7 164.0,301.9 169.5,302.2 175.0,302.5 180.5,302.8 186.0,303.0 191.5,303.3 197.0,303.6 202.5,303.8 208.0,304.1 213.5,304.4 219.0,304.7 224.5,304.9 230.0,305.2 235.5,305.5 241.0,305.8 246.5,306.0 252.0,306.3 257.5,306.6 263.0,306.8 268.5,307.1 274.0,307.4 279.5,307.7 285.0,307.9 290.5,308.2 296.0,308.5 301.5,308.8 307.0,309.0 312.5,309.3 318.0,309.6 323.5,309.8 329.0,310.1 334.5,310.4 340.0,310.7 345.5,310.9 351.0,311.2 356.5,311.5 362.0,311.8 367.5,312.0 373.0,312.3 378.5,312.6 384.0,312.8 389.5,313.1 395.0,313.4 400.5,313.7 406.0,313.9 411.5,314.2 417.0,314.5 422.5,314.8 428.0,315.0 433.5,315.3 439.0,315.6 444.5,315.8 450.0,316.1 455.5,316.4 461.0,316.7 466.5,316.9 472.0,317.2 477.5,317.5 483.0,317.8 488.5,318.0 494.0,318.3 499.5,318.6 505.0,318.8 510.5,319.1 516.0,319.4 521.5,319.7 527.0,319.9 532.5,320.2 538.0,320.5 543.5,320.8 549.0,321.0 554.5,321.3 560.0,321.6 565.5,321.8 571.0,322.1 576.5,322.4 582.0,322.7 587.5,322.9 593.0,323.2 598.5,323.5 604.0,323.8 609.5,324.0 615.0,324.3 620.5,324.6 626.0,324.8 631.5,325.1 637.0,325.4 642.5,325.7 648.0,325.9 653.5,326.2 659.0,326.5 664.5,326.8 670.0,327.0 675.5,327.3 681.0,327.6 686.5,327.8 692.0,328.1 697.5,328.4 703.0,328.7 708.5,328.9 714.0,329.2 719.5,329.5 725.0,329.8 730.5,330.0 736.0,330.3" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"><title>Stay close (exponent 2.5)</title></polyline>
+<polyline points="76.0,291.6 81.5,291.7 87.0,291.6 92.5,291.3 98.0,290.9 103.5,290.3 109.0,289.5 114.5,288.6 120.0,287.5 125.5,286.2 131.0,284.8 136.5,283.3 142.0,281.5 147.5,279.8 153.0,278.0 158.5,276.3 164.0,274.6 169.5,272.8 175.0,271.1 180.5,269.3 186.0,267.6 191.5,265.9 197.0,264.1 202.5,262.4 208.0,260.6 213.5,258.9 219.0,257.2 224.5,255.4 230.0,253.7 235.5,251.9 241.0,250.2 246.5,248.5 252.0,246.7 257.5,245.0 263.0,243.2 268.5,241.5 274.0,239.8 279.5,238.0 285.0,236.3 290.5,234.5 296.0,232.8 301.5,231.1 307.0,229.3 312.5,227.6 318.0,225.8 323.5,224.1 329.0,222.4 334.5,220.6 340.0,218.9 345.5,217.1 351.0,215.4 356.5,213.7 362.0,211.9 367.5,210.2 373.0,208.4 378.5,206.7 384.0,205.0 389.5,203.2 395.0,201.5 400.5,199.7 406.0,198.0 411.5,196.3 417.0,194.5 422.5,192.8 428.0,191.0 433.5,189.3 439.0,187.6 444.5,185.8 450.0,184.1 455.5,182.3 461.0,180.6 466.5,178.9 472.0,177.1 477.5,175.4 483.0,173.6 488.5,171.9 494.0,170.2 499.5,168.4 505.0,166.7 510.5,164.9 516.0,163.2 521.5,161.5 527.0,159.7 532.5,158.0 538.0,156.2 543.5,154.5 549.0,152.8 554.5,151.0 560.0,149.3 565.5,147.5 571.0,145.8 576.5,144.1 582.0,142.3 587.5,140.6 593.0,138.8 598.5,137.1 604.0,135.4 609.5,133.6 615.0,131.9 620.5,130.1 626.0,128.4 631.5,126.7 637.0,124.9 642.5,123.2 648.0,121.4 653.5,119.7 659.0,118.0 664.5,116.2 670.0,114.5 675.5,112.7 681.0,111.0 686.5,109.3 692.0,107.5 697.5,105.8 703.0,104.0 708.5,102.3 714.0,100.6 719.5,98.8 725.0,97.1 730.5,95.3 736.0,93.6" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"><title>Clone of the first shop</title></polyline>
+<polyline points="76.0,291.6 81.5,292.1 87.0,292.4 92.5,292.6 98.0,292.6 103.5,292.5 109.0,292.3 114.5,291.9 120.0,291.4 125.5,290.7 131.0,289.9 136.5,289.0 142.0,287.9 147.5,286.8 153.0,285.8 158.5,284.7 164.0,283.6 169.5,282.5 175.0,281.5 180.5,280.4 186.0,279.3 191.5,278.2 197.0,277.2 202.5,276.1 208.0,275.0 213.5,273.9 219.0,272.9 224.5,271.8 230.0,270.7 235.5,269.6 241.0,268.6 246.5,267.5 252.0,266.4 257.5,265.3 263.0,264.3 268.5,263.2 274.0,262.1 279.5,261.0 285.0,260.0 290.5,258.9 296.0,257.8 301.5,256.7 307.0,255.7 312.5,254.6 318.0,253.5 323.5,252.4 329.0,251.4 334.5,250.3 340.0,249.2 345.5,248.2 351.0,247.1 356.5,246.0 362.0,244.9 367.5,243.9 373.0,242.8 378.5,241.7 384.0,240.6 389.5,239.6 395.0,238.5 400.5,237.4 406.0,236.3 411.5,235.3 417.0,234.2 422.5,233.1 428.0,232.0 433.5,231.0 439.0,229.9 444.5,228.8 450.0,227.7 455.5,226.7 461.0,225.6 466.5,224.5 472.0,223.4 477.5,222.4 483.0,221.3 488.5,220.2 494.0,219.1 499.5,218.1 505.0,217.0 510.5,215.9 516.0,214.8 521.5,213.8 527.0,212.7 532.5,211.6 538.0,210.5 543.5,209.5 549.0,208.4 554.5,207.3 560.0,206.2 565.5,205.2 571.0,204.1 576.5,203.0 582.0,201.9 587.5,200.9 593.0,199.8 598.5,198.7 604.0,197.6 609.5,196.6 615.0,195.5 620.5,194.4 626.0,193.4 631.5,192.3 637.0,191.2 642.5,190.1 648.0,189.1 653.5,188.0 659.0,186.9 664.5,185.8 670.0,184.8 675.5,183.7 681.0,182.6 686.5,181.5 692.0,180.5 697.5,179.4 703.0,178.3 708.5,177.2 714.0,176.2 719.5,175.1 725.0,174.0 730.5,172.9 736.0,171.9" fill="none" stroke="#ee7fac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#plot)"><title>Nearest shop</title></polyline>
+<circle cx="736.0" cy="318.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Travel farther (exponent 1.5): most cash needed $604,100 at month 120</title></circle>
+<circle cx="736.0" cy="328.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Middle (exponent 2): most cash needed $687,400 at month 120</title></circle>
+<circle cx="736.0" cy="330.3" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Stay close (exponent 2.5): most cash needed $702,500 at month 120</title></circle>
+<rect x="73.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 0
+Travel farther (exponent 1.5): -$380,000
+Middle (exponent 2): -$380,000
+Stay close (exponent 2.5): -$380,000
+Clone of the first shop: -$380,000
+Nearest shop: -$380,000</title></rect>
+<rect x="78.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 1
+Travel farther (exponent 1.5): -$390,000
+Middle (exponent 2): -$390,000
+Stay close (exponent 2.5): -$391,000
+Clone of the first shop: -$381,000
+Nearest shop: -$384,000</title></rect>
+<rect x="84.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 2
+Travel farther (exponent 1.5): -$399,000
+Middle (exponent 2): -$400,000
+Stay close (exponent 2.5): -$400,000
+Clone of the first shop: -$380,000
+Nearest shop: -$386,000</title></rect>
+<rect x="89.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 3
+Travel farther (exponent 1.5): -$408,000
+Middle (exponent 2): -$409,000
+Stay close (exponent 2.5): -$409,000
+Clone of the first shop: -$377,000
+Nearest shop: -$388,000</title></rect>
+<rect x="95.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 4
+Travel farther (exponent 1.5): -$416,000
+Middle (exponent 2): -$417,000
+Stay close (exponent 2.5): -$418,000
+Clone of the first shop: -$374,000
+Nearest shop: -$388,000</title></rect>
+<rect x="100.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 5
+Travel farther (exponent 1.5): -$422,000
+Middle (exponent 2): -$425,000
+Stay close (exponent 2.5): -$425,000
+Clone of the first shop: -$369,000
+Nearest shop: -$388,000</title></rect>
+<rect x="106.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 6
+Travel farther (exponent 1.5): -$429,000
+Middle (exponent 2): -$432,000
+Stay close (exponent 2.5): -$432,000
+Clone of the first shop: -$363,000
+Nearest shop: -$386,000</title></rect>
+<rect x="111.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 7
+Travel farther (exponent 1.5): -$434,000
+Middle (exponent 2): -$437,000
+Stay close (exponent 2.5): -$438,000
+Clone of the first shop: -$355,000
+Nearest shop: -$382,000</title></rect>
+<rect x="117.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 8
+Travel farther (exponent 1.5): -$439,000
+Middle (exponent 2): -$443,000
+Stay close (exponent 2.5): -$443,000
+Clone of the first shop: -$346,000
+Nearest shop: -$378,000</title></rect>
+<rect x="122.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 9
+Travel farther (exponent 1.5): -$442,000
+Middle (exponent 2): -$447,000
+Stay close (exponent 2.5): -$448,000
+Clone of the first shop: -$335,000
+Nearest shop: -$373,000</title></rect>
+<rect x="128.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 10
+Travel farther (exponent 1.5): -$445,000
+Middle (exponent 2): -$451,000
+Stay close (exponent 2.5): -$452,000
+Clone of the first shop: -$324,000
+Nearest shop: -$366,000</title></rect>
+<rect x="133.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 11
+Travel farther (exponent 1.5): -$448,000
+Middle (exponent 2): -$454,000
+Stay close (exponent 2.5): -$455,000
+Clone of the first shop: -$311,000
+Nearest shop: -$358,000</title></rect>
+<rect x="139.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 12
+Travel farther (exponent 1.5): -$449,000
+Middle (exponent 2): -$456,000
+Stay close (exponent 2.5): -$457,000
+Clone of the first shop: -$296,000
+Nearest shop: -$349,000</title></rect>
+<rect x="144.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 13
+Travel farther (exponent 1.5): -$450,000
+Middle (exponent 2): -$458,000
+Stay close (exponent 2.5): -$459,000
+Clone of the first shop: -$282,000
+Nearest shop: -$340,000</title></rect>
+<rect x="150.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 14
+Travel farther (exponent 1.5): -$452,000
+Middle (exponent 2): -$460,000
+Stay close (exponent 2.5): -$462,000
+Clone of the first shop: -$267,000
+Nearest shop: -$331,000</title></rect>
+<rect x="155.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 15
+Travel farther (exponent 1.5): -$453,000
+Middle (exponent 2): -$462,000
+Stay close (exponent 2.5): -$464,000
+Clone of the first shop: -$253,000
+Nearest shop: -$322,000</title></rect>
+<rect x="161.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 16
+Travel farther (exponent 1.5): -$455,000
+Middle (exponent 2): -$464,000
+Stay close (exponent 2.5): -$466,000
+Clone of the first shop: -$238,000
+Nearest shop: -$313,000</title></rect>
+<rect x="166.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 17
+Travel farther (exponent 1.5): -$456,000
+Middle (exponent 2): -$467,000
+Stay close (exponent 2.5): -$468,000
+Clone of the first shop: -$224,000
+Nearest shop: -$304,000</title></rect>
+<rect x="172.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 18
+Travel farther (exponent 1.5): -$458,000
+Middle (exponent 2): -$469,000
+Stay close (exponent 2.5): -$471,000
+Clone of the first shop: -$209,000
+Nearest shop: -$296,000</title></rect>
+<rect x="177.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 19
+Travel farther (exponent 1.5): -$459,000
+Middle (exponent 2): -$471,000
+Stay close (exponent 2.5): -$473,000
+Clone of the first shop: -$195,000
+Nearest shop: -$287,000</title></rect>
+<rect x="183.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 20
+Travel farther (exponent 1.5): -$460,000
+Middle (exponent 2): -$473,000
+Stay close (exponent 2.5): -$475,000
+Clone of the first shop: -$180,000
+Nearest shop: -$278,000</title></rect>
+<rect x="188.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 21
+Travel farther (exponent 1.5): -$462,000
+Middle (exponent 2): -$475,000
+Stay close (exponent 2.5): -$477,000
+Clone of the first shop: -$166,000
+Nearest shop: -$269,000</title></rect>
+<rect x="194.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 22
+Travel farther (exponent 1.5): -$463,000
+Middle (exponent 2): -$477,000
+Stay close (exponent 2.5): -$480,000
+Clone of the first shop: -$151,000
+Nearest shop: -$260,000</title></rect>
+<rect x="199.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 23
+Travel farther (exponent 1.5): -$465,000
+Middle (exponent 2): -$479,000
+Stay close (exponent 2.5): -$482,000
+Clone of the first shop: -$137,000
+Nearest shop: -$251,000</title></rect>
+<rect x="205.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 24
+Travel farther (exponent 1.5): -$466,000
+Middle (exponent 2): -$482,000
+Stay close (exponent 2.5): -$484,000
+Clone of the first shop: -$122,000
+Nearest shop: -$242,000</title></rect>
+<rect x="210.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 25
+Travel farther (exponent 1.5): -$468,000
+Middle (exponent 2): -$484,000
+Stay close (exponent 2.5): -$487,000
+Clone of the first shop: -$108,000
+Nearest shop: -$233,000</title></rect>
+<rect x="216.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 26
+Travel farther (exponent 1.5): -$469,000
+Middle (exponent 2): -$486,000
+Stay close (exponent 2.5): -$489,000
+Clone of the first shop: -$93,000
+Nearest shop: -$224,000</title></rect>
+<rect x="221.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 27
+Travel farther (exponent 1.5): -$471,000
+Middle (exponent 2): -$488,000
+Stay close (exponent 2.5): -$491,000
+Clone of the first shop: -$79,000
+Nearest shop: -$215,000</title></rect>
+<rect x="227.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 28
+Travel farther (exponent 1.5): -$472,000
+Middle (exponent 2): -$490,000
+Stay close (exponent 2.5): -$493,000
+Clone of the first shop: -$64,000
+Nearest shop: -$206,000</title></rect>
+<rect x="232.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 29
+Travel farther (exponent 1.5): -$473,000
+Middle (exponent 2): -$492,000
+Stay close (exponent 2.5): -$496,000
+Clone of the first shop: -$50,000
+Nearest shop: -$197,000</title></rect>
+<rect x="238.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 30
+Travel farther (exponent 1.5): -$475,000
+Middle (exponent 2): -$494,000
+Stay close (exponent 2.5): -$498,000
+Clone of the first shop: -$35,000
+Nearest shop: -$188,000</title></rect>
+<rect x="243.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 31
+Travel farther (exponent 1.5): -$476,000
+Middle (exponent 2): -$497,000
+Stay close (exponent 2.5): -$500,000
+Clone of the first shop: -$21,000
+Nearest shop: -$179,000</title></rect>
+<rect x="249.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 32
+Travel farther (exponent 1.5): -$478,000
+Middle (exponent 2): -$499,000
+Stay close (exponent 2.5): -$502,000
+Clone of the first shop: -$6,000
+Nearest shop: -$170,000</title></rect>
+<rect x="254.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 33
+Travel farther (exponent 1.5): -$479,000
+Middle (exponent 2): -$501,000
+Stay close (exponent 2.5): -$505,000
+Clone of the first shop: $9,000
+Nearest shop: -$161,000</title></rect>
+<rect x="260.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 34
+Travel farther (exponent 1.5): -$481,000
+Middle (exponent 2): -$503,000
+Stay close (exponent 2.5): -$507,000
+Clone of the first shop: $23,000
+Nearest shop: -$152,000</title></rect>
+<rect x="265.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 35
+Travel farther (exponent 1.5): -$482,000
+Middle (exponent 2): -$505,000
+Stay close (exponent 2.5): -$509,000
+Clone of the first shop: $38,000
+Nearest shop: -$143,000</title></rect>
+<rect x="271.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 36
+Travel farther (exponent 1.5): -$483,000
+Middle (exponent 2): -$507,000
+Stay close (exponent 2.5): -$512,000
+Clone of the first shop: $52,000
+Nearest shop: -$134,000</title></rect>
+<rect x="276.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 37
+Travel farther (exponent 1.5): -$485,000
+Middle (exponent 2): -$509,000
+Stay close (exponent 2.5): -$514,000
+Clone of the first shop: $67,000
+Nearest shop: -$125,000</title></rect>
+<rect x="282.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 38
+Travel farther (exponent 1.5): -$486,000
+Middle (exponent 2): -$512,000
+Stay close (exponent 2.5): -$516,000
+Clone of the first shop: $81,000
+Nearest shop: -$116,000</title></rect>
+<rect x="287.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 39
+Travel farther (exponent 1.5): -$488,000
+Middle (exponent 2): -$514,000
+Stay close (exponent 2.5): -$518,000
+Clone of the first shop: $96,000
+Nearest shop: -$107,000</title></rect>
+<rect x="293.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 40
+Travel farther (exponent 1.5): -$489,000
+Middle (exponent 2): -$516,000
+Stay close (exponent 2.5): -$521,000
+Clone of the first shop: $110,000
+Nearest shop: -$99,000</title></rect>
+<rect x="298.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 41
+Travel farther (exponent 1.5): -$491,000
+Middle (exponent 2): -$518,000
+Stay close (exponent 2.5): -$523,000
+Clone of the first shop: $125,000
+Nearest shop: -$90,000</title></rect>
+<rect x="304.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 42
+Travel farther (exponent 1.5): -$492,000
+Middle (exponent 2): -$520,000
+Stay close (exponent 2.5): -$525,000
+Clone of the first shop: $139,000
+Nearest shop: -$81,000</title></rect>
+<rect x="309.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 43
+Travel farther (exponent 1.5): -$494,000
+Middle (exponent 2): -$522,000
+Stay close (exponent 2.5): -$527,000
+Clone of the first shop: $154,000
+Nearest shop: -$72,000</title></rect>
+<rect x="315.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 44
+Travel farther (exponent 1.5): -$495,000
+Middle (exponent 2): -$524,000
+Stay close (exponent 2.5): -$530,000
+Clone of the first shop: $168,000
+Nearest shop: -$63,000</title></rect>
+<rect x="320.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 45
+Travel farther (exponent 1.5): -$496,000
+Middle (exponent 2): -$527,000
+Stay close (exponent 2.5): -$532,000
+Clone of the first shop: $183,000
+Nearest shop: -$54,000</title></rect>
+<rect x="326.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 46
+Travel farther (exponent 1.5): -$498,000
+Middle (exponent 2): -$529,000
+Stay close (exponent 2.5): -$534,000
+Clone of the first shop: $197,000
+Nearest shop: -$45,000</title></rect>
+<rect x="331.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 47
+Travel farther (exponent 1.5): -$499,000
+Middle (exponent 2): -$531,000
+Stay close (exponent 2.5): -$537,000
+Clone of the first shop: $212,000
+Nearest shop: -$36,000</title></rect>
+<rect x="337.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 48
+Travel farther (exponent 1.5): -$501,000
+Middle (exponent 2): -$533,000
+Stay close (exponent 2.5): -$539,000
+Clone of the first shop: $226,000
+Nearest shop: -$27,000</title></rect>
+<rect x="342.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 49
+Travel farther (exponent 1.5): -$502,000
+Middle (exponent 2): -$535,000
+Stay close (exponent 2.5): -$541,000
+Clone of the first shop: $241,000
+Nearest shop: -$18,000</title></rect>
+<rect x="348.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 50
+Travel farther (exponent 1.5): -$504,000
+Middle (exponent 2): -$537,000
+Stay close (exponent 2.5): -$543,000
+Clone of the first shop: $255,000
+Nearest shop: -$9,000</title></rect>
+<rect x="353.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 51
+Travel farther (exponent 1.5): -$505,000
+Middle (exponent 2): -$539,000
+Stay close (exponent 2.5): -$546,000
+Clone of the first shop: $270,000
+Nearest shop: $0</title></rect>
+<rect x="359.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 52
+Travel farther (exponent 1.5): -$506,000
+Middle (exponent 2): -$542,000
+Stay close (exponent 2.5): -$548,000
+Clone of the first shop: $284,000
+Nearest shop: $9,000</title></rect>
+<rect x="364.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 53
+Travel farther (exponent 1.5): -$508,000
+Middle (exponent 2): -$544,000
+Stay close (exponent 2.5): -$550,000
+Clone of the first shop: $299,000
+Nearest shop: $18,000</title></rect>
+<rect x="370.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 54
+Travel farther (exponent 1.5): -$509,000
+Middle (exponent 2): -$546,000
+Stay close (exponent 2.5): -$552,000
+Clone of the first shop: $313,000
+Nearest shop: $27,000</title></rect>
+<rect x="375.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 55
+Travel farther (exponent 1.5): -$511,000
+Middle (exponent 2): -$548,000
+Stay close (exponent 2.5): -$555,000
+Clone of the first shop: $328,000
+Nearest shop: $36,000</title></rect>
+<rect x="381.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 56
+Travel farther (exponent 1.5): -$512,000
+Middle (exponent 2): -$550,000
+Stay close (exponent 2.5): -$557,000
+Clone of the first shop: $342,000
+Nearest shop: $45,000</title></rect>
+<rect x="386.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 57
+Travel farther (exponent 1.5): -$514,000
+Middle (exponent 2): -$552,000
+Stay close (exponent 2.5): -$559,000
+Clone of the first shop: $357,000
+Nearest shop: $54,000</title></rect>
+<rect x="392.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 58
+Travel farther (exponent 1.5): -$515,000
+Middle (exponent 2): -$554,000
+Stay close (exponent 2.5): -$562,000
+Clone of the first shop: $371,000
+Nearest shop: $63,000</title></rect>
+<rect x="397.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 59
+Travel farther (exponent 1.5): -$516,000
+Middle (exponent 2): -$557,000
+Stay close (exponent 2.5): -$564,000
+Clone of the first shop: $386,000
+Nearest shop: $72,000</title></rect>
+<rect x="403.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 60
+Travel farther (exponent 1.5): -$518,000
+Middle (exponent 2): -$559,000
+Stay close (exponent 2.5): -$566,000
+Clone of the first shop: $400,000
+Nearest shop: $81,000</title></rect>
+<rect x="408.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 61
+Travel farther (exponent 1.5): -$519,000
+Middle (exponent 2): -$561,000
+Stay close (exponent 2.5): -$568,000
+Clone of the first shop: $415,000
+Nearest shop: $90,000</title></rect>
+<rect x="414.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 62
+Travel farther (exponent 1.5): -$521,000
+Middle (exponent 2): -$563,000
+Stay close (exponent 2.5): -$571,000
+Clone of the first shop: $429,000
+Nearest shop: $98,000</title></rect>
+<rect x="419.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 63
+Travel farther (exponent 1.5): -$522,000
+Middle (exponent 2): -$565,000
+Stay close (exponent 2.5): -$573,000
+Clone of the first shop: $444,000
+Nearest shop: $107,000</title></rect>
+<rect x="425.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 64
+Travel farther (exponent 1.5): -$524,000
+Middle (exponent 2): -$567,000
+Stay close (exponent 2.5): -$575,000
+Clone of the first shop: $458,000
+Nearest shop: $116,000</title></rect>
+<rect x="430.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 65
+Travel farther (exponent 1.5): -$525,000
+Middle (exponent 2): -$569,000
+Stay close (exponent 2.5): -$577,000
+Clone of the first shop: $473,000
+Nearest shop: $125,000</title></rect>
+<rect x="436.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 66
+Travel farther (exponent 1.5): -$527,000
+Middle (exponent 2): -$572,000
+Stay close (exponent 2.5): -$580,000
+Clone of the first shop: $487,000
+Nearest shop: $134,000</title></rect>
+<rect x="441.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 67
+Travel farther (exponent 1.5): -$528,000
+Middle (exponent 2): -$574,000
+Stay close (exponent 2.5): -$582,000
+Clone of the first shop: $502,000
+Nearest shop: $143,000</title></rect>
+<rect x="447.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 68
+Travel farther (exponent 1.5): -$529,000
+Middle (exponent 2): -$576,000
+Stay close (exponent 2.5): -$584,000
+Clone of the first shop: $516,000
+Nearest shop: $152,000</title></rect>
+<rect x="452.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 69
+Travel farther (exponent 1.5): -$531,000
+Middle (exponent 2): -$578,000
+Stay close (exponent 2.5): -$587,000
+Clone of the first shop: $531,000
+Nearest shop: $161,000</title></rect>
+<rect x="458.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 70
+Travel farther (exponent 1.5): -$532,000
+Middle (exponent 2): -$580,000
+Stay close (exponent 2.5): -$589,000
+Clone of the first shop: $545,000
+Nearest shop: $170,000</title></rect>
+<rect x="463.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 71
+Travel farther (exponent 1.5): -$534,000
+Middle (exponent 2): -$582,000
+Stay close (exponent 2.5): -$591,000
+Clone of the first shop: $560,000
+Nearest shop: $179,000</title></rect>
+<rect x="469.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 72
+Travel farther (exponent 1.5): -$535,000
+Middle (exponent 2): -$584,000
+Stay close (exponent 2.5): -$593,000
+Clone of the first shop: $574,000
+Nearest shop: $188,000</title></rect>
+<rect x="474.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 73
+Travel farther (exponent 1.5): -$537,000
+Middle (exponent 2): -$587,000
+Stay close (exponent 2.5): -$596,000
+Clone of the first shop: $589,000
+Nearest shop: $197,000</title></rect>
+<rect x="480.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 74
+Travel farther (exponent 1.5): -$538,000
+Middle (exponent 2): -$589,000
+Stay close (exponent 2.5): -$598,000
+Clone of the first shop: $603,000
+Nearest shop: $206,000</title></rect>
+<rect x="485.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 75
+Travel farther (exponent 1.5): -$539,000
+Middle (exponent 2): -$591,000
+Stay close (exponent 2.5): -$600,000
+Clone of the first shop: $618,000
+Nearest shop: $215,000</title></rect>
+<rect x="491.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 76
+Travel farther (exponent 1.5): -$541,000
+Middle (exponent 2): -$593,000
+Stay close (exponent 2.5): -$602,000
+Clone of the first shop: $632,000
+Nearest shop: $224,000</title></rect>
+<rect x="496.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 77
+Travel farther (exponent 1.5): -$542,000
+Middle (exponent 2): -$595,000
+Stay close (exponent 2.5): -$605,000
+Clone of the first shop: $647,000
+Nearest shop: $233,000</title></rect>
+<rect x="502.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 78
+Travel farther (exponent 1.5): -$544,000
+Middle (exponent 2): -$597,000
+Stay close (exponent 2.5): -$607,000
+Clone of the first shop: $661,000
+Nearest shop: $242,000</title></rect>
+<rect x="507.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 79
+Travel farther (exponent 1.5): -$545,000
+Middle (exponent 2): -$599,000
+Stay close (exponent 2.5): -$609,000
+Clone of the first shop: $676,000
+Nearest shop: $251,000</title></rect>
+<rect x="513.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 80
+Travel farther (exponent 1.5): -$547,000
+Middle (exponent 2): -$602,000
+Stay close (exponent 2.5): -$612,000
+Clone of the first shop: $690,000
+Nearest shop: $260,000</title></rect>
+<rect x="518.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 81
+Travel farther (exponent 1.5): -$548,000
+Middle (exponent 2): -$604,000
+Stay close (exponent 2.5): -$614,000
+Clone of the first shop: $705,000
+Nearest shop: $269,000</title></rect>
+<rect x="524.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 82
+Travel farther (exponent 1.5): -$550,000
+Middle (exponent 2): -$606,000
+Stay close (exponent 2.5): -$616,000
+Clone of the first shop: $719,000
+Nearest shop: $278,000</title></rect>
+<rect x="529.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 83
+Travel farther (exponent 1.5): -$551,000
+Middle (exponent 2): -$608,000
+Stay close (exponent 2.5): -$618,000
+Clone of the first shop: $734,000
+Nearest shop: $287,000</title></rect>
+<rect x="535.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 84
+Travel farther (exponent 1.5): -$552,000
+Middle (exponent 2): -$610,000
+Stay close (exponent 2.5): -$621,000
+Clone of the first shop: $748,000
+Nearest shop: $295,000</title></rect>
+<rect x="540.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 85
+Travel farther (exponent 1.5): -$554,000
+Middle (exponent 2): -$612,000
+Stay close (exponent 2.5): -$623,000
+Clone of the first shop: $763,000
+Nearest shop: $304,000</title></rect>
+<rect x="546.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 86
+Travel farther (exponent 1.5): -$555,000
+Middle (exponent 2): -$615,000
+Stay close (exponent 2.5): -$625,000
+Clone of the first shop: $777,000
+Nearest shop: $313,000</title></rect>
+<rect x="551.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 87
+Travel farther (exponent 1.5): -$557,000
+Middle (exponent 2): -$617,000
+Stay close (exponent 2.5): -$627,000
+Clone of the first shop: $792,000
+Nearest shop: $322,000</title></rect>
+<rect x="557.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 88
+Travel farther (exponent 1.5): -$558,000
+Middle (exponent 2): -$619,000
+Stay close (exponent 2.5): -$630,000
+Clone of the first shop: $806,000
+Nearest shop: $331,000</title></rect>
+<rect x="562.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 89
+Travel farther (exponent 1.5): -$560,000
+Middle (exponent 2): -$621,000
+Stay close (exponent 2.5): -$632,000
+Clone of the first shop: $821,000
+Nearest shop: $340,000</title></rect>
+<rect x="568.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 90
+Travel farther (exponent 1.5): -$561,000
+Middle (exponent 2): -$623,000
+Stay close (exponent 2.5): -$634,000
+Clone of the first shop: $835,000
+Nearest shop: $349,000</title></rect>
+<rect x="573.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 91
+Travel farther (exponent 1.5): -$562,000
+Middle (exponent 2): -$625,000
+Stay close (exponent 2.5): -$637,000
+Clone of the first shop: $850,000
+Nearest shop: $358,000</title></rect>
+<rect x="579.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 92
+Travel farther (exponent 1.5): -$564,000
+Middle (exponent 2): -$627,000
+Stay close (exponent 2.5): -$639,000
+Clone of the first shop: $864,000
+Nearest shop: $367,000</title></rect>
+<rect x="584.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 93
+Travel farther (exponent 1.5): -$565,000
+Middle (exponent 2): -$630,000
+Stay close (exponent 2.5): -$641,000
+Clone of the first shop: $879,000
+Nearest shop: $376,000</title></rect>
+<rect x="590.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 94
+Travel farther (exponent 1.5): -$567,000
+Middle (exponent 2): -$632,000
+Stay close (exponent 2.5): -$643,000
+Clone of the first shop: $893,000
+Nearest shop: $385,000</title></rect>
+<rect x="595.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 95
+Travel farther (exponent 1.5): -$568,000
+Middle (exponent 2): -$634,000
+Stay close (exponent 2.5): -$646,000
+Clone of the first shop: $908,000
+Nearest shop: $394,000</title></rect>
+<rect x="601.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 96
+Travel farther (exponent 1.5): -$570,000
+Middle (exponent 2): -$636,000
+Stay close (exponent 2.5): -$648,000
+Clone of the first shop: $922,000
+Nearest shop: $403,000</title></rect>
+<rect x="606.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 97
+Travel farther (exponent 1.5): -$571,000
+Middle (exponent 2): -$638,000
+Stay close (exponent 2.5): -$650,000
+Clone of the first shop: $937,000
+Nearest shop: $412,000</title></rect>
+<rect x="612.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 98
+Travel farther (exponent 1.5): -$572,000
+Middle (exponent 2): -$640,000
+Stay close (exponent 2.5): -$653,000
+Clone of the first shop: $951,000
+Nearest shop: $421,000</title></rect>
+<rect x="617.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 99
+Travel farther (exponent 1.5): -$574,000
+Middle (exponent 2): -$642,000
+Stay close (exponent 2.5): -$655,000
+Clone of the first shop: $966,000
+Nearest shop: $430,000</title></rect>
+<rect x="623.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 100
+Travel farther (exponent 1.5): -$575,000
+Middle (exponent 2): -$645,000
+Stay close (exponent 2.5): -$657,000
+Clone of the first shop: $980,000
+Nearest shop: $439,000</title></rect>
+<rect x="628.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 101
+Travel farther (exponent 1.5): -$577,000
+Middle (exponent 2): -$647,000
+Stay close (exponent 2.5): -$659,000
+Clone of the first shop: $995,000
+Nearest shop: $448,000</title></rect>
+<rect x="634.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 102
+Travel farther (exponent 1.5): -$578,000
+Middle (exponent 2): -$649,000
+Stay close (exponent 2.5): -$662,000
+Clone of the first shop: $1,009,000
+Nearest shop: $457,000</title></rect>
+<rect x="639.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 103
+Travel farther (exponent 1.5): -$580,000
+Middle (exponent 2): -$651,000
+Stay close (exponent 2.5): -$664,000
+Clone of the first shop: $1,024,000
+Nearest shop: $466,000</title></rect>
+<rect x="645.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 104
+Travel farther (exponent 1.5): -$581,000
+Middle (exponent 2): -$653,000
+Stay close (exponent 2.5): -$666,000
+Clone of the first shop: $1,038,000
+Nearest shop: $475,000</title></rect>
+<rect x="650.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 105
+Travel farther (exponent 1.5): -$583,000
+Middle (exponent 2): -$655,000
+Stay close (exponent 2.5): -$668,000
+Clone of the first shop: $1,053,000
+Nearest shop: $484,000</title></rect>
+<rect x="656.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 106
+Travel farther (exponent 1.5): -$584,000
+Middle (exponent 2): -$657,000
+Stay close (exponent 2.5): -$671,000
+Clone of the first shop: $1,067,000
+Nearest shop: $492,000</title></rect>
+<rect x="661.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 107
+Travel farther (exponent 1.5): -$585,000
+Middle (exponent 2): -$660,000
+Stay close (exponent 2.5): -$673,000
+Clone of the first shop: $1,082,000
+Nearest shop: $501,000</title></rect>
+<rect x="667.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 108
+Travel farther (exponent 1.5): -$587,000
+Middle (exponent 2): -$662,000
+Stay close (exponent 2.5): -$675,000
+Clone of the first shop: $1,096,000
+Nearest shop: $510,000</title></rect>
+<rect x="672.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 109
+Travel farther (exponent 1.5): -$588,000
+Middle (exponent 2): -$664,000
+Stay close (exponent 2.5): -$678,000
+Clone of the first shop: $1,111,000
+Nearest shop: $519,000</title></rect>
+<rect x="678.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 110
+Travel farther (exponent 1.5): -$590,000
+Middle (exponent 2): -$666,000
+Stay close (exponent 2.5): -$680,000
+Clone of the first shop: $1,125,000
+Nearest shop: $528,000</title></rect>
+<rect x="683.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 111
+Travel farther (exponent 1.5): -$591,000
+Middle (exponent 2): -$668,000
+Stay close (exponent 2.5): -$682,000
+Clone of the first shop: $1,140,000
+Nearest shop: $537,000</title></rect>
+<rect x="689.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 112
+Travel farther (exponent 1.5): -$593,000
+Middle (exponent 2): -$670,000
+Stay close (exponent 2.5): -$684,000
+Clone of the first shop: $1,154,000
+Nearest shop: $546,000</title></rect>
+<rect x="694.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 113
+Travel farther (exponent 1.5): -$594,000
+Middle (exponent 2): -$672,000
+Stay close (exponent 2.5): -$687,000
+Clone of the first shop: $1,169,000
+Nearest shop: $555,000</title></rect>
+<rect x="700.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 114
+Travel farther (exponent 1.5): -$595,000
+Middle (exponent 2): -$675,000
+Stay close (exponent 2.5): -$689,000
+Clone of the first shop: $1,183,000
+Nearest shop: $564,000</title></rect>
+<rect x="705.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 115
+Travel farther (exponent 1.5): -$597,000
+Middle (exponent 2): -$677,000
+Stay close (exponent 2.5): -$691,000
+Clone of the first shop: $1,198,000
+Nearest shop: $573,000</title></rect>
+<rect x="711.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 116
+Travel farther (exponent 1.5): -$598,000
+Middle (exponent 2): -$679,000
+Stay close (exponent 2.5): -$693,000
+Clone of the first shop: $1,212,000
+Nearest shop: $582,000</title></rect>
+<rect x="716.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 117
+Travel farther (exponent 1.5): -$600,000
+Middle (exponent 2): -$681,000
+Stay close (exponent 2.5): -$696,000
+Clone of the first shop: $1,227,000
+Nearest shop: $591,000</title></rect>
+<rect x="722.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 118
+Travel farther (exponent 1.5): -$601,000
+Middle (exponent 2): -$683,000
+Stay close (exponent 2.5): -$698,000
+Clone of the first shop: $1,241,000
+Nearest shop: $600,000</title></rect>
+<rect x="727.8" y="66" width="5.50" height="300" fill="transparent"><title>Month 119
+Travel farther (exponent 1.5): -$603,000
+Middle (exponent 2): -$685,000
+Stay close (exponent 2.5): -$700,000
+Clone of the first shop: $1,256,000
+Nearest shop: $609,000</title></rect>
+<rect x="733.2" y="66" width="5.50" height="300" fill="transparent"><title>Month 120
+Travel farther (exponent 1.5): -$604,000
+Middle (exponent 2): -$687,000
+Stay close (exponent 2.5): -$703,000
+Clone of the first shop: $1,270,000
+Nearest shop: $618,000</title></rect>
+<text x="76" y="424" font-size="11" fill="#666666">Synthetic data. Cumulative cash, base money case. Dots: most cash needed.</text>
+<text x="76" y="440" font-size="11" fill="#666666">A dot at month 120 means cash is still falling there: all three Huff runs.</text>
+</svg></div>
+<h2>The twin check</h2>
+<p>Twin check (C2): a copy of the first shop at the same spot splits sales exactly evenly under every assumption. But the Huff model lets the pair take 42.1% to 56.0% more than the first shop alone, and only 28.2% to 40.8% of the twin&#x27;s sales come from the first shop. A real twin next door would likely take more of its sales from the first shop than that, so the Huff model may understate cannibalization when the two sites are close.</p>
+<h2>The shops</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption class=note>Synthetic data. All shops are fictional.</caption><thead><tr><th>Shop</th><th>Role</th><th>Attractiveness</th><th>Miles from the first shop</th></tr></thead><tbody><tr><td>Shop A</td><td>existing</td><td>1</td><td>0.00</td></tr><tr><td>Shop B</td><td>candidate</td><td>1</td><td>1.67</td></tr><tr><td>Competitor 1</td><td>competitor</td><td>0.7</td><td>6.50</td></tr><tr><td>Competitor 2</td><td>competitor</td><td>1</td><td>10.59</td></tr><tr><td>Competitor 3</td><td>competitor</td><td>0.7</td><td>16.58</td></tr><tr><td>Competitor 4</td><td>competitor</td><td>0.7</td><td>0.78</td></tr><tr><td>Competitor 5</td><td>competitor</td><td>1</td><td>1.02</td></tr><tr><td>Competitor 6</td><td>competitor</td><td>1.3</td><td>1.48</td></tr></tbody></table></div>
+
+
+</main>
+<footer><p>Synthetic data. Second Location is a what-if model with stated assumptions, not a forecast for any real place and not financial advice. Shops and businesses are fictional. Built by <code>make demo</code>.</p></footer>
+</body>
+</html>
