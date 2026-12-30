@@ -1,0 +1,316 @@
+# Source: Retrosheet (https://www.retrosheet.org/downloads/othercsvs.html), retrieved 2026-12-24.
+# Terms: https://www.retrosheet.org/notice.txt. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+kind,term,group,stat,weighting,status,pct,pct_lo,pct_hi,note
+bat,V,pooled,ops,exposure,frozen,16.9,15.57,18.37,
+bat,V,pooled,ops,exposure,"post hoc, bias-corrected (V10)",16.8,,,2 x estimate minus bootstrap mean
+bat,V,pooled,ops,harmonic,"post hoc (V5, V10)",16.66,15.34,17.98,
+bat,V,E1,ops,exposure,frozen,19.54,14.11,25.09,
+bat,V,E1,ops,exposure,"post hoc, bias-corrected (V10)",19.63,,,2 x estimate minus bootstrap mean
+bat,V,E1,ops,harmonic,"post hoc (V5, V10)",19.09,13.79,24.44,
+bat,V,E2,ops,exposure,frozen,20.15,17.19,23.07,
+bat,V,E2,ops,exposure,"post hoc, bias-corrected (V10)",20.1,,,2 x estimate minus bootstrap mean
+bat,V,E2,ops,harmonic,"post hoc (V5, V10)",19.93,16.96,22.69,
+bat,V,E3,ops,exposure,frozen,14.59,12.86,16.42,
+bat,V,E3,ops,exposure,"post hoc, bias-corrected (V10)",14.5,,,2 x estimate minus bootstrap mean
+bat,V,E3,ops,harmonic,"post hoc (V5, V10)",14.28,12.55,15.92,
+bat,V,E4,ops,exposure,frozen,20.01,16.69,23.59,
+bat,V,E4,ops,exposure,"post hoc, bias-corrected (V10)",19.79,,,2 x estimate minus bootstrap mean
+bat,V,E4,ops,harmonic,"post hoc (V5, V10)",19.98,16.66,23.32,
+bat,S,pooled,ops,exposure,frozen,4.43,3.19,5.64,
+bat,S,pooled,ops,exposure,"post hoc, bias-corrected (V10)",4.4,,,2 x estimate minus bootstrap mean
+bat,S,pooled,ops,harmonic,"post hoc (V5, V10)",4.21,2.93,5.34,
+bat,S,E1,ops,exposure,frozen,7.07,1.45,13.3,
+bat,S,E1,ops,exposure,"post hoc, bias-corrected (V10)",7.02,,,2 x estimate minus bootstrap mean
+bat,S,E1,ops,harmonic,"post hoc (V5, V10)",6.71,1.18,12.48,
+bat,S,E2,ops,exposure,frozen,1.66,-0.91,4.59,
+bat,S,E2,ops,exposure,"post hoc, bias-corrected (V10)",1.67,,,2 x estimate minus bootstrap mean
+bat,S,E2,ops,harmonic,"post hoc (V5, V10)",1.45,-1.09,4.21,
+bat,S,E3,ops,exposure,frozen,3.37,1.78,4.97,
+bat,S,E3,ops,exposure,"post hoc, bias-corrected (V10)",3.32,,,2 x estimate minus bootstrap mean
+bat,S,E3,ops,harmonic,"post hoc (V5, V10)",3.08,1.45,4.6,
+bat,S,E4,ops,exposure,frozen,11.45,7.92,14.85,
+bat,S,E4,ops,exposure,"post hoc, bias-corrected (V10)",11.47,,,2 x estimate minus bootstrap mean
+bat,S,E4,ops,harmonic,"post hoc (V5, V10)",11.42,8.01,14.88,
+bat,P,pooled,ops,exposure,frozen,11.95,10.15,13.87,
+bat,P,pooled,ops,exposure,"post hoc, bias-corrected (V10)",11.88,,,2 x estimate minus bootstrap mean
+bat,P,pooled,ops,harmonic,"post hoc (V5, V10)",11.95,10.24,13.8,
+bat,P,E1,ops,exposure,frozen,11.65,3.92,20.03,
+bat,P,E1,ops,exposure,"post hoc, bias-corrected (V10)",11.78,,,2 x estimate minus bootstrap mean
+bat,P,E1,ops,harmonic,"post hoc (V5, V10)",11.6,4.22,19.94,
+bat,P,E2,ops,exposure,frozen,18.19,14.38,22.34,
+bat,P,E2,ops,exposure,"post hoc, bias-corrected (V10)",18.13,,,2 x estimate minus bootstrap mean
+bat,P,E2,ops,harmonic,"post hoc (V5, V10)",18.22,14.46,22.25,
+bat,P,E3,ops,exposure,frozen,10.86,8.46,13.37,
+bat,P,E3,ops,exposure,"post hoc, bias-corrected (V10)",10.81,,,2 x estimate minus bootstrap mean
+bat,P,E3,ops,harmonic,"post hoc (V5, V10)",10.87,8.48,13.38,
+bat,P,E4,ops,exposure,frozen,7.68,3.53,12.62,
+bat,P,E4,ops,exposure,"post hoc, bias-corrected (V10)",7.47,,,2 x estimate minus bootstrap mean
+bat,P,E4,ops,harmonic,"post hoc (V5, V10)",7.68,3.57,12.22,
+bat,H,pooled,ops,exposure,frozen,3.81,3.58,4.22,
+bat,H,pooled,ops,exposure,"post hoc, bias-corrected (V10)",3.72,,,2 x estimate minus bootstrap mean
+bat,H,pooled,ops,harmonic,"post hoc (V5, V10)",3.67,3.4,4.0,
+bat,H,E1,ops,exposure,frozen,4.37,2.99,6.03,
+bat,H,E1,ops,exposure,"post hoc, bias-corrected (V10)",4.21,,,2 x estimate minus bootstrap mean
+bat,H,E1,ops,harmonic,"post hoc (V5, V10)",4.31,2.92,5.9,
+bat,H,E2,ops,exposure,frozen,3.55,2.9,4.31,
+bat,H,E2,ops,exposure,"post hoc, bias-corrected (V10)",3.44,,,2 x estimate minus bootstrap mean
+bat,H,E2,ops,harmonic,"post hoc (V5, V10)",3.43,2.77,4.13,
+bat,H,E3,ops,exposure,frozen,3.96,3.62,4.45,
+bat,H,E3,ops,exposure,"post hoc, bias-corrected (V10)",3.87,,,2 x estimate minus bootstrap mean
+bat,H,E3,ops,harmonic,"post hoc (V5, V10)",3.8,3.4,4.22,
+bat,H,E4,ops,exposure,frozen,3.44,2.66,4.38,
+bat,H,E4,ops,exposure,"post hoc, bias-corrected (V10)",3.35,,,2 x estimate minus bootstrap mean
+bat,H,E4,ops,harmonic,"post hoc (V5, V10)",3.3,2.5,4.18,
+bat,R,pooled,ops,exposure,frozen,26.25,24.43,28.46,
+bat,R,pooled,ops,exposure,"post hoc, bias-corrected (V10)",26.05,,,2 x estimate minus bootstrap mean
+bat,R,pooled,ops,harmonic,"post hoc (V5, V10)",25.98,24.12,28.04,
+bat,R,E1,ops,exposure,frozen,22.8,14.3,32.46,
+bat,R,E1,ops,exposure,"post hoc, bias-corrected (V10)",22.66,,,2 x estimate minus bootstrap mean
+bat,R,E1,ops,harmonic,"post hoc (V5, V10)",22.96,14.2,31.88,
+bat,R,E2,ops,exposure,frozen,32.49,28.47,37.42,
+bat,R,E2,ops,exposure,"post hoc, bias-corrected (V10)",32.24,,,2 x estimate minus bootstrap mean
+bat,R,E2,ops,harmonic,"post hoc (V5, V10)",32.24,28.18,36.98,
+bat,R,E3,ops,exposure,frozen,25.25,22.74,28.12,
+bat,R,E3,ops,exposure,"post hoc, bias-corrected (V10)",25.04,,,2 x estimate minus bootstrap mean
+bat,R,E3,ops,harmonic,"post hoc (V5, V10)",24.97,22.31,27.72,
+bat,R,E4,ops,exposure,frozen,21.87,16.84,27.51,
+bat,R,E4,ops,exposure,"post hoc, bias-corrected (V10)",21.78,,,2 x estimate minus bootstrap mean
+bat,R,E4,ops,harmonic,"post hoc (V5, V10)",21.65,16.64,26.88,
+bat,M,pooled,ops,exposure,frozen,-0.47,-0.81,-0.19,
+bat,M,pooled,ops,exposure,"post hoc, bias-corrected (V10)",-0.45,,,2 x estimate minus bootstrap mean
+bat,M,pooled,ops,harmonic,"post hoc (V5, V10)",-0.47,-0.8,-0.19,
+bat,M,E1,ops,exposure,frozen,0.03,-1.56,1.43,
+bat,M,E1,ops,exposure,"post hoc, bias-corrected (V10)",0.09,,,2 x estimate minus bootstrap mean
+bat,M,E1,ops,harmonic,"post hoc (V5, V10)",0.06,-1.55,1.47,
+bat,M,E2,ops,exposure,frozen,-1.56,-2.23,-0.95,
+bat,M,E2,ops,exposure,"post hoc, bias-corrected (V10)",-1.52,,,2 x estimate minus bootstrap mean
+bat,M,E2,ops,harmonic,"post hoc (V5, V10)",-1.57,-2.25,-0.95,
+bat,M,E3,ops,exposure,frozen,-0.11,-0.51,0.31,
+bat,M,E3,ops,exposure,"post hoc, bias-corrected (V10)",-0.09,,,2 x estimate minus bootstrap mean
+bat,M,E3,ops,harmonic,"post hoc (V5, V10)",-0.11,-0.51,0.29,
+bat,M,E4,ops,exposure,frozen,-0.44,-1.09,0.2,
+bat,M,E4,ops,exposure,"post hoc, bias-corrected (V10)",-0.43,,,2 x estimate minus bootstrap mean
+bat,M,E4,ops,harmonic,"post hoc (V5, V10)",-0.44,-1.07,0.2,
+bat,E,pooled,ops,exposure,frozen,8.12,5.68,10.61,
+bat,E,pooled,ops,exposure,"post hoc, bias-corrected (V10)",8.13,,,2 x estimate minus bootstrap mean
+bat,E,pooled,ops,harmonic,"post hoc (V5, V10)",8.03,5.58,10.42,
+bat,E,E1,ops,exposure,frozen,5.42,-5.6,17.16,
+bat,E,E1,ops,exposure,"post hoc, bias-corrected (V10)",5.39,,,2 x estimate minus bootstrap mean
+bat,E,E1,ops,harmonic,"post hoc (V5, V10)",5.69,-5.1,17.27,
+bat,E,E2,ops,exposure,frozen,6.57,1.26,11.6,
+bat,E,E2,ops,exposure,"post hoc, bias-corrected (V10)",6.58,,,2 x estimate minus bootstrap mean
+bat,E,E2,ops,harmonic,"post hoc (V5, V10)",6.46,1.36,11.46,
+bat,E,E3,ops,exposure,frozen,8.57,5.2,12.19,
+bat,E,E3,ops,exposure,"post hoc, bias-corrected (V10)",8.53,,,2 x estimate minus bootstrap mean
+bat,E,E3,ops,harmonic,"post hoc (V5, V10)",8.48,5.21,11.96,
+bat,E,E4,ops,exposure,frozen,8.94,2.27,15.96,
+bat,E,E4,ops,exposure,"post hoc, bias-corrected (V10)",9.18,,,2 x estimate minus bootstrap mean
+bat,E,E4,ops,harmonic,"post hoc (V5, V10)",8.88,2.36,15.49,
+bat,P,1993,ops,exposure,frozen,14.67,4.01,26.45,
+bat,P,1994,ops,exposure,frozen,7.52,-3.05,19.45,
+bat,P,1995,ops,exposure,frozen,26.49,13.13,39.94,
+bat,P,1996,ops,exposure,frozen,18.34,7.85,30.76,
+bat,P,1997,ops,exposure,frozen,13.87,4.99,24.25,
+bat,P,1998,ops,exposure,frozen,12.51,3.0,22.93,
+bat,P,1999,ops,exposure,frozen,25.84,13.98,37.89,
+bat,P,2000,ops,exposure,frozen,17.02,6.35,26.84,
+bat,P,2001,ops,exposure,frozen,14.79,4.7,26.04,
+bat,P,2002,ops,exposure,frozen,13.17,2.19,25.15,
+bat,P,2003,ops,exposure,frozen,7.29,-1.56,17.25,
+bat,P,2004,ops,exposure,frozen,17.02,7.43,27.75,
+bat,P,2005,ops,exposure,frozen,4.56,-3.31,14.28,
+bat,P,2006,ops,exposure,frozen,11.74,2.16,22.74,
+bat,P,2007,ops,exposure,frozen,8.13,-1.56,20.96,
+bat,P,2008,ops,exposure,frozen,6.17,-3.72,17.0,
+bat,P,2009,ops,exposure,frozen,10.51,0.54,24.02,
+bat,P,2010,ops,exposure,frozen,9.77,-0.19,21.24,
+bat,P,2011,ops,exposure,frozen,15.74,4.79,27.17,
+bat,P,2012,ops,exposure,frozen,15.46,5.7,26.51,
+bat,P,2013,ops,exposure,frozen,3.75,-5.53,13.91,
+bat,P,2014,ops,exposure,frozen,6.44,-2.89,17.45,
+bat,P,2015,ops,exposure,frozen,16.38,5.57,28.05,
+bat,P,2016,ops,exposure,frozen,14.2,2.98,26.8,
+bat,P,2017,ops,exposure,frozen,13.85,3.1,26.51,
+bat,P,2018,ops,exposure,frozen,13.27,1.56,25.81,
+bat,P,2019,ops,exposure,frozen,15.54,4.85,25.9,
+bat,P,2020,ops,exposure,frozen,16.75,-3.56,45.21,
+bat,P,2021,ops,exposure,frozen,-0.34,-9.64,9.28,
+bat,P,2022,ops,exposure,frozen,7.66,-2.28,18.91,
+bat,P,2023,ops,exposure,frozen,12.52,3.0,23.22,
+bat,P,2024,ops,exposure,frozen,4.3,-5.0,15.56,
+bat,P,2025,ops,exposure,frozen,8.83,-0.24,19.39,
+bat,P,2026,ops,exposure,frozen,4.96,-3.58,14.39,
+pit,V,pooled,ra9,exposure,frozen,25.21,18.6,26.0,"off center: biased, see DEVIATIONS.md V10"
+pit,V,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",28.22,,,2 x estimate minus bootstrap mean
+pit,V,pooled,ra9,harmonic,"post hoc (V5, V10)",29.03,25.11,31.94,
+pit,V,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),29.51,23.75,31.34,still biased: off center
+pit,V,E1,ra9,exposure,frozen,16.93,-1.72,31.83,
+pit,V,E1,ra9,exposure,"post hoc, bias-corrected (V10)",20.11,,,2 x estimate minus bootstrap mean
+pit,V,E1,ra9,harmonic,"post hoc (V5, V10)",25.16,9.88,40.07,
+pit,V,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),26.37,6.43,40.47,
+pit,V,E2,ra9,exposure,frozen,41.75,31.15,48.27,
+pit,V,E2,ra9,exposure,"post hoc, bias-corrected (V10)",44.18,,,2 x estimate minus bootstrap mean
+pit,V,E2,ra9,harmonic,"post hoc (V5, V10)",46.61,39.11,54.25,
+pit,V,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),46.77,35.99,52.73,
+pit,V,E3,ra9,exposure,frozen,23.76,15.54,25.28,"off center: biased, see DEVIATIONS.md V10"
+pit,V,E3,ra9,exposure,"post hoc, bias-corrected (V10)",27.09,,,2 x estimate minus bootstrap mean
+pit,V,E3,ra9,harmonic,"post hoc (V5, V10)",26.6,21.55,30.35,
+pit,V,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),27.11,20.26,29.94,
+pit,V,E4,ra9,exposure,frozen,9.2,-2.34,15.73,
+pit,V,E4,ra9,exposure,"post hoc, bias-corrected (V10)",11.73,,,2 x estimate minus bootstrap mean
+pit,V,E4,ra9,harmonic,"post hoc (V5, V10)",13.33,4.37,21.3,
+pit,V,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),13.1,2.82,20.66,
+pit,S,pooled,ra9,exposure,frozen,-14.5,-19.22,-13.7,"off center: biased, see DEVIATIONS.md V10"
+pit,S,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",-12.56,,,2 x estimate minus bootstrap mean
+pit,S,pooled,ra9,harmonic,"post hoc (V5, V10)",-12.87,-15.94,-11.21,
+pit,S,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-13.68,-17.58,-12.34,
+pit,S,E1,ra9,exposure,frozen,-18.78,-33.14,-8.86,
+pit,S,E1,ra9,exposure,"post hoc, bias-corrected (V10)",-15.86,,,2 x estimate minus bootstrap mean
+pit,S,E1,ra9,harmonic,"post hoc (V5, V10)",-16.82,-27.62,-6.06,
+pit,S,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-16.76,-28.97,-5.94,
+pit,S,E2,ra9,exposure,frozen,-11.83,-19.37,-6.58,
+pit,S,E2,ra9,exposure,"post hoc, bias-corrected (V10)",-10.49,,,2 x estimate minus bootstrap mean
+pit,S,E2,ra9,harmonic,"post hoc (V5, V10)",-9.27,-15.54,-3.87,
+pit,S,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-9.94,-17.79,-5.23,
+pit,S,E3,ra9,exposure,frozen,-12.46,-18.04,-10.7,"off center: biased, see DEVIATIONS.md V10"
+pit,S,E3,ra9,exposure,"post hoc, bias-corrected (V10)",-10.43,,,2 x estimate minus bootstrap mean
+pit,S,E3,ra9,harmonic,"post hoc (V5, V10)",-11.04,-15.11,-8.39,
+pit,S,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-11.99,-16.83,-9.47,
+pit,S,E4,ra9,exposure,frozen,-24.73,-33.76,-20.01,
+pit,S,E4,ra9,exposure,"post hoc, bias-corrected (V10)",-22.59,,,2 x estimate minus bootstrap mean
+pit,S,E4,ra9,harmonic,"post hoc (V5, V10)",-23.66,-30.38,-18.3,
+pit,S,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-24.8,-31.67,-19.07,
+pit,P,pooled,ra9,exposure,frozen,46.45,39.83,52.77,
+pit,P,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",46.64,,,2 x estimate minus bootstrap mean
+pit,P,pooled,ra9,harmonic,"post hoc (V5, V10)",48.09,43.4,54.45,
+pit,P,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),50.05,43.69,56.21,
+pit,P,E1,ra9,exposure,frozen,43.97,17.16,80.79,
+pit,P,E1,ra9,exposure,"post hoc, bias-corrected (V10)",42.76,,,2 x estimate minus bootstrap mean
+pit,P,E1,ra9,harmonic,"post hoc (V5, V10)",50.46,26.12,79.38,
+pit,P,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),51.8,24.15,82.18,
+pit,P,E2,ra9,exposure,frozen,60.77,46.42,77.28,
+pit,P,E2,ra9,exposure,"post hoc, bias-corrected (V10)",61.08,,,2 x estimate minus bootstrap mean
+pit,P,E2,ra9,harmonic,"post hoc (V5, V10)",61.58,48.89,76.45,
+pit,P,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),62.97,49.44,78.6,
+pit,P,E3,ra9,exposure,frozen,41.37,33.14,49.38,
+pit,P,E3,ra9,exposure,"post hoc, bias-corrected (V10)",41.89,,,2 x estimate minus bootstrap mean
+pit,P,E3,ra9,harmonic,"post hoc (V5, V10)",42.31,36.0,50.42,
+pit,P,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),44.44,36.19,52.18,
+pit,P,E4,ra9,exposure,frozen,45.08,30.12,64.51,
+pit,P,E4,ra9,exposure,"post hoc, bias-corrected (V10)",44.34,,,2 x estimate minus bootstrap mean
+pit,P,E4,ra9,harmonic,"post hoc (V5, V10)",48.46,34.63,65.73,
+pit,P,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),50.4,33.62,67.66,
+pit,H,pooled,ra9,exposure,frozen,-9.45,-11.89,-10.44,"off center: biased, see DEVIATIONS.md V10"
+pit,H,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",-7.69,,,2 x estimate minus bootstrap mean
+pit,H,pooled,ra9,harmonic,"post hoc (V5, V10)",-7.26,-7.79,-6.53,
+pit,H,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-8.12,-9.67,-8.33,still biased: off center
+pit,H,E1,ra9,exposure,frozen,-8.92,-14.43,-7.54,"off center: biased, see DEVIATIONS.md V10"
+pit,H,E1,ra9,exposure,"post hoc, bias-corrected (V10)",-6.74,,,2 x estimate minus bootstrap mean
+pit,H,E1,ra9,harmonic,"post hoc (V5, V10)",-6.86,-9.32,-3.56,
+pit,H,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-7.8,-11.82,-5.22,
+pit,H,E2,ra9,exposure,frozen,-8.85,-12.01,-8.94,"off center: biased, see DEVIATIONS.md V10"
+pit,H,E2,ra9,exposure,"post hoc, bias-corrected (V10)",-7.21,,,2 x estimate minus bootstrap mean
+pit,H,E2,ra9,harmonic,"post hoc (V5, V10)",-6.64,-7.88,-5.04,
+pit,H,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-7.62,-10.06,-7.08,still biased: off center
+pit,H,E3,ra9,exposure,frozen,-9.99,-12.65,-10.79,"off center: biased, see DEVIATIONS.md V10"
+pit,H,E3,ra9,exposure,"post hoc, bias-corrected (V10)",-8.18,,,2 x estimate minus bootstrap mean
+pit,H,E3,ra9,harmonic,"post hoc (V5, V10)",-7.87,-8.63,-6.92,
+pit,H,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-8.69,-10.51,-8.61,still biased: off center
+pit,H,E4,ra9,exposure,frozen,-8.37,-11.91,-8.07,"off center: biased, see DEVIATIONS.md V10"
+pit,H,E4,ra9,exposure,"post hoc, bias-corrected (V10)",-6.73,,,2 x estimate minus bootstrap mean
+pit,H,E4,ra9,harmonic,"post hoc (V5, V10)",-5.83,-7.56,-4.06,
+pit,H,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-6.67,-9.25,-5.51,
+pit,R,pooled,ra9,exposure,frozen,13.49,5.48,15.77,"off center: biased, see DEVIATIONS.md V10"
+pit,R,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",15.98,,,2 x estimate minus bootstrap mean
+pit,R,pooled,ra9,harmonic,"post hoc (V5, V10)",16.77,12.82,21.28,
+pit,R,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),15.12,10.02,19.2,
+pit,R,E1,ra9,exposure,frozen,20.02,-20.9,41.34,
+pit,R,E1,ra9,exposure,"post hoc, bias-corrected (V10)",26.59,,,2 x estimate minus bootstrap mean
+pit,R,E1,ra9,harmonic,"post hoc (V5, V10)",25.6,8.0,46.64,
+pit,R,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),24.79,2.98,48.04,
+pit,R,E2,ra9,exposure,frozen,31.78,18.75,41.27,
+pit,R,E2,ra9,exposure,"post hoc, bias-corrected (V10)",34.29,,,2 x estimate minus bootstrap mean
+pit,R,E2,ra9,harmonic,"post hoc (V5, V10)",35.34,25.56,46.48,
+pit,R,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),33.72,22.64,46.42,
+pit,R,E3,ra9,exposure,frozen,8.55,-0.38,12.95,
+pit,R,E3,ra9,exposure,"post hoc, bias-corrected (V10)",10.6,,,2 x estimate minus bootstrap mean
+pit,R,E3,ra9,harmonic,"post hoc (V5, V10)",11.39,6.14,17.13,
+pit,R,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),8.97,2.22,14.0,
+pit,R,E4,ra9,exposure,frozen,6.11,-6.43,14.51,
+pit,R,E4,ra9,exposure,"post hoc, bias-corrected (V10)",8.29,,,2 x estimate minus bootstrap mean
+pit,R,E4,ra9,harmonic,"post hoc (V5, V10)",9.77,0.77,20.93,
+pit,R,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),10.13,-0.92,20.57,
+pit,M,pooled,ra9,exposure,frozen,-3.69,-4.49,-3.12,
+pit,M,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",-3.58,,,2 x estimate minus bootstrap mean
+pit,M,pooled,ra9,harmonic,"post hoc (V5, V10)",-3.71,-4.43,-3.14,
+pit,M,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-3.73,-4.5,-3.17,
+pit,M,E1,ra9,exposure,frozen,-7.68,-11.16,-4.29,
+pit,M,E1,ra9,exposure,"post hoc, bias-corrected (V10)",-7.54,,,2 x estimate minus bootstrap mean
+pit,M,E1,ra9,harmonic,"post hoc (V5, V10)",-7.85,-11.29,-5.03,
+pit,M,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-7.99,-11.65,-4.97,
+pit,M,E2,ra9,exposure,frozen,-4.67,-6.28,-3.43,
+pit,M,E2,ra9,exposure,"post hoc, bias-corrected (V10)",-4.51,,,2 x estimate minus bootstrap mean
+pit,M,E2,ra9,harmonic,"post hoc (V5, V10)",-4.69,-6.24,-3.43,
+pit,M,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-4.77,-6.3,-3.51,
+pit,M,E3,ra9,exposure,frozen,-4.18,-5.23,-3.31,
+pit,M,E3,ra9,exposure,"post hoc, bias-corrected (V10)",-4.11,,,2 x estimate minus bootstrap mean
+pit,M,E3,ra9,harmonic,"post hoc (V5, V10)",-4.19,-5.11,-3.35,
+pit,M,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-4.13,-5.09,-3.34,
+pit,M,E4,ra9,exposure,frozen,0.6,-1.02,2.09,
+pit,M,E4,ra9,exposure,"post hoc, bias-corrected (V10)",0.72,,,2 x estimate minus bootstrap mean
+pit,M,E4,ra9,harmonic,"post hoc (V5, V10)",0.63,-0.97,2.04,
+pit,M,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),0.5,-1.16,1.95,
+pit,E,pooled,ra9,exposure,frozen,-17.57,-22.81,-12.81,
+pit,E,pooled,ra9,exposure,"post hoc, bias-corrected (V10)",-17.39,,,2 x estimate minus bootstrap mean
+pit,E,pooled,ra9,harmonic,"post hoc (V5, V10)",-18.14,-22.74,-14.31,
+pit,E,pooled,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-19.61,-23.63,-14.77,
+pit,E,E1,ra9,exposure,frozen,-15.5,-44.85,9.49,
+pit,E,E1,ra9,exposure,"post hoc, bias-corrected (V10)",-12.08,,,2 x estimate minus bootstrap mean
+pit,E,E1,ra9,harmonic,"post hoc (V5, V10)",-17.41,-34.11,4.81,
+pit,E,E1,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-17.97,-36.27,8.35,
+pit,E,E2,ra9,exposure,frozen,-14.28,-24.4,-3.21,
+pit,E,E2,ra9,exposure,"post hoc, bias-corrected (V10)",-14.2,,,2 x estimate minus bootstrap mean
+pit,E,E2,ra9,harmonic,"post hoc (V5, V10)",-14.5,-24.2,-5.33,
+pit,E,E2,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-15.41,-24.98,-3.94,
+pit,E,E3,ra9,exposure,frozen,-18.26,-24.51,-10.84,
+pit,E,E3,ra9,exposure,"post hoc, bias-corrected (V10)",-18.59,,,2 x estimate minus bootstrap mean
+pit,E,E3,ra9,harmonic,"post hoc (V5, V10)",-18.6,-24.56,-13.17,
+pit,E,E3,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-20.8,-26.25,-14.2,
+pit,E,E4,ra9,exposure,frozen,-19.69,-31.96,-7.26,
+pit,E,E4,ra9,exposure,"post hoc, bias-corrected (V10)",-18.98,,,2 x estimate minus bootstrap mean
+pit,E,E4,ra9,harmonic,"post hoc (V5, V10)",-20.98,-31.15,-9.41,
+pit,E,E4,ra9,"exposure, seasons under 30 outs dropped",post hoc (V10),-21.15,-32.25,-7.97,
+pit,P,1993,ra9,exposure,frozen,66.49,29.81,116.04,
+pit,P,1994,ra9,exposure,frozen,19.37,-13.78,76.7,
+pit,P,1995,ra9,exposure,frozen,54.68,16.13,97.53,
+pit,P,1996,ra9,exposure,frozen,120.9,60.44,202.74,
+pit,P,1997,ra9,exposure,frozen,33.03,6.75,69.33,
+pit,P,1998,ra9,exposure,frozen,55.76,24.34,95.15,
+pit,P,1999,ra9,exposure,frozen,50.17,21.5,97.46,
+pit,P,2000,ra9,exposure,frozen,73.92,36.38,116.48,
+pit,P,2001,ra9,exposure,frozen,50.61,18.3,94.62,
+pit,P,2002,ra9,exposure,frozen,73.08,26.97,117.76,
+pit,P,2003,ra9,exposure,frozen,42.05,6.16,84.27,
+pit,P,2004,ra9,exposure,frozen,51.75,22.0,87.44,
+pit,P,2005,ra9,exposure,frozen,55.24,22.26,96.68,
+pit,P,2006,ra9,exposure,frozen,18.86,-6.86,58.17,
+pit,P,2007,ra9,exposure,frozen,19.4,-8.03,55.24,
+pit,P,2008,ra9,exposure,frozen,7.22,-15.86,43.31,
+pit,P,2009,ra9,exposure,frozen,29.19,3.01,70.51,
+pit,P,2010,ra9,exposure,frozen,61.49,20.56,106.63,
+pit,P,2011,ra9,exposure,frozen,42.64,1.66,85.54,
+pit,P,2012,ra9,exposure,frozen,63.76,28.23,119.82,
+pit,P,2013,ra9,exposure,frozen,43.97,11.55,95.95,
+pit,P,2014,ra9,exposure,frozen,80.63,46.45,129.49,
+pit,P,2015,ra9,exposure,frozen,44.65,14.25,86.55,
+pit,P,2016,ra9,exposure,frozen,48.07,11.23,89.0,
+pit,P,2017,ra9,exposure,frozen,41.47,7.01,84.99,
+pit,P,2018,ra9,exposure,frozen,22.59,-4.7,54.96,
+pit,P,2019,ra9,exposure,frozen,42.36,9.74,79.81,
+pit,P,2020,ra9,exposure,frozen,-0.51,-40.78,55.03,
+pit,P,2021,ra9,exposure,frozen,47.54,15.53,87.86,
+pit,P,2022,ra9,exposure,frozen,71.13,36.17,132.65,
+pit,P,2023,ra9,exposure,frozen,34.15,4.47,67.49,
+pit,P,2024,ra9,exposure,frozen,36.63,3.19,86.68,
+pit,P,2025,ra9,exposure,frozen,64.05,22.17,117.53,
+pit,P,2026,ra9,exposure,frozen,28.56,-0.22,71.37,

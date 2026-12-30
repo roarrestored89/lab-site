@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes: what the numbers mean</title>
+<link rel="stylesheet" href="style.css">
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html">Docket Clock</a>
+<nav><a href="index.html">Search</a> <a href="notes.html">Notes</a> <a href="checks.html">Checks</a> <a href="synthetic.html">Synthetic data demo</a></nav>
+</header>
+<main>
+
+<h1>Notes: what the numbers mean</h1>
+
+<h2>What a "termination" is</h2>
+<p>In this data, a termination is the date the district court received the final judgment or order disposing of the case. It is a closing in that court's statistics, not the end of the dispute.</p>
+<p>It includes transfers to another district, remands to state court or an agency, transfers into a multidistrict litigation (MDL), stays because a party filed for bankruptcy, and statistical closings. The codebook describes a statistical closing as a case pending more than three years, with no activity for more than twelve months, and all presently contemplated proceedings completed.</p>
+<p>A terminated case can be reopened, and appeals happen after termination. Settlement is coded only when the court records it as such; many settlements appear as voluntary dismissals.</p>
+
+<h2>Data source and terms</h2>
+<p>Federal Judicial Center, <a href="https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present">Integrated Database (IDB), civil cases filed, terminated and pending, SY1988 to present</a>. One file, <a href="https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip">cv88on_0.zip</a>, retrieved 2026-12-23 04:21 UTC, with the data cut on 2026-09-30 (the version that matches the courts' FY2026 Judicial Business tables). ETag 13d684a6-661055ce4b840, SHA-256 ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33. The build stops if the file changes.</p>
+<p>License note: No license, terms of use or citation request is posted on the FJC IDB pages. The site footer says it is produced and published at U.S. taxpayer expense and that FJC content is for informational use. Public-domain status as a federal work is not verified.</p>
+<p>Party names, the first plaintiff's county, and judge and magistrate codes are never loaded: the reader selects 27 of the 46 columns and the rest never leave the zip. Docket numbers are used only to link reopened cases inside the build and never appear on a page or in an export.</p>
+
+<h2>Which cases are counted</h2>
+<p>The default group for every page is fixed at filing: cases that began in the district as originals or as removals from state court, with a valid filing date in FY2017 to FY2026 (October 1, 2016 to September 30, 2026). Nothing about how or whether a case ended is used to choose cases.</p>
+<ul>
+<li>Transfers out of a district, remands, and transfers into an MDL count as terminations in the court they leave.</li>
+<li>Cases that arrive by transfer, through the MDL panel, by remand from a court of appeals, as magistrate appeals, or as reopenings are left out of the curves and counted separately. The share of cases later reopened is shown on each page.</li>
+<li>Rows that repeat on district, office, docket, origin and filing date are counted once: 35,666 rows (0.32 percent of the file). 26,915 of them are one block of S.D. W.Va. product-liability cases recorded as terminated twice around that court's 2018 reconciliation. Outside that block the share is 0.079 percent, under the build's 0.1 percent limit. The plan keeps the copy from the latest TAPEYEAR, which in that block usually ends later. Keeping the earlier copy instead changes 20 printed medians on 7 pages, by up to 16.3 months; those pages give both.</li>
+<li>Rows with impossible dates are dropped and counted: 6 terminated before they were filed and 5 terminated with no date. None of them is in the default window.</li>
+<li>Only cases filed on or after October 1, 1987 can be followed from filing, so earlier filings (280,210 rows, 722 of them still open) are outside every curve.</li>
+<li>9,090 cases in the default window ended on the day they were filed. They are kept; same-day transfers and dismissals are real.</li>
+<li>A month with more than 1,000 terminations in one district and case type is the pattern of a mass closing. A group is flagged when at least 1 percent of its cases ended in such a month, and its page says so. The months are found over cases of every filing year, so cases filed in FY2017 to FY2026 can end in a month made mostly of older cases. 2 pages carry the flag: Personal Injury - Product Liability (code 365), West Virginia Southern; Health Care / Pharma (code 367), Louisiana Eastern. Older filing years are flagged more often, and those points are marked in the trend tables.</li>
+<li>MDL docket numbers are filled more often on open cases than on closed ones of the same filing year (9.6 percent against 0.4 percent for FY2017 filings). The data cannot tell late filling of the field apart from MDL cases simply lasting longer, so the field is not used to choose cases.</li>
+<li>Whether a transferred-in case's filing date is the original filing or the date it arrived cannot be settled: only 3,605 of 207,281 transfer-in rows carry a transfer date. Transfer-ins are left out of the curves either way.</li>
+</ul>
+
+<h2>Method</h2>
+<ul>
+<li>Time is counted in days from filing to termination, or to 2026-09-30 for cases still open, and shown in months of 30.4375 days.</li>
+<li>The curve is a Kaplan-Meier estimate. Open cases count as open until the cut date, then stop counting. Intervals use Greenwood's variance on the log-log scale; the interval for a median is read off the interval band.</li>
+<li>The median is the first day the share still open is at or below one half; the typical range is the same at three quarters and one quarter. A figure is shown only when at least 10 cases are still being followed at that point; otherwise the page says "not reached yet" or "not estimable".</li>
+<li>A group gets a page only with at least 50 cases and 20 closings. The same rule applies to every other number printed for a smaller set of cases: each filing-year point, each district in a comparison, the termination-year median and the sensitivity medians. Below it the page says "too few cases to show". Case counts are printed only for groups that are shown, never for a hidden one, and filing-year points carry no counts.</li>
+<li>A case type's national total and a district's total are sums of their cells. Where one hidden cell could be worked out by subtracting the shown cells from such a total, 2 more cells that pass the size rule are hidden as well, the smallest that closes the gap, so no hidden cell's count can be worked out exactly from the published totals. Bounds on it still can. Family groups (for example all contract cases in a district) are computed but not published for the same reason.</li>
+<li>A second, separate implementation in SQL (DuckDB) recomputes ten groups drawn with a fixed seed. Both must agree to the day on the median and range, and on the curve within one part in a billion. See <a href="checks.html">checks</a>.</li>
+<li>Assumptions: the cut date is the same for every case, so censoring is unrelated to the case. Pooling ten filing years assumes durations did not shift much; the trend chart on each page shows whether they did.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul class="limits">
+<li>A termination is a closing in this court&#39;s statistics, not the end of the dispute. Transfers, remands, moves into an MDL, bankruptcy stays and statistical closings all count, and a case can be reopened.</li>
+<li>The curve pools ten filing years. Its tail beyond about five years comes only from the older filing years, so if durations changed within the window the curve blends eras. The chart of medians by filing year shows whether they did.</li>
+<li>Districts appear in the fixed order of the court tables (D.C., then the 1st to 11th circuits), never sorted by time. Differences reflect case mix within a code, MDL assignments, local rules, judicial vacancies and how clerks code cases. The data cannot separate these, and the chart is not a measure of court quality.</li>
+<li>Nature-of-suit codes are chosen at filing, so "similar cases" means the same code, not the same facts.</li>
+<li>Cases that arrive by transfer or through the MDL panel are left out, so a district's curve does not describe its MDL docket. Direct-filed MDL cases before July 2016 may be coded as originals; the mass-closing flag is the only guard.</li>
+<li>Fields the courts do not quality-check (pro se, in forma pauperis, class action) are not used for grouping.</li>
+<li>The FJC overwrites this file each quarter. Later versions can differ slightly from what is shown here.</li>
+<li>Not legal advice. No judge is shown, no district or judge is rated, and nothing here predicts a specific case.</li>
+</ul>
+
+<h2>What the data cannot answer</h2>
+<ul>
+<li>How long any one case will take, or what drives the time in a given case.</li>
+<li>Whether one court is faster or better run than another: case mix, MDL work, vacancies and coding practice are not separable here.</li>
+<li>How long the underlying dispute lasted after a transfer, remand or reopening.</li>
+<li>Why 157 of the yearly counts differ from the published tables by more than the pre-set tolerance (see <a href="checks.html">checks</a>). The gaps are measured, not explained.</li>
+</ul>
+
+</main>
+<footer>
+
+<p class="source">Source: Federal Judicial Center, <a href="https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present">Integrated Database, civil cases filed, terminated and pending, SY1988 to present</a> (<a href="https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip">cv88on_0.zip</a>, <a href="https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf">codebook</a>). Retrieved 2026-12-23 04:21 UTC (December 22, 2026, 11:21 p.m. US Eastern time). Data cut: 2026-09-30. File ETag 13d684a6-661055ce4b840, SHA-256 ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33.</p>
+<p class="source">License note: No license, terms of use or citation request is posted on the FJC IDB pages. The site footer says it is produced and published at U.S. taxpayer expense and that FJC content is for informational use. Public-domain status as a federal work is not verified.</p>
+<p class="source">Not legal advice. These figures describe past cases and do not predict any one case. No judge is shown, and no district or judge is rated. Docket Clock is a solo portfolio project and is not affiliated with the courts.</p>
+
+</footer>
+</body>
+</html>

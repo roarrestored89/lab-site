@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Time Use Atlas | Time Use Atlas</title><style>
+:root { color-scheme: light; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #191919; background: #ffffff; margin: 0; line-height: 1.5; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem 2rem; }
+a { color: #0b4f9c; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .25rem .5rem; }
+header { border-bottom: 1px solid #d9d9d9; margin-bottom: 1rem; }
+nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.banner { background: #fff4d6; border: 2px solid #7a5600; padding: .5rem .75rem;
+  font-weight: 600; }
+.status { border-left: 4px solid #555555; padding: .25rem .75rem; background: #f5f5f5; }
+table { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .9rem; }
+th, td { border-bottom: 1px solid #d9d9d9; padding: .25rem .5rem; text-align: left;
+  vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding: .25rem 0; }
+figure { margin: 1rem 0 2rem; }
+figcaption { color: #555555; font-size: .9rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.controls label { display: flex; flex-direction: column; font-size: .9rem; }
+select { font-size: 1rem; padding: .2rem; }
+.limit { color: #555555; font-size: .9rem; }
+footer { border-top: 1px solid #d9d9d9; margin-top: 2rem; font-size: .85rem; color: #555555; }
+.tip { position: absolute; pointer-events: none; background: #ffffff; border: 1px solid #595959;
+  padding: .25rem .5rem; font-size: .8rem; display: none; }
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header><p><strong>Time Use Atlas</strong></p><nav aria-label="Pages"><ul><li><a href="index.html">Home</a></li><li><a href="method.html">Method</a></li><li><a href="data.html">Data</a></li><li><a href="synthetic-a/index.html">Synthetic demo</a></li><li><a href="real/index.html">Real data</a></li></ul></nav></header><main id="main"><h1>Time Use Atlas</h1><p>When in the day do employed Americans work, how often after 7 pm and on weekend days and holidays, by job type and parent status, and how has that changed from 2003 to 2025? The answer comes from the American Time Use Survey (ATUS) diaries, with survey weights, ranges from the 160 replicate weights, groups under 100 respondents hidden, and nothing new shown until four published BLS tables are reproduced.</p><p class="status">Real data: built, after a change made after the final run. <a href="real/index.html">See the answer.</a></p><p class="status">After a change made after the final run: job type from the detailed occupation code TEIO1OCD instead of the registered TRMJOCC1, approved by Matt on 2026-12-23.</p><h2>Synthetic demo</h2><p>The whole pipeline runs on a seeded synthetic copy of the BLS file layout. <a href="synthetic-a/index.html">Open the synthetic demo</a>. It shows what the real pages will look like and tests every rule; its numbers say nothing about real work.</p><p><strong>Synthetic data.</strong> On held-out synthetic seed 20261224, 93.5% of 138 planted values fell inside the weighted 95% ranges (pass mark 90%). Median absolute error: weighted 1.33 points, unweighted baseline 2.77 points. The weighted estimate beat the unweighted baseline.</p><h2>Why this project, narrowed</h2><p>BLS Table A-3, FlowingData and others already show the typical American day well. What was not found anywhere checked: work after 7 pm and on weekend days and holidays by job type crossed with parent status, with replicate-weight ranges, small groups hidden, the same measures from 2003 to 2025, and a public check against BLS tables. See PRIOR_ART.md in the repository.</p><p class="limit">Each person reports one day, so these figures show patterns across people, not anyone&#x27;s routine.</p></main><footer><p class="limit">Limits: Each person reports one day, so these figures show patterns across people, not anyone&#x27;s routine.</p><p>Source: <a href="https://www.bls.gov/tus/data/datafiles-0325.htm">U.S. Bureau of Labor Statistics, American Time Use Survey, multi-year microdata files 2003 to 2025</a>. Retrieval: documentation read 2026-12-23; BLS files saved on 2026-12-23. License: Public domain; BLS is cited as the source (https://www.bls.gov/opub/copyright-information.htm). BLS has not reviewed these analyses.</p></footer></div><script>
+(function () {
+  var tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
+  document.querySelectorAll('svg[data-series]').forEach(function (svg) {
+    var data = JSON.parse(svg.getAttribute('data-series'));
+    var x0 = +svg.getAttribute('data-x0'), x1 = +svg.getAttribute('data-x1');
+    var n = +svg.getAttribute('data-n'); var labels = JSON.parse(svg.getAttribute('data-labels'));
+    svg.addEventListener('mousemove', function (ev) {
+      var r = svg.getBoundingClientRect(); var vb = svg.viewBox.baseVal;
+      var x = (ev.clientX - r.left) * vb.width / r.width;
+      var i = Math.round((x - x0) / (x1 - x0) * (n - 1));
+      if (i < 0 || i >= n) { tip.style.display = 'none'; return; }
+      var lines = [labels[i]];
+      data.forEach(function (s) { var v = s.v[i];
+        lines.push(s.name + ': ' + (v === null ? s.note : v.toFixed(1) + '%')); });
+      tip.textContent = ''; lines.forEach(function (t, k) { var d = document.createElement('div');
+        d.textContent = t; if (k === 0) d.style.fontWeight = '600'; tip.appendChild(d); });
+      tip.style.left = (ev.pageX + 12) + 'px'; tip.style.top = (ev.pageY + 12) + 'px';
+      tip.style.display = 'block';
+    });
+    svg.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  });
+  document.querySelectorAll('[data-chooser]').forEach(function (form) {
+    var target = document.getElementById(form.getAttribute('data-chooser'));
+    function show() {
+      var key = Array.prototype.map.call(form.querySelectorAll('select'),
+        function (s) { return s.value; }).join('|');
+      target.querySelectorAll('[data-key]').forEach(function (f) {
+        f.hidden = f.getAttribute('data-key') !== key; });
+    }
+    form.addEventListener('change', show); show();
+  });
+})();
+</script></body></html>

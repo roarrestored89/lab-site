@@ -1,0 +1,6 @@
+# Synthetic data. Fictional sales teams, held-out seed 3529, method methodA2.
+planted_share,bias,mae,splitSB_mae,baseline_mae,passed
+0.2,0.0178,0.1286,0.1621,0.1218,False
+0.4,-0.0002,0.1071,0.1482,0.1684,True
+0.6,-0.0002,0.0730,0.1046,0.1841,True
+0.8,0.0023,0.0352,0.0532,0.1411,True

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Map: pay for a job at local prices</title>
+<style>
+:root { --ink: #111111; --muted: #444444; --line: #bbbbbb; --link: #0b4f9c; --bg: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg); line-height: 1.5; }
+a { color: var(--link); }
+a:focus, select:focus, button:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #ffffff; padding: 0.5rem; z-index: 2; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--line); padding-top: 1rem; padding-bottom: 0.5rem; }
+header p.site { margin: 0; font-weight: 700; font-size: 1.25rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.vintage { border-left: 4px solid #2171b5; background: #f2f6fb; padding: 0.5rem 0.75rem; }
+.limits { border: 1px solid var(--line); padding: 0.5rem 1rem; margin: 1.5rem 0; }
+.maps { display: flex; flex-wrap: wrap; gap: 1rem; }
+.maps figure { flex: 1 1 22rem; margin: 0; }
+.maps figcaption { font-weight: 700; }
+svg.tilemap { width: 100%; height: auto; max-width: 40rem; }
+svg.tilemap text { text-anchor: middle; font-family: system-ui, Helvetica, Arial, sans-serif; }
+svg.tilemap text.st { font-size: 13px; font-weight: 700; }
+svg.tilemap text.vl { font-size: 10.5px; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.legend span.sw { display: inline-block; width: 1.5rem; height: 1rem; vertical-align: middle;
+  border: 1px solid #777777; margin-right: 0.25rem; }
+.legend span.sw.nofig { background: repeating-linear-gradient(45deg, #404040 0 3px, #ffffff 3px 8px); }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; }
+th, td { border: 1px solid var(--line); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; padding: 0.25rem 0; }
+.note { color: var(--muted); }
+form.remote { display: grid; gap: 0.75rem; max-width: 40rem; }
+form.remote label { font-weight: 700; display: block; }
+form.remote select { font-size: 1rem; padding: 0.25rem; width: 100%; }
+#result { border: 1px solid var(--line); padding: 0.5rem 1rem; max-width: 48rem; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-bottom: 2rem; font-size: 0.95rem; }
+code { font-size: 0.95em; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="site"><a href="index.html">Paycheck Map</a></p>
+<nav aria-label="Pages">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="job-000000.html">All occupations</a></li>
+<li><a href="job-311120.html">Home health and personal care aides</a></li>
+<li><a href="job-252021.html">Elementary school teachers, except special education</a></li>
+<li><a href="job-291141.html">Registered nurses</a></li>
+<li><a href="job-151252.html">Software developers</a></li>
+<li><a href="remote.html">Earn there, live here</a></li>
+<li><a href="checks.html">Checks and sources</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1>Where does the same paycheck go furthest?</h1>
+<p>Pick a job to see its median pay in each state as BLS publishes it, and the same pay at national average prices. The second figure divides pay by the state's price level from BEA:</p>
+<p><code>pay at national average prices = pay / (RPP / 100)</code></p>
+<p>RPPs are printed with the three decimals in BEA&#39;s files, the same figures the arithmetic uses. Pay at national average prices is rounded to the nearest $100.</p>
+<p>An RPP (regional price parity) of 110 means prices 10 percent above the national average, so $110,000 there buys what $100,000 buys at average prices. The RPP used is BEA's all-items figure for 2025.</p>
+
+<h2>Pick a job</h2>
+<ul>
+<li><a href="job-000000.html">All occupations</a>: national median $50,980; 51 of 51 states shown.</li>
+<li><a href="job-311120.html">Home health and personal care aides</a>: national median $35,800; 51 of 51 states shown.</li>
+<li><a href="job-252021.html">Elementary school teachers, except special education</a>: national median $63,970; 51 of 51 states shown.</li>
+<li><a href="job-291141.html">Registered nurses</a>: national median $97,550; 51 of 51 states shown.</li>
+<li><a href="job-151252.html">Software developers</a>: national median $135,980; 50 of 51 states shown.</li>
+</ul>
+<p>Or try the <a href="remote.html">earn there, live here</a> view: pay from one state, or the national median, at the prices of any state, metro area, or metro or nonmetro part of a state.</p>
+
+<h2>What adjusting for prices changes</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Highest and lowest states, median pay as published. Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</caption>
+<thead><tr><th scope="col">Job</th><th scope="col">Highest</th><th scope="col">Lowest</th><th scope="col">Highest to lowest</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="job-000000.html">All occupations</a></th>
+<td>District of Columbia, $91,540 (next: Massachusetts, $63,590; a gap of 44.0 percent)</td>
+<td>Mississippi, $40,120 (next: Arkansas, $43,630; a gap of 8.7 percent)</td>
+<td>2.28 times (1.58 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-311120.html">Home health and personal care aides</a></th>
+<td>Washington, $47,730 (next: Oregon, $44,410; a gap of 7.5 percent)</td>
+<td>Louisiana, $22,520 (next: Mississippi, $23,860; a gap of 6.0 percent)</td>
+<td>2.12 times (2.12 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-252021.html">Elementary school teachers, except special education</a></th>
+<td>Washington, $102,350 (next: California, $99,650; a gap of 2.7 percent)</td>
+<td>Oklahoma, $48,200 (next: Mississippi, $49,790; a gap of 3.3 percent)</td>
+<td>2.12 times (2.12 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-291141.html">Registered nurses</a></th>
+<td>California, $140,270 (next: Hawaii, $136,320; a gap of 2.9 percent)</td>
+<td>Alabama, $77,080 (next: Mississippi, $77,090; a gap of less than 0.1 percent)</td>
+<td>1.82 times (1.82 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-151252.html">Software developers</a></th>
+<td>California, $174,410 (next: Washington, $166,540; a gap of 4.7 percent)</td>
+<td>Mississippi, $95,330 (next: South Dakota, $96,310; a gap of 1.0 percent)</td>
+<td>1.83 times (1.83 without the District of Columbia, a single city)</td></tr>
+</tbody>
+</table></div>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Highest and lowest states, median pay at national average prices. Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</caption>
+<thead><tr><th scope="col">Job</th><th scope="col">Highest</th><th scope="col">Lowest</th><th scope="col">Highest to lowest</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="job-000000.html">All occupations</a></th>
+<td>District of Columbia, $84,300 (next: Massachusetts, $59,600; a gap of 41.4 percent)</td>
+<td>Mississippi, $45,600 (next: Florida, $46,900; a gap of 2.9 percent)</td>
+<td>1.85 times (1.31 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-311120.html">Home health and personal care aides</a></th>
+<td>Washington, $44,000 (next: North Dakota, $43,200; a gap of 1.9 percent)</td>
+<td>Texas, $25,000 (next: Louisiana, $25,700; a gap of 2.5 percent)</td>
+<td>1.76 times (1.76 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-252021.html">Elementary school teachers, except special education</a></th>
+<td>Washington, $94,400 (next: California, $89,500; a gap of 5.5 percent)</td>
+<td>South Dakota, $55,100 (next: Oklahoma, $55,300; a gap of 0.4 percent)</td>
+<td>1.71 times (1.71 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-291141.html">Registered nurses</a></th>
+<td>California, $126,000 (next: Hawaii, $124,100; a gap of 1.5 percent)</td>
+<td>Florida, $82,500 (next: Utah, $83,100; a gap of 0.8 percent)</td>
+<td>1.53 times (1.53 without the District of Columbia, a single city)</td></tr>
+<tr><th scope="row"><a href="job-151252.html">Software developers</a></th>
+<td>California, $156,600 (next: Massachusetts, $154,800; a gap of 1.2 percent)</td>
+<td>South Dakota, $105,800 (next: Mississippi, $108,300; a gap of 2.4 percent)</td>
+<td>1.48 times (1.48 without the District of Columbia, a single city)</td></tr>
+</tbody>
+</table></div>
+<p class="note">Among states shown for each job. Standard errors are not used here, so the gap between a named place and the next may not be real. "At average prices" figures are rounded to the nearest $100; gaps are worked out before rounding.</p>
+
+<h2>Price levels, 2025</h2>
+<p>State RPPs run from Arkansas, 86.075 (next: Oklahoma, 87.234; a gap of 1.3 percent) to California, 111.341 (next: New Jersey, 109.910; a gap of 1.3 percent). Across 387 metro areas they run from Enid, OK, 83.039 (next: Eagle Pass, TX, 83.209; a gap of 0.2 percent) to San Francisco-Oakland-Fremont, CA, 116.511 (next: Napa, CA, 115.596; a gap of 0.8 percent). Standard errors are not used here, so the gap between a named place and the next may not be real.</p>
+<p>Downloads: <a href="data/paycheck_states.csv">paycheck_states.csv</a> (every job and state, with status and both vintages), <a href="data/remote.json">remote.json</a> (the remote view's data).</p>
+<p class="vintage">Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</p>
+<section class="limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul>
+<li>Averages hide neighborhoods. A state&#39;s price level averages its cities, suburbs and countryside, and a metro area&#39;s averages its counties; prices where one person lives can differ a lot.</li>
+<li>The median hides the spread of pay within a job and mixes industries, experience levels and full- and part-time work.</li>
+<li>Taxes are left out. So are benefits, overtime and the cost of moving.</li>
+<li>Regional price parities price an average household&#39;s spending. A household that spends differently (for example one that bought a home years ago) faces different prices.</li>
+<li>Sampling error in OEWS and in the price parities is not used, so small differences between states may not be meaningful.</li>
+<li>The remote view assumes pay does not change with a move. Many employers adjust pay by location.</li>
+<li>Pay is by state only, for five occupations. Metro pay is out of scope: the plan registered state pay only, when the BLS files refused this build&#39;s downloads.</li>
+<li>Pay for home health and personal care aides comes from BLS&#39;s downloadable May 2025 tables, not the API the plan named. For the other jobs, all 416 API cells (415 figures and 1 marker) match those tables exactly. The API can confirm it on another day. Both routes serve one release, so this checks the reading of the data, not the estimates, and only one marker rule is tested by real cells of the five jobs.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>Sources</h2>
+<ul>
+<li id="source-bea">Prices: U.S. Bureau of Economic Analysis, Regional Price Parities by state and metro area, 2025, released December 10, 2026. Links: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">product page</a>, <a href="https://www.bea.gov/sites/default/files/2026-12/rpp1226.pdf">news release</a>, <a href="https://apps.bea.gov/regional/zip/SARPP.zip">SARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/MARPP.zip">MARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/PARPP.zip">PARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/SASUMMARY.zip">SASUMMARY.zip</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government); BEA asks to be cited as the source.</li>
+<li id="source-bls">Pay: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025 (released May 15, 2026), through the BLS Public Data API, version 1; home health and personal care aides from the downloadable May 2025 tables. Links: <a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">BLS Public Data API, version 1</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25nat.zip">oesm25nat.zip</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25st.zip">oesm25st.zip</a>, <a href="https://www.bls.gov/oes/tables.htm">OEWS tables</a>, <a href="https://www.bls.gov/oes/2025/may/oes_tec.htm">OEWS technical notes</a>, <a href="https://www.bls.gov/developers/termsOfService.htm">BLS terms</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</li>
+<li>Formula example: Monthly Labor Review, April 2016, <a href="https://www.bls.gov/opub/mlr/2016/article/purchasing-power-using-wage-statistics-with-regional-price-parities-to-create-a-standard-for-comparing-wages-across-us-areas.htm">"Purchasing power: using wage statistics with regional price parities"</a>.</li>
+</ul>
+<p class="note">Built from files cached on disk. This page loads nothing from the internet; the links above are for reference.</p>
+</footer>
+</body>
+</html>

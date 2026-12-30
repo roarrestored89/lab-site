@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sales teams (Synthetic data) | Luck or Skill</title><style>
+:root{color-scheme:light;--bg:#ffffff;--fg:#1a1a1a;--fg2:#555555;--rule:#d0d0d0;--grid:#ececec;
+--link:#0b57a4;--box:#f4f6f8;--s1:#257de0;--s2:#f47230;--s3:#00b894;--warn:#8a4b00;--btn:#1a5fb4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161616;--fg:#ededed;--fg2:#b4b4b4;
+--rule:#444444;--grid:#2c2c2c;--link:#8ab8ff;--box:#222222;--s1:#338ced;--s2:#e76624;--s3:#00a888;--warn:#f0b060;--btn:#1a5fb4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:48rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+nav a{display:inline-block;padding:.35rem 0}
+nav a[aria-current=page]{font-weight:700;text-decoration:none;color:var(--fg)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+h1{font-size:1.7rem;line-height:1.25;margin:1rem 0 .5rem}
+h2{font-size:1.3rem;margin:2rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+.lead{font-size:1.1rem}
+.box{background:var(--box);border-left:4px solid var(--s1);padding:.6rem 1rem;margin:1rem 0}
+.limits{border-left-color:var(--warn)}
+.synthetic-label{font-weight:700;color:var(--warn)}
+.table-wrap{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;font-weight:600;padding:.3rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.chosen{background:var(--box)}
+figure{margin:1rem 0}
+figcaption{color:var(--fg2);font-size:.9rem}
+svg.chart{width:100%;height:auto;display:block}
+svg .grid line{stroke:var(--grid);stroke-width:1}
+svg .axis text,svg .row-label,svg .value,svg .direct,svg .ref-label,svg .synthetic-tag{fill:var(--fg2);font-size:12px}
+svg .row-label,svg .value,svg .direct{fill:var(--fg)}
+svg .synthetic-tag{font-weight:700;fill:var(--warn)}
+svg .ref{stroke:var(--fg2);stroke-dasharray:4 4;stroke-width:1.5}
+svg .mark line{stroke-width:2.5}
+svg .s1 line,svg .s1 polyline{stroke:var(--s1)} svg .s1 circle{fill:var(--s1);stroke:var(--bg);stroke-width:2}
+svg .s2 line,svg .s2 polyline{stroke:var(--s2)} svg .s2 circle{fill:var(--s2);stroke:var(--bg);stroke-width:2}
+svg .s3 line,svg .s3 polyline{stroke:var(--s3)} svg .s3 circle{fill:var(--s3);stroke:var(--bg);stroke-width:2}
+svg .line polyline{fill:none;stroke-width:2}
+svg .dots circle{fill:var(--s1);fill-opacity:.35;stroke:none}
+svg .hit{fill:transparent}
+svg .mark:hover circle{r:8}
+form{margin:1rem 0}
+fieldset{border:1px solid var(--rule);margin:0 0 1rem;padding:.6rem 1rem}
+legend{font-weight:600;padding:0 .3rem}
+label{display:inline-block;margin:.2rem 1rem .2rem 0}
+input[type=number],input[type=text],textarea{font:inherit;padding:.3rem .4rem;border:1px solid var(--fg2);border-radius:4px;background:var(--bg);color:var(--fg)}
+input[type=number]{width:7rem}
+textarea{width:100%;min-height:6rem}
+button{font:inherit;padding:.45rem 1rem;border:1px solid var(--btn);border-radius:4px;background:var(--btn);color:#fff;cursor:pointer}
+.radio-list label{display:block}
+.error{color:var(--warn);font-weight:600}
+.headline{font-size:1.1rem}
+.small{font-size:.88rem;color:var(--fg2)}
+footer{border-top:1px solid var(--rule);margin-top:2.5rem;padding-bottom:2rem;font-size:.88rem;color:var(--fg2)}
+footer p{margin:.5rem 0}
+code{font-size:.9em}
+code,a{overflow-wrap:anywhere}
+</style></head><body><header><nav aria-label="Pages"><ul><li><a href="index.html">Overview</a></li><li><a href="stats.html">Games needed</a></li><li><a href="splits.html">Season halves</a></li><li><a href="tool.html">Your record</a></li><li><a href="sales.html" aria-current=page>Sales teams (Synthetic data)</a></li><li><a href="method.html">Method and sources</a></li></ul></nav></header><main id="main">
+<h1>Sales teams: how many deals before a close rate means something?</h1>
+<p class="synthetic-label">Synthetic data. Every company, rep and number on this page is made up by a seeded generator.</p>
+<p>Each fictional company has 40 reps. Each rep works 10 deals a month for 12 months, 120 deals in
+a year, with a true close rate drawn around 30%. The generator plants how much of the spread in a
+year's close rates is skill. The estimators see only the monthly wins and must recover it.</p>
+<h2>The check, on a seed the method was not tuned on</h2>
+<p>The method was frozen on tuning seed 3511 (method methodA2, chosen by
+the rule written before any run), then scored once on held-out seed 3529, 500 companies per
+setting. Pass rule: the average estimate within 0.03 of the planted share, and a lower mean absolute
+error than the baseline. The baseline takes the correlation between the first and second half year
+as the skill share. That is biased low by construction, because each half has only 60 deals.</p>
+<div class="table-wrap"><table><caption>Held-out seed results (Synthetic data)</caption><thead><tr><th scope="col">Planted skill share</th><th scope="col" class=num>Planted deals for equal weight</th><th scope="col" class=num>Average estimate</th><th scope="col" class=num>Bias</th><th scope="col" class=num>Method error (MAE)</th><th scope="col" class=num>Split-half SB error</th><th scope="col" class=num>Baseline error</th><th scope="col">Passed</th></tr></thead><tbody><tr><th scope="row">20%</th><td class=num>480</td><td class=num>21.8%</td><td class=num>+0.0178</td><td class=num>0.129</td><td class=num>0.162</td><td class=num>0.122</td><td>no</td></tr><tr><th scope="row">40%</th><td class=num>180</td><td class=num>40.0%</td><td class=num>-0.0002</td><td class=num>0.107</td><td class=num>0.148</td><td class=num>0.168</td><td>yes</td></tr><tr><th scope="row">60%</th><td class=num>80</td><td class=num>60.0%</td><td class=num>-0.0002</td><td class=num>0.073</td><td class=num>0.105</td><td class=num>0.184</td><td>yes</td></tr><tr><th scope="row">80%</th><td class=num>30</td><td class=num>80.2%</td><td class=num>+0.0023</td><td class=num>0.035</td><td class=num>0.053</td><td class=num>0.141</td><td>yes</td></tr></tbody></table></div>
+<p><strong>The method passed at 40%, 60%, 80% and did not pass at 20%. At a planted share of 20% the plain baseline had a lower mean absolute error than the method. There the method's estimates vary more from company to company (SD 0.149 against 0.125), and that outweighs the baseline's downward bias (-0.068). The split-half with Spearman-Brown never beat the method.</strong></p>
+<figure><svg class="chart" viewBox="0 0 640 300" role="img" aria-labelledby="syn-mae-t syn-mae-d" xmlns="http://www.w3.org/2000/svg"><title id="syn-mae-t">Synthetic data: estimator error by planted skill share</title><desc id="syn-mae-d">Synthetic data. Mean absolute error of three skill share estimators on the held-out seed, 500 fictional companies per planted share. Lower is better.</desc><text class="synthetic-tag" x="56" y="16">Synthetic data</text><g class="grid"><line x1="56" x2="470" y1="250.0" y2="250.0"/><line x1="56" x2="470" y1="206.8" y2="206.8"/><line x1="56" x2="470" y1="163.6" y2="163.6"/><line x1="56" x2="470" y1="120.4" y2="120.4"/><line x1="56" x2="470" y1="77.2" y2="77.2"/><line x1="56" x2="470" y1="34.0" y2="34.0"/></g><g class="axis"><text x="48" y="254.0" text-anchor="end">0.00</text><text x="48" y="210.8" text-anchor="end">0.05</text><text x="48" y="167.6" text-anchor="end">0.10</text><text x="48" y="124.4" text-anchor="end">0.15</text><text x="48" y="81.2" text-anchor="end">0.20</text><text x="48" y="38.0" text-anchor="end">0.25</text><text x="107.8" y="268" text-anchor="middle">20%</text><text x="211.2" y="268" text-anchor="middle">40%</text><text x="314.8" y="268" text-anchor="middle">60%</text><text x="418.2" y="268" text-anchor="middle">80%</text><text x="263.0" y="290" text-anchor="middle">planted skill share</text><text x="14" y="142.0" text-anchor="middle" transform="rotate(-90 14 142.0)">mean absolute error</text></g><g class="line s1"><polyline points="107.8,138.9 211.2,157.5 314.8,186.9 418.2,219.6"/></g><g class="mark s1"><title>variance method A2, planted 20%: mean absolute error 0.129</title><circle cx="107.8" cy="138.9" r="5"/></g><g class="mark s1"><title>variance method A2, planted 40%: mean absolute error 0.107</title><circle cx="211.2" cy="157.5" r="5"/></g><g class="mark s1"><title>variance method A2, planted 60%: mean absolute error 0.073</title><circle cx="314.8" cy="186.9" r="5"/></g><g class="mark s1"><title>variance method A2, planted 80%: mean absolute error 0.035</title><circle cx="418.2" cy="219.6" r="5"/></g><text class="direct" x="428.2" y="223.6">variance method A2</text><g class="line s2"><polyline points="107.8,110.0 211.2,121.9 314.8,159.6 418.2,204.0"/></g><g class="mark s2"><title>split-half, Spearman-Brown, planted 20%: mean absolute error 0.162</title><circle cx="107.8" cy="110.0" r="5"/></g><g class="mark s2"><title>split-half, Spearman-Brown, planted 40%: mean absolute error 0.148</title><circle cx="211.2" cy="121.9" r="5"/></g><g class="mark s2"><title>split-half, Spearman-Brown, planted 60%: mean absolute error 0.105</title><circle cx="314.8" cy="159.6" r="5"/></g><g class="mark s2"><title>split-half, Spearman-Brown, planted 80%: mean absolute error 0.053</title><circle cx="418.2" cy="204.0" r="5"/></g><text class="direct" x="428.2" y="208.0">split-half, Spearman-Brown</text><g class="line s3"><polyline points="107.8,144.8 211.2,104.5 314.8,91.0 418.2,128.1"/></g><g class="mark s3"><title>baseline: raw split-half r, planted 20%: mean absolute error 0.122</title><circle cx="107.8" cy="144.8" r="5"/></g><g class="mark s3"><title>baseline: raw split-half r, planted 40%: mean absolute error 0.168</title><circle cx="211.2" cy="104.5" r="5"/></g><g class="mark s3"><title>baseline: raw split-half r, planted 60%: mean absolute error 0.184</title><circle cx="314.8" cy="91.0" r="5"/></g><g class="mark s3"><title>baseline: raw split-half r, planted 80%: mean absolute error 0.141</title><circle cx="418.2" cy="128.1" r="5"/></g><text class="direct" x="428.2" y="132.1">baseline: raw split-half r</text></svg>
+<figcaption>Synthetic data. Mean absolute error by planted share on held-out seed 3529;
+lower is better. Blue: the variance method (A2). Orange: split-half with Spearman-Brown. Green: the
+baseline. Values are in the table above.</figcaption></figure>
+<h2>Planted drift</h2>
+<p>In one more setting each rep's true rate moves at month 7. As expected, the first and second half
+correlation fell below the odd and even month correlation (average 0.401 against
+0.445): a first and second half split counts real change as luck.</p>
+<h2>Try one company</h2>
+<form id="demo-form">
+<label for="demo-share">Planted skill share <input id="demo-share" type="range" min="0.2" max="0.8" step="0.05" value="0.6"> <output id="demo-share-out" for="demo-share">60%</output></label>
+<label for="demo-seed">Seed (0 to 4,294,967,295) <input id="demo-seed" type="number" min="0" max="4294967295" step="1" value="7"></label>
+<button type="submit">Generate</button>
+<button type="button" id="demo-csv">Download this team (CSV, Synthetic data)</button>
+</form>
+<div id="demo-result" aria-live="polite"></div>
+<details><summary>Tuning seed results (seed 3511)</summary>
+<div class="table-wrap"><table><caption>Tuning seed mean absolute error (Synthetic data)</caption><thead><tr><th scope="col">Planted share</th><th scope="col" class=num>Method A</th><th scope="col" class=num>Method A2</th><th scope="col" class=num>Baseline</th></tr></thead><tbody><tr><th scope="row">20%</th><td class=num>0.121</td><td class=num>0.128</td><td class=num>0.125</td></tr><tr><th scope="row">40%</th><td class=num>0.118</td><td class=num>0.114</td><td class=num>0.176</td></tr><tr><th scope="row">60%</th><td class=num>0.077</td><td class=num>0.073</td><td class=num>0.177</td></tr><tr><th scope="row">80%</th><td class=num>0.040</td><td class=num>0.039</td><td class=num>0.131</td></tr><tr><th scope="row">60% with drift</th><td class=num>0.073</td><td class=num>0.071</td><td class=num>0.207</td></tr></tbody></table></div>
+<p>A2 had the lower error averaged over the four plain settings (0.0886 against 0.0890), so it was frozen.</p>
+</details>
+<p><a href="data/synthetic_holdout.csv">Download the held-out results (CSV, Synthetic data)</a>.</p>
+<div class="box limits"><p><strong>Limits.</strong> The reps' skill is fixed, deals are independent and
+every rep gets the same number. Real sales have territories, deal sizes, seasons and turnover, all
+of which make a year of results less reliable than here.</p></div>
+</main><footer><p class="synthetic-label">Synthetic data: the sales teams, companies and reps on this site are made up by a seeded generator. Fictional names only.</p><p>Built from a local download; this page loads nothing from the network. Plans, decisions and every claim with its test are in the repository files PLAN.md, DECISIONS.md, DEVIATIONS.md and README.md.</p></footer><script id="luck-math">window.LuckMath = (function () {
+// Luck or Skill: the browser math. Pure functions, no imports, no DOM, no network.
+//
+// Random numbers: xoshiro128** (Blackman and Vigna, 2018), seeded by running splitmix32
+// four times on a 32 bit seed. A uniform is the 32 bit output divided by 2^32.
+// The Python reference in src/luck_or_skill/reference.py implements the same functions;
+// tests/test_parity.py requires the two to agree.
+
+const TWO32 = 4294967296;
+
+function splitmix32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a = (a + 0x9e3779b9) >>> 0;
+    let t = a ^ (a >>> 16);
+    t = Math.imul(t, 0x21f0aaad);
+    t = t ^ (t >>> 15);
+    t = Math.imul(t, 0x735a2d97);
+    t = t ^ (t >>> 15);
+    return t >>> 0;
+  };
+}
+
+function rotl(x, k) {
+  return ((x << k) | (x >>> (32 - k))) >>> 0;
+}
+
+function xoshiro128ss(state) {
+  let [s0, s1, s2, s3] = state.map((v) => v >>> 0);
+  if ((s0 | s1 | s2 | s3) === 0) s0 = 1;
+  return function next() {
+    const result = Math.imul(rotl(Math.imul(s1, 5) >>> 0, 7), 9) >>> 0;
+    const t = (s1 << 9) >>> 0;
+    s2 = (s2 ^ s0) >>> 0;
+    s3 = (s3 ^ s1) >>> 0;
+    s1 = (s1 ^ s2) >>> 0;
+    s0 = (s0 ^ s3) >>> 0;
+    s2 = (s2 ^ t) >>> 0;
+    s3 = rotl(s3, 11);
+    return result;
+  };
+}
+
+function makeRng(seed) {
+  const sm = splitmix32(seed);
+  const next = xoshiro128ss([sm(), sm(), sm(), sm()]);
+  return { nextU32: next, uniform: () => next() / TWO32 };
+}
+
+// ---------- special functions ----------
+
+const LANCZOS = [
+  0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+  -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6,
+  1.5056327351493116e-7,
+];
+
+function lgamma(x) {
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+  x -= 1;
+  let a = LANCZOS[0];
+  const t = x + 7.5;
+  for (let i = 1; i < 9; i++) a += LANCZOS[i] / (x + i);
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+
+function betacf(x, a, b) {
+  const FPMIN = 1e-300;
+  const qab = a + b;
+  const qap = a + 1;
+  const qam = a - 1;
+  let c = 1;
+  let d = 1 - (qab * x) / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= 1000; m++) {
+    const m2 = 2 * m;
+    let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c;
+    if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    h *= d * c;
+    aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < FPMIN) d = FPMIN;
+    c = 1 + aa / c;
+    if (Math.abs(c) < FPMIN) c = FPMIN;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 1e-15) break;
+  }
+  return h;
+}
+
+// Regularized incomplete beta I_x(a, b).
+function betaInc(x, a, b) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const lbt = lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x);
+  const bt = Math.exp(lbt);
+  if (x < (a + 1) / (a + b + 2)) return (bt * betacf(x, a, b)) / a;
+  return 1 - (bt * betacf(1 - x, b, a)) / b;
+}
+
+// Quantile of Beta(a, b) by bisection: deterministic, 100 halvings of [0, 1].
+function betaQuantile(p, a, b) {
+  if (p <= 0) return 0;
+  if (p >= 1) return 1;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    if (betaInc(mid, a, b) < p) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+// ---------- the record ----------
+
+const Z95 = 1.959963984540054;
+
+function wilson(w, n, z = Z95) {
+  if (n <= 0) return null;
+  const p = w / n;
+  const z2 = z * z;
+  const denom = 1 + z2 / n;
+  const center = (p + z2 / (2 * n)) / denom;
+  const half = (z / denom) * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n));
+  return [Math.max(0, center - half), Math.min(1, center + half)];
+}
+
+// Beta prior with mean mu and SD sd. Its a + b is the games for equal weight, M'.
+function priorFromSpread(mu, sd) {
+  if (!(mu > 0 && mu < 1)) return { error: "The average rate must be between 0 and 1." };
+  if (!(sd > 0)) return { error: "The spread must be above 0." };
+  if (sd * sd >= mu * (1 - mu)) return { error: "The spread is too large for that average." };
+  const m = (mu * (1 - mu)) / (sd * sd) - 1;
+  return { a: mu * m, b: (1 - mu) * m, m };
+}
+
+function gamesFor(m, reliability) {
+  return (m * reliability) / (1 - reliability);
+}
+
+// P(X >= k) for X ~ Binomial(n, p), summed in log space.
+function binomTailAtLeast(k, n, p) {
+  if (k <= 0) return 1;
+  if (k > n) return 0;
+  if (p <= 0) return 0;
+  if (p >= 1) return 1;
+  const lnc = lgamma(n + 1);
+  const lp = Math.log(p);
+  const lq = Math.log(1 - p);
+  let total = 0;
+  for (let j = k; j <= n; j++) {
+    total += Math.exp(lnc - lgamma(j + 1) - lgamma(n - j + 1) + j * lp + (n - j) * lq);
+  }
+  return Math.min(1, total);
+}
+
+// P(X <= k) for X ~ Binomial(n, p), summed directly so tiny tails keep their precision
+// (1 minus the upper tail would lose them).
+function binomTailAtMost(k, n, p) {
+  if (k < 0) return 0;
+  if (k >= n) return 1;
+  if (p <= 0) return 1;
+  if (p >= 1) return 0;
+  const lnc = lgamma(n + 1);
+  const lp = Math.log(p);
+  const lq = Math.log(1 - p);
+  let total = 0;
+  for (let j = 0; j <= k; j++) {
+    total += Math.exp(lnc - lgamma(j + 1) - lgamma(n - j + 1) + j * lp + (n - j) * lq);
+  }
+  return Math.min(1, total);
+}
+
+// The luck replay simulates every game; above this many games it is skipped (it would
+// block the page for seconds), and the page says so.
+const REPLAY_MAX_GAMES = 5000;
+
+function checkRecord(w, l) {
+  if (!Number.isInteger(w) || !Number.isInteger(l)) return "Wins and losses must be whole numbers.";
+  if (w < 0 || l < 0) return "Wins and losses cannot be negative.";
+  if (w + l === 0) return "Enter at least one game.";
+  if (w + l > 100000) return "Enter at most 100,000 games.";
+  return null;
+}
+
+function recordSummary(w, l, mu, sd) {
+  const err = checkRecord(w, l);
+  if (err) return { error: err };
+  const prior = priorFromSpread(mu, sd);
+  if (prior.error) return { error: prior.error };
+  const n = w + l;
+  const a = prior.a + w;
+  const b = prior.b + l;
+  const skill = n / (n + prior.m);
+  // Where 95% of the field's true rates sit, and whether the record's own 95% interval
+  // overlaps it. If not, the record does not fit the chosen field.
+  const field95 = [betaQuantile(0.025, prior.a, prior.b), betaQuantile(0.975, prior.a, prior.b)];
+  const wil = wilson(w, n);
+  return {
+    n,
+    mu,
+    raw: w / n,
+    wilson95: wil,
+    priorM: prior.m,
+    postMean: a / (a + b),
+    range80: [betaQuantile(0.1, a, b), betaQuantile(0.9, a, b)],
+    range95: [betaQuantile(0.025, a, b), betaQuantile(0.975, a, b)],
+    skillShare: skill,
+    luckShare: 1 - skill,
+    games: { "0.5": prior.m, "0.7": gamesFor(prior.m, 0.7), "0.8": gamesFor(prior.m, 0.8) },
+    tailIfAverage: binomTailAtLeast(w, n, mu),
+    tailDirection: w / n >= mu ? "at least" : "at most",
+    tailAsExtreme: w / n >= mu ? binomTailAtLeast(w, n, mu) : binomTailAtMost(w, n, mu),
+    fieldRange95: field95,
+    fits: !(wil[1] < field95[0] || wil[0] > field95[1]),
+  };
+}
+
+// Parse "wins losses" lines. Returns { records, errors }.
+function parseRecords(text) {
+  const records = [];
+  const errors = [];
+  const lines = String(text).split(/\r?\n/);
+  lines.forEach((line, i) => {
+    const t = line.trim();
+    if (!t) return;
+    const parts = t.split(/[\s,;]+/).filter(Boolean);
+    const nums = parts.map(Number);
+    if (parts.length !== 2 || parts.some((v) => !/^\d+$/.test(v))) {
+      errors.push(`Line ${i + 1}: expected two whole numbers, wins and losses.`);
+      return;
+    }
+    records.push(nums);
+  });
+  return { records, errors };
+}
+
+// The variance method on a list of [wins, losses] records (PLAN.md section 8).
+function estimateSpread(records) {
+  const use = records.filter(([w, l]) => w + l >= 2);
+  if (use.length < 3) return { error: "Paste at least 3 records, each with at least 2 games." };
+  const xs = use.map(([w, l]) => w / (w + l));
+  const k = xs.length;
+  const mean = xs.reduce((s, x) => s + x, 0) / k;
+  let ss = 0;
+  for (const x of xs) ss += (x - mean) * (x - mean);
+  const obs = ss / (k - 1);
+  let noise = 0;
+  use.forEach(([w, l], i) => {
+    const n = w + l;
+    noise += (xs[i] * (1 - xs[i])) / (n - 1);
+  });
+  noise /= k;
+  const tau2 = obs - noise;
+  const out = { count: k, mu: mean, obs, noise, tau2 };
+  if (!(tau2 > 0) || !(mean > 0 && mean < 1)) {
+    out.sd = null;
+    out.note = "These records are no more spread out than luck alone would make them.";
+    return out;
+  }
+  out.sd = Math.sqrt(tau2);
+  out.skillShare = tau2 / obs;
+  return out;
+}
+
+// Seeded luck replay: k seasons of n games at a fixed rate. Percentiles use the
+// order statistic at floor(q (k - 1)).
+function luckReplay(seed, rate, n, k = 1000) {
+  const rng = makeRng(seed);
+  const wins = new Array(k);
+  for (let s = 0; s < k; s++) {
+    let won = 0;
+    for (let g = 0; g < n; g++) if (rng.uniform() < rate) won++;
+    wins[s] = won;
+  }
+  const sorted = wins.slice().sort((x, y) => x - y);
+  const at = (q) => sorted[Math.floor(q * (k - 1))];
+  return { p10: at(0.1), p50: at(0.5), p90: at(0.9), first: wins.slice(0, 5) };
+}
+
+// ---------- synthetic sales teams (Synthetic data) ----------
+
+const SALES = { reps: 40, months: 12, perMonth: 10, mu: 0.3 };
+
+function plantedSigma2(share, n, mu) {
+  return (share * mu * (1 - mu)) / (n * (1 - share) + share);
+}
+
+function companySeed(seed, setting, company) {
+  return (Math.imul(seed >>> 0, 1000003) + Math.imul(setting, 10007) + company) >>> 0;
+}
+
+// One fictional company: wins[rep][month]. drift adds a shift at month 7.
+function generateTeam(seed, share, opts = {}) {
+  const o = { ...SALES, drift: false, ...opts };
+  const n = o.months * o.perMonth;
+  const sigma = Math.sqrt(plantedSigma2(share, n, o.mu));
+  const rng = makeRng(seed);
+  const root3 = Math.sqrt(3);
+  const p = [];
+  for (let i = 0; i < o.reps; i++) {
+    const z = (rng.uniform() + rng.uniform() + rng.uniform() + rng.uniform() - 2) * root3;
+    p.push(o.mu + sigma * z);
+  }
+  const shift = [];
+  for (let i = 0; i < o.reps; i++) {
+    if (!o.drift) {
+      shift.push(0);
+      continue;
+    }
+    const z = (rng.uniform() + rng.uniform() + rng.uniform() + rng.uniform() - 2) * root3;
+    shift.push(0.5 * sigma * z);
+  }
+  const wins = [];
+  for (let i = 0; i < o.reps; i++) {
+    const row = [];
+    for (let m = 0; m < o.months; m++) {
+      const rate = m >= 6 ? p[i] + shift[i] : p[i];
+      let won = 0;
+      for (let d = 0; d < o.perMonth; d++) if (rng.uniform() < rate) won++;
+      row.push(won);
+    }
+    wins.push(row);
+  }
+  return { wins, sigma };
+}
+
+function pearson(a, b) {
+  const k = a.length;
+  const ma = a.reduce((s, v) => s + v, 0) / k;
+  const mb = b.reduce((s, v) => s + v, 0) / k;
+  let sab = 0;
+  let saa = 0;
+  let sbb = 0;
+  for (let i = 0; i < k; i++) {
+    sab += (a[i] - ma) * (b[i] - mb);
+    saa += (a[i] - ma) * (a[i] - ma);
+    sbb += (b[i] - mb) * (b[i] - mb);
+  }
+  return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : 0;
+}
+
+const clip01 = (v) => Math.min(1, Math.max(0, v));
+
+// Estimators on one company (PLAN.md section 7). wins[rep][month], perMonth deals a month.
+function estimateTeam(wins, perMonth = SALES.perMonth) {
+  const reps = wins.length;
+  const months = wins[0].length;
+  const n = months * perMonth;
+  const half = (months / 2) * perMonth;
+  const sum = (row, from, to) => row.slice(from, to).reduce((s, v) => s + v, 0);
+  const x = wins.map((row) => sum(row, 0, months) / n);
+  const mean = x.reduce((s, v) => s + v, 0) / reps;
+  let ss = 0;
+  for (const v of x) ss += (v - mean) * (v - mean);
+  const obs = ss / (reps - 1);
+  let noise = 0;
+  for (const v of x) noise += (v * (1 - v)) / (n - 1);
+  noise /= reps;
+  const ratio = obs > 0 ? noise / obs : Infinity;
+  const first = wins.map((row) => sum(row, 0, months / 2) / half);
+  const second = wins.map((row) => sum(row, months / 2, months) / half);
+  const odd = wins.map((row) => row.filter((_, m) => m % 2 === 0).reduce((s, v) => s + v, 0));
+  const even = wins.map((row) => row.filter((_, m) => m % 2 === 1).reduce((s, v) => s + v, 0));
+  const r = pearson(first, second);
+  const rOddEven = pearson(odd, even);
+  return {
+    methodA: clip01(1 - ratio),
+    methodA2: clip01(1 - (ratio * (reps - 3)) / (reps - 1)),
+    splitSB: clip01(r > 0 ? (2 * r) / (1 + r) : 0),
+    baseline: clip01(r),
+    r,
+    rOddEven,
+    gamesEqual: noise > 0 && obs - noise > 0 ? (noise * n) / (obs - noise) : Infinity,
+  };
+}
+
+return { splitmix32, xoshiro128ss, makeRng, lgamma, betaInc, betaQuantile, Z95, wilson, priorFromSpread, gamesFor, binomTailAtLeast, binomTailAtMost, REPLAY_MAX_GAMES, checkRecord, recordSummary, parseRecords, estimateSpread, luckReplay, SALES, plantedSigma2, companySeed, generateTeam, estimateTeam };
+})();</script><script id="luck-view">window.LuckView = (function () {
+// Luck or Skill: text and HTML for the browser pages. Pure functions of plain objects,
+// no imports, no DOM. The page glue in ui.js calls these with results from luck.mjs.
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function pct(x, digits = 0) {
+  if (x === null || x === undefined || !Number.isFinite(x)) return "n/a";
+  return `${(100 * x).toFixed(digits)}%`;
+}
+
+// Display rules for the record tool, set after review (DEVIATIONS.md V7): never print
+// 0% or 100% for a value strictly between 0 and 1, never print a zero-width interval,
+// and give both ends of an interval the same number of decimals.
+const MAX_DIGITS = 3;
+
+function fixed(x, d) {
+  return (100 * x).toFixed(d);
+}
+
+// A rate strictly between 0 and 1, shown with as many decimals (from `digits` up to 3)
+// as it takes not to read as 0% or 100%.
+function rate(x, digits = 1) {
+  if (x === null || x === undefined || !Number.isFinite(x)) return "n/a";
+  if (x <= 0 || x >= 1) return pct(x, 0);
+  for (let d = digits; d <= MAX_DIGITS; d++) {
+    const s = fixed(x, d);
+    if (Number(s) > 0 && Number(s) < 100) return `${s}%`;
+  }
+  return x > 0.5 ? `above ${(100 - 10 ** -MAX_DIGITS).toFixed(MAX_DIGITS)}%` : `below ${(10 ** -MAX_DIGITS).toFixed(MAX_DIGITS)}%`;
+}
+
+// An interval of rates. Both ends get the same number of decimals: the fewest (from
+// `digits` up to 3) at which the ends differ and neither reads as 0% or 100% unless it
+// is exactly 0 or 1. If no such precision exists, a one-sided bound is shown instead.
+function range(lo, hi, digits = 0) {
+  if (![lo, hi].every(Number.isFinite)) return "n/a";
+  for (let d = digits; d <= MAX_DIGITS; d++) {
+    const a = fixed(lo, d);
+    const b = fixed(hi, d);
+    const okLo = Number(a) > 0 || lo === 0;
+    const okHi = Number(b) < 100 || hi === 1;
+    if (okLo && okHi && Number(a) < Number(b)) {
+      const right = hi === 1 ? "100" : b;
+      const left = lo === 0 ? "0" : a;
+      return `${left}% to ${right}%`;
+    }
+  }
+  const f = 10 ** MAX_DIGITS;
+  if (hi > 0.5) return `above ${(Math.floor(lo * 100 * f) / f).toFixed(MAX_DIGITS)}%`;
+  return `below ${(Math.ceil(hi * 100 * f) / f).toFixed(MAX_DIGITS)}%`;
+}
+
+function games(m) {
+  if (m === null || m === undefined || !Number.isFinite(m)) return "not reached";
+  if (m < 1) return "less than 1";
+  if (m >= 10) return Math.round(m).toLocaleString("en-US");
+  return m.toFixed(1);
+}
+
+// "58 games", "9.5 games", "less than 1 game".
+function gamesPhrase(m) {
+  const g = games(m);
+  if (g === "not reached") return "no number of games";
+  return g === "less than 1" ? "less than 1 game" : `${g} games`;
+}
+
+function gamesWord(n) {
+  return `${n.toLocaleString("en-US")} ${n === 1 ? "game" : "games"}`;
+}
+
+function sd(x) {
+  if (!Number.isFinite(x)) return "n/a";
+  return x >= 0.01 ? x.toFixed(3) : x.toPrecision(2);
+}
+
+function share(x) {
+  // Probabilities: never print 0% or 100% for something that is merely small or large.
+  if (!Number.isFinite(x)) return "n/a";
+  if (x < 0.001) return "less than 0.1%";
+  if (x > 0.999) return "more than 99.9%";
+  if (x < 0.1) return `${(100 * x).toFixed(1)}%`;
+  return `${Math.round(100 * x)}%`;
+}
+
+// The custom field's declared limits, enforced (the form is novalidate so the page can
+// explain the problem in words).
+const CUSTOM_LIMITS = { muMin: 0.01, muMax: 0.99, sdMin: 0.005, sdMax: 0.45 };
+
+function checkCustomField(mu, sdv) {
+  const L = CUSTOM_LIMITS;
+  if (!Number.isFinite(mu) || mu < L.muMin || mu > L.muMax) {
+    return `The custom average must be a number from ${L.muMin} to ${L.muMax}.`;
+  }
+  if (!Number.isFinite(sdv) || sdv < L.sdMin || sdv > L.sdMax) {
+    return `The custom spread (SD) must be a number from ${L.sdMin} to ${L.sdMax}.`;
+  }
+  if (sdv * sdv >= mu * (1 - mu)) return "The custom spread is too large for that average.";
+  return null;
+}
+
+const SEED_MAX = 4294967295;
+
+// The replay seed: a whole number from 0 to 2^32 - 1, so the seed shown is the seed used.
+function parseSeed(raw) {
+  const s = String(raw).trim();
+  if (!/^\d+$/.test(s) || Number(s) > SEED_MAX) {
+    return { error: `The seed must be a whole number from 0 to ${SEED_MAX.toLocaleString("en-US")}.` };
+  }
+  return { seed: Number(s) };
+}
+
+// How the distance from average splits into luck and skill, or why it can't be read.
+function luckSplit(s) {
+  if (!s.fits) {
+    return (
+      "The split between luck and skill can't be read from this record, because the record " +
+      "does not fit the chosen field (see the warning above)."
+    );
+  }
+  if (s.raw === s.mu) {
+    return (
+      "Your record is exactly at the field average, so there is no distance from average to " +
+      "split into luck and skill."
+    );
+  }
+  if (s.luckShare > 0.99) {
+    return (
+      `In a field this even, skill and luck weigh the same only after ${gamesPhrase(s.games["0.5"])}, ` +
+      `so the split between luck and skill can't be read from a record of ${gamesWord(s.n)}: ` +
+      "nearly all of its distance from average would be luck whatever your skill."
+    );
+  }
+  if (s.luckShare < 0.01) {
+    return (
+      `At ${gamesWord(s.n)} the record outweighs the field: less than 1% of its distance from ` +
+      "average is likely luck."
+    );
+  }
+  const luckWord = s.luckShare >= 0.5 ? "more luck than skill" : "more skill than luck";
+  return (
+    `Of the distance between your record and the field average, about <strong>${pct(s.luckShare)}</strong>` +
+    ` is likely luck and ${pct(s.skillShare)} skill: ${luckWord} at ${gamesWord(s.n)}.`
+  );
+}
+
+function misfitHtml(s, others) {
+  if (s.fits) return "";
+  const where = s.raw > s.mu ? "far above" : "far below";
+  const fitting = others.filter((o) => o.fits).map((o) => escapeHtml(o.name));
+  const advice = fitting.length
+    ? ` It does fit: ${fitting.join("; ")}.`
+    : " None of the fields on this page fits it; try a custom field with a wider spread.";
+  return (
+    `<p class="error" role="alert">This record does not fit the chosen field. On its own it puts ` +
+    `your rate at ${range(s.wilson95[0], s.wilson95[1])}, ${where} the range where 95% of this ` +
+    `field's true rates sit (${range(s.fieldRange95[0], s.fieldRange95[1])}). The estimate below ` +
+    `assumes you belong to this field, so it is pulled toward an average that does not describe ` +
+    `you.${advice}</p>`
+  );
+}
+
+// The main result for one record in one field. `others` lists the other fields with
+// whether the record fits each, for the advice in the misfit warning.
+function summaryHtml(s, others = []) {
+  if (s.error) return `<p class="error" role="alert">${escapeHtml(s.error)}</p>`;
+  return [
+    misfitHtml(s, others),
+    `<p class="headline">Best estimate of your true rate: <strong>${rate(s.postMean, 1)}</strong>`,
+    ` (80% range ${range(s.range80[0], s.range80[1])}; 95% range ${range(s.range95[0], s.range95[1])}).</p>`,
+    `<p>Your record alone says ${rate(s.raw, 1)}, with a 95% Wilson interval of ${range(s.wilson95[0], s.wilson95[1])}.`,
+    " The estimate above pulls that toward the field average, because records in this field are part luck.</p>",
+    `<p>${luckSplit(s)}</p>`,
+    `<p>In this field, skill and luck weigh the same after <strong>${gamesPhrase(s.games["0.5"])}</strong>;`,
+    ` a reliability of 0.7 takes ${games(s.games["0.7"])} and 0.8 takes ${games(s.games["0.8"])}.</p>`,
+    `<p>If your true rate were exactly the field average (${rate(s.mu, 1)}), a record`,
+    ` ${s.tailDirection === "at least" ? "this good or better" : "this poor or worse"}`,
+    ` would still happen ${share(s.tailAsExtreme)} of the time.</p>`,
+  ].join("");
+}
+
+function luckCell(s) {
+  if (!s.fits) return "does not fit";
+  if (s.raw === s.mu) return "no distance";
+  if (s.luckShare > 0.99) return "can't be read";
+  if (s.luckShare < 0.01) return "less than 1%";
+  return pct(s.luckShare);
+}
+
+// One row per field so the reader sees how much the answer moves with the field.
+function compareTableHtml(rows) {
+  const head =
+    "<tr><th scope=\"col\">Field</th><th scope=\"col\">Spread (SD)</th>" +
+    "<th scope=\"col\">Best estimate</th><th scope=\"col\">80% range</th>" +
+    "<th scope=\"col\">Likely luck</th><th scope=\"col\">Games for equal weight</th></tr>";
+  const body = rows
+    .map((r) => {
+      if (r.summary.error) {
+        return `<tr><th scope="row">${escapeHtml(r.name)}</th><td colspan="5">${escapeHtml(r.summary.error)}</td></tr>`;
+      }
+      const s = r.summary;
+      return (
+        `<tr${r.chosen ? ' class="chosen"' : ""}><th scope="row">${escapeHtml(r.name)}</th>` +
+        `<td>${sd(r.sd)}</td><td>${rate(s.postMean, 1)}</td>` +
+        `<td>${range(s.range80[0], s.range80[1])}</td><td>${luckCell(s)}</td>` +
+        `<td>${games(s.games["0.5"])}</td></tr>`
+      );
+    })
+    .join("");
+  return `<table><caption>The same record in different fields</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+
+function replayText(rep, n, seed, rateValue) {
+  return (
+    `With a true rate of ${rate(rateValue, 1)}, 1,000 simulated seasons of ${gamesWord(n)} ` +
+    `(seed ${seed}) gave between ${rep.p10} and ${rep.p90} wins in 8 seasons out of 10, ` +
+    `with ${rep.p50} in the middle. Same skill, different luck.`
+  );
+}
+
+function replaySkippedText(n, max) {
+  return (
+    `The luck replay simulates every game, so it runs for records of up to ${max.toLocaleString("en-US")} ` +
+    `games; this record has ${n.toLocaleString("en-US")}. The ranges above already show how little ` +
+    "luck moves a record this long."
+  );
+}
+
+function spreadText(est) {
+  if (est.error) return est.error;
+  if (est.sd === null) {
+    return `${est.count} records read. ${est.note} The tool will not invent a spread; pick another field.`;
+  }
+  return (
+    `${est.count} records read. Average ${rate(est.mu, 1)}; true spread (SD) ${sd(est.sd)}; ` +
+    `${pct(est.skillShare)} of the spread in these records is skill.`
+  );
+}
+
+// ---------- synthetic sales teams (Synthetic data) ----------
+
+function salesDemoHtml(est, planted, seed) {
+  const row = (name, v) =>
+    `<tr><th scope="row">${escapeHtml(name)}</th><td>${pct(v)}</td><td>${pct(v - planted)}</td></tr>`;
+  return [
+    `<p class="synthetic-label">Synthetic data. Fictional company, seed ${seed}.</p>`,
+    "<table><caption>Skill share estimates for one fictional company (Synthetic data)</caption>",
+    '<thead><tr><th scope="col">Estimator</th><th scope="col">Estimate</th><th scope="col">Minus planted</th></tr></thead><tbody>',
+    row("Variance method, corrected (A2, the frozen method)", est.methodA2),
+    row("Split-half with Spearman-Brown", est.splitSB),
+    row("Baseline: raw split-half r", est.baseline),
+    "</tbody></table>",
+    `<p>Planted share: ${pct(planted)}. Deals for equal weight estimated from this company: ${games(est.gamesEqual)}.`,
+    " One company of 40 reps is a small sample; the table on this page averages 500 companies per setting.</p>",
+  ].join("");
+}
+
+function salesCsv(wins, planted, seed) {
+  const lines = [
+    `# Synthetic data. Fictional sales team generated in the browser, seed ${seed}, planted skill share ${planted}.`,
+    "rep,month,deals,wins",
+  ];
+  wins.forEach((row, i) => {
+    row.forEach((w, m) => lines.push(`Rep ${String(i + 1).padStart(2, "0")},${m + 1},10,${w}`));
+  });
+  return `${lines.join("\n")}\n`;
+}
+
+return { escapeHtml, pct, rate, range, games, gamesPhrase, gamesWord, sd, share, CUSTOM_LIMITS, checkCustomField, SEED_MAX, parseSeed, luckSplit, misfitHtml, summaryHtml, compareTableHtml, replayText, replaySkippedText, spreadText, salesDemoHtml, salesCsv };
+})();</script><script id="luck-config">window.LUCK_CONFIG = {"presets": []};</script><script id="luck-ui">// Luck or Skill: page glue. Reads the form, calls LuckMath (luck.mjs) and LuckView
+// (view.mjs), writes the results. Nothing is sent anywhere: there is no network code.
+(function () {
+  "use strict";
+  var M = window.LuckMath;
+  var V = window.LuckView;
+  var cfg = window.LUCK_CONFIG || {};
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function readInt(id) {
+    var raw = byId(id).value.trim();
+    return /^\d+$/.test(raw) ? Number(raw) : NaN;
+  }
+
+  function fields() {
+    var list = cfg.presets.slice();
+    var mu = Number(byId("custom-mu").value);
+    var sd = Number(byId("custom-sd").value);
+    var customError = V.checkCustomField(mu, sd);
+    list.push({ key: "custom", name: "Custom field", mu: mu, sd: sd, error: customError });
+    var pasted = M.parseRecords(byId("pasted").value);
+    var est = M.estimateSpread(pasted.records);
+    var note = pasted.errors.length ? pasted.errors.join(" ") + " " : "";
+    byId("pasted-note").textContent = byId("pasted").value.trim() ? note + V.spreadText(est) : "";
+    if (!est.error && est.sd !== null) {
+      list.push({ key: "pasted", name: "Your pasted league", mu: est.mu, sd: est.sd });
+    }
+    return list;
+  }
+
+  function summarise(w, l, f) {
+    return f.error ? { error: f.error } : M.recordSummary(w, l, f.mu, f.sd);
+  }
+
+  function recordTool() {
+    var w = readInt("wins");
+    var l = readInt("losses");
+    var choice = document.querySelector('input[name="field"]:checked').value;
+    var list = fields();
+    var chosen = list.filter(function (f) {
+      return f.key === choice;
+    })[0];
+    var out = byId("result");
+    if (!chosen) {
+      out.innerHTML =
+        '<p class="error" role="alert">Paste at least 3 records that are more spread out than luck, or pick another field.</p>';
+      byId("compare").innerHTML = "";
+      byId("replay").textContent = "";
+      return;
+    }
+    var rows = list.map(function (f) {
+      return { name: f.name, sd: f.sd, chosen: f.key === choice, summary: summarise(w, l, f) };
+    });
+    var s = summarise(w, l, chosen);
+    var others = rows
+      .filter(function (r) {
+        return !r.chosen && !r.summary.error;
+      })
+      .map(function (r) {
+        return { name: r.name, fits: r.summary.fits };
+      });
+    out.innerHTML = V.summaryHtml(s, others);
+    byId("compare").innerHTML = s.error ? "" : V.compareTableHtml(rows);
+    byId("replay").textContent = "";
+    if (s.error) return;
+    if (s.n > M.REPLAY_MAX_GAMES) {
+      byId("replay").textContent = V.replaySkippedText(s.n, M.REPLAY_MAX_GAMES);
+      return;
+    }
+    var seed = V.parseSeed(byId("seed").value);
+    if (seed.error) {
+      byId("replay").textContent = seed.error;
+      return;
+    }
+    var rep = M.luckReplay(seed.seed, s.postMean, s.n, 1000);
+    byId("replay").textContent = V.replayText(rep, s.n, seed.seed, s.postMean);
+  }
+
+  var lastTeam = null;
+
+  function salesDemo() {
+    var planted = Number(byId("demo-share").value);
+    byId("demo-share-out").textContent = Math.round(planted * 100) + "%";
+    var parsed = V.parseSeed(byId("demo-seed").value);
+    if (parsed.error) {
+      lastTeam = null;
+      byId("demo-result").innerHTML = '<p class="error" role="alert">' + V.escapeHtml(parsed.error) + "</p>";
+      return;
+    }
+    var seed = parsed.seed;
+    var team = M.generateTeam(seed, planted);
+    lastTeam = { wins: team.wins, planted: planted, seed: seed };
+    byId("demo-result").innerHTML = V.salesDemoHtml(M.estimateTeam(team.wins), planted, seed);
+  }
+
+  function downloadCsv() {
+    if (!lastTeam) salesDemo();
+    if (!lastTeam) return;
+    var text = V.salesCsv(lastTeam.wins, lastTeam.planted, lastTeam.seed);
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+    a.download = "synthetic-sales-team-seed-" + lastTeam.seed + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  if (byId("record-form")) {
+    byId("record-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      recordTool();
+    });
+    byId("record-form").addEventListener("change", recordTool);
+    recordTool();
+  }
+  if (byId("demo-form")) {
+    byId("demo-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      salesDemo();
+    });
+    byId("demo-share").addEventListener("input", salesDemo);
+    byId("demo-csv").addEventListener("click", downloadCsv);
+    salesDemo();
+  }
+})();
+</script></body></html>

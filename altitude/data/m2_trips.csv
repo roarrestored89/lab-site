@@ -1,0 +1,13 @@
+# Source: Retrosheet (https://www.retrosheet.org/downloads/othercsvs.html), retrieved 2026-12-24.
+# Terms: https://www.retrosheet.org/notice.txt. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+comparison,pct,pct_lo,pct_hi
+"Primary, pooled",-0.58,-3.87,3.01
+"Primary, E2",5.03,-2.24,12.59
+"Primary, E3",-1.82,-5.98,2.55
+Home stand of 9 or more,0.11,-4.93,5.21
+Home stand under 7,-2.76,-6.42,0.68
+Trip games 1 to 3,-1.05,-2.34,0.27
+Trip games 4 to 6,1.01,-0.72,2.59
+Trip games 7 and later,0.62,-2.0,3.05
+Visitors after Denver,-0.28,-1.48,1.46
+"Team runs, A over B",-0.47,-7.54,7.39

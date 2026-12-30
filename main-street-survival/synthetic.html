@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic data. Synthetic test | Main Street Survival</title>
+<style>
+:root { --text: #1b1b1b; --muted: #4a4a4a; --bg: #ffffff; --link: #0a4d8c;
+  --rule: #c8c8c8; --note: #f3f1ea; --s1: #0a4d8c; --s5: #a64b00; --e5: #555555; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--rule); padding-top: 0.5rem; }
+header .site { font-weight: 700; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap;
+  gap: 0.25rem 1rem; }
+a { color: var(--link); }
+a:focus, button:focus, select:focus, summary:focus { outline: 3px solid #1b1b1b;
+  outline-offset: 2px; }
+h1 { font-size: 1.7rem; line-height: 1.25; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+.lede { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.limits { background: var(--note); border-left: 4px solid var(--muted); padding: 0.5rem 1rem;
+  margin: 1rem 0; }
+.limits p { margin: 0.25rem 0; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { border-bottom: 1px solid var(--rule); padding: 0.2rem 0.6rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; }
+.scroll { overflow-x: auto; }
+.verdict { font-weight: 700; }
+.claim { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+dl.facts dt { font-weight: 600; margin-top: 0.4rem; }
+dl.facts dd { margin-left: 0; }
+svg { max-width: 100%; height: auto; }
+svg text { font: 12px system-ui, -apple-system, Arial, sans-serif; fill: #1b1b1b; }
+.jump { margin: 1rem 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+select, button { font: inherit; padding: 0.2rem 0.4rem; color: var(--text); background: #fff;
+  border: 1px solid #555; }
+button { cursor: pointer; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-bottom: 2rem;
+  font-size: 0.9rem; color: var(--muted); }
+ul.cols { columns: 3 12rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}select{max-width:100%}</style>
+</head>
+<body>
+<header>
+<a class="site" href="index.html">Main Street Survival</a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="national.html">All industries</a></li><li><a href="industries.html">Industries</a></li><li><a href="states.html">States</a></li><li><a href="claims.html">Claims checked</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="professional-offices.html">Professional offices</a></li><li><a href="closing.html">What closing means</a></li><li><a href="bls.html">BLS tables</a></li><li><a href="checks.html" aria-current="page">Checks</a></li><li><a href="method.html">Method</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Synthetic data: a test with known answers</h1>
+<p><strong>Synthetic data.</strong> Everything on this page comes from fictional establishments
+in two fictional industries (Z1, Z2) and three fictional states (S1, S2, S3). None of it
+describes real businesses.</p>
+<p>The generator plants falling closing rates by age, three harder opening years, temporary
+shutdowns of one year (2 percent a year) and moves between industries (1 percent a year). It
+writes tables in the Census format. The real analysis code reads those tables; the planted answers
+are kept apart and only the scoring step reads them. The plan allowed fixing bugs while looking at
+seed 101 only, with the score on seed 202. No fix was made: the
+first run scored both seeds at once (DEVIATIONS.md, V8). Births are drawn from a normal
+approximation to the Poisson counts the plan named (DEVIATIONS.md, A10).</p>
+<h2>The registered score</h2>
+<p>The plan scored each method against the planted share open with employees in a given March.
+That is exactly what the main curve counts, so nationally the main method matches it by
+construction. This score shows that the code computes its own definition; it cannot show which
+method is closer to the share that never closed.</p>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Synthetic data: scores by seed</caption><thead><tr>
+<th scope="col">Seed</th><th scope="col">Role</th><th scope="col">National exact</th>
+<th scope="col">Cells within 1 point, percent</th>
+<th scope="col">Baseline within 1 point, percent</th>
+<th scope="col">Mean error, points</th><th scope="col">Baseline mean error, points</th>
+<th scope="col">Brackets containing the answer, percent</th><th scope="col">Rules</th></tr>
+</thead><tbody><tr><td>101</td><td class='txt'>set aside for fixes, none made</td><td>yes</td><td>96.0</td><td>47.2</td><td>0.18</td><td>1.36</td><td>100.0</td><td>pass</td></tr><tr><td>202</td><td class='txt'>scoring</td><td>yes</td><td>97.6</td><td>48.1</td><td>0.17</td><td>1.36</td><td>100.0</td><td>pass</td></tr></tbody></table></div></div>
+<p>The baseline counts every exit as final. Against this target, on the scoring seed it is
+further from it than the main method. The pass
+rules: national values exact, at least 95 percent of industry and state points within 1 point,
+at least 90 percent of brackets containing the answer.</p>
+<h2>Against the planted share that never closed</h2>
+<p class="vs-continuous">The generator also plants the share of each opening year still open with
+employees in every March since opening. Scored against that, over 1,290 points on
+seed 202, the baseline wins:
+99.0 percent of its points are within 1 point, against
+47.5 percent for the main method. The main curve counts
+establishments that come back after a March without employees, so it runs above this share.</p>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Synthetic data: error against the planted share open in every
+March</caption><thead><tr><th scope="col">Seed</th><th scope="col">Main within 1 point,
+percent</th><th scope="col">Baseline within 1 point, percent</th><th scope="col">Main mean error,
+points</th><th scope="col">Baseline mean error, points</th></tr></thead>
+<tbody><tr><td>101</td><td>47.7</td><td>99.2</td><td>1.29</td><td>0.16</td></tr><tr><td>202</td><td>47.5</td><td>99.0</td><td>1.29</td><td>0.16</td></tr></tbody></table></div></div>
+<p>Synthetic data. A method that works on planted data can still be wrong about real data, for
+example if real reclassification is larger than planted.</p>
+<aside class="limits" aria-label="Limits"><p><strong>Limits.</strong></p><p>These are employer establishments (locations with paid employees in March), not owners, firms or startups. A chain opening a branch is a new establishment.</p><p>A closing is not always a failure. Owners sell, retire, merge and move.</p><p>Businesses without employees are not counted, and neither are openings that close before their first March.</p></aside>
+
+</main>
+<footer>
+<p class="source-note">Sources: <a href="https://www.bls.gov/bdm/bdmage.htm">U.S. Bureau of Labor Statistics, Business Employment Dynamics, establishment age and survival tables 5 and 7</a>.
+Retrieved 2026-12-23 by the project coordinator, not by this build
+(<a href="data.html">Data</a>). And <a href="https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/">U.S. Census Bureau, Business Dynamics
+Statistics, 2023 release, establishment age tables</a>, the earlier substitute. Retrieved
+2026-12-23.</p>
+<p class="license-note">License: BLS material is in the public domain and may be reproduced without permission; credit the U.S. Bureau of Labor Statistics. License: U.S. government work, not subject to U.S. copyright (17 U.S.C. 105). No separate license is posted; Census asks users to cite the data.</p>
+<p class="table7-note">The BLS curves are built from the surviving counts in BLS Table 7 and checked against every survival rate Table 7 prints. The Census curves, the earlier substitute, are built from published Census counts.</p>
+</footer>
+</body>
+</html>

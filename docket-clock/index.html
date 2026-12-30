@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docket Clock</title>
+<link rel="stylesheet" href="style.css">
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html">Docket Clock</a>
+<nav><a href="index.html">Search</a> <a href="notes.html">Notes</a> <a href="checks.html">Checks</a> <a href="synthetic.html">Synthetic data demo</a></nav>
+</header>
+<main>
+
+<h1>How long do federal civil cases take?</h1>
+<p>Pick a case type and a district to see how long similar cases took to reach a termination in that court. "Similar" means the same nature-of-suit code, filed in the same district in FY2017 to FY2026. Cases still open on 2026-09-30 are counted as open, not dropped.</p>
+<p class="limit">Nature-of-suit codes are chosen at filing, so "similar cases" means the same code, not the same facts. These figures describe past cases filed in FY2017 to FY2026. They do not predict how long any one case will take.</p>
+<form id="search" onsubmit="return false">
+<label for="q">Case type (name or code)</label>
+<input id="q" type="search" placeholder="for example: employment, 442, insurance" autocomplete="off">
+<label for="d">District</label>
+<select id="d"><option value="">Any district</option><option value="ALL">All districts together</option><option value="90">District of Columbia</option><option value="00">Maine</option><option value="01">Massachusetts</option><option value="02">New Hampshire</option><option value="03">Rhode Island</option><option value="04">Puerto Rico</option><option value="05">Connecticut</option><option value="06">New York Northern</option><option value="07">New York Eastern</option><option value="08">New York Southern</option><option value="09">New York Western</option><option value="10">Vermont</option><option value="11">Delaware</option><option value="12">New Jersey</option><option value="13">Pennsylvania Eastern</option><option value="14">Pennsylvania Middle</option><option value="15">Pennsylvania Western</option><option value="91">Virgin Islands</option><option value="16">Maryland</option><option value="17">North Carolina Eastern</option><option value="18">North Carolina Middle</option><option value="19">North Carolina Western</option><option value="20">South Carolina</option><option value="22">Virginia Eastern</option><option value="23">Virginia Western</option><option value="24">West Virginia Northern</option><option value="25">West Virginia Southern</option><option value="3L">Louisiana Eastern</option><option value="3N">Louisiana Middle</option><option value="36">Louisiana Western</option><option value="37">Mississippi Northern</option><option value="38">Mississippi Southern</option><option value="39">Texas Northern</option><option value="40">Texas Eastern</option><option value="41">Texas Southern</option><option value="42">Texas Western</option><option value="43">Kentucky Eastern</option><option value="44">Kentucky Western</option><option value="45">Michigan Eastern</option><option value="46">Michigan Western</option><option value="47">Ohio Northern</option><option value="48">Ohio Southern</option><option value="49">Tennessee Eastern</option><option value="50">Tennessee Middle</option><option value="51">Tennessee Western</option><option value="52">Illinois Northern</option><option value="53">Illinois Central</option><option value="54">Illinois Southern</option><option value="55">Indiana Northern</option><option value="56">Indiana Southern</option><option value="57">Wisconsin Eastern</option><option value="58">Wisconsin Western</option><option value="60">Arkansas Eastern</option><option value="61">Arkansas Western</option><option value="62">Iowa Northern</option><option value="63">Iowa Southern</option><option value="64">Minnesota</option><option value="65">Missouri Eastern</option><option value="66">Missouri Western</option><option value="67">Nebraska</option><option value="68">North Dakota</option><option value="69">South Dakota</option><option value="7-">Alaska</option><option value="70">Arizona</option><option value="71">California Northern</option><option value="72">California Eastern</option><option value="73">California Central</option><option value="74">California Southern</option><option value="75">Hawaii</option><option value="76">Idaho</option><option value="77">Montana</option><option value="78">Nevada</option><option value="79">Oregon</option><option value="80">Washington Eastern</option><option value="81">Washington Western</option><option value="93">Guam</option><option value="94">Northern Mariana Islands</option><option value="82">Colorado</option><option value="83">Kansas</option><option value="84">New Mexico</option><option value="85">Oklahoma Northern</option><option value="86">Oklahoma Eastern</option><option value="87">Oklahoma Western</option><option value="88">Utah</option><option value="89">Wyoming</option><option value="26">Alabama Northern</option><option value="27">Alabama Middle</option><option value="28">Alabama Southern</option><option value="29">Florida Northern</option><option value="3A">Florida Middle</option><option value="3C">Florida Southern</option><option value="3E">Georgia Northern</option><option value="3G">Georgia Middle</option><option value="3J">Georgia Southern</option></select>
+</form>
+<p id="count" class="note"></p>
+<ul id="results"></ul>
+<noscript><p>Search needs JavaScript. Without it, start from <a href="g/ALL/ALL.html">all civil cases nationally</a>.</p></noscript>
+<h2>All civil cases, all districts</h2>
+<p>Over 2,360,091 cases filed in FY2017 to FY2026 (of which 281,142 were still open on 2026-09-30), half ended within 6.7 months. <a href="g/ALL/ALL.html">See the curve and the limits.</a></p>
+<p class="note">3,491 of 7,997 case type and district pairs have at least 50 cases and 20 closings and get their own page. Smaller pairs are hidden with "too few cases to show" and link to the same case type across all districts.</p>
+<script src="data/index.js"></script>
+<script src="search.js"></script>
+
+</main>
+<footer>
+
+<p class="source">Source: Federal Judicial Center, <a href="https://www.fjc.gov/research/idb/civil-cases-filed-terminated-and-pending-sy-1988-present">Integrated Database, civil cases filed, terminated and pending, SY1988 to present</a> (<a href="https://www.fjc.gov/sites/default/files/idb/textfiles/cv88on_0.zip">cv88on_0.zip</a>, <a href="https://www.fjc.gov/sites/default/files/idb/codebooks/Civil%20Codebook%201988%20Forward%2010252023.pdf">codebook</a>). Retrieved 2026-12-23 04:21 UTC (December 22, 2026, 11:21 p.m. US Eastern time). Data cut: 2026-09-30. File ETag 13d684a6-661055ce4b840, SHA-256 ff1b429a6e7ed1d3bae15e917debff529c6ab1a41fe2b7149286cbc938dd4e33.</p>
+<p class="source">License note: No license, terms of use or citation request is posted on the FJC IDB pages. The site footer says it is produced and published at U.S. taxpayer expense and that FJC content is for informational use. Public-domain status as a federal work is not verified.</p>
+<p class="source">Not legal advice. These figures describe past cases and do not predict any one case. No judge is shown, and no district or judge is rated. Docket Clock is a solo portfolio project and is not affiliated with the courts.</p>
+
+</footer>
+</body>
+</html>

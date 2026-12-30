@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks and sources</title>
+<style>
+:root { --ink: #111111; --muted: #444444; --line: #bbbbbb; --link: #0b4f9c; --bg: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg); line-height: 1.5; }
+a { color: var(--link); }
+a:focus, select:focus, button:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #ffffff; padding: 0.5rem; z-index: 2; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--line); padding-top: 1rem; padding-bottom: 0.5rem; }
+header p.site { margin: 0; font-weight: 700; font-size: 1.25rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.vintage { border-left: 4px solid #2171b5; background: #f2f6fb; padding: 0.5rem 0.75rem; }
+.limits { border: 1px solid var(--line); padding: 0.5rem 1rem; margin: 1.5rem 0; }
+.maps { display: flex; flex-wrap: wrap; gap: 1rem; }
+.maps figure { flex: 1 1 22rem; margin: 0; }
+.maps figcaption { font-weight: 700; }
+svg.tilemap { width: 100%; height: auto; max-width: 40rem; }
+svg.tilemap text { text-anchor: middle; font-family: system-ui, Helvetica, Arial, sans-serif; }
+svg.tilemap text.st { font-size: 13px; font-weight: 700; }
+svg.tilemap text.vl { font-size: 10.5px; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.legend span.sw { display: inline-block; width: 1.5rem; height: 1rem; vertical-align: middle;
+  border: 1px solid #777777; margin-right: 0.25rem; }
+.legend span.sw.nofig { background: repeating-linear-gradient(45deg, #404040 0 3px, #ffffff 3px 8px); }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; }
+th, td { border: 1px solid var(--line); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; padding: 0.25rem 0; }
+.note { color: var(--muted); }
+form.remote { display: grid; gap: 0.75rem; max-width: 40rem; }
+form.remote label { font-weight: 700; display: block; }
+form.remote select { font-size: 1rem; padding: 0.25rem; width: 100%; }
+#result { border: 1px solid var(--line); padding: 0.5rem 1rem; max-width: 48rem; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-bottom: 2rem; font-size: 0.95rem; }
+code { font-size: 0.95em; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="site"><a href="index.html">Paycheck Map</a></p>
+<nav aria-label="Pages">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="job-000000.html">All occupations</a></li>
+<li><a href="job-311120.html">Home health and personal care aides</a></li>
+<li><a href="job-252021.html">Elementary school teachers, except special education</a></li>
+<li><a href="job-291141.html">Registered nurses</a></li>
+<li><a href="job-151252.html">Software developers</a></li>
+<li><a href="remote.html">Earn there, live here</a></li>
+<li><a href="checks.html">Checks and sources</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1>Checks and sources</h1>
+<p>The rules and tolerances below were committed in PLAN.md before any result was computed (its sha256 is in <code>prereg.lock</code>). Changes made afterward are listed in DEVIATIONS.md.</p>
+
+<h2>Published examples</h2>
+<h3>E1. BEA real per capita personal income, 2025: failed as pre-registered</h3>
+<p>Test: for each state and DC, per capita personal income / (RPP / 100) / (P / 100), where P = 126.866 is the national PCE price index (2017 = 100), should be within $5 of BEA's real per capita personal income. Also, each state's implicit regional price deflator should equal RPP times P / 100 within 0.01 index points.</p>
+<p>Result: 0 of 51 within $5. Every state is 0.138 percent below BEA's figure; the largest gap is $120 (District of Columbia; next, Connecticut, $107).</p>
+<p id="e1-deflator">Deflator part, also pre-registered: 51 of 51 states within 0.01 index points, so this part passes.</p>
+<p id="e1-post-hoc">Post hoc checks, added after seeing this result:</p>
+<ul>
+<li>The gap is the same share in every state: the spread is 0.0026 percentage points. So state-to-state ratios match BEA's.</li>
+<li>BEA's state real incomes add up to its national real income ($20,751,871 million against $20,751,871 million). The formula alone adds up to $20,723,234 million. BEA's figures therefore carry one common factor, 1.00138 in 2025, which its table footnote does not mention.</li>
+<li>With that factor, taken from BEA's own totals rather than fitted to the states, 51 of 51 states are within $5 (largest gap $0.93, Louisiana; next, Colorado, $0.70).</li>
+</ul>
+<p>What this means here: the pay comparisons on this site divide by the RPP and compare states with each other, which the common factor does not change. The site does not use BEA's real income figures.</p>
+
+<h3>E2. BLS Monthly Labor Review, April 2016, Table 1: passed</h3>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Formula check on published inputs (May 2014 mean wages; the article does not state the RPP year)</caption>
+<thead><tr><th scope="col">Metro area</th><th scope="col" class="n">Annual mean wage</th><th scope="col" class="n">RPP</th><th scope="col" class="n">Published purchasing power</th><th scope="col" class="n">This formula</th></tr></thead>
+<tbody>
+<tr><th scope="row">San Jose-Sunnyvale-Santa Clara, CA</th><td class="n">$75,770</td><td class="n">122.0</td><td class="n">$62,107</td><td class="n">$62,107</td></tr>
+<tr><th scope="row">Durham-Chapel Hill, NC</th><td class="n">$55,840</td><td class="n">95.0</td><td class="n">$58,779</td><td class="n">$58,779</td></tr>
+</tbody>
+</table></div>
+<p class="note">Tolerance $1. This tests the formula, not this build's data.</p>
+
+<h3>E3. BEA news release text, 2025 RPPs: passed</h3>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>RPPs quoted in the December 10, 2026 release against the downloaded file</caption>
+<thead><tr><th scope="col">State</th><th scope="col">Line</th><th scope="col" class="n">Release</th><th scope="col" class="n">File</th><th scope="col">Match</th></tr></thead>
+<tbody>
+<tr><th scope="row">California</th><td>all items</td><td class="n">111.3</td><td class="n">111.341</td><td>yes</td></tr>
+<tr><th scope="row">New Jersey</th><td>all items</td><td class="n">109.9</td><td class="n">109.910</td><td>yes</td></tr>
+<tr><th scope="row">Hawaii</th><td>all items</td><td class="n">109.8</td><td class="n">109.812</td><td>yes</td></tr>
+<tr><th scope="row">District of Columbia</th><td>all items</td><td class="n">108.6</td><td class="n">108.621</td><td>yes</td></tr>
+<tr><th scope="row">Arkansas</th><td>all items</td><td class="n">86.1</td><td class="n">86.075</td><td>yes</td></tr>
+<tr><th scope="row">Oklahoma</th><td>all items</td><td class="n">87.2</td><td class="n">87.234</td><td>yes</td></tr>
+<tr><th scope="row">West Virginia</th><td>all items</td><td class="n">87.4</td><td class="n">87.371</td><td>yes</td></tr>
+<tr><th scope="row">California</th><td>housing</td><td class="n">153.8</td><td class="n">153.761</td><td>yes</td></tr>
+<tr><th scope="row">Arkansas</th><td>housing</td><td class="n">58.2</td><td class="n">58.213</td><td>yes</td></tr>
+</tbody>
+</table></div>
+
+<h2>Years</h2>
+<p>Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025. Only 2025 RPPs are used to adjust pay. From 2024 to 2025, the largest change in a state's all-items RPP was 2.94 points (Utah, 98.802 to 101.746; next, South Dakota, 2.68 points; a gap of 0.27 points); the median change was 0.94 points. That is the size of error a one-year mismatch between pay and prices would bring. Gaps are worked out before rounding. Standard errors are not used here, so the gap between a named place and the next may not be real.</p>
+
+<h2>Coverage</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Occupations planned and filled, by route</caption>
+<thead><tr><th scope="col">Occupation</th><th scope="col" class="n">Cells planned</th><th scope="col" class="n">API answers in the cache</th><th scope="col" class="n">Cells filled</th><th scope="col">Route</th><th scope="col">On the site</th></tr></thead>
+<tbody>
+<tr><th scope="row">All occupations</th><td class="n">104</td><td class="n">104</td><td class="n">104</td><td>BLS Public Data API, version 1</td><td>yes</td></tr>
+<tr><th scope="row">Home health and personal care aides</th><td class="n">104</td><td class="n">0</td><td class="n">104</td><td>BLS OEWS May 2025 downloadable tables (oesm25st.zip, oesm25nat.zip)</td><td>yes</td></tr>
+<tr><th scope="row">Elementary school teachers, except special education</th><td class="n">104</td><td class="n">104</td><td class="n">104</td><td>BLS Public Data API, version 1</td><td>yes</td></tr>
+<tr><th scope="row">Registered nurses</th><td class="n">104</td><td class="n">104</td><td class="n">104</td><td>BLS Public Data API, version 1</td><td>yes</td></tr>
+<tr><th scope="row">Software developers</th><td class="n">104</td><td class="n">104</td><td class="n">104</td><td>BLS Public Data API, version 1</td><td>yes</td></tr>
+</tbody>
+</table></div>
+<div id="crosscheck">
+<h3>Cross-check of the two routes</h3>
+<p>All 416 API cells (415 figures and 1 marker) for the planned jobs in the cache, each a national or state median or employment, were compared with the same cells in BLS's downloadable May 2025 tables, by status and value. Result: passed, 0 differences. Each job takes all its cells from one route: the API when it answered every cell, the tables otherwise.</p>
+<p>What it covers: plain figures are well tested, the marker rules barely. The compared cells hold 1 marker, marked not released. A second comparison uses the 25 probe cells fetched before the plan (physicians and surgeons in small states, and actors): 25 of 25 match. Besides plain figures they hold these markers: hourly only, not published (no row or no series), top-coded. This comparison is reported, not part of the gate. No real cell covers the employment marker (**), so that rule is untested on real data.</p>
+<p>BLS tables in the cache: <a href="https://www.bls.gov/oes/special-requests/oesm25nat.zip">oesm25nat.zip</a> (279,525 bytes, sha256 b5855a37f3e0..., retrieved 2026-12-23T20:30:00Z, checked against the manifest at build time); <a href="https://www.bls.gov/oes/special-requests/oesm25st.zip">oesm25st.zip</a> (7,563,829 bytes, sha256 74d5be0e1df8..., retrieved 2026-12-23T20:29:57Z, checked against the manifest at build time).</p>
+</div>
+<p>BLS API queries in the cache: 22 (545 series, 155,074 bytes). BEA files: 436,160 bytes. Every planned cell of the occupations on the site is filled, by one route. Before reading anything, the build checks all 28 cached files against the size and sha256 in the manifest and stops on any mismatch or unlisted file.</p>
+
+<h2>How missing and capped values are kept</h2>
+<p>A wage is a number only when BLS sends a plain number with no top-code or hourly-only footnote. Everything else stays a marker. A state is shown only when BLS publishes its employment and it is at least 100.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Status of the 520 OEWS series behind the site and its planned occupations</caption>
+<thead><tr><th scope="col">Status</th><th scope="col" class="n">Series</th></tr></thead>
+<tbody>
+<tr><th scope="row">not_available</th><td class="n">1</td></tr>
+<tr><th scope="row">published</th><td class="n">519</td></tr>
+</tbody>
+</table></div>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>Probe query sent before the main download, to see how BLS marks values (not used on the maps)</caption>
+<thead><tr><th scope="col">Series</th><th scope="col">Measure</th><th scope="col">Status</th><th scope="col" class="n">Value</th><th scope="col">BLS footnote</th></tr></thead>
+<tbody>
+<tr><td><code>OEUN000000000000029121113</code></td><td>annual_median</td><td>published</td><td class="n">391,490</td><td></td></tr>
+<tr><td><code>OEUN000000000000029121104</code></td><td>annual_mean</td><td>published</td><td class="n">360,570</td><td></td></tr>
+<tr><td><code>OEUN000000000000029121101</code></td><td>employment</td><td>published</td><td class="n">38,760</td><td></td></tr>
+<tr><td><code>OEUN000000000000029121513</code></td><td>annual_median</td><td>published</td><td class="n">244,180</td><td></td></tr>
+<tr><td><code>OEUN000000000000029121504</code></td><td>annual_mean</td><td>published</td><td class="n">255,820</td><td></td></tr>
+<tr><td><code>OEUN000000000000029121501</code></td><td>employment</td><td>published</td><td class="n">107,510</td><td></td></tr>
+<tr><td><code>OEUS560000000000029124213</code></td><td>annual_median</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS560000000000029124204</code></td><td>annual_mean</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS560000000000029124201</code></td><td>employment</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS500000000000029124213</code></td><td>annual_median</td><td>top_coded</td><td class="n"></td><td>This wage is equal to or greater than $115.00 per hour or $239,200 per year.</td></tr>
+<tr><td><code>OEUS500000000000029124204</code></td><td>annual_mean</td><td>top_coded</td><td class="n"></td><td>This wage is equal to or greater than $115.00 per hour or $239,200 per year.</td></tr>
+<tr><td><code>OEUS500000000000029124201</code></td><td>employment</td><td>published</td><td class="n">50</td><td></td></tr>
+<tr><td><code>OEUS020000000000029124313</code></td><td>annual_median</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS020000000000029124304</code></td><td>annual_mean</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS020000000000029124301</code></td><td>employment</td><td>not_published</td><td class="n"></td><td>Series does not exist</td></tr>
+<tr><td><code>OEUS560000000000029121513</code></td><td>annual_median</td><td>published</td><td class="n">264,580</td><td></td></tr>
+<tr><td><code>OEUS560000000000029121504</code></td><td>annual_mean</td><td>published</td><td class="n">278,070</td><td></td></tr>
+<tr><td><code>OEUS560000000000029121501</code></td><td>employment</td><td>published</td><td class="n">100</td><td></td></tr>
+<tr><td><code>OEUS110000000000029121513</code></td><td>annual_median</td><td>published</td><td class="n">233,390</td><td></td></tr>
+<tr><td><code>OEUS110000000000029121504</code></td><td>annual_mean</td><td>published</td><td class="n">321,950</td><td></td></tr>
+<tr><td><code>OEUS110000000000029121501</code></td><td>employment</td><td>published</td><td class="n">150</td><td></td></tr>
+<tr><td><code>OEUS380000000000029121113</code></td><td>annual_median</td><td>top_coded</td><td class="n"></td><td>This wage is equal to or greater than $115.00 per hour or $239,200 per year.</td></tr>
+<tr><td><code>OEUS380000000000029121104</code></td><td>annual_mean</td><td>top_coded</td><td class="n"></td><td>This wage is equal to or greater than $115.00 per hour or $239,200 per year.</td></tr>
+<tr><td><code>OEUS380000000000029121101</code></td><td>employment</td><td>published</td><td class="n">60</td><td></td></tr>
+<tr><td><code>OEUN000000000000027201113</code></td><td>annual_median</td><td>hourly_only</td><td class="n"></td><td>Wages for some occupations that do not generally work year-round, full time, are reported either as hourly wages or annual salaries depending on how they are typically paid.</td></tr>
+</tbody>
+</table></div>
+
+<h2>How areas line up</h2>
+<ul>
+<li>States: OEWS and BEA both use FIPS codes; the join is exact for the 50 states and DC. API cells carry the FIPS code in the series ID. Rows of BLS's tables are joined by their postal code (PRIM_STATE), mapped to FIPS through the project's state list, and the build stops if a row's AREA code disagrees. Territories have OEWS pay but no RPP and are left out.</li>
+<li>Metro areas: both use OMB Bulletin 23-01 delineations, so a join on the 5-digit code would be exact. It is not made: the OEWS area list is in the blocked files, and metro pay would need more series than the open API allows in a day. Metro RPPs are used only for "live here".</li>
+<li>Nonmetro areas: OEWS groups nonmetro counties into its own areas; BEA's nonmetro part of a state is all of them together. They do not line up, so no OEWS nonmetro pay is used.</li>
+</ul>
+
+<h2>Sources and terms</h2>
+<p>BEA: <a href="https://apps.bea.gov/regional/zip/MARPP.zip">MARPP.zip</a> (152,027 bytes), <a href="https://apps.bea.gov/regional/zip/PARPP.zip">PARPP.zip</a> (40,807 bytes), <a href="https://apps.bea.gov/regional/zip/SARPP.zip">SARPP.zip</a> (40,979 bytes), <a href="https://apps.bea.gov/regional/zip/SASUMMARY.zip">SASUMMARY.zip</a> (202,347 bytes). Retrieved 2026-12-23.</p>
+<p>BLS: the OEWS bulk files (oesm25st.zip, oesm25ma.zip, oesm25nat.zip, oesm25all.zip) and download.bls.gov returned "Access Denied" to this build's plain User-Agent on 2026-12-23, so state pay for four jobs came from the BLS Public Data API version 1, which needs no account. BLS&#39;s open API allows 25 queries a day. On 2026-12-23 this build used 23 of them: 1 test query whose answer was not saved, 1 probe and 21 for the planned series, so the cache holds 22 from that day. That left 2, too few for a job&#39;s 104 series, which need 5. Later that day, with a User-Agent carrying a contact address read from a local file outside the repo, bls.gov allowed the state and national tables (oesm25st.zip and oesm25nat.zip). They supply home health and personal care aides, after the cross-check below; the metro and all-data files were not fetched. The BLS terms say use of BLS.gov content is acceptance of them; they ask users to cite the retrieval date and to state: "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."</p>
+<p class="vintage">Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</p>
+<section class="limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul>
+<li>Averages hide neighborhoods. A state&#39;s price level averages its cities, suburbs and countryside, and a metro area&#39;s averages its counties; prices where one person lives can differ a lot.</li>
+<li>The median hides the spread of pay within a job and mixes industries, experience levels and full- and part-time work.</li>
+<li>Taxes are left out. So are benefits, overtime and the cost of moving.</li>
+<li>Regional price parities price an average household&#39;s spending. A household that spends differently (for example one that bought a home years ago) faces different prices.</li>
+<li>Sampling error in OEWS and in the price parities is not used, so small differences between states may not be meaningful.</li>
+<li>The remote view assumes pay does not change with a move. Many employers adjust pay by location.</li>
+<li>Pay is by state only, for five occupations. Metro pay is out of scope: the plan registered state pay only, when the BLS files refused this build&#39;s downloads.</li>
+<li>Pay for home health and personal care aides comes from BLS&#39;s downloadable May 2025 tables, not the API the plan named. For the other jobs, all 416 API cells (415 figures and 1 marker) match those tables exactly. The API can confirm it on another day. Both routes serve one release, so this checks the reading of the data, not the estimates, and only one marker rule is tested by real cells of the five jobs.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>Sources</h2>
+<ul>
+<li id="source-bea">Prices: U.S. Bureau of Economic Analysis, Regional Price Parities by state and metro area, 2025, released December 10, 2026. Links: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">product page</a>, <a href="https://www.bea.gov/sites/default/files/2026-12/rpp1226.pdf">news release</a>, <a href="https://apps.bea.gov/regional/zip/SARPP.zip">SARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/MARPP.zip">MARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/PARPP.zip">PARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/SASUMMARY.zip">SASUMMARY.zip</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government); BEA asks to be cited as the source.</li>
+<li id="source-bls">Pay: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025 (released May 15, 2026), through the BLS Public Data API, version 1; home health and personal care aides from the downloadable May 2025 tables. Links: <a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">BLS Public Data API, version 1</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25nat.zip">oesm25nat.zip</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25st.zip">oesm25st.zip</a>, <a href="https://www.bls.gov/oes/tables.htm">OEWS tables</a>, <a href="https://www.bls.gov/oes/2025/may/oes_tec.htm">OEWS technical notes</a>, <a href="https://www.bls.gov/developers/termsOfService.htm">BLS terms</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</li>
+<li>Formula example: Monthly Labor Review, April 2016, <a href="https://www.bls.gov/opub/mlr/2016/article/purchasing-power-using-wage-statistics-with-regional-price-parities-to-create-a-standard-for-comparing-wages-across-us-areas.htm">"Purchasing power: using wage statistics with regional price parities"</a>.</li>
+</ul>
+<p class="note">Built from files cached on disk. This page loads nothing from the internet; the links above are for reference.</p>
+</footer>
+</body>
+</html>

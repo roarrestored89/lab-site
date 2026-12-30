@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-1HwMaBZuJ9bUgs80IgwQ4lBXHgBymxnZvO7/TJyVPrY=&#x27;; style-src &#x27;sha256-njCTYFoT7eKMIPNyO3Xuq+W7TJlZ0APgrhZ2k7bdm1w=&#x27;; img-src &#x27;none&#x27;; connect-src &#x27;none&#x27;; font-src &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; manifest-src &#x27;none&#x27;; media-src &#x27;none&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hire or wait: can this business afford the next hire?</title>
+<style>:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 70rem; padding: 0 1rem 3rem; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; background: #fff; }
+h1 { margin: 1rem 0 0.25rem; font-size: 1.8rem; }
+h2 { margin-top: 2rem; font-size: 1.35rem; border-bottom: 1px solid #555; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+h4 { font-size: 1rem; margin: 1rem 0 0.3rem; }
+fieldset { border: 1px solid #666; margin: 1rem 0; padding: 0.5rem 1rem 1rem; min-width: 0; }
+legend { font-weight: 700; padding: 0 0.3rem; }
+form { display: block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); gap: 0 1.2rem; }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); }
+.field { margin: 0.5rem 0; min-width: 0; }
+label { display: block; font-weight: 600; }
+input[type=text], textarea { width: 100%; max-width: 24rem; font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #444; border-radius: 3px; color: #111; background: #fff; }
+textarea { max-width: 100%; }
+input[aria-invalid=true] { border: 2px solid #a00000; }
+button { font: inherit; padding: 0.45rem 0.9rem; margin: 0.25rem 0.4rem 0.25rem 0; border: 1px solid #1b4f72; border-radius: 3px; background: #1b4f72; color: #fff; cursor: pointer; }
+button:hover { background: #154060; }
+.buttons button:not(#run) { background: #fff; color: #1b4f72; }
+:focus-visible { outline: 3px solid #b35900; outline-offset: 2px; }
+.source, .note { font-size: 0.9rem; color: #333; margin: 0.2rem 0 0; overflow-wrap: anywhere; }
+.error { color: #a00000; font-weight: 600; margin: 0.2rem 0 0; }
+.problems { border: 2px solid #a00000; padding: 0.5rem 1rem; margin: 1rem 0; }
+.label { font-weight: 700; background: #fff3cd; border: 1px solid #7a5b00; padding: 0.3rem 0.6rem; display: inline-block; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.95rem; }
+caption { text-align: left; font-weight: 600; padding: 0.3rem 0; }
+th, td { border: 1px solid #888; padding: 0.3rem 0.5rem; text-align: right; vertical-align: top; }
+th[scope=row], thead th { text-align: left; }
+svg { max-width: 100%; height: auto; display: block; }
+#chart > svg { width: 46rem; }
+td.text { text-align: left; min-width: 12rem; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.legend li { display: flex; align-items: center; }
+#answer p:first-child { font-size: 1.1rem; font-weight: 600; }
+#status { font-weight: 600; }
+@media (max-width: 30rem) { body { padding: 0 0.6rem 2rem; } h1 { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Hire or wait</h1>
+<p>Can the business afford the next hire, and what has to be true? This page compares five plans on the same simulated months of slow and busy seasons: no change, overtime, a contractor, hire later and hire now. For each it gives the chance of running short of cash and the expected profit, and it can show which assumption changes the answer.</p>
+<p>Everything runs in this page. Nothing you type is uploaded or stored, and the page cannot make network requests. The example business, Saltmarsh Studio, is fictional: Synthetic data.</p>
+</header>
+<main>
+<section aria-labelledby="h-inputs">
+<h2 id="h-inputs">Your numbers</h2>
+<p>Write numbers without commas or symbols, for example 41600. Money and hours take up to 2 decimals.</p>
+<div class="buttons">
+<button type="button" id="load-example">Load the example</button>
+<button type="button" id="load-certain">Load the example with uncertainty off</button>
+<button type="button" id="load-handcheck">Load the hand-check case</button>
+</div>
+<form id="inputs" novalidate></form>
+<fieldset id="group-history">
+<legend>Fill demand from history (optional)</legend>
+<label for="history">Hours of work requested each month (work done plus work turned away), 24 or 36 months, oldest first, ending with the month before the first plan month. Separate with spaces or new lines.</label>
+<textarea id="history" rows="4" spellcheck="false"></textarea>
+<button type="button" id="history-fill">Fill demand from history</button>
+<p id="history-message" role="status"></p>
+</fieldset>
+<div class="buttons run">
+<button type="button" id="run">Run</button>
+<button type="button" id="sweep-run">Run the sensitivity sweep</button>
+</div>
+<div id="problems" class="problems" tabindex="-1" hidden></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section id="results" aria-labelledby="h-results" hidden>
+<h2 id="h-results">Results</h2>
+<p id="data-label" class="label"></p>
+<div id="answer" aria-live="polite"></div>
+<div id="plans"></div>
+<div id="chart"></div>
+<div id="cost"></div>
+<div id="sweep"></div>
+</section>
+<section id="limits" aria-labelledby="h-limits">
+<h2 id="h-limits">Limits</h2>
+<ul><li>Employer tax and benefit figures vary by state and year. The defaults are 2027 federal figures, Florida&#x27;s new-employer unemployment figures and national averages for benefits and workers&#x27; compensation.</li><li>Each default is dated and sourced next to its input.</li><li>Three defaults have not been checked against their source tables: the benefit load and the paid-leave share (BLS) and the workers&#x27; compensation rate (NASI). The BLS site refused a direct download, so its figures were read through a summarizing fetch; the NASI figure was read the same way. No copy of either source was kept.</li><li>This is not tax, legal, accounting or employment advice.</li><li>Contractor classification rules are not modeled: whether someone may be paid as a contractor depends on the working relationship, not on cost.</li></ul>
+<details><summary>More limits</summary><ul><li>Demand is simulated from your assumptions; the spreads and the carry-over are guesses unless you have better ones. Work not served is lost, not delayed. Customers pay one month after the work.</li><li>One lever per plan: no hire plus overtime, no second hire, no one leaves, no raises.</li><li>Chances of running short are model outputs from a stated number of paths and move with the seed. The simulated months have thinner tails than real ones can have.</li><li>A short horizon favors not hiring, because a hire&#x27;s costs come first and the extra hours pay later.</li><li>The sweep tries each range at 9 evenly spaced points and the current value, and looks for a change only between neighbouring points whose answers differ, so an answer that changes and changes back between two neighbouring points is not seen.</li></ul></details>
+</section>
+<section id="scores" aria-labelledby="h-scores">
+<h2 id="h-scores">How well does this page's method choose? Synthetic data</h2>
+<p>This page's method estimates demand from 36 months of hours requested, simulates 2,000 paths and applies the rule above. It was scored on 150 fictional businesses per seed whose right answer is known by construction. The true world adds one thing the method leaves out: clients can leave. Regret is the expected profit a choice gives up against the best plan that is truly affordable; a choice is unsafe if its true chance of running short is above 10 percent.</p>
+<h3>What holds across the five scored seeds</h3>
+<ul><li>Five seeds are scored: the registered held-out seed 2477, and four fresh seeds, 3101, 3102, 3103 and 3104, run after the review with the same frozen code as a post hoc check. Seed 2477 stays the registered result.</li><li>On unsafe choices, always choosing overtime did better than the method on 4 of the 5 seeds by the pre-registered rule (3101, 3102, 3103 and 3104), and had fewer unsafe choices on the point figures on 5 of the 5.</li><li>Against the tuned plain rule the regret difference was not clear on 4 of the 5 seeds; on 2477 the method had lower regret.</li><li>Seed 2477 was the most favorable of the five for the method on unsafe choices: there the method was unsafe on 1 more business than always choosing overtime, against 5 to 7 more on the fresh seeds.</li><li>On regret against the tuned plain rule, seed 3102 was more favorable to the method than 2477 on the point figures.</li><li>Of the method&#x27;s 106 hire answers (hire now or hire later) on the five seeds, 24 were truly unaffordable: their true chance of running short was above 10 percent.</li><li>Always choosing overtime made no unsafe choice on any business where some plan was truly affordable, on any of the five seeds or the development seed (exploratory count).</li><li>On regret the method&#x27;s point figure was lower than every other row&#x27;s on 5 of the 5 seeds, and the interval against always choosing overtime excluded 0 on 2 of them.</li><li>In plain words: on safety, the plainest rule, always choosing overtime, beat the method. Where some plan was truly affordable, the method chose an unaffordable plan 24 times on the five seeds, every time a hire; always choosing overtime never did.</li></ul>
+<p>What this test cannot show: the same person wrote the generator and the method, so a good score partly reflects shared assumptions, and it says nothing about real businesses. Seeds 3101 to 3104 were run after a review had seen them: a check, not a second registered test. Between 53 and 64 of the 150 businesses on each seed have no truly affordable plan, so the unsafe counts are largely a count of those. Between 8 and 14 businesses per seed have a plan within two standard errors of the 10 percent limit, so differences of a few businesses are within the noise.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Seeds table"><table><caption>The five scored seeds side by side. Seed 2477 is the registered held-out seed, scored once after the freeze. Seeds 3101 to 3104 were run after the review with the same frozen code: a post hoc check. Synthetic data.</caption><thead><tr><th scope="col">Seed</th><th scope="col">Role</th><th scope="col">No plan truly affordable</th><th scope="col">Method mean regret</th><th scope="col">Method unsafe choices</th><th scope="col">Always overtime unsafe choices</th><th scope="col">Tuned plain rule unsafe choices</th><th scope="col">Method unsafe where some plan is affordable (exploratory)</th><th scope="col">Always overtime, same</th><th scope="col">Method hire answers truly unaffordable</th></tr></thead><tbody><tr><th scope="row">2477</th><td>held out, registered</td><td>59 of 150</td><td>$1,568.85 (n = 91)</td><td>60 of 150</td><td>59 of 150</td><td>62 of 150</td><td>1 of 91</td><td>0 of 91</td><td>1 of 15</td></tr><tr><th scope="row">3101</th><td>fresh, post hoc</td><td>61 of 150</td><td>$4,256.32 (n = 89)</td><td>68 of 150</td><td>61 of 150</td><td>65 of 150</td><td>7 of 89</td><td>0 of 89</td><td>7 of 25</td></tr><tr><th scope="row">3102</th><td>fresh, post hoc</td><td>64 of 150</td><td>$5,237.66 (n = 86)</td><td>70 of 150</td><td>64 of 150</td><td>67 of 150</td><td>6 of 86</td><td>0 of 86</td><td>6 of 28</td></tr><tr><th scope="row">3103</th><td>fresh, post hoc</td><td>53 of 150</td><td>$3,426.53 (n = 97)</td><td>58 of 150</td><td>53 of 150</td><td>55 of 150</td><td>5 of 97</td><td>0 of 97</td><td>5 of 18</td></tr><tr><th scope="row">3104</th><td>fresh, post hoc</td><td>61 of 150</td><td>$5,061.92 (n = 89)</td><td>66 of 150</td><td>61 of 150</td><td>66 of 150</td><td>5 of 89</td><td>0 of 89</td><td>5 of 20</td></tr><tr><th scope="row">All five</th><td></td><td></td><td></td><td></td><td></td><td></td><td>24</td><td>0</td><td>24 of 106</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Regret table"><table><caption>Method minus each row: mean regret difference over the businesses where some plan is truly affordable, with the 90 percent paired bootstrap interval. Below 0 means the method gave up less expected profit. Synthetic data.</caption><thead><tr><th scope="col">Method minus</th><th scope="col">Seed 2477</th><th scope="col">Seed 3101</th><th scope="col">Seed 3102</th><th scope="col">Seed 3103</th><th scope="col">Seed 3104</th></tr></thead><tbody><tr><th scope="row">The baseline</th><td>-$30,150.07 (-$36,849.48 to -$24,032.33)</td><td>-$26,845.28 (-$33,809.18 to -$20,010.98)</td><td>-$27,997.76 (-$35,216.47 to -$21,206.19)</td><td>-$27,508.51 (-$33,203.68 to -$22,304.29)</td><td>-$30,891.63 (-$37,719.56 to -$24,177.92)</td></tr><tr><th scope="row">The tuned plain rule</th><td>-$2,829.93 (-$4,911.27 to -$964.05)</td><td>-$2,252.24 (-$5,416.65 to +$955.67)</td><td>-$3,772.33 (-$7,795.42 to +$44.94)</td><td>-$11.37 (-$2,840.30 to +$3,303.03)</td><td>-$1,781.15 (-$4,311.76 to +$1,082.44)</td></tr><tr><th scope="row">The deterministic forecast</th><td>-$3,914.10 (-$6,600.59 to -$1,710.78)</td><td>-$2,787.39 (-$5,643.72 to -$481.22)</td><td>-$1,685.36 (-$3,869.10 to -$246.49)</td><td>-$1,946.34 (-$3,716.26 to -$620.60)</td><td>-$2,344.78 (-$4,195.22 to -$658.59)</td></tr><tr><th scope="row">Always choosing no change</th><td>-$22,649.24 (-$27,199.49 to -$18,545.76)</td><td>-$22,513.62 (-$27,629.12 to -$17,291.39)</td><td>-$30,394.12 (-$36,766.23 to -$24,315.42)</td><td>-$20,829.97 (-$25,642.04 to -$16,036.00)</td><td>-$22,864.52 (-$27,746.37 to -$18,217.49)</td></tr><tr><th scope="row">Always choosing overtime</th><td>-$3,801.41 (-$6,453.42 to -$1,448.64)</td><td>-$1,941.21 (-$5,856.34 to +$1,927.71)</td><td>-$6,221.48 (-$11,057.04 to -$1,558.04)</td><td>-$1,282.43 (-$4,915.77 to +$2,478.27)</td><td>-$3,543.01 (-$7,330.76 to +$371.50)</td></tr><tr><th scope="row">Always choosing a contractor</th><td>-$27,071.18 (-$32,609.15 to -$22,043.54)</td><td>-$27,357.57 (-$33,731.32 to -$21,156.58)</td><td>-$29,738.98 (-$36,429.36 to -$23,521.57)</td><td>-$26,278.45 (-$32,006.41 to -$20,600.05)</td><td>-$27,144.85 (-$32,870.06 to -$21,648.58)</td></tr><tr><th scope="row">Always choosing hire later</th><td>-$64,808.27 (-$73,881.75 to -$55,539.99)</td><td>-$58,692.72 (-$68,468.94 to -$49,292.27)</td><td>-$46,489.88 (-$55,896.65 to -$37,605.65)</td><td>-$62,342.37 (-$70,560.22 to -$54,228.15)</td><td>-$54,627.03 (-$65,100.31 to -$44,788.49)</td></tr><tr><th scope="row">Always choosing hire now</th><td>-$68,512.28 (-$78,154.74 to -$58,560.76)</td><td>-$62,038.55 (-$72,885.37 to -$51,613.90)</td><td>-$48,306.49 (-$58,500.26 to -$38,519.75)</td><td>-$65,989.76 (-$75,043.71 to -$57,163.30)</td><td>-$57,372.07 (-$69,119.74 to -$46,591.76)</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Unsafe table"><table><caption>Method minus each row: unsafe choices, in percentage points of the 150 businesses, with the 90 percent paired bootstrap interval. Above 0 means the method chose an unaffordable plan more often. Synthetic data.</caption><thead><tr><th scope="col">Method minus</th><th scope="col">Seed 2477</th><th scope="col">Seed 3101</th><th scope="col">Seed 3102</th><th scope="col">Seed 3103</th><th scope="col">Seed 3104</th></tr></thead><tbody><tr><th scope="row">The baseline</th><td>-7.3 (-11.3 to -4.0)</td><td>-0.7 (-4.7 to 3.3)</td><td>-0.7 (-4.0 to 2.7)</td><td>-4.0 (-8.0 to 0.0)</td><td>-1.3 (-5.3 to 2.7)</td></tr><tr><th scope="row">The tuned plain rule</th><td>-1.3 (-3.3 to 0.7)</td><td>2.0 (0.0 to 4.7)</td><td>2.0 (0.0 to 4.7)</td><td>2.0 (0.0 to 4.7)</td><td>0.0 (-2.7 to 2.7)</td></tr><tr><th scope="row">The deterministic forecast</th><td>-4.0 (-6.7 to -1.3)</td><td>-2.7 (-5.3 to -0.7)</td><td>-2.0 (-4.0 to -0.7)</td><td>-0.7 (-2.0 to 0.0)</td><td>-3.3 (-6.0 to -1.3)</td></tr><tr><th scope="row">Always choosing no change</th><td>-0.7 (-2.7 to 1.3)</td><td>4.0 (1.3 to 7.3)</td><td>4.0 (1.3 to 6.7)</td><td>2.7 (0.0 to 5.3)</td><td>2.7 (0.0 to 5.3)</td></tr><tr><th scope="row">Always choosing overtime</th><td>0.7 (0.0 to 2.0)</td><td>4.7 (2.0 to 8.0)</td><td>4.0 (1.3 to 6.7)</td><td>3.3 (1.3 to 6.0)</td><td>3.3 (1.3 to 6.0)</td></tr><tr><th scope="row">Always choosing a contractor</th><td>-4.0 (-7.3 to -1.3)</td><td>0.7 (-3.3 to 4.7)</td><td>0.7 (-2.7 to 4.0)</td><td>-2.0 (-6.0 to 2.0)</td><td>-3.3 (-7.3 to 0.7)</td></tr><tr><th scope="row">Always choosing hire later</th><td>-38.0 (-44.7 to -32.0)</td><td>-33.3 (-40.0 to -27.3)</td><td>-23.3 (-30.0 to -17.3)</td><td>-41.3 (-48.0 to -34.7)</td><td>-29.3 (-36.0 to -23.3)</td></tr><tr><th scope="row">Always choosing hire now</th><td>-42.7 (-49.3 to -36.7)</td><td>-36.0 (-42.7 to -30.0)</td><td>-28.7 (-35.3 to -22.7)</td><td>-43.3 (-50.0 to -36.7)</td><td>-33.3 (-40.0 to -26.7)</td></tr></tbody></table></div>
+<h3>Every baseline win, seed by seed</h3>
+<p>A sentence that says &quot;by the pre-registered rule&quot; is the registered reading; &quot;on the point figures&quot; is not pre-registered.</p>
+<h4>Seed 2477 (held out, registered)</h4>
+<ul><li>Always choosing overtime did better than the method on unsafe choices on the point figures: 59 unsafe choices of 150 against the method&#x27;s 60. The 90 percent interval of the difference, 0.0 to 2.0 points, includes 0, so the pre-registered reading is no clear difference.</li></ul>
+<h4>Seed 3101 (fresh, post hoc)</h4>
+<ul><li>The tuned plain rule did better than the method on unsafe choices on the point figures: 65 unsafe choices of 150 against the method&#x27;s 68. The 90 percent interval of the difference, 0.0 to 4.7 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing no change did better than the method on unsafe choices. By the pre-registered rule: 62 unsafe choices of 150 against the method&#x27;s 68, and the 90 percent interval of the difference, 1.3 to 7.3 points, excludes 0.</li><li>Always choosing overtime did better than the method on unsafe choices. By the pre-registered rule: 61 unsafe choices of 150 against the method&#x27;s 68, and the 90 percent interval of the difference, 2.0 to 8.0 points, excludes 0.</li><li>Always choosing a contractor did better than the method on unsafe choices on the point figures: 67 unsafe choices of 150 against the method&#x27;s 68. The 90 percent interval of the difference, -3.3 to 4.7 points, includes 0, so the pre-registered reading is no clear difference.</li></ul>
+<h4>Seed 3102 (fresh, post hoc)</h4>
+<ul><li>The tuned plain rule did better than the method on unsafe choices on the point figures: 67 unsafe choices of 150 against the method&#x27;s 70. The 90 percent interval of the difference, 0.0 to 4.7 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing no change did better than the method on unsafe choices. By the pre-registered rule: 64 unsafe choices of 150 against the method&#x27;s 70, and the 90 percent interval of the difference, 1.3 to 6.7 points, excludes 0.</li><li>Always choosing overtime did better than the method on unsafe choices. By the pre-registered rule: 64 unsafe choices of 150 against the method&#x27;s 70, and the 90 percent interval of the difference, 1.3 to 6.7 points, excludes 0.</li><li>Always choosing a contractor did better than the method on unsafe choices on the point figures: 69 unsafe choices of 150 against the method&#x27;s 70. The 90 percent interval of the difference, -2.7 to 4.0 points, includes 0, so the pre-registered reading is no clear difference.</li></ul>
+<h4>Seed 3103 (fresh, post hoc)</h4>
+<ul><li>The tuned plain rule did better than the method on unsafe choices on the point figures: 55 unsafe choices of 150 against the method&#x27;s 58. The 90 percent interval of the difference, 0.0 to 4.7 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing no change did better than the method on unsafe choices on the point figures: 54 unsafe choices of 150 against the method&#x27;s 58. The 90 percent interval of the difference, 0.0 to 5.3 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing overtime did better than the method on unsafe choices. By the pre-registered rule: 53 unsafe choices of 150 against the method&#x27;s 58, and the 90 percent interval of the difference, 1.3 to 6.0 points, excludes 0.</li></ul>
+<h4>Seed 3104 (fresh, post hoc)</h4>
+<ul><li>Always choosing no change did better than the method on unsafe choices on the point figures: 62 unsafe choices of 150 against the method&#x27;s 66. The 90 percent interval of the difference, 0.0 to 5.3 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing overtime did better than the method on unsafe choices. By the pre-registered rule: 61 unsafe choices of 150 against the method&#x27;s 66, and the 90 percent interval of the difference, 1.3 to 6.0 points, excludes 0.</li></ul>
+<h4>Seed 2411 (development)</h4>
+<ul><li>The tuned plain rule did better than the method on regret on the point figures: mean regret $2,991.88 against the method&#x27;s $5,163.07 (n = 73). The 90 percent interval of the difference, -$1,019.45 to +$6,344.21, includes 0, so the pre-registered reading is no clear difference.</li><li>The tuned plain rule did better than the method on unsafe choices on the point figures: 77 unsafe choices of 150 against the method&#x27;s 80. The 90 percent interval of the difference, 0.0 to 4.0 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing no change did better than the method on unsafe choices on the point figures: 79 unsafe choices of 150 against the method&#x27;s 80. The 90 percent interval of the difference, -2.0 to 3.3 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing overtime did better than the method on regret on the point figures: mean regret $3,685.99 against the method&#x27;s $5,163.07 (n = 73). The 90 percent interval of the difference, -$1,849.10 to +$5,807.53, includes 0, so the pre-registered reading is no clear difference.</li><li>Always choosing overtime did better than the method on unsafe choices on the point figures: 77 unsafe choices of 150 against the method&#x27;s 80. The 90 percent interval of the difference, 0.0 to 4.0 points, includes 0, so the pre-registered reading is no clear difference.</li><li>Sensitivity reading, not pre-registered: the exact calculation of the same bootstrap (its limit as the resamples grow) reads &quot;more unsafe choices&quot; against the tuned plain rule. The method was unsafe on 3 businesses where the tuned plain rule was not, and the reverse held on none. A resampled sum is then 0 only if no draw lands on those 3, which has chance (147/150) to the power 150, 4.83 percent, below the 5 percent a lower end of 0 needs. With this project&#x27;s generator, 249 of 400 other bootstrap seeds give the same reading; the review&#x27;s check with another generator found 258 of 400. That reading would require the sentence &quot;The tuned plain rule did better than the method on unsafe choices.&quot; The registered reading, from bootstrap seed 7, stays &quot;no clear difference in unsafe choices&quot;.</li><li>Sensitivity reading, not pre-registered: the exact calculation of the same bootstrap (its limit as the resamples grow) reads &quot;more unsafe choices&quot; against always choosing overtime. The method was unsafe on 3 businesses where always choosing overtime was not, and the reverse held on none. A resampled sum is then 0 only if no draw lands on those 3, which has chance (147/150) to the power 150, 4.83 percent, below the 5 percent a lower end of 0 needs. With this project&#x27;s generator, 249 of 400 other bootstrap seeds give the same reading; the review&#x27;s check with another generator found 258 of 400. That reading would require the sentence &quot;Always choosing overtime did better than the method on unsafe choices.&quot; The registered reading, from bootstrap seed 7, stays &quot;no clear difference in unsafe choices&quot;.</li></ul>
+</section>
+</main>
+<noscript><p>This page needs JavaScript to run the simulation. Nothing is sent anywhere.</p></noscript>
+<script type="application/json" id="page-data">{"cases": {"example": {"inp": {"alpha_bp": 1000, "annual_hours": 2080, "base_ch": 40000, "benefit_bp": 1064, "billable_bp": 7500, "carry_bp": 3000, "cash_floor": 0, "contractor_cap_ch": 12000, "contractor_rate": 5500, "fixed": 950000, "futa_base": 700000, "futa_bp": 60, "growth_bp": 500, "hire_later_month": 4, "hire_salary": 4160000, "horizon": 36, "leave_bp": 767, "medicare_bp": 145, "one_time": 300000, "opening_receivables": 1800000, "ot_cap_ch": 2000, "ot_mult_bp": 15000, "owner_ch": 12000, "paths": 2000, "price": 7500, "ramp_months": 3, "ramp_start_bp": 5000, "season_bp": [7000, 7500, 9500, 11000, 12500, 13000, 13000, 12500, 11000, 9500, 7500, 6000], "seed": 1, "sigma_month_bp": 800, "sigma_year_bp": 1000, "ss_base": 19230000, "ss_bp": 620, "staff_count": 2, "staff_salary": 4160000, "start_cash": 1500000, "start_month": 1, "start_year": 2027, "sui_base": 700000, "sui_bp": 270, "var_cost": 1200, "wc_bp": 98}, "label": "Saltmarsh Studio, the example business"}, "example_no_uncertainty": {"inp": {"alpha_bp": 1000, "annual_hours": 2080, "base_ch": 40000, "benefit_bp": 1064, "billable_bp": 7500, "carry_bp": 3000, "cash_floor": 0, "contractor_cap_ch": 12000, "contractor_rate": 5500, "fixed": 950000, "futa_base": 700000, "futa_bp": 60, "growth_bp": 500, "hire_later_month": 4, "hire_salary": 4160000, "horizon": 36, "leave_bp": 767, "medicare_bp": 145, "one_time": 300000, "opening_receivables": 1800000, "ot_cap_ch": 2000, "ot_mult_bp": 15000, "owner_ch": 12000, "paths": 2000, "price": 7500, "ramp_months": 3, "ramp_start_bp": 5000, "season_bp": [7000, 7500, 9500, 11000, 12500, 13000, 13000, 12500, 11000, 9500, 7500, 6000], "seed": 1, "sigma_month_bp": 0, "sigma_year_bp": 0, "ss_base": 19230000, "ss_bp": 620, "staff_count": 2, "staff_salary": 4160000, "start_cash": 1500000, "start_month": 1, "start_year": 2027, "sui_base": 700000, "sui_bp": 270, "var_cost": 1200, "wc_bp": 98}, "label": "Saltmarsh Studio with uncertainty off"}, "handcheck": {"inp": {"alpha_bp": 1000, "annual_hours": 2080, "base_ch": 40000, "benefit_bp": 1064, "billable_bp": 7500, "carry_bp": 3000, "cash_floor": 0, "contractor_cap_ch": 12000, "contractor_rate": 5500, "fixed": 950000, "futa_base": 700000, "futa_bp": 60, "growth_bp": 500, "hire_later_month": 4, "hire_salary": 4160000, "horizon": 6, "leave_bp": 767, "medicare_bp": 145, "one_time": 300000, "opening_receivables": 1800000, "ot_cap_ch": 2000, "ot_mult_bp": 15000, "owner_ch": 12000, "paths": 2000, "price": 7500, "ramp_months": 3, "ramp_start_bp": 5000, "season_bp": [7000, 7500, 9500, 11000, 12500, 13000, 13000, 12500, 11000, 9500, 7500, 6000], "seed": 1, "sigma_month_bp": 0, "sigma_year_bp": 0, "ss_base": 19230000, "ss_bp": 620, "staff_count": 2, "staff_salary": 4160000, "start_cash": 1500000, "start_month": 11, "start_year": 2026, "sui_base": 700000, "sui_bp": 270, "var_cost": 1200, "wc_bp": 98}, "label": "the hand-check case of PLAN.md section 9"}}, "defaults": {"benefit_load_bp": {"source": "bls_ecec_2026q3_t06", "value": 1064}, "futa_rate_bp": {"source": "irs_tc759", "value": 60}, "futa_wage_base_cents": {"source": "irs_tc759", "value": 700000}, "medicare_rate_bp": {"source": "irs_p15_2027", "value": 145}, "paid_leave_share_bp": {"source": "bls_ecec_2026q3_t06", "value": 767}, "ss_rate_bp": {"source": "irs_p15_2027", "value": 620}, "ss_wage_base_cents": {"source": "irs_p15_2027", "value": 19230000}, "sui_rate_bp": {"source": "fl_dor_reemployment", "value": 270}, "sui_wage_base_cents": {"source": "fl_dor_reemployment", "value": 700000}, "workers_comp_bp": {"source": "nasi_wc_2023", "value": 98}}, "sources": {"bls_ecec_2026q3_t06": {"checked": false, "license": "US government work, public domain", "retrieved": "2026-12-23", "title": "BLS, Employer Costs for Employee Compensation, September 2026 (USDL-26-1860, released 2026-12-16), Table 6, private industry workers by establishment size", "url": "https://www.bls.gov/news.release/ecec.t06.htm"}, "fl_dor_reemployment": {"checked": true, "license": "Florida state government page; one figure cited", "retrieved": "2026-12-23", "title": "Florida Department of Revenue, Reemployment Tax", "url": "https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx"}, "irs_p15_2027": {"checked": true, "license": "US government work, public domain", "retrieved": "2026-12-23", "title": "IRS Publication 15 (2027), (Circular E), Employer's Tax Guide", "url": "https://www.irs.gov/publications/p15"}, "irs_tc759": {"checked": true, "license": "US government work, public domain", "retrieved": "2026-12-23", "title": "IRS Topic no. 759, Form 940, Employer's Annual Federal Unemployment (FUTA) Tax Return", "url": "https://www.irs.gov/taxtopics/tc759"}, "nasi_wc_2023": {"checked": false, "license": "Copyrighted report; one figure cited with attribution", "retrieved": "2026-12-23", "title": "National Academy of Social Insurance, Workers' Compensation: Benefits, Costs, and Coverage, 2023 Data (published 2026-08-11)", "url": "https://www.nasi.org/2026/08/11/workers-compensation-benefits-costs-and-coverage-2023-data/"}, "ssa_cbb": {"checked": true, "license": "US government work, public domain", "retrieved": "2026-12-23", "title": "SSA, Contribution and Benefit Base", "url": "https://www.ssa.gov/oact/cola/cbb.html"}}}</script>
+<script type="module">// ---- engine.mjs
+// Hire or Wait engine. Dependency-free ES module, the browser twin of src/hire_or_wait/.
+// Integer arithmetic only (cents, centihours, basis points, parts per million).
+// Generator: xoshiro128** (Blackman and Vigna) seeded with SplitMix32. See PLAN.md.
+
+export const PLANS = ["none", "overtime", "contractor", "hire_later", "hire_now"];
+export const NOTHING = "nothing_affordable";
+const PPM = 1000000;
+const BP = 10000;
+const Z_SD = 131072;
+const SAFE = 9007199254740992; // 2^53
+
+// ---------------------------------------------------------------- money
+
+export function divRound(a, b) {
+  if (!(b > 0)) throw new Error("divRound needs a positive divisor");
+  const n = 2 * a + b;
+  if (n >= SAFE || n <= -SAFE || !Number.isInteger(n)) {
+    throw new Error("integer out of the safe range");
+  }
+  return Math.floor(n / (2 * b));
+}
+
+export function ceilDiv(a, b) {
+  if (!(b > 0) || a < 0) throw new Error("ceilDiv needs a >= 0 and b > 0");
+  const n = a + b - 1;
+  if (n >= SAFE) throw new Error("integer out of the safe range");
+  return Math.floor(n / b);
+}
+
+export function isqrtFloor(x) {
+  if (x < 0) throw new Error("isqrt of a negative number");
+  let r = Math.floor(Math.sqrt(x));
+  while (r * r > x) r -= 1;
+  while ((r + 1) * (r + 1) <= x) r += 1;
+  return r;
+}
+
+export function group3(n) {
+  let s = String(n);
+  const out = [];
+  while (s.length > 3) {
+    out.push(s.slice(-3));
+    s = s.slice(0, -3);
+  }
+  out.push(s);
+  return out.reverse().join(",");
+}
+
+function pad2(x) {
+  return x < 10 ? "0" + x : String(x);
+}
+
+export function fmtMoney(cents) {
+  const neg = cents < 0;
+  const c = neg ? -cents : cents;
+  const s = "$" + group3(Math.floor(c / 100)) + "." + pad2(c % 100);
+  return neg ? "-" + s : s;
+}
+
+export function fmtSignedMoney(cents) {
+  return (cents > 0 ? "+" : "") + fmtMoney(cents);
+}
+
+export function fmtTenths(tenths) {
+  const neg = tenths < 0;
+  const t = neg ? -tenths : tenths;
+  const s = group3(Math.floor(t / 10)) + "." + (t % 10);
+  return neg ? "-" + s : s;
+}
+
+export function fmtShare(count, n) {
+  return fmtTenths(divRound(count * 1000, n));
+}
+
+// An integer count of 10^-d units as a decimal with d places: (79500, 4) -> "7.9500".
+export function fmtFixed(r, d) {
+  const neg = r < 0;
+  const a = neg ? -r : r;
+  const scale = 10 ** d;
+  const s = group3(Math.floor(a / scale)) + "." + String(a % scale).padStart(d, "0");
+  return neg ? "-" + s : s;
+}
+
+// A chance of running short (count of n paths) as a percent, with enough decimals that
+// the figure shown sits on the same side of the risk level as the exact count, so a shown
+// chance never seems to contradict its verdict (DEVIATIONS.md 13). near is "" unless one
+// decimal was not enough or the chance equals the limit; then it places it against the limit.
+export function chanceAgainstLimit(count, n, alphaBp) {
+  const exact = Math.sign(count * BP - alphaBp * n);
+  for (let d = 1; d <= 8; d++) {
+    const scale = 10 ** d;
+    const r = divRound(count * 100 * scale, n);
+    const shown = Math.sign(r * 100 - alphaBp * scale);
+    if (shown === exact) {
+      const lim = " your " + fmtBp(alphaBp) + " percent limit";
+      let near = "";
+      if (exact === 0) near = "exactly at" + lim;
+      else if (d > 1) near = (exact > 0 ? "just above" : "just under") + lim;
+      return { figure: fmtFixed(r, d), near };
+    }
+  }
+  throw new Error("chance too close to the limit to show");
+}
+
+export function fmtBp(bp) {
+  const neg = bp < 0;
+  const b = neg ? -bp : bp;
+  const whole = Math.floor(b / 100);
+  const frac = b % 100;
+  let s = group3(whole);
+  if (frac) s += "." + pad2(frac).replace(/0+$/, "");
+  return neg ? "-" + s : s;
+}
+
+export function fmtHours(ch) {
+  const neg = ch < 0;
+  const c = neg ? -ch : ch;
+  const s = group3(Math.floor(c / 100)) + "." + pad2(c % 100);
+  return neg ? "-" + s : s;
+}
+
+// ---------------------------------------------------------------- generator
+
+export function splitmix32State(seed) {
+  let x = seed >>> 0;
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    x = (x + 0x9e3779b9) >>> 0;
+    let z = x;
+    z = Math.imul(z ^ (z >>> 16), 0x21f0aaad) >>> 0;
+    z = Math.imul(z ^ (z >>> 15), 0x735a2d97) >>> 0;
+    z = (z ^ (z >>> 15)) >>> 0;
+    out.push(z);
+  }
+  return out;
+}
+
+export class Xoshiro128ss {
+  constructor(seed) {
+    const s = splitmix32State(seed);
+    this.s0 = s[0];
+    this.s1 = s[1];
+    this.s2 = s[2];
+    this.s3 = s[3];
+  }
+
+  next() {
+    let s0 = this.s0;
+    let s1 = this.s1;
+    let s2 = this.s2;
+    let s3 = this.s3;
+    let r = Math.imul(s1, 5) >>> 0;
+    r = ((r << 7) | (r >>> 25)) >>> 0;
+    r = Math.imul(r, 9) >>> 0;
+    const t = (s1 << 9) >>> 0;
+    s2 = (s2 ^ s0) >>> 0;
+    s3 = (s3 ^ s1) >>> 0;
+    s1 = (s1 ^ s2) >>> 0;
+    s0 = (s0 ^ s3) >>> 0;
+    s2 = (s2 ^ t) >>> 0;
+    s3 = ((s3 << 11) | (s3 >>> 21)) >>> 0;
+    this.s0 = s0;
+    this.s1 = s1;
+    this.s2 = s2;
+    this.s3 = s3;
+    return r;
+  }
+
+  stdDraw() {
+    let total = 0;
+    for (let i = 0; i < 6; i++) {
+      const u = this.next();
+      total += (u >>> 16) + (u & 0xffff);
+    }
+    return 2 * total - 786420;
+  }
+
+  uniformInt(a, b) {
+    return a + (this.next() % (b - a + 1));
+  }
+}
+
+// ---------------------------------------------------------------- model pieces
+
+export function calMonth(m0, t) {
+  return ((m0 - 1 + t - 1) % 12) + 1;
+}
+
+export function monthlySalary(annual, m) {
+  return Math.floor(annual / 12) + (m <= annual % 12 ? 1 : 0);
+}
+
+export function billablePerWorker(inp) {
+  const paid = divRound(inp.annual_hours * 100, 12);
+  const work = divRound(paid * (BP - inp.leave_bp), BP);
+  return divRound(work * inp.billable_bp, BP);
+}
+
+export function rampBp(inp, a) {
+  const r = inp.ramp_months;
+  const r0 = inp.ramp_start_bp;
+  if (a > r) return BP;
+  return r0 + divRound((BP - r0) * (a - 1), r);
+}
+
+function clamp(x, cap) {
+  return Math.max(0, Math.min(x, cap));
+}
+
+export function payrollItems(inp, w, wReg, ytd, n) {
+  const ss = divRound(inp.ss_bp * clamp(w, n * inp.ss_base - ytd), BP);
+  const med = divRound(inp.medicare_bp * w, BP);
+  const futa = divRound(inp.futa_bp * clamp(w, n * inp.futa_base - ytd), BP);
+  const sui = divRound(inp.sui_bp * clamp(w, n * inp.sui_base - ytd), BP);
+  const wc = divRound(inp.wc_bp * w, BP);
+  const ben = divRound(inp.benefit_bp * wReg, BP);
+  return [ss, med, futa, sui, wc, ben];
+}
+
+function sum(arr) {
+  let s = 0;
+  for (let i = 0; i < arr.length; i++) s += arr[i];
+  return s;
+}
+
+export function hireStart(inp, plan) {
+  if (plan === "hire_now") return 1;
+  if (plan === "hire_later") return inp.hire_later_month;
+  return 0;
+}
+
+// ---------------------------------------------------------------- draws and demand
+
+export function makeDraws(seed, paths, horizon) {
+  const rng = new Xoshiro128ss(seed);
+  const blocks = ceilDiv(horizon, 12);
+  const zy = [];
+  const zm = [];
+  for (let p = 0; p < paths; p++) {
+    const y = new Array(blocks);
+    for (let k = 0; k < blocks; k++) y[k] = rng.stdDraw();
+    const m = new Array(horizon);
+    for (let t = 0; t < horizon; t++) m[t] = rng.stdDraw();
+    zy.push(y);
+    zm.push(m);
+  }
+  return { seed, paths, horizon, zy, zm };
+}
+
+export function baseDemand(inp) {
+  const out = [];
+  const m0 = inp.start_month;
+  for (let t = 1; t <= inp.horizon; t++) {
+    const m = calMonth(m0, t);
+    const d0 = divRound(inp.base_ch * inp.season_bp[m - 1], BP);
+    const gp = Math.max(0, PPM + divRound(inp.growth_bp * 100 * (t - 1), 12));
+    out.push(divRound(d0 * gp, PPM));
+  }
+  return out;
+}
+
+export function demandPaths(inp, draws) {
+  const h = inp.horizon;
+  if (draws.horizon !== h || draws.paths !== inp.paths) {
+    throw new Error("draws do not match the horizon and paths");
+  }
+  const d1 = baseDemand(inp);
+  const sy = inp.sigma_year_bp * 100;
+  const sm = inp.sigma_month_bp * 100;
+  const c = inp.carry_bp;
+  const q = isqrtFloor(BP * BP - c * c);
+  const out = [];
+  for (let p = 0; p < inp.paths; p++) {
+    const zy = draws.zy[p];
+    const zm = draws.zm[p];
+    const yfs = zy.map((z) => Math.max(0, PPM + divRound(sy * z, Z_SD)));
+    const row = new Array(h);
+    let e = 0;
+    for (let t = 0; t < h; t++) {
+      const z = zm[t];
+      e = t === 0 ? z : divRound(c * e + q * z, BP);
+      const mf = Math.max(0, PPM + divRound(sm * e, Z_SD));
+      const d2 = divRound(d1[t] * yfs[Math.floor(t / 12)], PPM);
+      row[t] = divRound(d2 * mf, PPM);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- one plan
+
+export function planContext(inp, plan) {
+  const h = inp.horizon;
+  const m0 = inp.start_month;
+  const n = inp.staff_count;
+  const bill = billablePerWorker(inp);
+  const regular = inp.owner_ch + n * bill;
+  const hs = hireStart(inp, plan);
+  const cal = [];
+  const reset = [];
+  for (let i = 0; i < h; i++) {
+    cal.push(calMonth(m0, i + 1));
+    reset.push(cal[i] === 1 && i > 0);
+  }
+  let poolYtd0 = 0;
+  for (let m = 1; m < m0; m++) poolYtd0 += n * monthlySalary(inp.staff_salary, m);
+  const poolWreg = cal.map((m) => n * monthlySalary(inp.staff_salary, m));
+  const poolCost = [];
+  const poolItems = [];
+  let y = poolYtd0;
+  for (let i = 0; i < h; i++) {
+    if (reset[i]) y = 0;
+    const w = poolWreg[i];
+    const items = payrollItems(inp, w, w, y, n);
+    y += w;
+    poolItems.push(items);
+    poolCost.push(w + sum(items));
+  }
+  const cap = [];
+  const hireW = [];
+  const hireT = [];
+  const oneTime = [];
+  let hy = 0;
+  for (let i = 0; i < h; i++) {
+    const t = i + 1;
+    if (reset[i]) hy = 0;
+    let hc = 0;
+    let w = 0;
+    let tax = 0;
+    if (hs > 0 && t >= hs) {
+      const a = t - hs + 1;
+      hc = divRound(bill * rampBp(inp, a), BP);
+      w = monthlySalary(inp.hire_salary, cal[i]);
+      tax = sum(payrollItems(inp, w, w, hy, 1));
+      hy += w;
+    }
+    cap.push(regular + hc);
+    hireW.push(w);
+    hireT.push(tax);
+    oneTime.push(hs > 0 && t === hs ? inp.one_time : 0);
+  }
+  return {
+    plan,
+    cal,
+    reset,
+    cap,
+    poolYtd0,
+    poolWreg,
+    poolCost,
+    poolItems,
+    hireW,
+    hireT,
+    oneTime,
+    hourly: divRound(inp.staff_salary, inp.annual_hours),
+    otTotal: n * inp.ot_cap_ch,
+  };
+}
+
+export function runPath(inp, ctx, demand, trace) {
+  const plan = ctx.plan;
+  const price = inp.price;
+  const vcost = inp.var_cost;
+  const fixed = inp.fixed;
+  const floor = inp.cash_floor;
+  const n = inp.staff_count;
+  const cap = ctx.cap;
+  const isOt = plan === "overtime";
+  const isCt = plan === "contractor";
+  const otTotal = ctx.otTotal;
+  const ccap = inp.contractor_cap_ch;
+  const crate = inp.contractor_rate;
+  const hourly = ctx.hourly;
+  const otm = inp.ot_mult_bp;
+  let cash = inp.start_cash;
+  let prev = inp.opening_receivables;
+  let total = 0;
+  let low = null;
+  let short = false;
+  let unmet = 0;
+  let sy = ctx.poolYtd0;
+  const cashRows = new Array(demand.length);
+  for (let i = 0; i < demand.length; i++) {
+    const d = demand[i];
+    const rc = cap[i];
+    const sr = d < rc ? d : rc;
+    const u = d - sr;
+    let ex = 0;
+    if (isOt) ex = u < otTotal ? u : otTotal;
+    else if (isCt) ex = u < ccap ? u : ccap;
+    const sv = sr + ex;
+    unmet += d - sv;
+    const rev = divRound(sv * price, 100);
+    const vc = divRound(sv * vcost, 100);
+    let w;
+    let items;
+    let staff;
+    if (isOt) {
+      if (ctx.reset[i]) sy = 0;
+      const wreg = ctx.poolWreg[i];
+      w = wreg + divRound(ex * hourly * otm, PPM);
+      items = payrollItems(inp, w, wreg, sy, n);
+      sy += w;
+      staff = w + sum(items);
+    } else {
+      w = ctx.poolWreg[i];
+      items = ctx.poolItems[i];
+      staff = ctx.poolCost[i];
+    }
+    const cc = isCt ? divRound(ex * crate, 100) : 0;
+    const hire = ctx.hireW[i] + ctx.hireT[i];
+    const ot1 = ctx.oneTime[i];
+    const out = vc + staff + hire + cc + fixed + ot1;
+    const profit = rev - out;
+    cash = cash + prev - out;
+    if (trace) {
+      trace.push({
+        t: i + 1,
+        month: ctx.cal[i],
+        demand: d,
+        regular_capacity: rc,
+        served_regular: sr,
+        extra: ex,
+        revenue: rev,
+        variable: vc,
+        staff_wages: w,
+        staff_taxes: sum(items),
+        hire_wages: ctx.hireW[i],
+        hire_taxes: ctx.hireT[i],
+        contractor: cc,
+        one_time: ot1,
+        profit,
+        cash_in: prev,
+        cash_out: out,
+        cash,
+      });
+    }
+    prev = rev;
+    total += profit;
+    if (low === null || cash < low) low = cash;
+    if (cash < floor) short = true;
+    cashRows[i] = cash;
+  }
+  if (Math.abs(total) >= SAFE || Math.abs(cash) >= SAFE) throw new Error("integer out of the safe range");
+  return [total, low, short, unmet, cashRows];
+}
+
+// ---------------------------------------------------------------- the full run
+
+function numSort(arr) {
+  return arr.slice().sort((x, y) => x - y);
+}
+
+export function nearestRank(sorted, qBp) {
+  const pos = ceilDiv(qBp * sorted.length, BP);
+  return sorted[Math.max(pos, 1) - 1];
+}
+
+export function pairedStats(a, b) {
+  const n = a.length;
+  let s = 0;
+  for (let i = 0; i < n; i++) s += a[i] - b[i];
+  if (Math.abs(s) >= SAFE) throw new Error("integer out of the safe range");
+  const dbar = s / n;
+  let ss = 0.0;
+  for (let i = 0; i < n; i++) {
+    const x = a[i] - b[i] - dbar;
+    ss = ss + x * x;
+  }
+  const se = Math.sqrt(ss / (n - 1)) / Math.sqrt(n);
+  return [divRound(s, n), dbar, se];
+}
+
+export function simulate(inp, draws, demand) {
+  if (!demand) {
+    if (!draws) draws = makeDraws(inp.seed, inp.paths, inp.horizon);
+    demand = demandPaths(inp, draws);
+  }
+  const nPaths = demand.length;
+  const h = inp.horizon;
+  const plans = [];
+  const perPath = {};
+  for (const plan of PLANS) {
+    const ctx = planContext(inp, plan);
+    const profits = new Array(nPaths);
+    const lows = new Array(nPaths);
+    let shorts = 0;
+    let unmet = 0;
+    const cols = [];
+    for (let i = 0; i < h; i++) cols.push(new Array(nPaths));
+    for (let p = 0; p < nPaths; p++) {
+      const [tot, low, short, um, cashRows] = runPath(inp, ctx, demand[p], null);
+      profits[p] = tot;
+      lows[p] = low;
+      if (short) shorts += 1;
+      unmet += um;
+      for (let i = 0; i < h; i++) cols[i][p] = cashRows[i];
+    }
+    const sp = numSort(profits);
+    const sl = numSort(lows);
+    const cashP50 = [];
+    const cashP10 = [];
+    for (let i = 0; i < h; i++) {
+      const col = numSort(cols[i]);
+      cashP50.push(nearestRank(col, 5000));
+      cashP10.push(nearestRank(col, 1000));
+    }
+    perPath[plan] = profits;
+    plans.push({
+      plan,
+      short_count: shorts,
+      mean_profit: divRound(sum(profits), nPaths),
+      profit_p10: nearestRank(sp, 1000),
+      profit_p50: nearestRank(sp, 5000),
+      profit_p90: nearestRank(sp, 9000),
+      low_cash_p50: nearestRank(sl, 5000),
+      mean_unmet_ch: divRound(unmet, nPaths * h),
+      unmet_total_ch: unmet,
+      cash_p50: cashP50,
+      cash_p10: cashP10,
+    });
+  }
+  const base = perPath.none;
+  for (const row of plans) {
+    if (row.plan === "none") {
+      row.vs_none = 0;
+      row.vs_none_se = 0.0;
+    } else {
+      const [mean, , se] = pairedStats(perPath[row.plan], base);
+      row.vs_none = mean;
+      row.vs_none_se = se;
+    }
+  }
+  return { paths: nPaths, horizon: h, plans, per_path: perPath };
+}
+
+export function tracePlan(inp, plan, demandRow) {
+  if (!demandRow) {
+    const draws = makeDraws(inp.seed, 1, inp.horizon);
+    demandRow = demandPaths(Object.assign({}, inp, { paths: 1 }), draws)[0];
+  }
+  const rows = [];
+  runPath(inp, planContext(inp, plan), demandRow, rows);
+  return rows;
+}
+
+// ---------------------------------------------------------------- the decision rule
+
+export function planLabel(inp, plan) {
+  if (plan === "none") return "no change";
+  if (plan === "overtime") return "overtime";
+  if (plan === "contractor") return "a contractor";
+  if (plan === "hire_later") return "hire later in month " + inp.hire_later_month;
+  return "hire now";
+}
+
+export function joinNames(names) {
+  if (names.length === 1) return names[0];
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
+
+export function decide(inp, res) {
+  const n = res.paths;
+  const alpha = inp.alpha_bp;
+  const rows = {};
+  for (const r of res.plans) rows[r.plan] = r;
+  const perPath = res.per_path;
+  const affordable = {};
+  for (const p of PLANS) affordable[p] = rows[p].short_count * 10000 <= alpha * n;
+  const aff = PLANS.filter((p) => affordable[p]);
+  const notes = [];
+  if (!affordable.none) notes.push("none_short");
+  if (rows.none.unmet_total_ch === 0) notes.push("no_extra_work");
+  const a = alpha / 10000;
+  const band = 2 * Math.sqrt((a * (1 - a)) / n);
+  const near = PLANS.filter((p) => Math.abs(rows[p].short_count / n - a) <= band);
+  const out = {
+    affordable: PLANS.map((p) => affordable[p]),
+    near_limit: near,
+    notes,
+    best: null,
+    close: [],
+    least_risk: null,
+  };
+  if (aff.length === 0) {
+    let least = PLANS[0];
+    for (const p of PLANS.slice(1)) {
+      const x = rows[p];
+      const y = rows[least];
+      if (
+        x.short_count < y.short_count ||
+        (x.short_count === y.short_count && x.mean_profit > y.mean_profit)
+      ) {
+        least = p;
+      }
+    }
+    out.answer = NOTHING;
+    out.least_risk = least;
+    out.choice = least;
+    return out;
+  }
+  let best = aff[0];
+  for (const p of aff.slice(1)) {
+    if (rows[p].mean_profit > rows[best].mean_profit) best = p;
+  }
+  const close = [];
+  for (const p of aff) {
+    if (p === best) continue;
+    const [, dbar, se] = pairedStats(perPath[best], perPath[p]);
+    if (dbar <= 2 * se) close.push(p);
+  }
+  const group = [best].concat(close);
+  const answer = PLANS.find((p) => group.includes(p));
+  out.best = best;
+  out.close = PLANS.filter((p) => group.includes(p) && p !== answer);
+  out.answer = answer;
+  out.choice = answer;
+  return out;
+}
+
+export function answerText(inp, res, dec) {
+  const n = res.paths;
+  const h = res.horizon;
+  const rows = {};
+  for (const r of res.plans) rows[r.plan] = r;
+  const lim = fmtBp(inp.alpha_bp);
+  const paths = group3(n) + " simulated paths of " + h + " months";
+  const out = [];
+  const chance = (p) => chanceAgainstLimit(rows[p].short_count, n, inp.alpha_bp);
+  const pct = (p) => chance(p).figure;
+  const near = (p) => (chance(p).near ? ", " + chance(p).near : "");
+  if (dec.answer === NOTHING) {
+    const lr = dec.least_risk;
+    out.push(
+      "None of the five plans is affordable at this floor and risk level. The least " +
+        "risky is " + planLabel(inp, lr) + ", which runs short of cash in " +
+        pct(lr) + " percent of " + paths + near(lr) + ".",
+    );
+  } else {
+    const ans = dec.answer;
+    const lead = "With these numbers, ";
+    let s;
+    if (ans === "none") {
+      s = lead + "the best plan you can afford is no change: it runs short of cash in " +
+        pct(ans) + " percent of " + paths + ", at or under your " + lim + " percent limit.";
+    } else {
+      const diff = rows[ans].vs_none;
+      let tail;
+      if (diff > 0) tail = fmtMoney(diff) + " more than no change";
+      else if (diff < 0) tail = fmtMoney(-diff) + " less than no change";
+      else tail = "the same as no change";
+      s = lead + planLabel(inp, ans) + " is the best plan you can afford: it runs short " +
+        "of cash in " + pct(ans) + " percent of " + paths + ", at or under your " + lim +
+        " percent limit, and its expected profit over the " + h + " months is " + tail + ".";
+    }
+    out.push(s);
+    if (dec.close.length > 0) {
+      const names = PLANS.filter((p) => p === ans || dec.close.includes(p)).map((p) =>
+        planLabel(inp, p),
+      );
+      out.push(
+        "Too close to call between " + joinNames(names) + " at " + group3(n) +
+          " paths; the less committed one is shown.",
+      );
+    }
+  }
+  const hn = dec.affordable[PLANS.indexOf("hire_now")] ? "affordable" : "not affordable";
+  const hl = dec.affordable[PLANS.indexOf("hire_later")] ? "affordable" : "not affordable";
+  out.push(
+    "Hire now runs short in " + pct("hire_now") + " percent of paths" + near("hire_now") +
+      ", so it is " + hn + " at your limit; hire later in month " + inp.hire_later_month +
+      " runs short in " + pct("hire_later") + " percent" + near("hire_later") + ", so it is " +
+      hl + ".",
+  );
+  if (dec.notes.includes("none_short")) {
+    out.push(
+      "Even with no change, cash goes below your floor in " + pct("none") +
+        " percent of paths" + near("none") + ", so the business cannot carry its current " +
+        "costs at this risk level.",
+    );
+  }
+  if (dec.notes.includes("no_extra_work")) {
+    out.push(
+      "Demand never exceeds the hours you already have, so a hire, a contractor or " +
+        "overtime can only add cost.",
+    );
+  }
+  if (dec.near_limit.length > 0) {
+    const names = dec.near_limit.map((p) => planLabel(inp, p));
+    const verb = names.length === 1 ? "it is" : "they are";
+    out.push(
+      "For " + joinNames(names) + ", the chance of running short is within two " +
+        "standard errors of your limit, so whether " + verb + " affordable could change " +
+        "with more paths or another seed.",
+    );
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- cost of the hire
+
+export function costOfHire(inp) {
+  const sal = inp.hire_salary;
+  let ytd = 0;
+  const tot = { wages: 0, ss: 0, medicare: 0, futa: 0, sui: 0, wc: 0, benefits: 0 };
+  for (let m = 1; m <= 12; m++) {
+    const w = monthlySalary(sal, m);
+    const [ss, med, futa, sui, wc, ben] = payrollItems(inp, w, w, ytd, 1);
+    ytd += w;
+    tot.wages += w;
+    tot.ss += ss;
+    tot.medicare += med;
+    tot.futa += futa;
+    tot.sui += sui;
+    tot.wc += wc;
+    tot.benefits += ben;
+  }
+  const annual = tot.wages + tot.ss + tot.medicare + tot.futa + tot.sui + tot.wc + tot.benefits;
+  const contribution = inp.price - inp.var_cost;
+  const bill = billablePerWorker(inp);
+  const capYear = 12 * bill;
+  const out = Object.assign({}, tot);
+  out.annual_cost = annual;
+  out.contribution = contribution;
+  out.capacity_ch = capYear;
+  if (contribution > 0) {
+    const need = ceilDiv(annual * 100, contribution);
+    out.need_ch = need;
+    out.revenue_needed = divRound(need * inp.price, 100);
+    out.share_tenths = capYear > 0 ? divRound(need * 1000, capYear) : null;
+  } else {
+    out.need_ch = null;
+    out.revenue_needed = null;
+    out.share_tenths = null;
+  }
+  out.cost_per_hour = capYear > 0 ? divRound(annual * 100, capYear) : null;
+  let lost = 0;
+  for (let a = 1; a <= inp.ramp_months; a++) lost += bill - divRound(bill * rampBp(inp, a), BP);
+  out.ramp_lost_ch = lost;
+  out.ramp_cost = contribution > 0 ? divRound(lost * contribution, 100) : 0;
+  out.first_year = annual + inp.one_time;
+  return out;
+}
+
+// ---------------------------------------------------------------- sensitivity sweep
+
+export const ASSUMPTIONS = [
+  ["base_ch", "Demand level (month 1, before season)", "hours", "amount", 0, 2000000],
+  ["season_strength", "Busy-season strength", "times", ["abs", 0, 20000], 0, 20000],
+  ["growth_bp", "Growth a year", "percent", ["abs", -1000, 1500], -2500, 5000],
+  ["sigma_month_bp", "Month spread", "percent", "spread", 0, 5000],
+  ["sigma_year_bp", "Year spread", "percent", "spread", 0, 5000],
+  ["carry_bp", "Carry-over from month to month", "percent", "spread", 0, 9000],
+  ["price", "Price per billable hour", "money", "amount", 0, 100000],
+  ["var_cost", "Variable cost per billable hour", "money", "amount", 0, 100000],
+  ["fixed", "Fixed costs per month", "money", "amount", 0, 100000000],
+  ["hire_salary", "Hire's salary", "money", "amount", 0, 100000000],
+  ["ramp_months", "Ramp-up months", "months", "ramp", 0, 24],
+  ["ramp_start_bp", "First-month productivity", "percent", ["abs", 0, 10000], 0, 10000],
+  ["hire_later_month", "Hire-later start month", "month", "later", 2, 60],
+  ["contractor_rate", "Contractor rate per hour", "money", "amount", 0, 100000],
+  ["ot_cap_ch", "Overtime cap per worker a month", "hours", "amount", 0, 20000],
+  ["start_cash", "Starting cash", "money", "amount", 0, 10000000000],
+  ["benefit_bp", "Benefit load", "percent", "amount", 0, 10000],
+  ["sui_bp", "State unemployment rate", "percent", ["abs", 0, 1000], 0, 10000],
+  ["wc_bp", "Workers' compensation rate", "percent", ["abs", 0, 1000], 0, 10000],
+];
+
+export const SWEEP_LABELS = {
+  none: "no change",
+  overtime: "overtime",
+  contractor: "a contractor",
+  hire_later: "hire later",
+  hire_now: "hire now",
+  [NOTHING]: "nothing affordable",
+};
+
+function sweepBase(inp, key) {
+  return key === "season_strength" ? 10000 : inp[key];
+}
+
+export function sweepApply(inp, key, v) {
+  const out = Object.assign({}, inp);
+  if (key === "season_strength") {
+    out.season_bp = inp.season_bp.map((s) => Math.max(0, 10000 + divRound(v * (s - 10000), 10000)));
+  } else {
+    out[key] = v;
+  }
+  return out;
+}
+
+export function sweepRange(inp, spec) {
+  const [key, , , rule, capLo, capHi] = spec;
+  const base = sweepBase(inp, key);
+  if (rule === "ramp") return [0, Math.min(capHi, Math.max(6, 2 * base)), true];
+  if (rule === "later") return [2, Math.min(inp.horizon, 13), true];
+  let lo;
+  let hi;
+  if (Array.isArray(rule)) {
+    lo = rule[1];
+    hi = rule[2];
+  } else if (rule === "spread") {
+    if (base === 0) {
+      lo = 0;
+      hi = 3000;
+    } else {
+      lo = 0;
+      hi = 2 * base;
+    }
+  } else {
+    if (base <= 0) return null;
+    lo = divRound(base, 2);
+    hi = divRound(base * 3, 2);
+  }
+  lo = Math.max(capLo, Math.min(capHi, lo));
+  hi = Math.max(capLo, Math.min(capHi, hi));
+  if (hi <= lo) return null;
+  return [lo, hi, false];
+}
+
+export function gridPoints(inp, spec) {
+  const r = sweepRange(inp, spec);
+  if (r === null) return null;
+  const [lo, hi, integer] = r;
+  let pts = [];
+  if (integer) {
+    for (let v = lo; v <= hi; v++) pts.push(v);
+  } else {
+    for (let j = 0; j < 9; j++) pts.push(lo + divRound((hi - lo) * j, 8));
+  }
+  const base = sweepBase(inp, spec[0]);
+  if (lo <= base && base <= hi && !pts.includes(base)) pts.push(base);
+  pts = Array.from(new Set(pts)).sort((x, y) => x - y);
+  return pts;
+}
+
+export function fmtValue(kind, v) {
+  if (kind === "money") return fmtMoney(v);
+  if (kind === "hours") return fmtHours(v) + " hours";
+  if (kind === "percent") return fmtBp(v) + " percent";
+  if (kind === "times") return fmtBp(divRound(v, 100)) + " times the season swing";
+  if (kind === "months") return v + (v === 1 ? " month" : " months");
+  return "month " + v;
+}
+
+function makeEvaluator(inp, key, draws) {
+  const cache = new Map();
+  const point = (v) => {
+    if (!cache.has(v)) {
+      const p = sweepApply(inp, key, v);
+      const res = simulate(p, null, demandPaths(p, draws));
+      const dec = decide(p, res);
+      const by = {};
+      for (const r of res.plans) by[r.plan] = r;
+      cache.set(v, {
+        value: v,
+        answer: dec.answer,
+        short_count: PLANS.map((q) => by[q].short_count),
+        mean_profit: PLANS.map((q) => by[q].mean_profit),
+      });
+    }
+    return cache.get(v);
+  };
+  return { point, answer: (v) => point(v).answer };
+}
+
+export function sweepOne(inp, spec, draws) {
+  const [key, label, kind] = spec;
+  const pts = gridPoints(inp, spec);
+  const row = { key, label, kind, base: sweepBase(inp, key) };
+  if (pts === null) {
+    Object.assign(row, { swept: false, grid: [], flips: [], lo: null, hi: null });
+    row.text = "Not swept: it is 0 in these numbers.";
+    return row;
+  }
+  const ev = makeEvaluator(inp, key, draws);
+  const grid = pts.map((v) => ev.point(v));
+  const [loR, hiR, integer] = sweepRange(inp, spec);
+  const tol = Math.max(1, divRound(hiR - loR, 100));
+  const flips = [];
+  for (let j = 0; j < pts.length - 1; j++) {
+    let aLo = grid[j].answer;
+    const aEnd = grid[j + 1].answer;
+    let loV = pts[j];
+    while (aLo !== aEnd) {
+      let hiV = pts[j + 1];
+      let aHi = aEnd;
+      if (!integer) {
+        while (hiV - loV > tol) {
+          const mid = loV + Math.floor((hiV - loV) / 2);
+          const aMid = ev.answer(mid);
+          if (aMid === aLo) {
+            loV = mid;
+          } else {
+            hiV = mid;
+            aHi = aMid;
+          }
+        }
+      }
+      flips.push({ from: aLo, to: aHi, lo: loV, hi: hiV });
+      if (hiV === pts[j + 1]) break;
+      loV = hiV;
+      aLo = aHi;
+    }
+  }
+  Object.assign(row, { swept: true, grid, flips, lo: pts[0], hi: pts[pts.length - 1] });
+  if (flips.length > 0) {
+    row.text = flips
+      .map(
+        (f) =>
+          "The answer changes from " + SWEEP_LABELS[f.from] + " to " + SWEEP_LABELS[f.to] +
+          " between " + fmtValue(kind, f.lo) + " and " + fmtValue(kind, f.hi) + ".",
+      )
+      .join(" ");
+  } else {
+    row.text = "The answer stays " + SWEEP_LABELS[grid[0].answer] + " from " +
+      fmtValue(kind, pts[0]) + " to " + fmtValue(kind, pts[pts.length - 1]) + ".";
+  }
+  return row;
+}
+
+export function sweep(inp) {
+  const draws = makeDraws(inp.seed, inp.paths, inp.horizon);
+  return ASSUMPTIONS.map((spec) => sweepOne(inp, spec, draws));
+}
+
+// ---------------------------------------------------------------- estimate from history
+// Floats here use only + - * / and sqrt, in the same order as src/hire_or_wait/estimate.py.
+
+export class HistoryError extends Error {}
+
+function halfUp(x) {
+  return Math.floor(x + 0.5);
+}
+
+export function estimateFromHistory(historyCh, inp) {
+  const n = historyCh.length;
+  if (n !== 24 && n !== 36) throw new HistoryError("Give 24 or 36 months of hours requested, oldest first.");
+  for (const v of historyCh) {
+    if (!Number.isInteger(v) || v < 0) throw new HistoryError("Hours requested cannot be negative.");
+  }
+  const k = n / 12;
+  const m0 = inp.start_month;
+  let total = 0;
+  const yearSums = [];
+  for (let j = 0; j < k; j++) {
+    let s = 0;
+    for (let i = 12 * j; i < 12 * j + 12; i++) s += historyCh[i];
+    yearSums.push(s);
+    total += s;
+  }
+  if (total === 0) throw new HistoryError("Every month is 0, so there is no demand to estimate.");
+  const y = yearSums.map((s) => s / 12);
+  const ybar = total / n;
+  let g = (y[k - 1] - y[0]) / ((k - 1) * ybar);
+  if (g < -0.25) g = -0.25;
+  if (g > 0.25) g = 0.25;
+  const c = (12 * k + 1) / 2;
+  const trend = [];
+  for (let i = 1; i <= n; i++) trend.push(ybar * (1 + (g * (i - c)) / 12));
+  const raw = new Array(12).fill(0.0);
+  for (let i = 1; i <= n; i++) {
+    const m = calMonth(m0, i);
+    raw[m - 1] = raw[m - 1] + historyCh[i - 1] / trend[i - 1];
+  }
+  for (let m = 0; m < 12; m++) raw[m] = raw[m] / k;
+  let totalS = 0.0;
+  for (let m = 0; m < 12; m++) totalS = totalS + raw[m];
+  const season = raw.map((r) => (r * 12) / totalS);
+  let ss = 0.0;
+  for (let i = 1; i <= n; i++) {
+    const sm = season[calMonth(m0, i) - 1];
+    const r = sm > 0 ? historyCh[i - 1] / (trend[i - 1] * sm) - 1 : 0.0;
+    ss = ss + r * r;
+  }
+  const sigma = Math.sqrt(ss / (n - 13));
+  const base = ybar * (1 + (g * (n + 1 - c)) / 12);
+  const g2 = base > 0 ? (g * ybar) / base : 0.0;
+  return {
+    years: k,
+    base_ch: Math.min(2000000, Math.max(0, halfUp(base))),
+    season_bp: season.map((s) => Math.min(30000, Math.max(0, halfUp(s * 10000)))),
+    growth_bp: Math.min(5000, Math.max(-2500, halfUp(g2 * 10000))),
+    sigma_month_bp: Math.min(5000, Math.max(0, halfUp(sigma * 10000))),
+    growth_clipped: g === -0.25 || g === 0.25,
+  };
+}
+
+// ---- inputs.mjs
+// Page inputs: the field list, number parsing, validation and the view model.
+// Pure functions only (no DOM), tested with node --test. The page inlines this file
+// after engine.mjs, so the import line below is removed by the build.
+
+export const NUMBER_HELP = "Write numbers without commas or symbols, for example 41600";
+
+// kind: money (cents), hours (centihours), pct (basis points), times (bp of 1), int.
+// unit is shown after the label. neg allows a minus sign.
+export const GROUPS = [
+  ["business", "Business"],
+  ["demand", "Demand"],
+  ["hire", "The hire"],
+  ["contractor", "Contractor"],
+  ["overtime", "Overtime"],
+  ["cash", "Cash and risk"],
+  ["employer", "Employer costs"],
+  ["sim", "Simulation"],
+];
+
+const M = 100; // cents per dollar, centihours per hour
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+  "September", "October", "November", "December"];
+
+export const FIELDS = [
+  ["start_month", "business", "First plan month (1 to 12)", "int", 1, 12],
+  ["start_year", "business", "Year of the first plan month", "int", 2000, 2100],
+  ["owner_ch", "business", "Owner's billable hours a month", "hours", 0, 20000 * M],
+  ["staff_count", "business", "Staff now (people)", "int", 0, 100],
+  ["staff_salary", "business", "Salary of each staff member, dollars a year", "money", 0, 1000000 * M],
+  ["annual_hours", "business", "Paid hours a year per full-time worker", "int", 1, 4000],
+  ["billable_bp", "business", "Billable share of hours at work, percent", "pct", 0, 10000],
+  ["price", "business", "Price per billable hour, dollars", "money", 0, 1000 * M],
+  ["var_cost", "business", "Variable cost per billable hour, dollars", "money", 0, 1000 * M],
+  ["fixed", "business", "Fixed costs a month, dollars (rent, owner's draw, software)", "money", 0, 1000000 * M],
+  ["base_ch", "demand", "Hours of work requested in the first plan month, before season", "hours", 0, 20000 * M],
+  ...MONTHS.map((m, i) => ["season_" + (i + 1), "demand", "Season index for " + m + ", percent", "pct", 0, 30000]),
+  ["growth_bp", "demand", "Growth a year, percent (straight line, may be negative)", "pct", -2500, 5000, true],
+  ["sigma_month_bp", "demand", "Month-to-month spread, percent", "pct", 0, 5000],
+  ["sigma_year_bp", "demand", "Year-to-year spread, percent", "pct", 0, 5000],
+  ["carry_bp", "demand", "Carry-over from one month to the next, percent", "pct", 0, 9000],
+  ["hire_salary", "hire", "Hire's salary, dollars a year", "money", 0, 1000000 * M],
+  ["ramp_start_bp", "hire", "Hire's productivity in the first month, percent", "pct", 0, 10000],
+  ["ramp_months", "hire", "Months until full productivity", "int", 0, 24],
+  ["one_time", "hire", "One-time cost of hiring, dollars (recruiting, equipment)", "money", 0, 100000000 * M],
+  ["hire_later_month", "hire", "Hire later: plan month the hire starts", "int", 2, 60],
+  ["contractor_rate", "contractor", "Contractor rate per billable hour, dollars", "money", 0, 1000 * M],
+  ["contractor_cap_ch", "contractor", "Most contractor hours a month", "hours", 0, 20000 * M],
+  ["ot_cap_ch", "overtime", "Most overtime hours a month per staff member", "hours", 0, 200 * M],
+  ["ot_mult_bp", "overtime", "Overtime pay multiplier (1 to 3)", "times", 10000, 30000],
+  ["start_cash", "cash", "Cash at the start, dollars", "money", 0, 100000000 * M],
+  ["opening_receivables", "cash", "Customer payments due in the first month, dollars", "money", 0, 100000000 * M],
+  ["cash_floor", "cash", "Cash floor, dollars (running short means a month-end balance below it)", "money", -100000000 * M, 100000000 * M, true],
+  ["alpha_bp", "cash", "Risk level you accept, percent of paths that run short", "pct", 100, 5000],
+  ["ss_bp", "employer", "Social Security rate, employer share, percent", "pct", 0, 10000],
+  ["ss_base", "employer", "Social Security wage base, dollars a year", "money", 0, 100000000 * M],
+  ["medicare_bp", "employer", "Medicare rate, employer share, percent", "pct", 0, 10000],
+  ["futa_bp", "employer", "FUTA rate after state credit, percent", "pct", 0, 10000],
+  ["futa_base", "employer", "FUTA wage base, dollars a year", "money", 0, 100000000 * M],
+  ["sui_bp", "employer", "State unemployment rate, percent", "pct", 0, 10000],
+  ["sui_base", "employer", "State unemployment wage base, dollars a year", "money", 0, 100000000 * M],
+  ["wc_bp", "employer", "Workers' compensation, percent of payroll", "pct", 0, 10000],
+  ["benefit_bp", "employer", "Benefits (insurance and retirement), percent of salary", "pct", 0, 10000],
+  ["leave_bp", "employer", "Paid leave, percent of paid hours", "pct", 0, 10000],
+  ["paths", "sim", "Simulated paths (500 to 10,000)", "int", 500, 10000],
+  ["horizon", "sim", "Months to simulate (6 to 60)", "int", 6, 60],
+  ["seed", "sim", "Seed (0 to 4294967295)", "int", 0, 4294967295],
+].map(([key, group, label, kind, min, max, neg]) => ({ key, group, label, kind, min, max, neg: !!neg }));
+
+// Engine key of each employer field, and its key in data/employer_defaults.json.
+export const EMPLOYER_SOURCE_KEYS = {
+  ss_bp: "ss_rate_bp", ss_base: "ss_wage_base_cents", medicare_bp: "medicare_rate_bp",
+  futa_bp: "futa_rate_bp", futa_base: "futa_wage_base_cents", sui_bp: "sui_rate_bp",
+  sui_base: "sui_wage_base_cents", wc_bp: "workers_comp_bp", benefit_bp: "benefit_load_bp",
+  leave_bp: "paid_leave_share_bp",
+};
+
+const SCALE = { money: 100, hours: 100, pct: 100, times: 10000, int: 1 };
+const DECIMALS = { money: 2, hours: 2, pct: 2, times: 2, int: 0 };
+
+// Parse one text value to an integer in the field's unit. Returns {value} or {error}.
+export function parseValue(field, text) {
+  const t = String(text).trim();
+  if (t === "") return { error: "Enter a number." };
+  if (/[,$%\s]|e|E/.test(t) || /[^0-9.\-]/.test(t)) return { error: NUMBER_HELP };
+  const dec = DECIMALS[field.kind];
+  const re = dec === 0 ? /^(-?)(\d+)$/ : new RegExp("^(-?)(\\d+)(?:\\.(\\d{1," + dec + "}))?$");
+  const m = re.exec(t);
+  if (!m) {
+    if (dec === 0) return { error: "Use a whole number." };
+    return { error: "Use digits with up to " + dec + " decimals." };
+  }
+  if (m[1] && !field.neg) return { error: "This value cannot be negative." };
+  if (m[2].length > 12) return { error: "Too large." };
+  const scale = SCALE[field.kind];
+  let v = Number(m[2]) * scale;
+  if (dec > 0 && m[3]) {
+    const frac = (m[3] + "00").slice(0, dec);
+    v += Number(frac) * (scale / 100);
+  }
+  if (m[1]) v = -v;
+  if (v < field.min || v > field.max) {
+    return { error: "Must be from " + formatValue(field, field.min) + " to " + formatValue(field, field.max) + "." };
+  }
+  return { value: v };
+}
+
+// Integer to the text a user would type (no commas).
+export function formatValue(field, v) {
+  const scale = SCALE[field.kind];
+  if (scale === 1) return String(v);
+  const neg = v < 0;
+  const a = neg ? -v : v;
+  const whole = Math.floor(a / scale);
+  let frac = String(a % scale);
+  const width = String(scale).length - 1;
+  while (frac.length < width) frac = "0" + frac;
+  frac = frac.slice(0, 2).replace(/0+$/, "");
+  return (neg ? "-" : "") + whole + (frac ? "." + frac : "");
+}
+
+export function inputsToTexts(inp) {
+  const out = {};
+  for (const f of FIELDS) {
+    const v = f.key.startsWith("season_") ? inp.season_bp[Number(f.key.slice(7)) - 1] : inp[f.key];
+    out[f.key] = formatValue(f, v);
+  }
+  return out;
+}
+
+// texts: {key: string}. Returns {inp, errors: [{key, label, message}]}.
+export function readInputs(texts) {
+  const errors = [];
+  const inp = { season_bp: new Array(12).fill(0) };
+  for (const f of FIELDS) {
+    const r = parseValue(f, texts[f.key] === undefined ? "" : texts[f.key]);
+    if (r.error) {
+      errors.push({ key: f.key, label: f.label, message: r.error });
+      continue;
+    }
+    if (f.key.startsWith("season_")) inp.season_bp[Number(f.key.slice(7)) - 1] = r.value;
+    else inp[f.key] = r.value;
+  }
+  if (errors.length === 0 && inp.hire_later_month > inp.horizon) {
+    errors.push({ key: "hire_later_month", label: fieldByKey("hire_later_month").label,
+      message: "Must be no later than the last simulated month (" + inp.horizon + ")." });
+  }
+  // Keeps the overtime wage product below 2^53 (DEVIATIONS.md 8).
+  if (errors.length === 0 && inp.staff_salary > 100000 * inp.annual_hours) {
+    errors.push({ key: "annual_hours", label: fieldByKey("annual_hours").label,
+      message: "Salary over paid hours comes to more than $1,000 an hour. Check the salary and the paid hours." });
+  }
+  return { inp: errors.length ? null : inp, errors };
+}
+
+export function fieldByKey(key) {
+  return FIELDS.find((f) => f.key === key);
+}
+
+const CASE_KEYS = FIELDS.filter((f) => !f.key.startsWith("season_")).map((f) => f.key);
+
+// "Synthetic data: <name>" only when every input equals a built-in case.
+export function caseLabel(inp, cases) {
+  for (const c of Object.values(cases)) {
+    const ref = c.inp;
+    const same = CASE_KEYS.every((k) => ref[k] === inp[k]) &&
+      ref.season_bp.every((s, i) => s === inp.season_bp[i]);
+    if (same) return "Synthetic data: " + c.label + ".";
+  }
+  return "Your numbers.";
+}
+
+function pathsPhrase(n, h) {
+  return group3(n) + " simulated paths of " + h + " months, " + group3(n * h) + " simulated months";
+}
+
+// The whole result as plain data. A failed read gives errors and no results.
+export function computeView(texts, cases) {
+  const { inp, errors } = readInputs(texts);
+  if (!inp) return { ok: false, errors };
+  const res = simulate(inp);
+  const dec = decide(inp, res);
+  const rows = res.plans.map((r, i) => ({
+    plan: r.plan,
+    name: planLabel(inp, r.plan),
+    short: chanceAgainstLimit(r.short_count, res.paths, inp.alpha_bp).figure + " percent",
+    affordable: dec.affordable[i] ? "yes" : "no",
+    mean: fmtMoney(r.mean_profit),
+    vsNone: r.plan === "none" ? "" : signed(r.vs_none) + " (standard error " + fmtMoney(seCents(r.vs_none_se)) + ")",
+    p10: fmtMoney(r.profit_p10),
+    p50: fmtMoney(r.profit_p50),
+    p90: fmtMoney(r.profit_p90),
+    lowCash: fmtMoney(r.low_cash_p50),
+    unmet: fmtHours(r.mean_unmet_ch),
+  }));
+  return {
+    ok: true,
+    errors: [],
+    inp,
+    label: caseLabel(inp, cases),
+    sentences: answerText(inp, res, dec),
+    decision: dec,
+    paths: pathsPhrase(res.paths, res.horizon),
+    rows,
+    cash: res.plans.map((r) => ({ plan: r.plan, name: planLabel(inp, r.plan), p50: r.cash_p50, p10: r.cash_p10 })),
+    cost: costView(inp),
+  };
+}
+
+function signed(c) {
+  if (c > 0) return "+" + fmtMoney(c);
+  return fmtMoney(c);
+}
+
+// A standard error is a float; it is turned into whole cents once, half up, then
+// formatted from that integer like every other amount.
+function seCents(x) {
+  return Math.floor(x + 0.5);
+}
+
+export function costView(inp) {
+  const c = costOfHire(inp);
+  const lines = [
+    ["Wages", fmtMoney(c.wages)],
+    ["Social Security", fmtMoney(c.ss)],
+    ["Medicare", fmtMoney(c.medicare)],
+    ["FUTA", fmtMoney(c.futa)],
+    ["State unemployment", fmtMoney(c.sui)],
+    ["Workers' compensation", fmtMoney(c.wc)],
+    ["Benefits", fmtMoney(c.benefits)],
+    ["Annual cost", fmtMoney(c.annual_cost)],
+    ["First-year cost, with the one-time cost", fmtMoney(c.first_year)],
+  ];
+  const text = [];
+  if (c.need_ch === null) {
+    text.push("Price minus variable cost is " + fmtMoney(c.contribution) + " an hour, so no number of billable hours covers the hire's cost.");
+  } else {
+    text.push(
+      "Each billable hour brings in " + fmtMoney(c.contribution) + " after variable cost, so the hire must fill " +
+        fmtHours(c.need_ch) + " billable hours a year, revenue " + fmtMoney(c.revenue_needed) + ", to cover the annual cost.",
+    );
+    if (c.share_tenths !== null) {
+      text.push(
+        "That is " + Math.floor(c.share_tenths / 10) + "." + (c.share_tenths % 10) + " percent of the " +
+          fmtHours(c.capacity_ch) + " billable hours a year the hire can give at full productivity.",
+      );
+    }
+  }
+  if (c.cost_per_hour !== null) {
+    text.push("Cost per billable hour at full productivity: " + fmtMoney(c.cost_per_hour) + ".");
+  }
+  text.push(
+    "Ramp-up loses " + fmtHours(c.ramp_lost_ch) + " billable hours, worth up to " + fmtMoney(c.ramp_cost) +
+      ". It costs less when there is no work for the missing hours.",
+  );
+  return { lines, text };
+}
+
+// History helper: numbers in hours, oldest first, separated by spaces or new lines.
+export function readHistory(text) {
+  const parts = String(text).trim().split(/[\s;]+/).filter((x) => x !== "");
+  const f = { kind: "hours", min: 0, max: 100000 * M, neg: false };
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    const r = parseValue(f, parts[i]);
+    if (r.error) return { error: "Month " + (i + 1) + ": " + (r.error === NUMBER_HELP ? NUMBER_HELP : r.error) };
+    out.push(r.value);
+  }
+  if (out.length !== 24 && out.length !== 36) {
+    return { error: "Give 24 or 36 months of hours requested, oldest first. You gave " + out.length + "." };
+  }
+  return { history: out };
+}
+
+export function fillFromHistory(texts, historyText) {
+  const h = readHistory(historyText);
+  if (h.error) return { error: h.error };
+  const sm = parseValue(fieldByKey("start_month"), texts.start_month);
+  if (sm.error) return { error: "First plan month: " + sm.error };
+  let est;
+  try {
+    est = estimateFromHistory(h.history, { start_month: sm.value });
+  } catch (e) {
+    return { error: e.message };
+  }
+  const out = Object.assign({}, texts);
+  out.base_ch = formatValue(fieldByKey("base_ch"), est.base_ch);
+  est.season_bp.forEach((s, i) => (out["season_" + (i + 1)] = formatValue(fieldByKey("season_1"), s)));
+  out.growth_bp = formatValue(fieldByKey("growth_bp"), est.growth_bp);
+  out.sigma_month_bp = formatValue(fieldByKey("sigma_month_bp"), est.sigma_month_bp);
+  const note = [
+    "Filled demand level, season, growth and month spread from " + est.years + " years of history.",
+    "Year spread and carry-over are not estimated and keep their current values.",
+  ];
+  if (est.growth_clipped) note.push("Growth was outside -25 to +25 percent a year and was cut to that range.");
+  return { texts: out, note: note.join(" ") };
+}
+
+// ---- ui.mjs
+// Page wiring: builds the form, runs the engine, draws results. Inlined after
+// engine.mjs and inputs.mjs into the one hashed script; the build drops these imports.
+
+const PAGE = JSON.parse(document.getElementById("page-data").textContent);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const SWEEP_LIMIT = "Limit of the sweep: each range is tried at 9 evenly spaced points and the current value, and a change is looked for only between neighbouring points whose answers differ, so an answer that changes and changes back between two neighbouring points is not seen. Ramp-up months and the hire-later month are tried at every whole value, so those two are complete.";
+const LINE_STYLES = {
+  none: ["#1b4f72", ""],
+  overtime: ["#7d3c98", "6 3"],
+  contractor: ["#a04000", "2 3"],
+  hire_later: ["#117a65", "10 3 2 3"],
+  hire_now: ["#922b21", "12 3 2 3 2 3"],
+};
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "text") e.textContent = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k) e.appendChild(k);
+  return e;
+}
+
+function svg(tag, attrs) {
+  const e = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, String(v));
+  return e;
+}
+
+// ---------------------------------------------------------------- the form
+
+function buildForm() {
+  const form = document.getElementById("inputs");
+  for (const [g, legend] of GROUPS) {
+    const fs = el("fieldset", { id: "group-" + g }, el("legend", { text: legend }));
+    if (g === "employer") {
+      fs.appendChild(el("p", { class: "note", text: "These vary by state and year. Each default below is dated and sourced; change any of them to your own." }));
+    }
+    const grid = el("div", { class: g === "employer" ? "grid wide" : "grid" });
+    fs.appendChild(grid);
+    for (const f of FIELDS.filter((x) => x.group === g)) {
+      const id = "f-" + f.key;
+      const wrap = el("div", { class: "field" });
+      wrap.appendChild(el("label", { for: id, text: f.label }));
+      const input = el("input", { id, name: f.key, type: "text", inputmode: f.neg ? "text" : "decimal", autocomplete: "off", spellcheck: "false" });
+      wrap.appendChild(input);
+      if (g === "employer") {
+        const source = PAGE.sources[PAGE.defaults[EMPLOYER_SOURCE_KEYS[f.key]].source];
+        const check = source.checked ? "" : " Read through a summarizing fetch and not yet checked against the source table.";
+        wrap.appendChild(el("p", { class: "source", text: "Default " + defaultText(f) + ". Source: " + source.title + ", " + source.url + ", retrieved " + source.retrieved + ". " + source.license + "." + check }));
+      }
+      wrap.appendChild(el("p", { class: "error", id: id + "-error", hidden: "" }));
+      grid.appendChild(wrap);
+    }
+    form.appendChild(fs);
+  }
+  form.addEventListener("input", () => {
+    if (state.shown) clearResults("Inputs changed. Press Run to update the results.");
+  });
+}
+
+function defaultText(f) {
+  const v = PAGE.cases.example.inp[f.key];
+  const t = inputsToTexts(PAGE.cases.example.inp)[f.key];
+  if (f.kind === "money") return fmtMoney(v);
+  return t + (f.kind === "pct" ? " percent" : "");
+}
+
+function readTexts() {
+  const out = {};
+  for (const f of FIELDS) out[f.key] = document.getElementById("f-" + f.key).value;
+  return out;
+}
+
+function writeTexts(texts) {
+  for (const f of FIELDS) document.getElementById("f-" + f.key).value = texts[f.key];
+}
+
+function loadCase(key) {
+  writeTexts(inputsToTexts(PAGE.cases[key].inp));
+  clearErrors();
+  clearResults("Loaded " + PAGE.cases[key].label + ". Press Run.");
+}
+
+// ---------------------------------------------------------------- errors and results
+
+const state = { shown: false, busy: false };
+
+function clearErrors() {
+  for (const f of FIELDS) {
+    const e = document.getElementById("f-" + f.key + "-error");
+    e.hidden = true;
+    e.textContent = "";
+    document.getElementById("f-" + f.key).removeAttribute("aria-invalid");
+    document.getElementById("f-" + f.key).removeAttribute("aria-describedby");
+  }
+  const list = document.getElementById("problems");
+  list.replaceChildren();
+  list.hidden = true;
+}
+
+function showErrors(errors) {
+  clearErrors();
+  const list = document.getElementById("problems");
+  list.appendChild(el("p", { text: errors.length === 1 ? "Nothing was run. Fix this problem:" : "Nothing was run. Fix these " + errors.length + " problems:" }));
+  const ul = el("ul");
+  for (const er of errors) {
+    const id = "f-" + er.key;
+    const e = document.getElementById(id + "-error");
+    e.textContent = er.message;
+    e.hidden = false;
+    document.getElementById(id).setAttribute("aria-invalid", "true");
+    document.getElementById(id).setAttribute("aria-describedby", id + "-error");
+    ul.appendChild(el("li", { text: er.label + ": " + er.message }));
+  }
+  list.appendChild(ul);
+  list.hidden = false;
+}
+
+function clearResults(message) {
+  for (const id of ["answer", "plans", "chart", "cost", "sweep"]) document.getElementById(id).replaceChildren();
+  document.getElementById("results").hidden = true;
+  document.getElementById("data-label").textContent = "";
+  document.getElementById("status").textContent = message || "";
+  state.shown = false;
+}
+
+function run() {
+  if (state.busy) return;
+  const texts = readTexts();
+  let view;
+  try {
+    view = computeView(texts, PAGE.cases);
+  } catch (e) {
+    clearErrors();
+    clearResults("The run failed: " + e.message + ". Nothing is shown.");
+    return;
+  }
+  if (!view.ok) {
+    clearResults("");
+    showErrors(view.errors);
+    document.getElementById("status").textContent = "Nothing was run: " + view.errors.length + " input problem" + (view.errors.length === 1 ? "" : "s") + ", listed above.";
+    document.getElementById("problems").focus();
+    return;
+  }
+  clearErrors();
+  clearResults("");
+  render(view);
+}
+
+function render(view) {
+  document.getElementById("data-label").textContent = view.label;
+  const ans = document.getElementById("answer");
+  for (const s of view.sentences) ans.appendChild(el("p", { text: s }));
+
+  const t = el("table");
+  const synthetic = view.label.startsWith("Synthetic data") ? " Synthetic data." : "";
+  t.appendChild(el("caption", { text: "The five plans over " + view.paths + "." + synthetic }));
+  const head = ["Plan", "Chance of running short", "Affordable at your limit", "Expected profit", "Against no change (same paths)", "Profit, 10th percentile", "Profit, median", "Profit, 90th percentile", "Median lowest month-end cash", "Unserved hours a month"];
+  t.appendChild(el("thead", {}, el("tr", {}, ...head.map((h) => el("th", { scope: "col", text: h })))));
+  const tb = el("tbody");
+  for (const r of view.rows) {
+    tb.appendChild(el("tr", {}, el("th", { scope: "row", text: r.name[0].toUpperCase() + r.name.slice(1) }), ...[r.short, r.affordable, r.mean, r.vsNone, r.p10, r.p50, r.p90, r.lowCash, r.unmet].map((x) => el("td", { text: x }))));
+  }
+  t.appendChild(tb);
+  document.getElementById("plans").appendChild(el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Plans table" }, t));
+
+  drawChart(view);
+
+  const cost = document.getElementById("cost");
+  cost.appendChild(el("h3", { text: "Cost of the hire for one calendar year" }));
+  const ct = el("table");
+  ct.appendChild(el("tbody", {}, ...view.cost.lines.map(([k, v]) => el("tr", {}, el("th", { scope: "row", text: k }), el("td", { text: v })))));
+  cost.appendChild(ct);
+  for (const s of view.cost.text) cost.appendChild(el("p", { text: s }));
+
+  const results = document.getElementById("results");
+  results.hidden = false;
+  if (location.hash !== "#selftest") results.scrollIntoView({ block: "start" });
+  document.getElementById("status").textContent = "Done. " + view.sentences[0];
+  state.shown = true;
+  state.view = view;
+}
+
+function tenth(v) {
+  return String(Math.round(v * 10) / 10);
+}
+
+function drawChart(view) {
+  const box = document.getElementById("chart");
+  const h = view.inp.horizon;
+  const W = 640;
+  const H = 300;
+  const L = 84;
+  const R = 10;
+  const T = 12;
+  const B = 34;
+  let lo = view.inp.cash_floor;
+  let hi = view.inp.cash_floor;
+  for (const c of view.cash) for (const v of c.p50) {
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  if (hi === lo) hi = lo + 100;
+  const x = (t) => L + ((W - L - R) * (t - 1)) / Math.max(1, h - 1);
+  const y = (v) => T + ((H - T - B) * (hi - v)) / (hi - lo);
+  const s = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-labelledby": "chart-title" });
+  const title = svg("title", { id: "chart-title" });
+  title.textContent = "Median month-end cash by plan, with the cash floor. The table below has the same numbers.";
+  s.appendChild(title);
+  s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(view.inp.cash_floor), y2: y(view.inp.cash_floor), stroke: "#000", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+  for (const v of [hi, lo]) {
+    const tx = svg("text", { x: L - 4, y: y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#222" });
+    tx.textContent = fmtMoney(v);
+    s.appendChild(tx);
+  }
+  const fl = svg("text", { x: W - R, y: y(view.inp.cash_floor) - 5, "text-anchor": "end", "font-size": 11, fill: "#222" });
+  fl.textContent = "floor " + fmtMoney(view.inp.cash_floor);
+  s.appendChild(fl);
+  for (const [t, anchor] of [[1, "start"], [h, "end"]]) {
+    const tx = svg("text", { x: x(t), y: H - 12, "text-anchor": anchor, "font-size": 11, fill: "#222" });
+    tx.textContent = "month " + t;
+    s.appendChild(tx);
+  }
+  for (const c of view.cash) {
+    const [color, dash] = LINE_STYLES[c.plan];
+    const pts = c.p50.map((v, i) => tenth(x(i + 1)) + "," + tenth(y(v))).join(" ");
+    s.appendChild(svg("polyline", { points: pts, fill: "none", stroke: color, "stroke-width": 2, "stroke-dasharray": dash }));
+  }
+  const synthetic = view.label.startsWith("Synthetic data") ? " (Synthetic data)" : "";
+  box.appendChild(el("h3", { text: "Median month-end cash by plan" + synthetic }));
+  box.appendChild(s);
+  const legend = el("ul", { class: "legend" });
+  for (const c of view.cash) {
+    const [color, dash] = LINE_STYLES[c.plan];
+    const sw = svg("svg", { width: 30, height: 10, "aria-hidden": "true" });
+    sw.appendChild(svg("line", { x1: 0, x2: 30, y1: 5, y2: 5, stroke: color, "stroke-width": 2, "stroke-dasharray": dash }));
+    const li = el("li");
+    li.appendChild(sw);
+    li.appendChild(document.createTextNode(" " + c.name));
+    legend.appendChild(li);
+  }
+  legend.appendChild(el("li", { text: "Dashed black line: your cash floor" }));
+  box.appendChild(legend);
+  const det = el("details");
+  det.appendChild(el("summary", { text: "Table of month-end cash (median and 10th percentile)" }));
+  const t = el("table");
+  const head = ["Month"];
+  for (const c of view.cash) head.push(c.name + ", median", c.name + ", 10th percentile");
+  t.appendChild(el("thead", {}, el("tr", {}, ...head.map((x2) => el("th", { scope: "col", text: x2 })))));
+  const tb = el("tbody");
+  for (let i = 0; i < h; i++) {
+    const cells = [];
+    for (const c of view.cash) cells.push(fmtMoney(c.p50[i]), fmtMoney(c.p10[i]));
+    tb.appendChild(el("tr", {}, el("th", { scope: "row", text: String(i + 1) }), ...cells.map((v) => el("td", { text: v }))));
+  }
+  t.appendChild(tb);
+  det.appendChild(el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Cash table" }, t));
+  box.appendChild(det);
+}
+
+// ---------------------------------------------------------------- the sweep
+
+function runSweep() {
+  if (state.busy) return;
+  const { inp, errors } = readInputs(readTexts());
+  if (!inp) {
+    clearResults("");
+    showErrors(errors);
+    return;
+  }
+  if (!state.shown) run();
+  if (!state.shown) return;
+  state.busy = true;
+  const out = document.getElementById("sweep");
+  out.replaceChildren();
+  out.appendChild(el("h3", { text: "Which assumption changes the answer" }));
+  out.appendChild(el("p", { text: "Each assumption is moved on its own across the range shown, with the others held, on the same " + inp.paths + " paths. A change of answer is bracketed to within 1 percent of the range." }));
+  out.appendChild(el("p", { class: "note", text: SWEEP_LIMIT }));
+  const t = el("table");
+  t.appendChild(el("thead", {}, el("tr", {}, ...["Assumption", "Range tried", "What happens"].map((h) => el("th", { scope: "col", text: h })))));
+  const tb = el("tbody");
+  t.appendChild(tb);
+  out.appendChild(el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Sweep table" }, t));
+  const draws = makeDraws(inp.seed, inp.paths, inp.horizon);
+  let i = 0;
+  const step = () => {
+    if (!state.shown) {
+      state.busy = false;
+      return;
+    }
+    if (i >= ASSUMPTIONS.length) {
+      state.busy = false;
+      document.getElementById("status").textContent = "Sweep done.";
+      return;
+    }
+    document.getElementById("status").textContent = "Sweep: " + (i + 1) + " of " + ASSUMPTIONS.length + " assumptions.";
+    let row;
+    try {
+      row = sweepOne(inp, ASSUMPTIONS[i], draws);
+    } catch (e) {
+      state.busy = false;
+      clearResults("The sweep failed: " + e.message + ". Nothing is shown.");
+      return;
+    }
+    const range = row.swept ? rangeText(row) : "not swept";
+    tb.appendChild(el("tr", {}, el("th", { scope: "row", text: row.label }), el("td", { class: "text", text: range }), el("td", { class: "text", text: row.text })));
+    i += 1;
+    setTimeout(step, 0);
+  };
+  setTimeout(step, 0);
+}
+
+function rangeText(row) {
+  return fmtValue(row.kind, row.lo) + " to " + fmtValue(row.kind, row.hi) + ", " + row.grid.length + " points";
+}
+
+// ---------------------------------------------------------------- start
+
+function start() {
+  buildForm();
+  document.getElementById("run").addEventListener("click", run);
+  document.getElementById("load-example").addEventListener("click", () => loadCase("example"));
+  document.getElementById("load-certain").addEventListener("click", () => loadCase("example_no_uncertainty"));
+  document.getElementById("load-handcheck").addEventListener("click", () => loadCase("handcheck"));
+  document.getElementById("sweep-run").addEventListener("click", runSweep);
+  document.getElementById("history-fill").addEventListener("click", () => {
+    const r = fillFromHistory(readTexts(), document.getElementById("history").value);
+    const msg = document.getElementById("history-message");
+    if (r.error) {
+      msg.textContent = r.error;
+      return;
+    }
+    writeTexts(r.texts);
+    clearResults("");
+    msg.textContent = r.note + " Press Run.";
+  });
+  loadCase("example");
+  document.getElementById("status").textContent = "";
+  if (location.hash === "#selftest") selftest();
+}
+
+// Used by the headless smoke test only: runs the example, a bad input, the hand-check
+// case, an edited case and the sweep, then writes what it saw into data attributes.
+function selftest() {
+  const body = document.body;
+  const errors = [];
+  window.addEventListener("error", (e) => errors.push(String(e.message)));
+  run();
+  body.dataset.answer = state.view ? state.view.sentences.join(" ") : "";
+  body.dataset.label = document.getElementById("data-label").textContent;
+  const docEl = document.documentElement;
+  body.dataset.scrollOk = String(docEl.scrollWidth <= docEl.clientWidth);
+  body.dataset.width = String(docEl.clientWidth);
+  body.dataset.narrowRight = String(rightEdgeAt(375));
+  const salary = document.getElementById("f-staff_salary");
+  salary.value = "41,600";
+  salary.dispatchEvent(new Event("input", { bubbles: true }));
+  run();
+  body.dataset.badHidesResults = String(document.getElementById("results").hidden && document.getElementById("answer").childElementCount === 0);
+  body.dataset.badMessage = document.getElementById("f-staff_salary-error").textContent;
+  loadCase("handcheck");
+  run();
+  body.dataset.handcheck = state.view ? state.view.sentences[0] : "";
+  body.dataset.handcheckLabel = document.getElementById("data-label").textContent;
+  document.getElementById("f-fixed").value = "9500.01";
+  run();
+  body.dataset.editedLabel = document.getElementById("data-label").textContent;
+  loadCase("example");
+  runSweep();
+  const wait = () => {
+    if (state.busy) {
+      setTimeout(wait, 0);
+      return;
+    }
+    const cells = [...document.querySelectorAll("#sweep tbody tr td:last-child")].map((td) => td.textContent);
+    body.dataset.sweep = JSON.stringify(cells);
+    body.dataset.errors = String(errors.length);
+    body.dataset.plans = String(PLANS.length);
+    body.dataset.done = "yes";
+  };
+  setTimeout(wait, 0);
+}
+
+// The right edge of everything outside a scrolling box, with the page held to px wide.
+function rightEdgeAt(px) {
+  const root = document.documentElement;
+  root.style.width = px + "px";
+  let right = 0;
+  for (const e of document.body.querySelectorAll("*")) {
+    const inner = e.closest(".scroll");
+    if (inner && inner !== e) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width > 0 && r.right > right) right = r.right;
+  }
+  root.style.width = "";
+  return Math.ceil(right);
+}
+
+start();
+</script>
+</body>
+</html>

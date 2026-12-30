@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | Main Street Survival</title>
+<style>
+:root { --text: #1b1b1b; --muted: #4a4a4a; --bg: #ffffff; --link: #0a4d8c;
+  --rule: #c8c8c8; --note: #f3f1ea; --s1: #0a4d8c; --s5: #a64b00; --e5: #555555; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--rule); padding-top: 0.5rem; }
+header .site { font-weight: 700; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap;
+  gap: 0.25rem 1rem; }
+a { color: var(--link); }
+a:focus, button:focus, select:focus, summary:focus { outline: 3px solid #1b1b1b;
+  outline-offset: 2px; }
+h1 { font-size: 1.7rem; line-height: 1.25; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+.lede { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.limits { background: var(--note); border-left: 4px solid var(--muted); padding: 0.5rem 1rem;
+  margin: 1rem 0; }
+.limits p { margin: 0.25rem 0; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { border-bottom: 1px solid var(--rule); padding: 0.2rem 0.6rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; }
+.scroll { overflow-x: auto; }
+.verdict { font-weight: 700; }
+.claim { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+dl.facts dt { font-weight: 600; margin-top: 0.4rem; }
+dl.facts dd { margin-left: 0; }
+svg { max-width: 100%; height: auto; }
+svg text { font: 12px system-ui, -apple-system, Arial, sans-serif; fill: #1b1b1b; }
+.jump { margin: 1rem 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+select, button { font: inherit; padding: 0.2rem 0.4rem; color: var(--text); background: #fff;
+  border: 1px solid #555; }
+button { cursor: pointer; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-bottom: 2rem;
+  font-size: 0.9rem; color: var(--muted); }
+ul.cols { columns: 3 12rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}select{max-width:100%}</style>
+</head>
+<body>
+<header>
+<a class="site" href="index.html">Main Street Survival</a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="national.html">All industries</a></li><li><a href="industries.html">Industries</a></li><li><a href="states.html">States</a></li><li><a href="claims.html">Claims checked</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="professional-offices.html">Professional offices</a></li><li><a href="closing.html">What closing means</a></li><li><a href="bls.html">BLS tables</a></li><li><a href="checks.html">Checks</a></li><li><a href="method.html" aria-current="page">Method</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Method</h1>
+<p>The full plan, written and locked before any result was computed, is
+<span class="preview-doc">PLAN.md</span> (in the project repository). Its fingerprint is in <code>prereg.lock</code>. Changes made
+since are in <span class="preview-doc">DEVIATIONS.md</span> (in the project repository), each marked before or after seeing
+results.</p>
+<h2>Survival</h2>
+<ul>
+<li>An opening year is the establishments of age 0 in a March. Those opened between the March
+before and that March. Pages call it "opened in the year to March" of that year.</li>
+<li>Survival after a number of Marches is the count of establishments of that age in that later
+March, divided by the openings. Only published counts are used, never published rates.</li>
+<li>A second curve subtracts every published exit, treating each as final, and is shown
+nationally beside the main curve. Where the published counts tie, it is a lower bound on the
+share that never had a March without employees; see <a href="national.html">All industries</a>
+for where they do not.</li>
+<li>Beyond age five, pooled bands and brackets are used, as described on
+<a href="national.html">All industries</a>.</li>
+<li>BLS: survival after a number of Marches is Table 7's count of surviving establishments in
+that March divided by the count in the opening March, as an exact fraction. Every rate Table 7
+prints is recomputed this way and must match (<a href="checks.html#bls-match">Checks</a>). BLS
+follows each opening year exactly, so its ten- and fifteen-year figures need no bracket.</li>
+</ul>
+<h2>Rounding and size rules</h2>
+<ul>
+<li>Every rule uses exact fractions of whole counts. Displayed percents are rounded half up to
+one decimal.</li>
+<li>A point is shown when there were at least 250 openings and neither count is
+suppressed. Points above 100 percent are hidden and counted on the <a href="checks.html">Checks</a>
+page.</li>
+<li>A curve that rises with age by more than 2.0 points
+carries a note.</li>
+<li>A sector in a state gets a full table when at least 10 opening
+years have a shown five-year value.</li>
+<li>Focus pages need 20 opening years with at least
+1,000 openings and every count published; their panels need
+20 opening years with at least 250 openings.</li>
+</ul>
+<h2>Claims</h2>
+<p>Each claim has a fixed reading, window and rule, set out on <a href="claims.html">Claims
+checked</a>. A test rebuilds every verdict from the raw files with separate code.</p>
+<aside class="limits" aria-label="Limits"><p><strong>Limits.</strong></p><p>These are employer establishments (locations with paid employees in March), not owners, firms or startups. A chain opening a branch is a new establishment.</p><p>A closing is not always a failure. Owners sell, retire, merge and move.</p><p>Businesses without employees are not counted, and neither are openings that close before their first March.</p></aside>
+
+</main>
+<footer>
+<p class="source-note">Sources: <a href="https://www.bls.gov/bdm/bdmage.htm">U.S. Bureau of Labor Statistics, Business Employment Dynamics, establishment age and survival tables 5 and 7</a>.
+Retrieved 2026-12-23 by the project coordinator, not by this build
+(<a href="data.html">Data</a>). And <a href="https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/">U.S. Census Bureau, Business Dynamics
+Statistics, 2023 release, establishment age tables</a>, the earlier substitute. Retrieved
+2026-12-23.</p>
+<p class="license-note">License: BLS material is in the public domain and may be reproduced without permission; credit the U.S. Bureau of Labor Statistics. License: U.S. government work, not subject to U.S. copyright (17 U.S.C. 105). No separate license is posted; Census asks users to cite the data.</p>
+<p class="table7-note">The BLS curves are built from the surviving counts in BLS Table 7 and checked against every survival rate Table 7 prints. The Census curves, the earlier substitute, are built from published Census counts.</p>
+</footer>
+</body>
+</html>

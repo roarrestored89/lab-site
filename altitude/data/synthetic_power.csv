@@ -1,0 +1,33 @@
+# Synthetic data. Fictional leagues from src/altitude/synth.py.
+# Post hoc power check (DEVIATIONS.md V11), not part of the plan.
+seed,league,estimand,planted,estimate,lo,hi,detected
+3721,lasting_0,T3,0.0,-0.024877,-0.066363,0.011724,False
+3721,lasting_0,T4,-0.0,0.017729,-0.020915,0.062034,False
+3721,lasting_large,T3,-0.049938,-0.026955,-0.072047,0.015701,False
+3721,lasting_large,T4,0.049938,0.043542,-0.007512,0.093048,False
+3721,lasting_small,T3,-0.012984,-0.018688,-0.065626,0.02896,False
+3721,lasting_small,T4,0.012984,0.011608,-0.03064,0.053122,False
+3723,lasting_0,T3,0.0,-0.010899,-0.048748,0.025083,False
+3723,lasting_0,T4,-0.0,0.007927,-0.032053,0.05373,False
+3723,lasting_large,T3,-0.049936,-0.037346,-0.072444,0.00291,False
+3723,lasting_large,T4,0.049936,-0.013158,-0.057827,0.028841,False
+3723,lasting_small,T3,-0.012984,-0.023886,-0.06206,0.012377,False
+3723,lasting_small,T4,0.012984,0.02174,-0.017325,0.063259,False
+3727,lasting_0,T3,0.0,-0.011306,-0.065717,0.04331,False
+3727,lasting_0,T4,-0.0,-0.021639,-0.058483,0.027632,False
+3727,lasting_large,T3,-0.04994,-0.040951,-0.07816,-0.006293,True
+3727,lasting_large,T4,0.04994,0.055373,0.019366,0.088212,True
+3727,lasting_small,T3,-0.012984,-0.005988,-0.046761,0.037778,False
+3727,lasting_small,T4,0.012984,-0.01183,-0.053898,0.022173,False
+3729,lasting_0,T3,0.0,0.014329,-0.032683,0.059301,False
+3729,lasting_0,T4,-0.0,0.002988,-0.036369,0.057421,False
+3729,lasting_large,T3,-0.049942,-0.036227,-0.094167,0.010548,False
+3729,lasting_large,T4,0.049942,0.033965,0.0046,0.073084,True
+3729,lasting_small,T3,-0.012984,0.013101,-0.043424,0.061527,False
+3729,lasting_small,T4,0.012984,0.020976,-0.024391,0.055831,False
+3731,lasting_0,T3,0.0,0.011426,-0.022582,0.043819,False
+3731,lasting_0,T4,-0.0,0.032341,-0.005376,0.071744,False
+3731,lasting_large,T3,-0.049937,-0.062694,-0.110298,-0.024389,True
+3731,lasting_large,T4,0.049937,0.062798,0.021468,0.111088,True
+3731,lasting_small,T3,-0.012984,-0.01183,-0.05029,0.021737,False
+3731,lasting_small,T4,0.012984,0.025258,-0.01797,0.069205,False

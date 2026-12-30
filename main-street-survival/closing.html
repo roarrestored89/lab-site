@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a closing means | Main Street Survival</title>
+<style>
+:root { --text: #1b1b1b; --muted: #4a4a4a; --bg: #ffffff; --link: #0a4d8c;
+  --rule: #c8c8c8; --note: #f3f1ea; --s1: #0a4d8c; --s5: #a64b00; --e5: #555555; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--rule); padding-top: 0.5rem; }
+header .site { font-weight: 700; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap;
+  gap: 0.25rem 1rem; }
+a { color: var(--link); }
+a:focus, button:focus, select:focus, summary:focus { outline: 3px solid #1b1b1b;
+  outline-offset: 2px; }
+h1 { font-size: 1.7rem; line-height: 1.25; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+.lede { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.limits { background: var(--note); border-left: 4px solid var(--muted); padding: 0.5rem 1rem;
+  margin: 1rem 0; }
+.limits p { margin: 0.25rem 0; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { border-bottom: 1px solid var(--rule); padding: 0.2rem 0.6rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; }
+.scroll { overflow-x: auto; }
+.verdict { font-weight: 700; }
+.claim { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+dl.facts dt { font-weight: 600; margin-top: 0.4rem; }
+dl.facts dd { margin-left: 0; }
+svg { max-width: 100%; height: auto; }
+svg text { font: 12px system-ui, -apple-system, Arial, sans-serif; fill: #1b1b1b; }
+.jump { margin: 1rem 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+select, button { font: inherit; padding: 0.2rem 0.4rem; color: var(--text); background: #fff;
+  border: 1px solid #555; }
+button { cursor: pointer; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-bottom: 2rem;
+  font-size: 0.9rem; color: var(--muted); }
+ul.cols { columns: 3 12rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}select{max-width:100%}</style>
+</head>
+<body>
+<header>
+<a class="site" href="index.html">Main Street Survival</a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="national.html">All industries</a></li><li><a href="industries.html">Industries</a></li><li><a href="states.html">States</a></li><li><a href="claims.html">Claims checked</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="professional-offices.html">Professional offices</a></li><li><a href="closing.html" aria-current="page">What closing means</a></li><li><a href="bls.html">BLS tables</a></li><li><a href="checks.html">Checks</a></li><li><a href="method.html">Method</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>What a closing means in this data</h1>
+<p class="lede">In both sources an establishment is one location with paid employees, and a
+closing means that location stopped having employees. A closing is not always a failure.</p>
+<h2 id="bls">In the BLS tables</h2>
+<p>These definitions come from the BLS pages read for this site (DECISIONS.md, D4). The BLS
+tables print counts and rates only, so the site cannot check from them how each rule was
+applied.</p>
+<ul class="bls-closing">
+<li>A closing is an establishment with employees last quarter and none, or no report, this
+quarter. A death is stricter: no employees in the third month of four quarters in a row after
+its last quarter with employees.</li>
+<li>A seasonal shutdown is not a death, and a seasonal reopening is not a birth.</li>
+<li>Table 7 counts the establishments of an opening year that are still operating in each later
+March. Survival here is that count divided by the count in the opening March.</li>
+<li>When a firm with several locations splits or combines them, the locations keep the earlier
+date of first employment, so they do not count as new openings (BLS age FAQ).</li>
+</ul>
+<p class="secondhand-bls"><strong>Secondhand.</strong> That BLS links records across a change of
+owner, so a sale is neither a birth nor a death, rests on search-engine summaries. It was not
+confirmed on a BLS page for this site.</p>
+<h2 id="census">In Census BDS, the earlier substitute</h2>
+<p>In the Census tables an establishment is counted as open in a year if it had employees in the
+pay period that includes March 12. The rest of this page describes Census BDS.</p>
+<h3>What counts as a closing</h3>
+<p>An establishment that opened in a given year counts as closed at a later March if it is not
+among that year's establishments of the right age in the same table cell. That covers:</p>
+<ul>
+<li>a location that shuts for good;</li>
+<li>a location with nobody on payroll that March, for example a seasonal or temporary shutdown.
+If it hires again, it counts as open again;</li>
+<li>a move that Census records as a new establishment at a new address;</li>
+<li>one branch of a chain closing while the company carries on;</li>
+<li>an establishment that Census moves into another industry or state, which leaves one cell and
+joins another.</li>
+</ul>
+<h3>What is not a closing</h3>
+<p>An establishment is one physical location. Census says a closing means "operations ceased at
+this physical location", and its <a href="https://www.census.gov/content/dam/Census/programs-surveys/business-dynamics-statistics/codebook-glossary.pdf">codebook</a> describes locations
+that continue "under different ownership" and firms that end through merger and acquisition
+without counting as firm deaths. So, as long as the records link:</p>
+<ul>
+<li>A sale to a new owner, if the location keeps its employees, is not a closing. The location
+stays open and keeps its age.</li>
+<li>A merger or acquisition is not a closing either. The location carries on under a new firm.</li>
+</ul>
+<h3>When the records do not link</h3>
+<p class="secondhand"><strong>Secondhand.</strong> This section rests on search-engine summaries of
+research on the Longitudinal Business Database, which the Census
+<a href="https://www.census.gov/programs-surveys/bds/documentation/methodology.html">methodology</a> cites (Jarmin and Miranda, 2002). It was not checked
+on a Census page for this site.</p>
+<ul class="secondhand">
+<li>Census links each location across years. An ownership change or a change of legal form can
+bring a new employer number and break that link. Census repairs most such breaks by matching name
+and address.</li>
+<li>A break that is not repaired shows the same location as a closing and an opening. So a change
+of owner or legal form is usually not a closing, but can show up as one.</li>
+</ul>
+<h2>A closing is not always a failure</h2>
+<p>Owners sell, retire, merge and move. A closing here says that a location stopped having
+employees. It does not say the owner lost money, or that the owner stopped working.</p>
+<h2>Temporary closings and returns</h2>
+<p>The Census methodology says establishments that shut down for a year and come back "are excluded
+from the counts of establishment openings and closings". The establishment age tables do not work
+that way: they count an establishment that returns after a March with nobody on payroll as an
+entry in its age group (22,346 entries at age two in 2022, for example).
+PLAN.md repeated the methodology's sentence; DEVIATIONS.md, A14, records that it does not describe
+these tables. These returns are why the main curve is higher than a count that treats every exit
+as final. At age five they add between
+6.1 and
+10.0 points nationally.</p>
+<h2>What this data cannot see</h2>
+<ul>
+<li>Businesses with no employees, such as most sole owners.</li>
+<li>Openings that close before their first March.</li>
+<li>Owners. One owner can open and close several establishments.</li>
+</ul>
+<h2>What "first year" means here</h2>
+<p class="first-year">First year here means the 12 months from an establishment&#x27;s first March with employees to the next March. Over that year it is between 0 and 24 months old; on average the year is centered on its first birthday. Openings that close before their first March are never counted.</p>
+<p>A worked example with two openings in the same opening year:</p><ul><li data-opened="2015-04-01">A restaurant that opens on 1 April 2015 first has employees on a March 12 in 2016, at 11 months old, so it belongs to the 2016 opening year. It counts as closed in its first year if it has no employees on 12 March 2017, when it would be 23 months old.</li><li data-opened="2016-02-01">A restaurant that opens on 1 February 2016 first has employees on a March 12 in 2016, at 1 month old, so it belongs to the 2016 opening year. It counts as closed in its first year if it has no employees on 12 March 2017, when it would be 13 months old.</li></ul><p>The two are checked on the same two Marches, but at different ages. Across all openings in a year, the window runs from 0 to 24 months of age and is centered on the first birthday on average.</p>
+<aside class="limits" aria-label="Limits"><p><strong>Limits.</strong></p><p>These are employer establishments (locations with paid employees in March), not owners, firms or startups. A chain opening a branch is a new establishment.</p><p>A closing is not always a failure. Owners sell, retire, merge and move.</p><p>Businesses without employees are not counted, and neither are openings that close before their first March.</p></aside>
+
+</main>
+<footer>
+<p class="source-note">Sources: <a href="https://www.bls.gov/bdm/bdmage.htm">U.S. Bureau of Labor Statistics, Business Employment Dynamics, establishment age and survival tables 5 and 7</a>.
+Retrieved 2026-12-23 by the project coordinator, not by this build
+(<a href="data.html">Data</a>). And <a href="https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/">U.S. Census Bureau, Business Dynamics
+Statistics, 2023 release, establishment age tables</a>, the earlier substitute. Retrieved
+2026-12-23.</p>
+<p class="license-note">License: BLS material is in the public domain and may be reproduced without permission; credit the U.S. Bureau of Labor Statistics. License: U.S. government work, not subject to U.S. copyright (17 U.S.C. 105). No separate license is posted; Census asks users to cite the data.</p>
+<p class="table7-note">The BLS curves are built from the surviving counts in BLS Table 7 and checked against every survival rate Table 7 prints. The Census curves, the earlier substitute, are built from published Census counts.</p>
+</footer>
+</body>
+</html>

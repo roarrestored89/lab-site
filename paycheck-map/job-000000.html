@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All occupations: pay by state at local prices</title>
+<style>
+:root { --ink: #111111; --muted: #444444; --line: #bbbbbb; --link: #0b4f9c; --bg: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg); line-height: 1.5; }
+a { color: var(--link); }
+a:focus, select:focus, button:focus, summary:focus { outline: 3px solid #b35900; outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #ffffff; padding: 0.5rem; z-index: 2; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--line); padding-top: 1rem; padding-bottom: 0.5rem; }
+header p.site { margin: 0; font-weight: 700; font-size: 1.25rem; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.vintage { border-left: 4px solid #2171b5; background: #f2f6fb; padding: 0.5rem 0.75rem; }
+.limits { border: 1px solid var(--line); padding: 0.5rem 1rem; margin: 1.5rem 0; }
+.maps { display: flex; flex-wrap: wrap; gap: 1rem; }
+.maps figure { flex: 1 1 22rem; margin: 0; }
+.maps figcaption { font-weight: 700; }
+svg.tilemap { width: 100%; height: auto; max-width: 40rem; }
+svg.tilemap text { text-anchor: middle; font-family: system-ui, Helvetica, Arial, sans-serif; }
+svg.tilemap text.st { font-size: 13px; font-weight: 700; }
+svg.tilemap text.vl { font-size: 10.5px; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.legend span.sw { display: inline-block; width: 1.5rem; height: 1rem; vertical-align: middle;
+  border: 1px solid #777777; margin-right: 0.25rem; }
+.legend span.sw.nofig { background: repeating-linear-gradient(45deg, #404040 0 3px, #ffffff 3px 8px); }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; }
+th, td { border: 1px solid var(--line); padding: 0.25rem 0.5rem; text-align: left; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; padding: 0.25rem 0; }
+.note { color: var(--muted); }
+form.remote { display: grid; gap: 0.75rem; max-width: 40rem; }
+form.remote label { font-weight: 700; display: block; }
+form.remote select { font-size: 1rem; padding: 0.25rem; width: 100%; }
+#result { border: 1px solid var(--line); padding: 0.5rem 1rem; max-width: 48rem; }
+footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-bottom: 2rem; font-size: 0.95rem; }
+code { font-size: 0.95em; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<p class="site"><a href="index.html">Paycheck Map</a></p>
+<nav aria-label="Pages">
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="job-000000.html">All occupations</a></li>
+<li><a href="job-311120.html">Home health and personal care aides</a></li>
+<li><a href="job-252021.html">Elementary school teachers, except special education</a></li>
+<li><a href="job-291141.html">Registered nurses</a></li>
+<li><a href="job-151252.html">Software developers</a></li>
+<li><a href="remote.html">Earn there, live here</a></li>
+<li><a href="checks.html">Checks and sources</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1>All occupations</h1>
+<p>Median annual pay in each state (OEWS May 2025), beside the same pay at national average prices (pay divided by the state's 2025 RPP / 100). National median: $50,980, 155,495,730 jobs. RPPs are printed with the three decimals in BEA&#39;s files, the same figures the arithmetic uses. Pay at national average prices is rounded to the nearest $100.</p>
+<p class="vintage">Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</p>
+
+<div class="maps">
+<figure>
+<figcaption>Median pay as published</figcaption>
+<svg viewBox="0 0 624 416" role="img" aria-labelledby="raw-000000-t raw-000000-d" class="tilemap" xmlns="http://www.w3.org/2000/svg"><title id="raw-000000-t">All occupations: median pay as published. Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</title><desc id="raw-000000-d">One square per state. The table below gives the same figures.</desc><defs><pattern id="raw-000000-nofig" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffffff"/><rect width="3" height="8" fill="#404040"/></pattern></defs><g><rect x="364" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="388.0" y="331" fill="#111111" class="st">AL</text><text x="388.0" y="348" fill="#111111" class="vl">$45.7k</text></g><g><rect x="0" y="0" width="48" height="48" fill="#6baed6" stroke="#ffffff"/><text x="24.0" y="19" fill="#111111" class="st">AK</text><text x="24.0" y="36" fill="#111111" class="vl">$61.0k</text></g><g><rect x="104" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="279" fill="#111111" class="st">AZ</text><text x="128.0" y="296" fill="#111111" class="vl">$50.1k</text></g><g><rect x="260" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="284.0" y="279" fill="#111111" class="st">AR</text><text x="284.0" y="296" fill="#111111" class="vl">$43.6k</text></g><g><rect x="52" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="76.0" y="227" fill="#111111" class="st">CA</text><text x="76.0" y="244" fill="#111111" class="vl">$58.2k</text></g><g><rect x="156" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="180.0" y="227" fill="#111111" class="st">CO</text><text x="180.0" y="244" fill="#111111" class="vl">$59.8k</text></g><g><rect x="520" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="175" fill="#111111" class="st">CT</text><text x="544.0" y="192" fill="#111111" class="vl">$59.7k</text></g><g><rect x="520" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="227" fill="#111111" class="st">DE</text><text x="544.0" y="244" fill="#111111" class="vl">$52.2k</text></g><g><rect x="468" y="260" width="48" height="48" fill="#08306b" stroke="#ffffff"/><text x="492.0" y="279" fill="#ffffff" class="st">DC</text><text x="492.0" y="296" fill="#ffffff" class="vl">$91.5k</text></g><g><rect x="468" y="364" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="492.0" y="383" fill="#111111" class="st">FL</text><text x="492.0" y="400" fill="#111111" class="vl">$47.9k</text></g><g><rect x="416" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="440.0" y="331" fill="#111111" class="st">GA</text><text x="440.0" y="348" fill="#111111" class="vl">$48.2k</text></g><g><rect x="0" y="364" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="24.0" y="383" fill="#111111" class="st">HI</text><text x="24.0" y="400" fill="#111111" class="vl">$56.3k</text></g><g><rect x="104" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="123" fill="#111111" class="st">ID</text><text x="128.0" y="140" fill="#111111" class="vl">$48.0k</text></g><g><rect x="312" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="336.0" y="123" fill="#111111" class="st">IL</text><text x="336.0" y="140" fill="#111111" class="vl">$52.0k</text></g><g><rect x="312" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="336.0" y="175" fill="#111111" class="st">IN</text><text x="336.0" y="192" fill="#111111" class="vl">$47.9k</text></g><g><rect x="260" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="284.0" y="175" fill="#111111" class="st">IA</text><text x="284.0" y="192" fill="#111111" class="vl">$48.5k</text></g><g><rect x="208" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="279" fill="#111111" class="st">KS</text><text x="232.0" y="296" fill="#111111" class="vl">$48.0k</text></g><g><rect x="312" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="336.0" y="227" fill="#111111" class="st">KY</text><text x="336.0" y="244" fill="#111111" class="vl">$46.9k</text></g><g><rect x="260" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="284.0" y="331" fill="#111111" class="st">LA</text><text x="284.0" y="348" fill="#111111" class="vl">$45.5k</text></g><g><rect x="572" y="0" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="596.0" y="19" fill="#111111" class="st">ME</text><text x="596.0" y="36" fill="#111111" class="vl">$51.4k</text></g><g><rect x="468" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="227" fill="#111111" class="st">MD</text><text x="492.0" y="244" fill="#111111" class="vl">$59.5k</text></g><g><rect x="572" y="104" width="48" height="48" fill="#6baed6" stroke="#ffffff"/><text x="596.0" y="123" fill="#111111" class="st">MA</text><text x="596.0" y="140" fill="#111111" class="vl">$63.6k</text></g><g><rect x="416" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="440.0" y="123" fill="#111111" class="st">MI</text><text x="440.0" y="140" fill="#111111" class="vl">$49.3k</text></g><g><rect x="260" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="123" fill="#111111" class="st">MN</text><text x="284.0" y="140" fill="#111111" class="vl">$56.9k</text></g><g><rect x="312" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="336.0" y="331" fill="#111111" class="st">MS</text><text x="336.0" y="348" fill="#111111" class="vl">$40.1k</text></g><g><rect x="260" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="284.0" y="227" fill="#111111" class="st">MO</text><text x="284.0" y="244" fill="#111111" class="vl">$47.8k</text></g><g><rect x="156" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="180.0" y="123" fill="#111111" class="st">MT</text><text x="180.0" y="140" fill="#111111" class="vl">$48.7k</text></g><g><rect x="208" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="227" fill="#111111" class="st">NE</text><text x="232.0" y="244" fill="#111111" class="vl">$49.0k</text></g><g><rect x="104" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="175" fill="#111111" class="st">NV</text><text x="128.0" y="192" fill="#111111" class="vl">$47.7k</text></g><g><rect x="572" y="52" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="596.0" y="71" fill="#111111" class="st">NH</text><text x="596.0" y="88" fill="#111111" class="vl">$55.9k</text></g><g><rect x="468" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="175" fill="#111111" class="st">NJ</text><text x="492.0" y="192" fill="#111111" class="vl">$58.6k</text></g><g><rect x="156" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="180.0" y="279" fill="#111111" class="st">NM</text><text x="180.0" y="296" fill="#111111" class="vl">$47.2k</text></g><g><rect x="468" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="123" fill="#111111" class="st">NY</text><text x="492.0" y="140" fill="#111111" class="vl">$59.7k</text></g><g><rect x="364" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="388.0" y="279" fill="#111111" class="st">NC</text><text x="388.0" y="296" fill="#111111" class="vl">$48.0k</text></g><g><rect x="208" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="123" fill="#111111" class="st">ND</text><text x="232.0" y="140" fill="#111111" class="vl">$52.5k</text></g><g><rect x="364" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="388.0" y="175" fill="#111111" class="st">OH</text><text x="388.0" y="192" fill="#111111" class="vl">$49.4k</text></g><g><rect x="208" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="331" fill="#111111" class="st">OK</text><text x="232.0" y="348" fill="#111111" class="vl">$45.6k</text></g><g><rect x="52" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="76.0" y="175" fill="#111111" class="st">OR</text><text x="76.0" y="192" fill="#111111" class="vl">$57.0k</text></g><g><rect x="416" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="440.0" y="175" fill="#111111" class="st">PA</text><text x="440.0" y="192" fill="#111111" class="vl">$49.7k</text></g><g><rect x="520" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="123" fill="#111111" class="st">RI</text><text x="544.0" y="140" fill="#111111" class="vl">$56.8k</text></g><g><rect x="416" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="440.0" y="279" fill="#111111" class="st">SC</text><text x="440.0" y="296" fill="#111111" class="vl">$46.5k</text></g><g><rect x="208" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="175" fill="#111111" class="st">SD</text><text x="232.0" y="192" fill="#111111" class="vl">$47.1k</text></g><g><rect x="312" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="336.0" y="279" fill="#111111" class="st">TN</text><text x="336.0" y="296" fill="#111111" class="vl">$47.4k</text></g><g><rect x="208" y="364" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="383" fill="#111111" class="st">TX</text><text x="232.0" y="400" fill="#111111" class="vl">$48.6k</text></g><g><rect x="104" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="227" fill="#111111" class="st">UT</text><text x="128.0" y="244" fill="#111111" class="vl">$50.1k</text></g><g><rect x="520" y="52" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="71" fill="#111111" class="st">VT</text><text x="544.0" y="88" fill="#111111" class="vl">$56.4k</text></g><g><rect x="416" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="227" fill="#111111" class="st">VA</text><text x="440.0" y="244" fill="#111111" class="vl">$55.7k</text></g><g><rect x="52" y="104" width="48" height="48" fill="#6baed6" stroke="#ffffff"/><text x="76.0" y="123" fill="#111111" class="st">WA</text><text x="76.0" y="140" fill="#111111" class="vl">$63.0k</text></g><g><rect x="364" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="388.0" y="227" fill="#111111" class="st">WV</text><text x="388.0" y="244" fill="#111111" class="vl">$45.3k</text></g><g><rect x="364" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="388.0" y="123" fill="#111111" class="st">WI</text><text x="388.0" y="140" fill="#111111" class="vl">$50.3k</text></g><g><rect x="156" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="180.0" y="175" fill="#111111" class="st">WY</text><text x="180.0" y="192" fill="#111111" class="vl">$50.3k</text></g></svg>
+</figure>
+<figure>
+<figcaption>Median pay at national average prices</figcaption>
+<svg viewBox="0 0 624 416" role="img" aria-labelledby="adj-000000-t adj-000000-d" class="tilemap" xmlns="http://www.w3.org/2000/svg"><title id="adj-000000-t">All occupations: median pay at national average prices. Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</title><desc id="adj-000000-d">One square per state. The table below gives the same figures.</desc><defs><pattern id="adj-000000-nofig" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffffff"/><rect width="3" height="8" fill="#404040"/></pattern></defs><g><rect x="364" y="312" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="388.0" y="331" fill="#111111" class="st">AL</text><text x="388.0" y="348" fill="#111111" class="vl">$50.8k</text></g><g><rect x="0" y="0" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="24.0" y="19" fill="#111111" class="st">AK</text><text x="24.0" y="36" fill="#111111" class="vl">$58.6k</text></g><g><rect x="104" y="260" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="279" fill="#111111" class="st">AZ</text><text x="128.0" y="296" fill="#111111" class="vl">$49.4k</text></g><g><rect x="260" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="279" fill="#111111" class="st">AR</text><text x="284.0" y="296" fill="#111111" class="vl">$50.7k</text></g><g><rect x="52" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="76.0" y="227" fill="#111111" class="st">CA</text><text x="76.0" y="244" fill="#111111" class="vl">$52.3k</text></g><g><rect x="156" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="180.0" y="227" fill="#111111" class="st">CO</text><text x="180.0" y="244" fill="#111111" class="vl">$57.7k</text></g><g><rect x="520" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="175" fill="#111111" class="st">CT</text><text x="544.0" y="192" fill="#111111" class="vl">$57.4k</text></g><g><rect x="520" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="227" fill="#111111" class="st">DE</text><text x="544.0" y="244" fill="#111111" class="vl">$53.1k</text></g><g><rect x="468" y="260" width="48" height="48" fill="#08306b" stroke="#ffffff"/><text x="492.0" y="279" fill="#ffffff" class="st">DC</text><text x="492.0" y="296" fill="#ffffff" class="vl">$84.3k</text></g><g><rect x="468" y="364" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="492.0" y="383" fill="#111111" class="st">FL</text><text x="492.0" y="400" fill="#111111" class="vl">$46.9k</text></g><g><rect x="416" y="312" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="331" fill="#111111" class="st">GA</text><text x="440.0" y="348" fill="#111111" class="vl">$50.5k</text></g><g><rect x="0" y="364" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="24.0" y="383" fill="#111111" class="st">HI</text><text x="24.0" y="400" fill="#111111" class="vl">$51.3k</text></g><g><rect x="104" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="123" fill="#111111" class="st">ID</text><text x="128.0" y="140" fill="#111111" class="vl">$49.2k</text></g><g><rect x="312" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="336.0" y="123" fill="#111111" class="st">IL</text><text x="336.0" y="140" fill="#111111" class="vl">$52.1k</text></g><g><rect x="312" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="336.0" y="175" fill="#111111" class="st">IN</text><text x="336.0" y="192" fill="#111111" class="vl">$51.7k</text></g><g><rect x="260" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="175" fill="#111111" class="st">IA</text><text x="284.0" y="192" fill="#111111" class="vl">$54.2k</text></g><g><rect x="208" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="279" fill="#111111" class="st">KS</text><text x="232.0" y="296" fill="#111111" class="vl">$52.5k</text></g><g><rect x="312" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="336.0" y="227" fill="#111111" class="st">KY</text><text x="336.0" y="244" fill="#111111" class="vl">$51.7k</text></g><g><rect x="260" y="312" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="331" fill="#111111" class="st">LA</text><text x="284.0" y="348" fill="#111111" class="vl">$51.9k</text></g><g><rect x="572" y="0" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="596.0" y="19" fill="#111111" class="st">ME</text><text x="596.0" y="36" fill="#111111" class="vl">$53.0k</text></g><g><rect x="468" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="227" fill="#111111" class="st">MD</text><text x="492.0" y="244" fill="#111111" class="vl">$57.2k</text></g><g><rect x="572" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="596.0" y="123" fill="#111111" class="st">MA</text><text x="596.0" y="140" fill="#111111" class="vl">$59.6k</text></g><g><rect x="416" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="123" fill="#111111" class="st">MI</text><text x="440.0" y="140" fill="#111111" class="vl">$51.8k</text></g><g><rect x="260" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="123" fill="#111111" class="st">MN</text><text x="284.0" y="140" fill="#111111" class="vl">$57.1k</text></g><g><rect x="312" y="312" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="336.0" y="331" fill="#111111" class="st">MS</text><text x="336.0" y="348" fill="#111111" class="vl">$45.6k</text></g><g><rect x="260" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="284.0" y="227" fill="#111111" class="st">MO</text><text x="284.0" y="244" fill="#111111" class="vl">$52.5k</text></g><g><rect x="156" y="104" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="180.0" y="123" fill="#111111" class="st">MT</text><text x="180.0" y="140" fill="#111111" class="vl">$50.3k</text></g><g><rect x="208" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="227" fill="#111111" class="st">NE</text><text x="232.0" y="244" fill="#111111" class="vl">$53.1k</text></g><g><rect x="104" y="156" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="175" fill="#111111" class="st">NV</text><text x="128.0" y="192" fill="#111111" class="vl">$47.0k</text></g><g><rect x="572" y="52" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="596.0" y="71" fill="#111111" class="st">NH</text><text x="596.0" y="88" fill="#111111" class="vl">$53.5k</text></g><g><rect x="468" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="175" fill="#111111" class="st">NJ</text><text x="492.0" y="192" fill="#111111" class="vl">$53.3k</text></g><g><rect x="156" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="180.0" y="279" fill="#111111" class="st">NM</text><text x="180.0" y="296" fill="#111111" class="vl">$50.4k</text></g><g><rect x="468" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="492.0" y="123" fill="#111111" class="st">NY</text><text x="492.0" y="140" fill="#111111" class="vl">$54.8k</text></g><g><rect x="364" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="388.0" y="279" fill="#111111" class="st">NC</text><text x="388.0" y="296" fill="#111111" class="vl">$52.0k</text></g><g><rect x="208" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="123" fill="#111111" class="st">ND</text><text x="232.0" y="140" fill="#111111" class="vl">$57.5k</text></g><g><rect x="364" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="388.0" y="175" fill="#111111" class="st">OH</text><text x="388.0" y="192" fill="#111111" class="vl">$53.6k</text></g><g><rect x="208" y="312" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="331" fill="#111111" class="st">OK</text><text x="232.0" y="348" fill="#111111" class="vl">$52.3k</text></g><g><rect x="52" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="76.0" y="175" fill="#111111" class="st">OR</text><text x="76.0" y="192" fill="#111111" class="vl">$54.1k</text></g><g><rect x="416" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="175" fill="#111111" class="st">PA</text><text x="440.0" y="192" fill="#111111" class="vl">$50.9k</text></g><g><rect x="520" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="123" fill="#111111" class="st">RI</text><text x="544.0" y="140" fill="#111111" class="vl">$55.7k</text></g><g><rect x="416" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="279" fill="#111111" class="st">SC</text><text x="440.0" y="296" fill="#111111" class="vl">$50.5k</text></g><g><rect x="208" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="232.0" y="175" fill="#111111" class="st">SD</text><text x="232.0" y="192" fill="#111111" class="vl">$51.7k</text></g><g><rect x="312" y="260" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="336.0" y="279" fill="#111111" class="st">TN</text><text x="336.0" y="296" fill="#111111" class="vl">$50.9k</text></g><g><rect x="208" y="364" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="232.0" y="383" fill="#111111" class="st">TX</text><text x="232.0" y="400" fill="#111111" class="vl">$50.3k</text></g><g><rect x="104" y="208" width="48" height="48" fill="#deebf7" stroke="#ffffff"/><text x="128.0" y="227" fill="#111111" class="st">UT</text><text x="128.0" y="244" fill="#111111" class="vl">$49.3k</text></g><g><rect x="520" y="52" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="544.0" y="71" fill="#111111" class="st">VT</text><text x="544.0" y="88" fill="#111111" class="vl">$57.5k</text></g><g><rect x="416" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="440.0" y="227" fill="#111111" class="st">VA</text><text x="440.0" y="244" fill="#111111" class="vl">$56.1k</text></g><g><rect x="52" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="76.0" y="123" fill="#111111" class="st">WA</text><text x="76.0" y="140" fill="#111111" class="vl">$58.1k</text></g><g><rect x="364" y="208" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="388.0" y="227" fill="#111111" class="st">WV</text><text x="388.0" y="244" fill="#111111" class="vl">$51.8k</text></g><g><rect x="364" y="104" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="388.0" y="123" fill="#111111" class="st">WI</text><text x="388.0" y="140" fill="#111111" class="vl">$53.8k</text></g><g><rect x="156" y="156" width="48" height="48" fill="#9ecae1" stroke="#ffffff"/><text x="180.0" y="175" fill="#111111" class="st">WY</text><text x="180.0" y="192" fill="#111111" class="vl">$53.6k</text></g></svg>
+</figure>
+</div>
+<p>Both maps use the same color scale, so a tile that gets lighter from left to right is a state where prices are above average. Tiles round to the nearest $100.</p>
+<ul class="legend" aria-label="Color scale">
+<li><span class="sw" style="background: #deebf7"></span>$40.1k to $50.4k</li>
+<li><span class="sw" style="background: #9ecae1"></span>$50.4k to $60.7k</li>
+<li><span class="sw" style="background: #6baed6"></span>$60.7k to $71.0k</li>
+<li><span class="sw" style="background: #2171b5"></span>$71.0k to $81.3k</li>
+<li><span class="sw" style="background: #08306b"></span>$81.3k to $91.5k</li>
+<li><span class="sw nofig"></span>no figure</li>
+</ul>
+
+<section id="changes" aria-labelledby="changes-h">
+<h2 id="changes-h">What changes</h2>
+<p>As published, the highest median is District of Columbia, $91,540 (next: Massachusetts, $63,590; a gap of 44.0 percent). The lowest is Mississippi, $40,120 (next: Arkansas, $43,630; a gap of 8.7 percent). Highest to lowest: 2.28 times (1.58 without the District of Columbia, a single city).</p>
+<p>At national average prices, the highest is District of Columbia, $84,300 (next: Massachusetts, $59,600; a gap of 41.4 percent). The lowest is Mississippi, $45,600 (next: Florida, $46,900; a gap of 2.9 percent). Highest to lowest: 1.85 times (1.31 without the District of Columbia, a single city).</p>
+<p>These are 51 of 51 states. Standard errors are not used here, so the gap between a named place and the next may not be real.</p>
+<p>Earn there, live here: at the prices of the lowest-RPP state, Arkansas, 86.075 (next: Oklahoma, 87.234; a gap of 1.3 percent), the national median of $50,980 goes as far as about $59,200 at national average prices. At the prices of the highest, California, 111.341 (next: New Jersey, 109.910; a gap of 1.3 percent), it goes as far as about $45,800. <a href="remote.html">Try other places.</a></p>
+<p class="vintage">Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</p>
+</section>
+
+<h2>Table</h2>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table>
+<caption>All occupations: pay by state. Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</caption>
+<thead><tr><th scope="col">State</th><th scope="col" class="n">Jobs</th><th scope="col" class="n">Median pay as published</th><th scope="col" class="n">RPP 2025</th><th scope="col" class="n">At national average prices</th><th scope="col">Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alabama</th>
+<td class="n">2,113,660</td>
+<td class="n">$45,670</td><td class="n">89.875</td><td class="n">$50,800</td><td></td>
+</tr>
+<tr><th scope="row">Alaska</th>
+<td class="n">325,570</td>
+<td class="n">$61,000</td><td class="n">104.044</td><td class="n">$58,600</td><td></td>
+</tr>
+<tr><th scope="row">Arizona</th>
+<td class="n">3,239,430</td>
+<td class="n">$50,060</td><td class="n">101.328</td><td class="n">$49,400</td><td></td>
+</tr>
+<tr><th scope="row">Arkansas</th>
+<td class="n">1,303,630</td>
+<td class="n">$43,630</td><td class="n">86.075</td><td class="n">$50,700</td><td></td>
+</tr>
+<tr><th scope="row">California</th>
+<td class="n">18,213,700</td>
+<td class="n">$58,240</td><td class="n">111.341</td><td class="n">$52,300</td><td></td>
+</tr>
+<tr><th scope="row">Colorado</th>
+<td class="n">2,873,900</td>
+<td class="n">$59,800</td><td class="n">103.554</td><td class="n">$57,700</td><td></td>
+</tr>
+<tr><th scope="row">Connecticut</th>
+<td class="n">1,696,170</td>
+<td class="n">$59,690</td><td class="n">104.062</td><td class="n">$57,400</td><td></td>
+</tr>
+<tr><th scope="row">Delaware</th>
+<td class="n">484,790</td>
+<td class="n">$52,190</td><td class="n">98.269</td><td class="n">$53,100</td><td></td>
+</tr>
+<tr><th scope="row">District of Columbia</th>
+<td class="n">701,920</td>
+<td class="n">$91,540</td><td class="n">108.621</td><td class="n">$84,300</td><td></td>
+</tr>
+<tr><th scope="row">Florida</th>
+<td class="n">9,929,860</td>
+<td class="n">$47,880</td><td class="n">102.074</td><td class="n">$46,900</td><td></td>
+</tr>
+<tr><th scope="row">Georgia</th>
+<td class="n">4,889,170</td>
+<td class="n">$48,170</td><td class="n">95.414</td><td class="n">$50,500</td><td></td>
+</tr>
+<tr><th scope="row">Hawaii</th>
+<td class="n">627,530</td>
+<td class="n">$56,320</td><td class="n">109.812</td><td class="n">$51,300</td><td></td>
+</tr>
+<tr><th scope="row">Idaho</th>
+<td class="n">857,440</td>
+<td class="n">$47,970</td><td class="n">97.433</td><td class="n">$49,200</td><td></td>
+</tr>
+<tr><th scope="row">Illinois</th>
+<td class="n">6,098,130</td>
+<td class="n">$51,960</td><td class="n">99.726</td><td class="n">$52,100</td><td></td>
+</tr>
+<tr><th scope="row">Indiana</th>
+<td class="n">3,201,220</td>
+<td class="n">$47,860</td><td class="n">92.487</td><td class="n">$51,700</td><td></td>
+</tr>
+<tr><th scope="row">Iowa</th>
+<td class="n">1,559,240</td>
+<td class="n">$48,540</td><td class="n">89.613</td><td class="n">$54,200</td><td></td>
+</tr>
+<tr><th scope="row">Kansas</th>
+<td class="n">1,437,520</td>
+<td class="n">$48,010</td><td class="n">91.446</td><td class="n">$52,500</td><td></td>
+</tr>
+<tr><th scope="row">Kentucky</th>
+<td class="n">2,000,360</td>
+<td class="n">$46,920</td><td class="n">90.787</td><td class="n">$51,700</td><td></td>
+</tr>
+<tr><th scope="row">Louisiana</th>
+<td class="n">1,934,900</td>
+<td class="n">$45,520</td><td class="n">87.763</td><td class="n">$51,900</td><td></td>
+</tr>
+<tr><th scope="row">Maine</th>
+<td class="n">640,610</td>
+<td class="n">$51,430</td><td class="n">97.113</td><td class="n">$53,000</td><td></td>
+</tr>
+<tr><th scope="row">Maryland</th>
+<td class="n">2,763,030</td>
+<td class="n">$59,510</td><td class="n">103.986</td><td class="n">$57,200</td><td></td>
+</tr>
+<tr><th scope="row">Massachusetts</th>
+<td class="n">3,637,650</td>
+<td class="n">$63,590</td><td class="n">106.732</td><td class="n">$59,600</td><td></td>
+</tr>
+<tr><th scope="row">Michigan</th>
+<td class="n">4,403,730</td>
+<td class="n">$49,270</td><td class="n">95.062</td><td class="n">$51,800</td><td></td>
+</tr>
+<tr><th scope="row">Minnesota</th>
+<td class="n">2,949,820</td>
+<td class="n">$56,920</td><td class="n">99.611</td><td class="n">$57,100</td><td></td>
+</tr>
+<tr><th scope="row">Mississippi</th>
+<td class="n">1,163,030</td>
+<td class="n">$40,120</td><td class="n">88.000</td><td class="n">$45,600</td><td></td>
+</tr>
+<tr><th scope="row">Missouri</th>
+<td class="n">2,936,050</td>
+<td class="n">$47,800</td><td class="n">91.116</td><td class="n">$52,500</td><td></td>
+</tr>
+<tr><th scope="row">Montana</th>
+<td class="n">511,580</td>
+<td class="n">$48,740</td><td class="n">96.811</td><td class="n">$50,300</td><td></td>
+</tr>
+<tr><th scope="row">Nebraska</th>
+<td class="n">1,024,370</td>
+<td class="n">$48,980</td><td class="n">92.196</td><td class="n">$53,100</td><td></td>
+</tr>
+<tr><th scope="row">Nevada</th>
+<td class="n">1,551,540</td>
+<td class="n">$47,660</td><td class="n">101.482</td><td class="n">$47,000</td><td></td>
+</tr>
+<tr><th scope="row">New Hampshire</th>
+<td class="n">683,290</td>
+<td class="n">$55,880</td><td class="n">104.388</td><td class="n">$53,500</td><td></td>
+</tr>
+<tr><th scope="row">New Jersey</th>
+<td class="n">4,285,720</td>
+<td class="n">$58,570</td><td class="n">109.910</td><td class="n">$53,300</td><td></td>
+</tr>
+<tr><th scope="row">New Mexico</th>
+<td class="n">870,970</td>
+<td class="n">$47,210</td><td class="n">93.618</td><td class="n">$50,400</td><td></td>
+</tr>
+<tr><th scope="row">New York</th>
+<td class="n">9,688,000</td>
+<td class="n">$59,670</td><td class="n">108.843</td><td class="n">$54,800</td><td></td>
+</tr>
+<tr><th scope="row">North Carolina</th>
+<td class="n">4,941,820</td>
+<td class="n">$47,970</td><td class="n">92.248</td><td class="n">$52,000</td><td></td>
+</tr>
+<tr><th scope="row">North Dakota</th>
+<td class="n">429,430</td>
+<td class="n">$52,480</td><td class="n">91.278</td><td class="n">$57,500</td><td></td>
+</tr>
+<tr><th scope="row">Ohio</th>
+<td class="n">5,550,180</td>
+<td class="n">$49,380</td><td class="n">92.082</td><td class="n">$53,600</td><td></td>
+</tr>
+<tr><th scope="row">Oklahoma</th>
+<td class="n">1,707,680</td>
+<td class="n">$45,600</td><td class="n">87.234</td><td class="n">$52,300</td><td></td>
+</tr>
+<tr><th scope="row">Oregon</th>
+<td class="n">1,967,130</td>
+<td class="n">$57,000</td><td class="n">105.292</td><td class="n">$54,100</td><td></td>
+</tr>
+<tr><th scope="row">Pennsylvania</th>
+<td class="n">6,064,600</td>
+<td class="n">$49,690</td><td class="n">97.714</td><td class="n">$50,900</td><td></td>
+</tr>
+<tr><th scope="row">Rhode Island</th>
+<td class="n">501,340</td>
+<td class="n">$56,780</td><td class="n">101.965</td><td class="n">$55,700</td><td></td>
+</tr>
+<tr><th scope="row">South Carolina</th>
+<td class="n">2,305,080</td>
+<td class="n">$46,490</td><td class="n">91.970</td><td class="n">$50,500</td><td></td>
+</tr>
+<tr><th scope="row">South Dakota</th>
+<td class="n">457,380</td>
+<td class="n">$47,080</td><td class="n">91.047</td><td class="n">$51,700</td><td></td>
+</tr>
+<tr><th scope="row">Tennessee</th>
+<td class="n">3,278,760</td>
+<td class="n">$47,380</td><td class="n">93.134</td><td class="n">$50,900</td><td></td>
+</tr>
+<tr><th scope="row">Texas</th>
+<td class="n">14,071,160</td>
+<td class="n">$48,620</td><td class="n">96.748</td><td class="n">$50,300</td><td></td>
+</tr>
+<tr><th scope="row">Utah</th>
+<td class="n">1,735,590</td>
+<td class="n">$50,110</td><td class="n">101.746</td><td class="n">$49,300</td><td></td>
+</tr>
+<tr><th scope="row">Vermont</th>
+<td class="n">303,890</td>
+<td class="n">$56,390</td><td class="n">97.998</td><td class="n">$57,500</td><td></td>
+</tr>
+<tr><th scope="row">Virginia</th>
+<td class="n">4,109,320</td>
+<td class="n">$55,690</td><td class="n">99.307</td><td class="n">$56,100</td><td></td>
+</tr>
+<tr><th scope="row">Washington</th>
+<td class="n">3,550,970</td>
+<td class="n">$62,990</td><td class="n">108.423</td><td class="n">$58,100</td><td></td>
+</tr>
+<tr><th scope="row">West Virginia</th>
+<td class="n">701,610</td>
+<td class="n">$45,300</td><td class="n">87.371</td><td class="n">$51,800</td><td></td>
+</tr>
+<tr><th scope="row">Wisconsin</th>
+<td class="n">2,941,540</td>
+<td class="n">$50,270</td><td class="n">93.525</td><td class="n">$53,800</td><td></td>
+</tr>
+<tr><th scope="row">Wyoming</th>
+<td class="n">280,740</td>
+<td class="n">$50,270</td><td class="n">93.812</td><td class="n">$53,600</td><td></td>
+</tr>
+</tbody>
+</table></div>
+<p class="note">Jobs is OEWS employment, rounded by BLS. A state is shown only when BLS publishes its employment and it is at least 100. A top-coded or unreleased wage is never turned into a number.</p>
+<p class="vintage">Pay: OEWS May 2025. Prices: BEA RPP 2025. The periods differ: the RPP is a calendar-year 2025 price level and the OEWS figure is a May 2025 wage built from surveys taken from November 2022 to May 2025.</p>
+<section class="limits" aria-labelledby="limits-h">
+<h2 id="limits-h">Limits</h2>
+<ul>
+<li>Averages hide neighborhoods. A state&#39;s price level averages its cities, suburbs and countryside, and a metro area&#39;s averages its counties; prices where one person lives can differ a lot.</li>
+<li>The median hides the spread of pay within a job and mixes industries, experience levels and full- and part-time work.</li>
+<li>Taxes are left out. So are benefits, overtime and the cost of moving.</li>
+<li>Regional price parities price an average household&#39;s spending. A household that spends differently (for example one that bought a home years ago) faces different prices.</li>
+<li>Sampling error in OEWS and in the price parities is not used, so small differences between states may not be meaningful.</li>
+<li>The remote view assumes pay does not change with a move. Many employers adjust pay by location.</li>
+<li>Pay is by state only, for five occupations. Metro pay is out of scope: the plan registered state pay only, when the BLS files refused this build&#39;s downloads.</li>
+<li>Pay for home health and personal care aides comes from BLS&#39;s downloadable May 2025 tables, not the API the plan named. For the other jobs, all 416 API cells (415 figures and 1 marker) match those tables exactly. The API can confirm it on another day. Both routes serve one release, so this checks the reading of the data, not the estimates, and only one marker rule is tested by real cells of the five jobs.</li>
+</ul>
+</section>
+</main>
+<footer>
+<h2>Sources</h2>
+<ul>
+<li id="source-bea">Prices: U.S. Bureau of Economic Analysis, Regional Price Parities by state and metro area, 2025, released December 10, 2026. Links: <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area">product page</a>, <a href="https://www.bea.gov/sites/default/files/2026-12/rpp1226.pdf">news release</a>, <a href="https://apps.bea.gov/regional/zip/SARPP.zip">SARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/MARPP.zip">MARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/PARPP.zip">PARPP.zip</a>, <a href="https://apps.bea.gov/regional/zip/SASUMMARY.zip">SASUMMARY.zip</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government); BEA asks to be cited as the source.</li>
+<li id="source-bls">Pay: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025 (released May 15, 2026), through the BLS Public Data API, version 1; home health and personal care aides from the downloadable May 2025 tables. Links: <a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">BLS Public Data API, version 1</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25nat.zip">oesm25nat.zip</a>, <a href="https://www.bls.gov/oes/special-requests/oesm25st.zip">oesm25st.zip</a>, <a href="https://www.bls.gov/oes/tables.htm">OEWS tables</a>, <a href="https://www.bls.gov/oes/2025/may/oes_tec.htm">OEWS technical notes</a>, <a href="https://www.bls.gov/developers/termsOfService.htm">BLS terms</a>. Retrieved 2026-12-23. License: public domain (a work of the U.S. federal government). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</li>
+<li>Formula example: Monthly Labor Review, April 2016, <a href="https://www.bls.gov/opub/mlr/2016/article/purchasing-power-using-wage-statistics-with-regional-price-parities-to-create-a-standard-for-comparing-wages-across-us-areas.htm">"Purchasing power: using wage statistics with regional price parities"</a>.</li>
+</ul>
+<p class="note">Built from files cached on disk. This page loads nothing from the internet; the links above are for reference.</p>
+</footer>
+</body>
+</html>

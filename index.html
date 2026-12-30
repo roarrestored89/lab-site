@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
-<title>Twenty-seven projects</title>
+<title>Thirty-four projects</title>
 <style>
 :root{
   --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
@@ -69,7 +69,7 @@ footer p{max-width:780px;margin:0 0 10px}
 <main>
 <section class="hero"><div class="wrap">
 <p class="tag">Projects, December 2026</p>
-<h1>Twenty-seven projects, each built around one question.</h1>
+<h1>Thirty-four projects, each built around one question.</h1>
 <p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses synthetic or simulated data, every business, firm and person in it is fictional, and its pages say so. Where it uses real public data, its card says so and its pages cite each source with a link.</p>
 <p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
 
@@ -533,6 +533,125 @@ footer p{max-width:780px;margin:0 0 10px}
   <figure>
     <a href="storm-ready/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/storm-ready.jpg" width="1280" height="800" alt="" loading="lazy"></a>
     <figcaption>Public data. The opening page: the limits, the Pennsylvania and basin totals, and the list of county pages. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="docket-clock">
+  <div>
+    <p class="meta"><span class="num">28</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Docket Clock</h2>
+    <p class="q">How long did federal civil cases of one type, filed in one district, take to reach a termination in that court?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On synthetic seed 202, held out from tuning, the survival estimate&#x27;s median was within tolerance of the known answer in 11 of 12 groups, and no baseline beat it in any group. Of 2,360,091 real cases filed FY2017 to FY2026, half ended within 205 days.</dd></div>
+      <div><dt>Limit</dt><dd>On real data the right answer is unknown. Against the courts&#x27; published Table C, 157 of 3,192 tested counts are over their tolerance, and no cause is confirmed. The curves describe past cases and do not predict any one case.</dd></div>
+      <div><dt>Commit</dt><dd><code>1e31457</code></dd></div>
+    </dl>
+    <p class="open"><a href="docket-clock/index.html">Open Docket Clock</a></p>
+  </div>
+  <figure>
+    <a href="docket-clock/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/docket-clock.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. The search page: a case type box, a district list and the all-district summary. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="time-use-atlas">
+  <div>
+    <p class="meta"><span class="num">29</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Time Use Atlas</h2>
+    <p class="q">When do employed Americans work, how often after 7 pm on weekdays and on weekends and holidays, and how has that changed from 2003 to 2025?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Four published BLS tables had to be reproduced in every cell first. Among employed people who worked on a weekday, evening work fell from 26.0% in 2003 to 2007 to 22.0% in 2021 to 2025. On a held-out synthetic seed, 93.5% of 138 planted values fell inside the 95% ranges.</dd></div>
+      <div><dt>Limit</dt><dd>The real figures exist only because of a change made after the final run, and the third run&#x27;s result was known before it ran, so it was not a blind test. The gate pass also depends on grouping one occupation code, 205, as management. Figures for all employed do not depend on job type.</dd></div>
+      <div><dt>Commit</dt><dd><code>41aa6c0</code></dd></div>
+    </dl>
+    <p class="open"><a href="time-use-atlas/index.html">Open Time Use Atlas</a></p>
+  </div>
+  <figure>
+    <a href="time-use-atlas/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/time-use-atlas.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. The landing page: the question, the status of the real data and a link to the synthetic demo. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="hire-or-wait">
+  <div>
+    <p class="meta"><span class="num">30</span><span class="tag">Synthetic data and public data</span></p>
+    <h2>Hire or Wait</h2>
+    <p class="q">Can a small service business afford its next hire, and what has to be true?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Scored on 150 fictional businesses with known answers on each of five seeds. The method gave up the least expected profit on the point figures on 5 of the 5 seeds, but always choosing overtime had fewer unsafe choices on 5 of the 5.</dd></div>
+      <div><dt>Limit</dt><dd>On safety the plainest rule, always choosing overtime, beat the method. Where some plan was truly affordable, the method chose an unaffordable plan 24 times, every time a hire; always choosing overtime never did. Three employer defaults have not been checked against their source tables. Not tax or employment advice.</dd></div>
+      <div><dt>Commit</dt><dd><code>f4f39cb</code></dd></div>
+    </dl>
+    <p class="open"><a href="hire-or-wait/index.html">Open Hire or Wait</a></p>
+  </div>
+  <figure>
+    <a href="hire-or-wait/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/hire-or-wait.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data and public data. The page&#x27;s input form, filled in with the fictional example studio. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="main-street-survival">
+  <div>
+    <p class="meta"><span class="num">31</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Main Street Survival</h2>
+    <p class="q">How long do new businesses really last?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>In BLS Table 7, 79.6 percent of establishments that opened in the year to March 1994 were open a year later, 49.6 percent after five years and 33.6 percent after ten. All 40,951 survival rates BLS prints match a recount from its own counts; 2,409 of them are age-zero rows that print 100.0.</dd></div>
+      <div><dt>Limit</dt><dd>These are employer establishments, not owners, and a closing is not always a failure. On synthetic data scored against the share still open in every March since opening, the baseline won: 99.0 percent of points within 1 point, against 47.5 percent for the main method.</dd></div>
+      <div><dt>Commit</dt><dd><code>f40991f</code></dd></div>
+    </dl>
+    <p class="open"><a href="main-street-survival/index.html">Open Main Street Survival</a></p>
+  </div>
+  <figure>
+    <a href="main-street-survival/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/main-street-survival.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. BLS survival by opening year, all industries: the share still open one, five and ten Marches after opening. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="paycheck-map">
+  <div>
+    <p class="meta"><span class="num">32</span><span class="tag">Public data</span></p>
+    <h2>Paycheck Map</h2>
+    <p class="q">Where does the same paycheck go furthest?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>State median pay from BLS for five occupations, one of them all occupations together, divided by BEA&#x27;s 2025 state price levels. The formula matched a published BLS example within $1. The registered check against BEA&#x27;s real income per person failed: 0 of 51 states within $5, all off by one common factor found afterward.</dd></div>
+      <div><dt>Limit</dt><dd>Standard errors are not used, so the gap between a named state and the next may not be real. Taxes, benefits and the cost of moving are left out, and a state&#x27;s price level averages its cities, suburbs and countryside.</dd></div>
+      <div><dt>Commit</dt><dd><code>3db576f</code></dd></div>
+    </dl>
+    <p class="open"><a href="paycheck-map/index.html">Open Paycheck Map</a></p>
+  </div>
+  <figure>
+    <a href="paycheck-map/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/paycheck-map.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data. The highest and lowest states for each job, median pay as published. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="luck-or-skill">
+  <div>
+    <p class="meta"><span class="num">33</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Luck or Skill</h2>
+    <p class="q">How many games before a win and loss record means something?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>In MLB 1998 to 2026 (without 2020), skill and luck weigh the same in a team&#x27;s win percentage after 58 games (95% interval 51 to 68); in the NFL 2002 to 2025, after 9.5 games (8.6 to 10.6). A full MLB season is 74% skill.</dd></div>
+      <div><dt>Limit</dt><dd>On held-out synthetic sales teams the plain baseline had the lower error at a planted skill share of 20%, so the method did not pass there; it passed at 3 of 4 settings. For the NFL, the first half against second half check includes zero, so this data cannot show the expected direction.</dd></div>
+      <div><dt>Commit</dt><dd><code>4662b72</code></dd></div>
+    </dl>
+    <p class="open"><a href="luck-or-skill/index.html">Open Luck or Skill</a></p>
+  </div>
+  <figure>
+    <a href="luck-or-skill/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/luck-or-skill.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. MLB games before skill and luck weigh the same, by team statistic, with 95% intervals. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="altitude">
+  <div>
+    <p class="meta"><span class="num">34</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Altitude</h2>
+    <p class="q">How much does Denver change a baseball career?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On Retrosheet player lines for 1993 to 2026, with the Rockies staff taken out, a visiting hitter&#x27;s OPS at Denver was +11.9% against an average road park (95% range +10.1% to +13.9%): +18.2% in 1995 to 2001, before the humidor, and +7.7% in 2022 to 2026.</dd></div>
+      <div><dt>Limit</dt><dd>On held-out synthetic data the naive baseline had lower error than the method for the long home stand slump and, in effect a tie, for hitters who join Colorado. The road penalty for those hitters has weak support, and the slump (-0.6%, range -3.9% to +3.0%) can&#x27;t be separated from noise.</dd></div>
+      <div><dt>Commit</dt><dd><code>2cb3b2e</code></dd></div>
+    </dl>
+    <p class="open"><a href="altitude/index.html">Open Altitude</a></p>
+  </div>
+  <figure>
+    <a href="altitude/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/altitude.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. The short answers in words: the park effect by era, the Rockies&#x27; home edge, road games after a long home stand and players who moved. Screenshot from headless Chrome.</figcaption>
   </figure>
 </li>
 </ol>

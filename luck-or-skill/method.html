@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Method and sources | Luck or Skill</title><style>
+:root{color-scheme:light;--bg:#ffffff;--fg:#1a1a1a;--fg2:#555555;--rule:#d0d0d0;--grid:#ececec;
+--link:#0b57a4;--box:#f4f6f8;--s1:#257de0;--s2:#f47230;--s3:#00b894;--warn:#8a4b00;--btn:#1a5fb4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161616;--fg:#ededed;--fg2:#b4b4b4;
+--rule:#444444;--grid:#2c2c2c;--link:#8ab8ff;--box:#222222;--s1:#338ced;--s2:#e76624;--s3:#00a888;--warn:#f0b060;--btn:#1a5fb4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:48rem;margin:0 auto;padding:0 1rem}
+header{padding-top:1rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+nav a{display:inline-block;padding:.35rem 0}
+nav a[aria-current=page]{font-weight:700;text-decoration:none;color:var(--fg)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+h1{font-size:1.7rem;line-height:1.25;margin:1rem 0 .5rem}
+h2{font-size:1.3rem;margin:2rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+.lead{font-size:1.1rem}
+.box{background:var(--box);border-left:4px solid var(--s1);padding:.6rem 1rem;margin:1rem 0}
+.limits{border-left-color:var(--warn)}
+.synthetic-label{font-weight:700;color:var(--warn)}
+.table-wrap{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;font-weight:600;padding:.3rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;text-align:left;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.chosen{background:var(--box)}
+figure{margin:1rem 0}
+figcaption{color:var(--fg2);font-size:.9rem}
+svg.chart{width:100%;height:auto;display:block}
+svg .grid line{stroke:var(--grid);stroke-width:1}
+svg .axis text,svg .row-label,svg .value,svg .direct,svg .ref-label,svg .synthetic-tag{fill:var(--fg2);font-size:12px}
+svg .row-label,svg .value,svg .direct{fill:var(--fg)}
+svg .synthetic-tag{font-weight:700;fill:var(--warn)}
+svg .ref{stroke:var(--fg2);stroke-dasharray:4 4;stroke-width:1.5}
+svg .mark line{stroke-width:2.5}
+svg .s1 line,svg .s1 polyline{stroke:var(--s1)} svg .s1 circle{fill:var(--s1);stroke:var(--bg);stroke-width:2}
+svg .s2 line,svg .s2 polyline{stroke:var(--s2)} svg .s2 circle{fill:var(--s2);stroke:var(--bg);stroke-width:2}
+svg .s3 line,svg .s3 polyline{stroke:var(--s3)} svg .s3 circle{fill:var(--s3);stroke:var(--bg);stroke-width:2}
+svg .line polyline{fill:none;stroke-width:2}
+svg .dots circle{fill:var(--s1);fill-opacity:.35;stroke:none}
+svg .hit{fill:transparent}
+svg .mark:hover circle{r:8}
+form{margin:1rem 0}
+fieldset{border:1px solid var(--rule);margin:0 0 1rem;padding:.6rem 1rem}
+legend{font-weight:600;padding:0 .3rem}
+label{display:inline-block;margin:.2rem 1rem .2rem 0}
+input[type=number],input[type=text],textarea{font:inherit;padding:.3rem .4rem;border:1px solid var(--fg2);border-radius:4px;background:var(--bg);color:var(--fg)}
+input[type=number]{width:7rem}
+textarea{width:100%;min-height:6rem}
+button{font:inherit;padding:.45rem 1rem;border:1px solid var(--btn);border-radius:4px;background:var(--btn);color:#fff;cursor:pointer}
+.radio-list label{display:block}
+.error{color:var(--warn);font-weight:600}
+.headline{font-size:1.1rem}
+.small{font-size:.88rem;color:var(--fg2)}
+footer{border-top:1px solid var(--rule);margin-top:2.5rem;padding-bottom:2rem;font-size:.88rem;color:var(--fg2)}
+footer p{margin:.5rem 0}
+code{font-size:.9em}
+code,a{overflow-wrap:anywhere}
+</style></head><body><header><nav aria-label="Pages"><ul><li><a href="index.html">Overview</a></li><li><a href="stats.html">Games needed</a></li><li><a href="splits.html">Season halves</a></li><li><a href="tool.html">Your record</a></li><li><a href="sales.html">Sales teams (Synthetic data)</a></li><li><a href="method.html" aria-current=page>Method and sources</a></li></ul></nav></header><main id="main">
+<h1>Method and sources</h1><div class="box notice" role="note"><p><strong>MLB data:</strong> <a href="https://www.retrosheet.org/gamelogs/index.html">Retrosheet game logs</a>, retrieved 2026-12-23. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;.</p><p><strong>NFL data:</strong> <a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules">nflverse schedules</a>, retrieved 2026-12-23, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Sources and terms are at the foot of the page.</p></div>
+<h2>The question and the method</h2>
+<p>For a statistic averaged over n games, the spread between teams in one season has two parts:
+the spread of true strength (skill) and the noise of n games (luck).</p>
+<ul>
+<li>Observed variance V: the variance of the teams' season averages, within each season.</li>
+<li>Noise N: the average of v / n over teams, where v is a team's game to game variance
+(divisor n - 1). For a team with no ties, v / n equals x (1 - x) / (n - 1), the unbiased estimate of p (1 - p) / n. An NFL tie counts as half a win, which makes that team's game to game variance a little smaller than the shortcut gives, and the build uses the game to game variance as PLAN.md section 6 defines it. The NFL window has 15 ties. For NFL win percentage, games for equal weight is 9.48 games (95% interval 8.6 to 10.6) as reported, against 9.53 (8.6 to 10.6) with the shortcut; for win percentage in close games it is 29.29 close games (95% interval 19.7 to 55.0) as reported, against 30.09 (20.1 to 57.2) with the shortcut. MLB ties are dropped, and Tango's form does not use v, so neither changes.</li>
+<li>True score variance: tau2 = V - N. Skill share of a season: tau2 / V.</li>
+<li>Games for equal weight: M = vbar / tau2, where vbar is the average game to game variance. At n
+games the reliability is n / (n + M); a reliability R takes M R / (1 - R) games.</li>
+<li>Tango's form, used only to compare with published numbers: noise 0.25 / n and M = 0.25 / tau2.
+Carleton's KR-21 for player stats is the same calculation up to n / (n - 1).</li>
+<li>Split-half: the correlation r between two halves of each season is the reliability of a half
+season, so M = h (1 - r) / r, and Spearman-Brown gives a full season reliability of 2r / (1 + r).</li>
+</ul>
+<p>Seasons are pooled with weights equal to the number of teams minus one. Intervals resample whole
+seasons 2,000 times (seed 20261223).</p>
+<h2>Checks against published figures</h2>
+<div class="table-wrap"><table><caption>Published figures and this project&#x27;s numbers</caption><thead><tr><th scope="col">Check</th><th scope="col">Published</th><th scope="col">Here</th><th scope="col">Rule (written before the run)</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">R1 Sports-Reference, NFL 2002 to 2011</th><td>SD 0.195; 11.16 games</td><td>SD 0.1950; 11.07 games</td><td>SD within 0.005 and games within 10%</td><td>reproduced</td></tr><tr><th scope="row">R2 Palmer, MLB 2001 to 2010</th><td>total 11.74, skill 9.87 wins</td><td>total 11.77, skill 9.91</td><td>total within 0.3, skill within 0.4</td><td>reproduced</td></tr><tr><th scope="row">R2 Palmer, MLB 2011 to 2016</th><td>total 10.95, skill 8.91 wins</td><td>total 10.94, skill 8.89</td><td>total within 0.3, skill within 0.4</td><td>reproduced</td></tr><tr><th scope="row">C1 Tango, MLB</th><td>69 games</td><td>59.7 (52.2 to 69.2)</td><td>within 25%; seasons not stated</td><td>close</td></tr><tr><th scope="row">C1 Tango, NFL</th><td>12 games</td><td>11.1 (10.2 to 12.3)</td><td>within 25%; seasons not stated</td><td>close</td></tr></tbody></table></div>
+<p>MLB: 60 games in Tango&#x27;s form against his published 69 (ratio 0.86). That is within the 25 percent tolerance, so it is close. The published figure is just inside the 95 percent interval, whose upper end is 69.18; rerun with 20 other seeds, it falls outside in 5 of 20, so the interval neither clearly includes nor excludes it. Tango does not state his seasons, so this check is loose. His post is from August 2006, and most of this window comes after it: 20 of its 28 seasons are from 2006 on.</p>
+<p>NFL: 11 games in Tango&#x27;s form against his published 12 (ratio 0.93). That is within the 25 percent tolerance, so it is close. The published figure is inside the 95 percent interval (10.16 to 12.28) and stays inside when the resampling is rerun with 20 other seeds. Tango does not state his seasons, so this check is loose. His post is from August 2006, and most of this window comes after it: 20 of its 24 seasons are from 2006 on.</p>
+<h2>Pre-registration</h2>
+<p>Every rule above (seasons, splits, minimum games, noise formulas, tolerances, the synthetic
+recovery rule) was written in PLAN.md and committed before any result code ran. Its sha256 is
+<code>3739998e7a3030a1e3abafca133bf5de711c83590a4523acc0689075b7b7e321</code>, stored in prereg.lock and checked by a test. Changes since are in
+DEVIATIONS.md, and choices made along the way in DECISIONS.md.</p>
+<h2>Data</h2>
+<div class="table-wrap"><table><caption>Downloaded files</caption><thead><tr><th scope="col">File</th><th scope="col">URL</th><th scope="col">Retrieved</th><th scope="col" class=num>Bytes</th><th scope="col">sha256 (first 16)</th></tr></thead><tbody><tr><th scope="row"><code>gl1871_2026.zip</code></th><td><a href="https://www.retrosheet.org/gamelogs/gl1871_2026.zip">https://www.retrosheet.org/gamelogs/gl1871_2026.zip</a></td><td>2026-12-23</td><td class=num>34,983,355</td><td><code>d05dd8d1086cd2ba</code></td></tr><tr><th scope="row"><code>glfields.txt</code></th><td><a href="https://www.retrosheet.org/gamelogs/glfields.txt">https://www.retrosheet.org/gamelogs/glfields.txt</a></td><td>2026-12-23</td><td class=num>6,559</td><td><code>399aea2c74af36da</code></td></tr><tr><th scope="row"><code>retrosheet_notice.txt</code></th><td><a href="https://www.retrosheet.org/notice.txt">https://www.retrosheet.org/notice.txt</a></td><td>2026-12-23</td><td class=num>971</td><td><code>2218abe680e21d33</code></td></tr><tr><th scope="row"><code>nflverse_games.csv</code></th><td><a href="https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv">https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv</a></td><td>2026-12-23</td><td class=num>2,197,249</td><td><code>768408d05d0989dd</code></td></tr><tr><th scope="row"><code>nflverse_LICENSE.md</code></th><td><a href="https://raw.githubusercontent.com/nflverse/nflverse-data/master/LICENSE.md">https://raw.githubusercontent.com/nflverse/nflverse-data/master/LICENSE.md</a></td><td>2026-12-23</td><td class=num>18,651</td><td><code>2a82ac9bbc3e3ee0</code></td></tr></tbody></table></div>
+<p><strong>Retrosheet.</strong> Free to use for any purpose with this statement shown prominently:
+"The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;." Regular season game logs, American and National League
+only. Ties and forfeits are dropped. Each game record is parsed in full, and only 11 of its 161 fields are kept: date, game number, visiting team, visiting league, visiting team game number, home team, home league, home team game number, visiting score, home score and forfeit code. No umpire, manager or player name is stored.</p>
+<p><strong>nflverse.</strong> NFL schedule and score data from nflverse (nflverse-data, schedules release, data maintained in Lee Sharpe&#x27;s nfldata), licensed CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Changes: aggregated to team seasons by this project. The upstream nfldata repository shows no
+license file of its own. Regular season games; a tie counts as half a win. Only these 8 columns of <code>games.csv</code> are kept: <code>season</code>, <code>game_type</code>, <code>week</code>, <code>gameday</code>, <code>away_team</code>, <code>away_score</code>, <code>home_team</code> and <code>home_score</code>. No quarterback, coach or referee name is stored.</p>
+<h2>Limits</h2>
+<ul>
+<li>The answer depends on how spread out the competitors are, which changes across leagues and eras.</li>
+<li>Each team's true rate is treated as fixed within a season, and games as independent draws.</li>
+<li>In a closed league one team's win is another's loss. The published method ignores this, and so
+does this project; it slightly inflates the noise term.</li>
+<li>Tango does not state his seasons, so that comparison is loose.</li>
+<li>Reliability is a gradient. Games for equal weight is a convention.</li>
+<li>The sales teams are Synthetic data, made up by a seeded generator.</li>
+<li>The automated tests run the page code in node, not in a real browser.</li>
+</ul>
+</main><footer><p>MLB data: <a href="https://www.retrosheet.org/gamelogs/index.html">Retrosheet game logs</a>, file <code>gl1871_2026.zip</code>, retrieved 2026-12-23. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at &quot;www.retrosheet.org&quot;. <a href="https://www.retrosheet.org/notice.txt">Retrosheet terms</a>.</p><p>NFL data: <a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules">nflverse schedules</a>, file <code>games.csv</code>, retrieved 2026-12-23. NFL schedule and score data from nflverse (nflverse-data, schedules release, data maintained in Lee Sharpe&#x27;s nfldata), licensed CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Changes: aggregated to team seasons by this project.</p><p>Built from a local download; this page loads nothing from the network. Plans, decisions and every claim with its test are in the repository files PLAN.md, DECISIONS.md, DEVIATIONS.md and README.md.</p></footer></body></html>

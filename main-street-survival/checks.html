@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks | Main Street Survival</title>
+<style>
+:root { --text: #1b1b1b; --muted: #4a4a4a; --bg: #ffffff; --link: #0a4d8c;
+  --rule: #c8c8c8; --note: #f3f1ea; --s1: #0a4d8c; --s5: #a64b00; --e5: #555555; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+header { border-bottom: 1px solid var(--rule); padding-top: 0.5rem; }
+header .site { font-weight: 700; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap;
+  gap: 0.25rem 1rem; }
+a { color: var(--link); }
+a:focus, button:focus, select:focus, summary:focus { outline: 3px solid #1b1b1b;
+  outline-offset: 2px; }
+h1 { font-size: 1.7rem; line-height: 1.25; }
+h2 { font-size: 1.3rem; margin-top: 2rem; }
+h3 { font-size: 1.1rem; }
+.lede { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.limits { background: var(--note); border-left: 4px solid var(--muted); padding: 0.5rem 1rem;
+  margin: 1rem 0; }
+.limits p { margin: 0.25rem 0; }
+table { border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.92rem; }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { border-bottom: 1px solid var(--rule); padding: 0.2rem 0.6rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+td.txt, th.txt { text-align: left; }
+.scroll { overflow-x: auto; }
+.verdict { font-weight: 700; }
+.claim { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+dl.facts dt { font-weight: 600; margin-top: 0.4rem; }
+dl.facts dd { margin-left: 0; }
+svg { max-width: 100%; height: auto; }
+svg text { font: 12px system-ui, -apple-system, Arial, sans-serif; fill: #1b1b1b; }
+.jump { margin: 1rem 0; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+select, button { font: inherit; padding: 0.2rem 0.4rem; color: var(--text); background: #fff;
+  border: 1px solid #555; }
+button { cursor: pointer; }
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-bottom: 2rem;
+  font-size: 0.9rem; color: var(--muted); }
+ul.cols { columns: 3 12rem; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}select{max-width:100%}</style>
+</head>
+<body>
+<header>
+<a class="site" href="index.html">Main Street Survival</a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="national.html">All industries</a></li><li><a href="industries.html">Industries</a></li><li><a href="states.html">States</a></li><li><a href="claims.html">Claims checked</a></li><li><a href="restaurants.html">Restaurants</a></li><li><a href="professional-offices.html">Professional offices</a></li><li><a href="closing.html">What closing means</a></li><li><a href="bls.html">BLS tables</a></li><li><a href="checks.html" aria-current="page">Checks</a></li><li><a href="method.html">Method</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Checks</h1>
+<p class="lede">The brief asks the site to match the published survival tables exactly. The BLS
+curves are built from the counts in BLS Table 7 and checked against every survival rate the table
+prints. The Census curves, the earlier substitute, are checked against every published Census
+number they rest on. Survival shares are always computed from counts, never taken from published
+rates.</p>
+<h2 id="bls-match">Matching BLS Table 7</h2>
+<p>All 73 Table 7 files and 73 Table 5 files parse completely:
+40,953 cohort rows, 33 opening years from 1994 to 2026 in each, and
+86,724 age cells. Each printed rate is recomputed from the counts in the same
+table as an exact fraction. It must lie within 0.05 of the printed one-decimal value, which is
+what rounding allows. The table also counts how many equal the exact value rounded half up.</p>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Checks against BLS Table 7</caption><thead><tr>
+<th scope="col">Check</th><th scope="col" class="txt">What</th><th scope="col">Printed</th>
+<th scope="col">Compared</th><th scope="col">Equal when rounded half up</th>
+<th scope="col">Misses</th><th scope="col" class="txt">Result</th>
+<th scope="col" class="txt">Test</th></tr></thead><tbody><tr><td>H6a</td><td class='txt'>Survival rates since birth, from surviving counts</td><td>40,951</td><td>40,951</td><td>40,951</td><td>0</td><td class='txt'>passes</td><td class='txt'><code>test_bls_table7_rates_match_counts</code></td></tr><tr><td>H6b</td><td class='txt'>Survival rates of the previous year's survivors, from surviving counts</td><td>38,542</td><td>38,540</td><td>38,540</td><td>0</td><td class='txt'>passes</td><td class='txt'><code>test_bls_table7_rates_match_counts</code></td></tr><tr><td>H6c</td><td class='txt'>Average employment of survivors, from employment and surviving counts</td><td>40,951</td><td>40,951</td><td>40,951</td><td>0</td><td class='txt'>passes (an extra check, not part of the survival match)</td><td class='txt'><code>test_bls_table7_rates_match_counts</code></td></tr>
+<tr><td>H7</td><td class="txt">Table 5 count of establishments of age a in March t against Table 7 survivors of the cohort that opened in the year ended March t minus a</td><td>40,951</td>
+<td>40,951</td><td>40,951</td>
+<td>0</td><td class="txt">passes</td>
+<td class="txt"><code>test_bls_table5_equals_table7</code></td></tr></tbody></table></div></div>
+<p class="bls-identities">Some of these cannot miss, and are counted apart, as for Census. Of
+the 40,951 since-birth rates, 2,409 are the age-zero rows,
+which print 100.0 because survivors equal openings by construction. Of the
+38,540 compared previous-year rates, 2,335 are at age one,
+where the ratio is the since-birth rate already checked. That leaves
+38,542 since-birth and 36,205
+previous-year rates that could miss, 74,747 in all, and every one
+matches.</p>
+<p>Every compared rate matches, with no exception. 2 printed previous-year rates could not be
+compared, because a count behind them is withheld (N): vi_age_total, opened 1995, March 2002; vi_age_total, opened 2000, March 2002.
+2 counts in all are withheld.</p>
+<p class="bls-rises">In 231 of 38,540 steps from one March to the
+next, an opening year's surviving count rises, by up to 2,707
+establishments; 0 of them are national. The count includes
+32 in the Virgin Islands and 1 in
+Puerto Rico, which have no page here. The tables do not say why. As for
+Census, a curve that rises by more than 2.0 points carries a
+note; 15 BLS curves do. The match rules were fixed before any BLS
+result was computed (<span class="preview-doc">DEVIATIONS.md</span> (in the project repository), A16 and A17); A17 also lists
+the published figures that were on screen when they were written. The rise notes were added after
+seeing results (A20).</p>
+<h2>Hard checks on Census BDS</h2>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Checks against the published Census tables</caption><thead>
+<tr><th scope="col">Check</th><th scope="col" class="txt">What</th><th scope="col">Compared</th>
+<th scope="col">Skipped</th><th scope="col">Misses</th><th scope="col" class="txt">Result</th>
+<th scope="col" class="txt">Test</th></tr></thead><tbody><tr><td class='txt'>H1</td><td class='txt'>National entry and exit rates, 1979 to 2023, recomputed from counts</td><td>90</td><td>0</td><td>74</td><td class='txt'>failed as registered; kept on record</td><td class='txt'><code>test_registered_rate_reading_fails_as_recorded</code></td></tr><tr><td class='txt'>H2</td><td class='txt'>National exit rates at ages 1 to 5, 1979 to 2023, recomputed with the cohort&#x27;s count a year earlier; age 0 entries equal age 0 counts</td><td>219</td><td>6</td><td>182</td><td class='txt'>failed as registered; kept on record</td><td class='txt'><code>test_registered_rate_reading_fails_as_recorded</code></td></tr><tr><td class='txt'>H1b</td><td class='txt'>Printed entry and exit rates in the twelve files, recomputed from counts in the same row wherever none of the row&#x27;s counts is withheld</td><td>1,051,906</td><td>110,997</td><td>37</td><td class='txt'>passes; the 37 misses are the documented list</td><td class='txt'><code>test_all_rates_match_published</code></td></tr><tr><td class='txt'>H3</td><td class='txt'>The 12 age categories add up to the all-ages table, every breakdown and year</td><td>62,136</td><td>2,908</td><td>0</td><td class='txt'>passes</td><td class='txt'><code>test_age_cells_sum_to_totals</code></td></tr><tr><td class='txt'>H4</td><td class='txt'>Child cells add up to their parent, by year and age</td><td>90,186</td><td>7,518</td><td>0</td><td class='txt'>passes</td><td class='txt'><code>test_cells_sum_to_parents</code></td></tr><tr><td class='txt'>H5</td><td class='txt'>Survival counts and pooled bands from polars equal a separate DuckDB SQL build</td><td>564,186</td><td>0</td><td>0</td><td class='txt'>passes</td><td class='txt'><code>test_two_implementations_agree</code></td></tr></tbody></table></div></div>
+<p><strong>H1 and H2 failed as written.</strong> The plan divided each published entry or exit
+count by the average of this year's and last year's published counts. That reproduced only
+16 of 90 national rates, and
+37 of 219 national exit rates at ages
+one to five. Separately, the 92 age-zero identities (entries
+equal establishments, and the entry rate is 200) all hold; they cannot miss under either reading.
+Census instead averages this year's count with the same establishments a year earlier (count minus
+entries plus exits, from the same row).</p>
+<p>The twelve files print 1,162,903 entry and exit rates. H1b can recompute
+1,051,906 of them, where the row withholds none of its counts. Read the Census
+way, 1,051,869 of those match to the printed three
+decimals. The other 110,997 printed rates were not compared, because their row
+has a suppressed count. The change of reading is recorded in
+<span class="preview-doc">DEVIATIONS.md</span> (in the project repository) as made after seeing results. No survival figure uses
+a published rate, so no result depends on it.</p>
+<p class="renamed-tests">The test names PLAN.md registered for H1 and H2 (<code>test_national_rates_match_published</code> and <code>test_national_age_exit_rates_match_published</code>) now check the national rates under the Census reading, so they pass. The registered reading&#x27;s failure is pinned by <code>test_registered_rate_reading_fails_as_recorded</code>.</p>
+<p><strong>A weaker check for the skipped rates (H1c).</strong> This is not an exact match. For each
+of the 110,997 rows with one withheld count and a printed rate, it asks
+whether some whole number for the withheld count reproduces every printed rate in the row. One
+does in 110,997 rows and none does in 0. That shows only
+that nothing printed contradicts the Census reading; it cannot show the rates are right.
+<code>test_withheld_rates_fit_whole_counts</code></p>
+<p>The 37 rates that still miss are all exit rates at age one, by
+0.0005 to
+0.173 points. Each miss is consistent with a few age-one establishments (roughly one to
+four) that were not active a year earlier, which the published table marks as structurally zero.
+That is an inference; the tables do not say. They are listed below and in
+<code>docs/rate_exceptions.csv</code>; the test fails if any other rate misses.</p>
+<details><summary>The 37 age-one exit rates that miss</summary>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Published and recomputed exit rates, age one</caption>
+<thead><tr><th scope="col">Table</th><th scope="col">State</th><th scope="col">Industry</th>
+<th scope="col">Year</th><th scope="col">Establishments</th><th scope="col">Exits</th>
+<th scope="col">Published</th><th scope="col">Recomputed</th></tr></thead><tbody><tr><td class='txt'>naics3</td><td>00</td><td>334</td><td>1989</td><td>1,454</td><td>290</td><td>18.142</td><td>18.1363</td></tr><tr><td class='txt'>naics3</td><td>00</td><td>485</td><td>2006</td><td>1,294</td><td>376</td><td>25.380</td><td>25.3711</td></tr><tr><td class='txt'>naics3</td><td>00</td><td>492</td><td>2004</td><td>2,616</td><td>639</td><td>21.779</td><td>21.7680</td></tr><tr><td class='txt'>naics3</td><td>00</td><td>524</td><td>2017</td><td>12,311</td><td>5,399</td><td>35.969</td><td>35.9682</td></tr><tr><td class='txt'>naics3</td><td>00</td><td>561</td><td>2005</td><td>27,922</td><td>8,707</td><td>26.978</td><td>26.9771</td></tr><tr><td class='txt'>naics3</td><td>00</td><td>621</td><td>1996</td><td>25,880</td><td>4,252</td><td>15.183</td><td>15.1825</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>3345</td><td>1989</td><td>381</td><td>84</td><td>19.882</td><td>19.8582</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>4851</td><td>2006</td><td>69</td><td>14</td><td>18.543</td><td>18.4211</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>4921</td><td>2004</td><td>2,116</td><td>472</td><td>20.081</td><td>20.0680</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5241</td><td>2017</td><td>4,434</td><td>3,641</td><td>58.219</td><td>58.2141</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5415</td><td>2001</td><td>12,674</td><td>4,116</td><td>27.940</td><td>27.9392</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5415</td><td>2014</td><td>12,479</td><td>3,887</td><td>26.953</td><td>26.9509</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5417</td><td>1999</td><td>1,192</td><td>240</td><td>18.300</td><td>18.2927</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5613</td><td>2004</td><td>3,824</td><td>1,369</td><td>30.368</td><td>30.3649</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>5613</td><td>2005</td><td>4,569</td><td>1,306</td><td>25.012</td><td>25.0096</td></tr><tr><td class='txt'>naics4</td><td>00</td><td>6211</td><td>1996</td><td>10,504</td><td>1,546</td><td>13.710</td><td>13.7093</td></tr><tr><td class='txt'>sector</td><td>00</td><td>48-49</td><td>2004</td><td>16,858</td><td>5,021</td><td>25.926</td><td>25.9235</td></tr><tr><td class='txt'>sector</td><td>00</td><td>52</td><td>2017</td><td>29,351</td><td>8,705</td><td>25.829</td><td>25.8282</td></tr><tr><td class='txt'>state</td><td>12</td><td>00</td><td>2004</td><td>37,963</td><td>11,076</td><td>25.462</td><td>25.4615</td></tr><tr><td class='txt'>state</td><td>13</td><td>00</td><td>2005</td><td>16,422</td><td>4,265</td><td>22.987</td><td>22.9863</td></tr><tr><td class='txt'>state</td><td>21</td><td>00</td><td>2004</td><td>5,381</td><td>1,329</td><td>21.985</td><td>21.9833</td></tr><tr><td class='txt'>state</td><td>27</td><td>00</td><td>2014</td><td>6,982</td><td>1,509</td><td>19.506</td><td>19.5049</td></tr><tr><td class='txt'>state</td><td>34</td><td>00</td><td>1989</td><td>17,640</td><td>4,757</td><td>23.764</td><td>23.7630</td></tr><tr><td class='txt'>state</td><td>50</td><td>00</td><td>1996</td><td>1,268</td><td>312</td><td>21.918</td><td>21.9101</td></tr><tr><td class='txt'>state_sector</td><td>06</td><td>48-49</td><td>2006</td><td>1,629</td><td>520</td><td>27.535</td><td>27.5278</td></tr><tr><td class='txt'>state_sector</td><td>06</td><td>52</td><td>2017</td><td>3,483</td><td>939</td><td>23.760</td><td>23.7571</td></tr><tr><td class='txt'>state_sector</td><td>06</td><td>54</td><td>1999</td><td>7,497</td><td>1,938</td><td>22.893</td><td>22.8916</td></tr><tr><td class='txt'>state_sector</td><td>12</td><td>56</td><td>2004</td><td>2,720</td><td>936</td><td>29.365</td><td>29.3601</td></tr><tr><td class='txt'>state_sector</td><td>13</td><td>56</td><td>2005</td><td>1,073</td><td>303</td><td>24.755</td><td>24.7448</td></tr><tr><td class='txt'>state_sector</td><td>21</td><td>48-49</td><td>2004</td><td>268</td><td>65</td><td>21.667</td><td>21.6306</td></tr><tr><td class='txt'>state_sector</td><td>27</td><td>54</td><td>2014</td><td>950</td><td>263</td><td>24.329</td><td>24.3181</td></tr><tr><td class='txt'>state_sector</td><td>34</td><td>31-33</td><td>1989</td><td>803</td><td>190</td><td>21.170</td><td>21.1581</td></tr><tr><td class='txt'>state_sector</td><td>36</td><td>54</td><td>2001</td><td>3,912</td><td>1,030</td><td>23.269</td><td>23.2663</td></tr><tr><td class='txt'>state_sector</td><td>36</td><td>54</td><td>2014</td><td>3,866</td><td>1,064</td><td>24.196</td><td>24.1928</td></tr><tr><td class='txt'>state_sector</td><td>42</td><td>48-49</td><td>2004</td><td>565</td><td>154</td><td>24.006</td><td>23.9875</td></tr><tr><td class='txt'>state_sector</td><td>48</td><td>48-49</td><td>2004</td><td>1,352</td><td>403</td><td>25.950</td><td>25.9414</td></tr><tr><td class='txt'>state_sector</td><td>50</td><td>62</td><td>1996</td><td>74</td><td>26</td><td>30.058</td><td>29.8851</td></tr></tbody>
+</table></div></div></details>
+<h3>Sums</h3>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Child cells adding up to parents (H4)</caption><thead><tr>
+<th scope="col">Pair</th><th scope="col">Compared</th><th scope="col">Skipped</th>
+<th scope="col">Misses</th></tr></thead><tbody><tr><td class='txt'>sectors to nation</td><td>552</td><td>0</td><td>0</td></tr><tr><td class='txt'>states to nation</td><td>552</td><td>0</td><td>0</td></tr><tr><td class='txt'>three-digit to sector</td><td>10,278</td><td>210</td><td>0</td></tr><tr><td class='txt'>four-digit to three-digit</td><td>46,934</td><td>538</td><td>0</td></tr><tr><td class='txt'>state by sector to state</td><td>22,902</td><td>5,250</td><td>0</td></tr><tr><td class='txt'>state by sector to sector</td><td>8,968</td><td>1,520</td><td>0</td></tr></tbody></table></div></div>
+<p>Comparisons are skipped when a part is suppressed. Age groups add up to the all-ages table in
+62,136 of 62,136 comparisons that could be made.</p>
+<h2>Reported checks</h2>
+<div class="scroll"><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><caption>Points by breakdown</caption><thead><tr>
+<th scope="col">Breakdown</th><th scope="col">Points</th><th scope="col">Shown</th>
+<th scope="col">Too few openings</th><th scope="col">Suppressed</th>
+<th scope="col">Over 100, hidden</th><th scope="col">Rises over 0.5 points</th>
+<th scope="col">Median gap, exits final minus main</th></tr></thead>
+<tbody><tr><td class='txt'>Nation</td><td>215</td><td>215</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-4.0</td></tr><tr><td class='txt'>Sector</td><td>4,085</td><td>4,085</td><td>0</td><td>0</td><td>0</td><td>2</td><td>-3.5</td></tr><tr><td class='txt'>State</td><td>10,965</td><td>10,965</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-3.9</td></tr><tr><td class='txt'>State by sector</td><td>208,335</td><td>100,453</td><td>102,769</td><td>5,112</td><td>341</td><td>116</td><td>-3.4</td></tr><tr><td class='txt'>Three-digit industry</td><td>18,490</td><td>15,883</td><td>2,481</td><td>116</td><td>21</td><td>56</td><td>-3.2</td></tr><tr><td class='txt'>Four-digit industry</td><td>61,920</td><td>39,078</td><td>22,451</td><td>354</td><td>263</td><td>257</td><td>-3.3</td></tr></tbody></table></div></div>
+<p>R1: the two national curves differ by more than 1 point, so both are shown
+on <a href="national.html">All industries</a>.</p>
+<h2>A test on synthetic data</h2>
+<p>The method was also run on fictional establishments with known answers. On the scoring seed
+(202) it passes the rules fixed in advance, and
+the baseline is not closer.
+<a href="synthetic.html">See the synthetic test (Synthetic data)</a>.</p>
+<aside class="limits" aria-label="Limits"><p><strong>Limits.</strong></p><p>These are employer establishments (locations with paid employees in March), not owners, firms or startups. A chain opening a branch is a new establishment.</p><p>A closing is not always a failure. Owners sell, retire, merge and move.</p><p>Businesses without employees are not counted, and neither are openings that close before their first March.</p></aside>
+
+</main>
+<footer>
+<p class="source-note">Sources: <a href="https://www.bls.gov/bdm/bdmage.htm">U.S. Bureau of Labor Statistics, Business Employment Dynamics, establishment age and survival tables 5 and 7</a>.
+Retrieved 2026-12-23 by the project coordinator, not by this build
+(<a href="data.html">Data</a>). And <a href="https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/">U.S. Census Bureau, Business Dynamics
+Statistics, 2023 release, establishment age tables</a>, the earlier substitute. Retrieved
+2026-12-23.</p>
+<p class="license-note">License: BLS material is in the public domain and may be reproduced without permission; credit the U.S. Bureau of Labor Statistics. License: U.S. government work, not subject to U.S. copyright (17 U.S.C. 105). No separate license is posted; Census asks users to cite the data.</p>
+<p class="table7-note">The BLS curves are built from the surviving counts in BLS Table 7 and checked against every survival rate Table 7 prints. The Census curves, the earlier substitute, are built from published Census counts.</p>
+</footer>
+</body>
+</html>

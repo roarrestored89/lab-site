@@ -1,0 +1,15 @@
+# MLB: Retrosheet game logs, retrieved 2026-12-23. The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+first,last,seasons_used,true_talent_sd,games_equal_weight,interval_low,interval_high
+1901,1910,7,0.1126,18.77,16.32,21.89
+1911,1920,8,0.0916,28.86,24.08,35.08
+1921,1930,10,0.0853,33.46,27.93,40.68
+1931,1940,10,0.0932,27.83,24.27,32.34
+1941,1950,10,0.0882,31.19,26.28,37.72
+1951,1960,10,0.0810,37.15,28.09,54.57
+1961,1970,10,0.0718,47.62,38.74,62.72
+1971,1980,10,0.0626,62.82,52.77,76.08
+1981,1990,9,0.0508,96.11,75.31,124.65
+1991,2000,8,0.0561,78.46,60.98,106.68
+2001,2010,10,0.0626,62.75,50.25,82.51
+2011,2020,9,0.0644,59.39,44.92,81.41
+2021,2026,6,0.0701,49.94,40.76,63.70

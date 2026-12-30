@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Method | Time Use Atlas</title><style>
+:root { color-scheme: light; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #191919; background: #ffffff; margin: 0; line-height: 1.5; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem 2rem; }
+a { color: #0b4f9c; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .25rem .5rem; }
+header { border-bottom: 1px solid #d9d9d9; margin-bottom: 1rem; }
+nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.banner { background: #fff4d6; border: 2px solid #7a5600; padding: .5rem .75rem;
+  font-weight: 600; }
+.status { border-left: 4px solid #555555; padding: .25rem .75rem; background: #f5f5f5; }
+table { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .9rem; }
+th, td { border-bottom: 1px solid #d9d9d9; padding: .25rem .5rem; text-align: left;
+  vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding: .25rem 0; }
+figure { margin: 1rem 0 2rem; }
+figcaption { color: #555555; font-size: .9rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.controls label { display: flex; flex-direction: column; font-size: .9rem; }
+select { font-size: 1rem; padding: .2rem; }
+.limit { color: #555555; font-size: .9rem; }
+footer { border-top: 1px solid #d9d9d9; margin-top: 2rem; font-size: .85rem; color: #555555; }
+.tip { position: absolute; pointer-events: none; background: #ffffff; border: 1px solid #595959;
+  padding: .25rem .5rem; font-size: .8rem; display: none; }
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header><p><strong>Time Use Atlas</strong></p><nav aria-label="Pages"><ul><li><a href="index.html">Home</a></li><li><a href="method.html">Method</a></li><li><a href="data.html">Data</a></li><li><a href="synthetic-a/index.html">Synthetic demo</a></li><li><a href="real/index.html">Real data</a></li></ul></nav></header><main id="main"><h1>Method</h1><p>The full plan is PLAN.md in the repository, locked by its sha256 in prereg.lock before any analysis code was committed. This page summarizes it.</p><h2>Measures</h2><ul><li>Evening work on weekdays: among employed people who worked on a weekday, the weighted share who did any work (codes 0501) between 7 pm and 4 am.</li><li>Weekend work: among employed people whose diary day was a Saturday, Sunday or holiday, the weighted share who did any work that day.</li><li>Work clock: the weighted share whose main activity at the first minute of each 15-minute slot was work.</li></ul><h2>Rules fixed in advance</h2><ul><li>R1: an estimate is shown only if its denominator holds at least 100 respondents, counted raw. 100 is shown, 99 is hidden.</li><li>R2: a share is marked rough if fewer than 10 respondents are inside or outside it.</li><li>R3: counts are withheld wherever a hidden count could be found by subtraction; no weighted population totals are printed.</li><li>R4: a change is a rise or fall only if its whole 95% range is on one side of zero.</li><li>Ranges: estimate plus or minus 1.96 standard errors; the variance is 4/160 times the sum of squared differences between the 160 replicate estimates and the full-sample estimate.</li><li>Weights: TUFNWGTP for every year but 2020, which uses TU20FWGT.</li><li>The gate: BLS Tables A-3 (2025), 4 (2025) and A-4 (2021 to 2025) must all match within 0.2 points (0.02 hours) in every cell before anything new is shown. A cell counts as suppressed only if it is exactly a mark that the page's own footnotes say means suppressed; any other text fails the table. Added after review: Table A-4 for 2003 to 2007 is checked too, and until it matches every change from 2003 to 2007 says it was not checked against a BLS table.</li><li>One exception to M6, the rule that the gate and the figures share every definition: since the documented-definition attempt, Table A-4 is computed for employed people who did some work on their main job (code 050101), a population only the gate uses, because BLS's note says Table A-4 counts main-job work only, while the registered headline measures and figures count any work (codes 0501).</li><li>After the final run, with Matt's approval: job type comes from TEIO1OCD, the edited occupation code of the main job, grouped as in reference/occupation_groups.toml, instead of the registered TRMJOCC1. It is an exception to M5 and to the one-attempt rule, and every real figure built with it says so (DECISIONS.md).</li></ul><h2>Limits of the table reader</h2><ul><li>The reader expects the layouts it was written for, and BLS pages were not reachable from this machine. Each assumption below fails closed: if a page differs, the gate fails and nothing new is shown, and the reader is then changed and the change logged.</li><li>Table A-4 rows are matched to job types by their words. A label that equals a job type's words wins; otherwise the first label that starts with them, in page order. An aggregate row such as Production, transportation, and material moving is passed over when the page also has a Production row; if it has not, the aggregate would be compared with production jobs and would most likely miss.</li><li>Table A-4 must have the total row and all ten job-type rows, each with 24 hours.</li><li>Table 4 is read from the total row and the first full-time and part-time rows after it, and stops at the first Men or Women row. If Men and Women came between the total and those rows, Table 4 would fail as row not found.</li><li>Table A-3 rows are found by their normalized labels, and a page missing the a.m. or p.m. half fails the table.</li></ul><h2>Hidden cells</h2><ul><li>A group under 100 respondents says too few to show (R1).</li><li>The other numbers for the same group that share a numerator or a denominator with it are hidden with it: evening work among those who worked, evening work among all employed, weekend work, the share who worked, and both work clocks.</li><li>In each period's table of job types by parent status, every row and column that holds a hidden group holds at least two, so that no hidden group is what is left of a shown total. The extra cells say hidden to protect a small group. A change is hidden if either of its levels is, and the gate's Table A-4 values for a hidden job type keep only match or miss.</li><li>An approximation this closes: with Parents and Everyone shown for a job type, a hidden Not parents share (or the reverse) can be approximated from a public parent share. Without the step above, the all-jobs parent share for the period brought it within 1 point for most hidden groups on the synthetic data (the measured errors are in the deviations below). Both parent groups of such a job type are now hidden, so the approximation has nothing to work from. A job type's Everyone value can still serve as a guess for its hidden parent groups; that is no more than the value shown.</li><li>Limits: the tests try exact relations and zero-slot bounds; they do not search every bound that inequalities allow. Where a shown total is 0 at some time of day, every group inside it is 0 there too.</li></ul><h2>What git can and cannot show about the timing</h2><ul><li>PLAN.md and prereg.lock were committed together, before any analysis code, and the lock still matches PLAN.md. git shows that order, and the order of later commits.</li><li>git cannot show the order of steps inside one commit or between commits made minutes apart, so statements such as a rule being written before the first synthetic run, or seed B being first scored after a change, rest on this log, not on history. The review re-ran the scoring code at its first commit and got the same seed B score, which is the part that can be checked.</li></ul><h2>Deviations from the plan</h2><p>Synthetic data: every score quoted below (seed A or seed B: cells scored, share inside the ranges, median errors) and every measured error comes from synthetic data, not BLS data.</p><pre>Synthetic data: the scores in these entries are from synthetic data.
+
+# Deviations from PLAN.md
+
+PLAN.md is locked by its sha256 in prereg.lock. Every later change to a rule, definition, threshold or estimand is listed here: the date, what changed, why, and whether it was made after seeing results (real or synthetic). Headlines follow PLAN.md as written unless an entry here says otherwise.
+
+## 2026-12-23. R3 is applied to closure
+
+- What: R3 says that in any set of groups that splits a shown group, if any member is hidden, no member&#x27;s count is printed. The code repeats this along both split dimensions (job type and parent status) until nothing changes, so a count withheld in one set also withholds the other members of every set it belongs to.
+- Why: applied once, a withheld count can sometimes be recovered by subtracting along the other dimension, which defeats R3&#x27;s stated purpose (&quot;so a hidden count cannot be found by subtraction&quot;). This is a reading of R3, not a change to it.
+- After seeing results: no. Written into publish.py before the first synthetic run. No real data exist on this machine.
+
+## 2026-12-23. No counts printed for the share who worked on an average day
+
+- What: counts are never printed for `worked_avg` (all employed diarists in a group, all day types). The estimates themselves are still shown under R1.
+- Why: that denominator is the sum of the E1_all (weekday) and E2 (weekend or holiday) denominators of the same group. With all three printed, a hidden weekday or weekend count could be found by subtraction across estimands, which R3 forbids. R3 as written only looked within one estimand.
+- After seeing results: yes, after seeing synthetic results for seeds A and B (found while reading the after-hours page and the publishing code). It withholds more and changes no estimate. No real data exist on this machine.
+
+## 2026-12-23. Synthetic design details not fixed in the plan
+
+- What: the synthetic population has 80,000 people per year and a sample of about 4,000 diaries per year (first draft: 40,000 and 1,500). Planted answers are written to truth/synthetic-a/ and truth/synthetic-b/ rather than truth/seed_N/.
+- Why: the larger sample is closer to the real ATUS (about 8,000 to 13,000 diaries per year) and leaves fewer job by parent cells hidden. The folder names match the results folders.
+- After seeing results: yes, the size change was made after seeing seed A (the tuning seed) results from the first draft. Seed B was first generated and scored after the change. Neither the scoring rule nor the pass mark changed.
+
+## 2026-12-23. R1 also covers the gate&#x27;s own values
+
+- What: gate.json records, for every compared cell, our value and its difference from the published value. For a gate cell whose own denominator is under 100 respondents (in practice a small occupation row of Table A-4), both are now left out; only &quot;match&quot; or &quot;miss&quot; is kept, and the cell still counts toward the gate.
+- Why: R1 says an estimate is shown only if its denominator holds at least 100 respondents. gate.json is published in results/, so it is covered.
+- After seeing results: yes, after seeing synthetic results. It hides more and does not change whether the gate passes.
+
+## 2026-12-23. How the leak test reads &quot;every printed format&quot;
+
+- What: `test_hidden_cells_never_leak` part (a) checks the hidden group&#x27;s estimate in full precision and to five and six decimals anywhere in the outputs. For the shorter forms (one to four decimals) it counts a match as a leak only when no shown number in the outputs prints the same way.
+- Why: a short form can match a shown number by chance. On seed B, the hidden share printed to two decimals (22.21) equals the rounded upper end of a shown range in score.json, so the strict reading failed on a coincidence, not a leak. Part (b), the sentinel canary, is unchanged and still strict.
+- After seeing results: yes, after the test failed on that coincidence.
+
+## 2026-12-23. Seed B is scored on every build, not once
+
+- What: PLAN.md section 9 says seed B is &quot;scored once at the end&quot;. In practice `make demo` regenerates and scores seed B on every run, and the tests rebuild it from scratch as a fixture, so its score is recomputed many times.
+- Why: the build must be reproducible from the seed, and the tests check that the committed seed B results are what a fresh run gives.
+- After seeing results: seed B was first scored after every estimator, rule and pass-mark choice was fixed. Changes made after its first score: counts withheld for worked_avg, gate values hidden for cells under 100 respondents, the leak-test reading, compressed storage of prepared arrays, and site layout. None of these changes an estimate, a range, the scored cells or the pass mark; the seed B score (182 cells, 91.8 percent inside the ranges, median error 1.54 points against 3.22 for the baseline) is the same before and after them.
+
+## 2026-12-23. Complementary suppression across linked statistics (after review, Blocker 1)
+
+- What, in order:
+  1. Family. E1, E1_all, E2, worked_avg and both work clocks of one cell (period, job type, parent status) share numerators or denominators. If any member fails R1, every member is hidden. The 2020 rows of the annual series and of E6 repeat the 2020 period values, so they join the matching 2020 cell.
+  2. Complementary step. In each period&#x27;s table of job types (plus All employed) by parent status (plus Everyone), every row and every column that holds a hidden cell must hold at least two. If one holds exactly one, another cell in it is hidden: in a row, the parent group with fewer respondents (Everyone only if both are hidden); in a column, the job type with fewer respondents. Repeated until nothing changes.
+  3. A change (E3, S1, the E6 change) is hidden if either of its levels is hidden for any reason, not only under R1.
+  4. gate.json keeps only match or miss for the Table A-4 rows of job types whose 2021 to 2025 values are hidden, since that share has the same denominator (employed people who worked) as the hidden values.
+  5. Hidden rows say &quot;too few to show&quot; when under 100 respondents and &quot;hidden to protect a small group&quot; otherwise. The leak test&#x27;s canary is now written after the final mask, so it covers both.
+  6. The exports (headline.csv, work_clock.csv, day_clock.csv) are written from the same published frame, so they follow the same rule.
+- Why: the review solved hidden E1 and E2 values exactly from shown shares. While fixing it I found more exact relations: a slot where no one in a hidden parent group works gives that group&#x27;s weight share exactly (zero slots in the work clock), and a hidden cell that is alone in its row or column of the job by parent table is the remainder of shown totals. tests/attacks.py implements the review&#x27;s two identities, the zero-slot attacks for parent and job splits, an audit of every exact linear relation in each period&#x27;s table (including the T-A4 gate values), and changes beside their levels. tests/test_attacks.py shows each one working under the old rule and finding nothing on either seed now.
+- R3: PLAN.md&#x27;s R3 says that because no weighted totals are printed, &quot;a hidden share cannot be solved for from shown shares&quot;. That was false before this fix (the review recovered 8 cells exactly). After it, it is true only in the sense tested: no relation in tests/attacks.py reaches a hidden value. PLAN.md is not edited.
+- The approximation check. The attacker&#x27;s parent share was fixed in tests/attacks.py before the first run and not tuned: the all-jobs parent share for the same period and denominator, solved exactly from the shown all-jobs values. Measured on the publication with step 1 but not step 2: seed A, 24 hidden E1 or E2 cells could be approximated, all 24 within 1 point (closest 0.002 points, largest 0.94); seed B, 26 cells, 24 within 1 point (closest 0.007, largest 1.23). Because that is within 1 point, step 2 applies everywhere. With it, no hidden cell has both its sibling group and its job type&#x27;s Everyone shown, so the approximation has no inputs (`test_parent_share_approximation`).
+- Changes shown numbers: yes. No shown value changes, but more are hidden. In 2003 to 2007, 2008 to 2012 and 2021 to 2025 the installation, maintenance and repair row is now hidden whole on both seeds (the complement to farming, fishing and forestry), and the parent groups of construction, production and some other job types are hidden; in 2020 most parent groups are hidden. The E3 changes for those two job types are hidden. Seed B&#x27;s scored cells and score change; the new figures are in the README build block.
+- After seeing results: yes, after the review and after seeing synthetic results on both seeds.
+- To reverse: `publish.publish(..., protect=&quot;r1&quot;)` gives the old rule. The tests use it only to show the attacks work.
+
+## 2026-12-23. The gate fails closed (after review, Major 1)
+
+- What:
+  1. A published cell is read as a number only if it is a plain number. It counts as suppressed only if it is exactly a footnote mark such as &quot;(3)&quot; and the page&#x27;s own footnote for that mark says the estimate is suppressed or does not meet publication standards. Anything else (a blank, a dash, a trailing letter, a number with a mark attached) is unreadable, and one unreadable cell fails the table. Before, any text that did not parse was counted as &quot;suppressed by BLS&quot;.
+  2. Each table declares its expected number of cells and the least number that must be compared (reference/targets.toml): T-A3 168 and 84, T-4 18 and 18, T-A4 264 and 132. A table passes only with exactly the expected cells, all compared within tolerance or suppressed as above, and at least the minimum compared. Before, one compared cell with no miss was enough.
+  3. T-A4 now needs the total row and all ten job-type rows, not five. A label that equals a job type&#x27;s words wins over a longer label that starts with them, so an aggregate row such as &quot;Production, transportation, and material moving&quot; is not taken for &quot;Production&quot;.
+  4. The gate needs every table in gate.REQUIRED_TABLES, each once. A target missing from reference/targets.toml, or a duplicate, fails the gate. The site&#x27;s `Published.built` also checks that every required table is present and passed.
+  5. The synthetic table pages now carry a footnote that defines their &quot;(1)&quot; mark, as BLS pages do.
+- Why: the review made T-A3 pass with 1 of 168 cells compared, passed a table whose cells had footnote marks attached, and passed the gate with T-A4 removed.
+- Changes shown numbers: no. The synthetic gate passes as before with every cell compared. This makes the gate stricter than PLAN.md M2 and M3 as written (M3 asked for five job rows).
+- After seeing results: yes, after the review.
+- To reverse: restore the old `_number`, `_finish` and `run` in gate.py and `min_job_rows = 5` in targets.toml.
+
+## 2026-12-23. A stronger truth/ boundary test (after review, Major 2)
+
+- What: tests/truth_guard.py rebuilds the analysis in a fresh Python process, through ingest, the table pages and `pipeline.analyze_and_publish`, on a copy of the package. An audit hook installed before the package is imported ends the process (exit 97) on any Python open, os.open, os.listdir or os.scandir whose resolved real path is inside the copy&#x27;s truth/, the project&#x27;s truth/ or .git. On macOS the process also runs under sandbox-exec, which denies every file read in those folders, including reads from native code such as DuckDB. The generator is replaced by a stub in the copy, so the answers cannot be regenerated from the seed. The rebuild runs twice, with truth/ present and with it moved away, and the outputs must be byte for byte the same. Four planted cheats, each in a temporary copy of the package and never in the working tree, must be caught: the review&#x27;s A2 (os.open on a path built as &quot;tr&quot; + &quot;uth&quot;), the review&#x27;s B2 (a read of results.parent.parent / &quot;truth&quot; when it exists), a DuckDB read_json of the answers that the audit hook cannot see, and a call to the generator. The in-process `test_truth_not_read` stays as a quicker first check.
+- Why: the review planted two cheats that the old test missed, because it patched only builtins.open and ran only the analysis step.
+- Changes shown numbers: no.
+- After seeing results: yes, after the review.
+- To reverse: delete tests/truth_guard.py and tests/test_truth_guard.py.
+
+## 2026-12-23. The real path fails closed and is bound to its inputs (after review, Minor 1)
+
+- What: `pipeline.real()` clears every real output (results/real and the real pages and exports in site/real) before it starts. A known stop clears again and returns a status. Any other error, such as a ZIP that is really an HTML error page, clears again, writes a &quot;stopped&quot; status that names the error, and is raised. `atlas demo` rebuilds the site and README even when that happens, so they show the stop. status.json now records the sha256 of every input file, and the site shows real pages only if the status says &quot;built&quot; and every input still has the same sha256.
+- Why: the review replaced a ZIP after a pass; the run crashed and the earlier pass stayed on the site.
+- Changes shown numbers: no.
+- After seeing results: yes, after the review.
+- To reverse: restore the old `real()` in pipeline.py, `Published.built` in summary.py and `demo()` in cli.py.
+
+## 2026-12-23. The reader accepts other field formats (after review, Minor 2)
+
+- What: ingest now reads every column as text and converts it: spaces are trimmed, quotes are removed by the CSV reader, zero padded codes such as &quot;010101&quot; read as numbers, and a blank code reads as -1 (the BLS code for a blank). A blank weight or identifier stays missing, so the weight checks stop the run, and text that is not a number raises an error that the real path turns into a stop.
+- Why: the review showed that zero padded TRCODEP and blanks in place of -1 crashed the run. PLAN.md calls TRCODEP zero padded.
+- Changes shown numbers: no. The synthetic headline files are byte for byte the same.
+- After seeing results: yes, after the review.
+- To reverse: restore `read_csv(?, header=true, sample_size=-1)` with plain column names in ingest.py.
+
+## 2026-12-23. The real path refuses synthetic files (after review, Minor 3)
+
+- What: every synthetic ZIP carries a README_synthetic.txt member and a ZIP comment saying it is synthetic, and every synthetic table page a meta tag. The real path stops with SyntheticInputError if any file in data/raw/ carries one. Only test code strips the markers, to run the real path on synthetic files in a temporary folder.
+- Why: the review placed the synthetic ZIPs in data/raw/ and got seven real pages with no synthetic label.
+- Changes shown numbers: no.
+- After seeing results: yes, after the review.
+- To reverse: remove the `synthetic_marks` check from `pipeline.real()`.
+
+## 2026-12-23. The gate checks the early end of every change (after review, Minor 5)
+
+- What: the gate has a fourth table, T-A4-0307, Table A-4 for 2003 to 2007, read and compared like T-A4 (264 cells, at least 132 compared). It must be in the targets list. If its page is saved it must pass, and a miss or an unreadable cell fails the whole gate. If its page is not saved the gate can still pass, and every change from 2003 to 2007 on the site and in the README then says &quot;2003 to 2007 not checked against a BLS table&quot; beside its call. The synthetic demo writes a synthetic version of the page, so on the synthetic pages the early period is checked and no label shows. Job rows of this table whose 2003 to 2007 values are hidden keep only match or miss in gate.json, as for T-A4.
+- Why: the review found that all three tables cover 2021 to 2025 or 2025, so a problem confined to the early years could not show up in the gate.
+- Changes shown numbers: no. It makes the gate stricter than PLAN.md section 8 as written, which names three tables.
+- After seeing results: yes, after the review.
+- To reverse: delete the T-A4-0307 entry in reference/targets.toml and `EARLY_TABLE` in gate.py.
+
+## 2026-12-23. Labels, limits and marks on the pages (after review, Minors 4, 6, 7, 8 and 9)
+
+- What:
+  1. Minor 4. The method page lists the table reader&#x27;s layout assumptions as limits: how Table A-4 rows are matched (an exact label wins, otherwise the first label that starts with a job type&#x27;s words, in page order), the aggregate &quot;Production, transportation, and material moving&quot; row, the need for all ten job rows, and Table 4 stopping at the first Men or Women row. Each fails closed.
+  2. Minor 6. On synthetic pages the page title, every chart&#x27;s accessible name (its title and description), every table caption and the footer now begin with &quot;Synthetic data&quot;. The method page labels the scores quoted in this log as synthetic, and the synthetic answer page links the three CSV exports. The label test now finds a seed named as A or B and a number written without a percent sign.
+  3. Minor 7. The one-day limit is in the body of every data page, next to the results, and a test checks each page body. The after-hours page has it under its first paragraph.
+  4. Minor 8. The method page says what git can and cannot show about the pre-registration timing: PLAN.md and prereg.lock came before any analysis code, but the order of steps inside one commit, or between commits minutes apart, rests on this log.
+  5. Minor 9. In the trend tables, the 2020 row, the 2025 row, the 2020 period row and the 2021 to 2025 period row are marked, and a note under each table says why: 2020 has no diaries from March 18 to May 9 and uses a different weight, and 2025 has a six-week gap.
+- Why: the review found these labels, limits and marks missing.
+- Changes shown numbers: no. Only words on the pages change.
+- After seeing results: yes, after the review.
+- To reverse: revert the commit that added this entry.
+
+## 2026-12-23. What each gate table checks is fixed in code (after review, Major 1, second step)
+
+- What: gate.py pins, for each of the four tables, its kind, its expected cells, its minimum compared, and its rows (T-A3 and T-4) or years (the early A-4). A target in reference/targets.toml that differs fails its table with &quot;target changed&quot;. The real-data gate test also allows the early table to be absent, as the design above says, and checks that the site then labels every change.
+- Why: with the table list in code, editing the targets file to check one row of T-A3 could still have shrunk the gate.
+- Changes shown numbers: no.
+- After seeing results: yes, after the review.
+- To reverse: remove `PINNED` and `pinned_problems` from gate.py.
+
+## 2026-12-23. One documented-definition attempt under M5 (made after seeing match results)
+
+- What: two definition changes and two readings of documented marks, written in DECISIONS.md (&quot;One documented-definition attempt&quot;) with the BLS text each rests on, before any code changed.
+  1. Table A-4&#x27;s population (both the 2021 to 2025 and the 2003 to 2007 tables) is employed people with any minutes of code 050101 (work, main job) that day, in place of any 0501 work. Table 4, E1, E2 and every figure keep any 0501 work.
+  2. Household mail and e-mail codes 020903 and 020904 leave Table A-3&#x27;s household activities row, and in the site&#x27;s eight categories they move from category 4 to category 7, with telephone calls. PLAN.md section 4&#x27;s category table is not edited; this entry overrides it for those two codes.
+  3. A cell &quot;(N)-&quot; is read as 0.0 if the page&#x27;s footnote (N) says &quot;approximately zero&quot;, and as suppressed by BLS if the page&#x27;s footnote (N) says suppressed. Anything else that is not a plain number or an exact suppression mark stays unreadable.
+- Why: PLAN.md M5 allows a change only to reproduce BLS&#x27;s documented definition. The quoted text is in DECISIONS.md.
+- After seeing results: yes, made after seeing match results from the first real run. The tolerance did not change. New figures appear only if a full rerun passes all four tables, and there is one rerun.
+- To reverse: revert the code commit that implements this entry.
+
+## 2026-12-23. test_real_gate checks that the gate is honored (made after seeing results)
+
+- What: PLAN.md section 8 says `test_real_gate` fails while any table fails. After the one documented-definition attempt failed (DECISIONS.md, &quot;The attempt failed&quot;), the test instead checks that a failed gate leaves no real estimate in results/, site/ or the README and is stated on every real page, and that a passed gate matched every cell.
+- Why: &quot;gate failed&quot; is the final real result, so the test now guards the refusal rather than demanding a pass the data did not give.
+- After seeing results: yes, after the attempt&#x27;s gate result. No definition, reading, tolerance or cell rule changed after it.
+- To reverse: restore the assertion `g[&quot;passed&quot;]`.
+
+## 2026-12-23. The gate record shows no estimate for cells BLS suppressed (made after the focused review)
+
+- What: a gate cell whose published value is a BLS suppression mark, or is unreadable, records no value of ours. The four such values in the first run&#x27;s record were removed.
+- Why: the focused review (Minor 1) found the one real estimate in a tracked file with nothing published beside it.
+- After seeing results: yes, after the focused review of the real runs. It changes no gate result and no figure.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. An occupation diagnostic in the gate record (made after the focused review)
+
+- What: gate.json gains `diagnostics`: by year, employed respondents whose TRDTOCC1 or TRMJOCC1 differs from the group of TEIO1OCD, and Table A-4 (2021 to 2025) cells over tolerance with job type from the registered recodes and from TEIO1OCD. The README and the real page show a section &quot;Cause found after the final run, not applied&quot;. Job type stays TRMJOCC1, as PLAN.md section 3 registered.
+- Why: the focused review (Major 1) traced all 65 misses to the 2025 occupation recodes. The counts are in DECISIONS.md.
+- After seeing results: yes, after the final real result and the focused review. It changes no gate result and no figure, and the gate result stays failed.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. The gate test searches for real figures (made after the focused review)
+
+- What: when the gate has failed, `test_real_gate` computes the real figures in memory and fails if any appears in a tracked file or built page, with seven planted positive controls that must be found. Rules in DECISIONS.md, &quot;The gate test searches for real figures&quot;.
+- Why: the focused review (Major 2) showed the earlier version could not see a real figure written into a page or record.
+- After seeing results: yes, after the final real result. It changes no gate result and no figure.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. The gate-only population is named, and the table count is four (made after the focused review)
+
+- What: the method page names Table A-4&#x27;s main-job population as the one exception to M6, and every current text says the gate reads four BLS tables, not three.
+- Why: the focused review (Minors 2 and 3).
+- After seeing results: yes, after the final real result. Wording only; no gate result or figure changes.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. The gate claim says what its test checks (made after the focused review)
+
+- What: the validation page&#x27;s gate claim is narrowed to what `test_real_gate` checks, a claim for the occupation diagnostic is added, and a test checks that every test the claims table names exists.
+- After seeing results: yes, after the final real result. Wording and tests only.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. Job type from TEIO1OCD instead of TRMJOCC1, and a third real run (after the final run)
+
+- What: job type comes from TEIO1OCD, the edited occupation code of the main job, grouped into the ten registered job types, instead of TRMJOCC1 (PLAN.md section 3, J1). The gate and every figure use it (M6). The real path runs once more.
+- Why: the occupation diagnostic found that the 65 Table A-4 misses come from the 2025 recodes, and Matt approved the switch, &quot;Switch and rerun once&quot; (relayed by the coordinator; DECISIONS.md).
+- After seeing results: yes. It is made after the final run and after the diagnostic. It is an exception to M5, because it cannot be confirmed offline that BLS documents TEIO1OCD as the job-type definition, and to the one-attempt rule.
+- Changes shown numbers: every job-type figure that includes 2025 respondents, if the gate passes. No other definition, tolerance or reading changes.
+- Also outside PLAN.md section 2.7, which says the loader keeps only the columns in section 3: TEIO1OCD, an occupation code and not an identifier, is now kept and used. It was first kept for the diagnostic only (after the focused review).
+- To reverse: revert the commits from this entry on.
+
+## 2026-12-23. Source columns in the real CSV files (made after the second focused review)
+
+- What: every real CSV carries source_url, retrieval_date and license_note columns on every row (DECISIONS.md, &quot;Every real CSV carries its source&quot;).
+- Why: the second focused review (Major 2). PLAN.md asks every page to show the source, retrieval date and license note; the CSV files are now held to the same rule.
+- After seeing results: yes, after the third real run and its review. No value, gate result or shown figure changes; only columns are added.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. Claims rows follow the job source (made after the second focused review)
+
+- What: the claims table&#x27;s job-type and diagnostic rows differ between the synthetic and real pages (DECISIONS.md, &quot;The claims rows say which job source each set of pages uses&quot;).
+- Why: the second focused review (Minor 1).
+- After seeing results: yes, after the third real run and its review. Wording and tests only; no value or gate result changes.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. One code is described without its count (made after the second focused review)
+
+- What: the mapping file and DECISIONS.md no longer give the number or respondent count of the one code first seen in 2025 (DECISIONS.md, &quot;The code first seen in 2025 is described without its count&quot;).
+- Why: the second focused review (Minor 4).
+- After seeing results: yes, after the third real run and its review. Wording only; the mapping does not change.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. The leak and label test reads all of site/real/ (made after the second focused review)
+
+- What: the test reads every file under site/real/ and results/real/, checks the label on every page and CSV at any depth, reports any other kind of file there, and looks for a single headline value with &quot;%&quot; or &quot;points&quot; in every file (DECISIONS.md, &quot;What the leak and label test covers&quot;).
+- Why: the second focused review (Minor 2).
+- After seeing results: yes, after the third real run and its review. Tests only; no value or gate result changes.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. Two job-type checks beside the job-type figures (made after the second focused review)
+
+- What: the real build runs the analysis twice more, once with the 2025 code-205 respondents in farming and once with codes 200 and 210 in farming in 2003 to 2007, and shows the management and farming figures (and every job type&#x27;s change, for the second) beside the figures as built, labeled as checks. It also counts the code-205 dependence in the gate record&#x27;s diagnostic (DECISIONS.md, entries for Majors 1 and 3).
+- Why: the second focused review (Majors 1 and 3). PLAN.md registers no such check.
+- After seeing results: yes, after the third real run and its review. No gate result, headline or shown figure changes; the checks are additional, labeled rows, with no counts and at one decimal.
+- To reverse: revert the commit that adds this entry.
+
+## 2026-12-23. Notes on code 205, the code break and the third run (made after the second focused review)
+
+- What: the real pages and the README say how the gate pass depends on grouping code 205, that no headline uses job type, that occupation codes change in 2011 and 2020, and that the third run&#x27;s result was known before it ran.
+- Why: the second focused review (Majors 1 and 3, Minor 3).
+- After seeing results: yes. Wording only, from the gate records and the checks.
+- To reverse: revert the commit that adds this entry.
+</pre><p class="limit">Each person reports one day, so these figures show patterns across people, not anyone&#x27;s routine.</p></main><footer><p class="limit">Limits: Each person reports one day, so these figures show patterns across people, not anyone&#x27;s routine.</p><p>Source: <a href="https://www.bls.gov/tus/data/datafiles-0325.htm">U.S. Bureau of Labor Statistics, American Time Use Survey, multi-year microdata files 2003 to 2025</a>. Retrieval: documentation read 2026-12-23; BLS files saved on 2026-12-23. License: Public domain; BLS is cited as the source (https://www.bls.gov/opub/copyright-information.htm). BLS has not reviewed these analyses.</p></footer></div><script>
+(function () {
+  var tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip);
+  document.querySelectorAll('svg[data-series]').forEach(function (svg) {
+    var data = JSON.parse(svg.getAttribute('data-series'));
+    var x0 = +svg.getAttribute('data-x0'), x1 = +svg.getAttribute('data-x1');
+    var n = +svg.getAttribute('data-n'); var labels = JSON.parse(svg.getAttribute('data-labels'));
+    svg.addEventListener('mousemove', function (ev) {
+      var r = svg.getBoundingClientRect(); var vb = svg.viewBox.baseVal;
+      var x = (ev.clientX - r.left) * vb.width / r.width;
+      var i = Math.round((x - x0) / (x1 - x0) * (n - 1));
+      if (i < 0 || i >= n) { tip.style.display = 'none'; return; }
+      var lines = [labels[i]];
+      data.forEach(function (s) { var v = s.v[i];
+        lines.push(s.name + ': ' + (v === null ? s.note : v.toFixed(1) + '%')); });
+      tip.textContent = ''; lines.forEach(function (t, k) { var d = document.createElement('div');
+        d.textContent = t; if (k === 0) d.style.fontWeight = '600'; tip.appendChild(d); });
+      tip.style.left = (ev.pageX + 12) + 'px'; tip.style.top = (ev.pageY + 12) + 'px';
+      tip.style.display = 'block';
+    });
+    svg.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+  });
+  document.querySelectorAll('[data-chooser]').forEach(function (form) {
+    var target = document.getElementById(form.getAttribute('data-chooser'));
+    function show() {
+      var key = Array.prototype.map.call(form.querySelectorAll('select'),
+        function (s) { return s.value; }).join('|');
+      target.querySelectorAll('[data-key]').forEach(function (f) {
+        f.hidden = f.getAttribute('data-key') !== key; });
+    }
+    form.addEventListener('change', show); show();
+  });
+})();
+</script></body></html>
