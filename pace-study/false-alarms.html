@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>False alarms | Pace Study | Synthetic data</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;
+color:#1a202c;line-height:1.5}
+header{background:#f7f3e8;border-bottom:1px solid #ddd;padding:10px 20px}
+header .tag{color:#9b2c2c;font-weight:bold}
+nav a{margin-right:14px;color:#2b6cb0;text-decoration:none}
+nav a.on{font-weight:bold;color:#1a202c}
+main{max-width:1000px;padding:10px 20px 40px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+th,td{border:1px solid #ddd;padding:3px 7px;text-align:right}
+th{background:#f4f4f4}
+td.l,th.l{text-align:left}
+.fail{color:#9b2c2c}
+.note{background:#fffbea;border-left:3px solid #d69e2e;padding:6px 10px;font-size:14px}
+.chart{max-width:100%;height:auto;margin:6px 0 14px}
+.hidden{color:#999}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body><header><div><b>Pace Study</b> <span class="tag">Synthetic data.</span> Every number comes from a simulated world with an invented effect. No real firms or people.</div><nav><a href="index.html">Summary</a> <a href="false-alarms.html" class=on>False alarms</a> <a href="power.html">Power</a> <a href="held-out.html">Held-out check</a> <a href="manager-view.html">Manager view</a> <a href="protocol.html">Draft protocol</a> <a href="method.html">Method and limits</a></nav></header><main><h1>False alarms</h1>
+<p>Before any power is computed, every design, size and test is run with a true effect of zero. A cell is drawn on the power page only if its false-alarm rate stays at or below 0.059 in all three checks. That bound is 0.05 plus 2.576 Monte Carlo standard errors for 4,000 runs, so with 4,000 runs a true rate of 5.0 percent cannot be told from one of about 5.9 percent.</p>
+<ul><li><b>PG</b>: 4,000 replicate studies from the person-level generator in the tuning world with no effect, including its crunch weeks, dip and drift.</li><li><b>PC</b>: the same, with the calendar redrawn from the registered ranges for each of 200 calendars (20 runs each). Added after the plan's two checks let before and after pass on a calendar that happened to cancel (DEVIATIONS.md, entry 4). Each per-calendar rate rests on 20 runs, so it is rough.</li><li><b>PM</b>: 4,000 runs of the planning model fitted to the pilot.</li></ul>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img" aria-label="False-alarm rate with no true effect, the worst of the three checks" class="chart">
+<title>False-alarm rate with no true effect, the worst of the three checks. Synthetic data.</title>
+<text x="4" y="14" font-size="12" font-weight="bold">False-alarm rate with no true effect, the worst of the three checks</text>
+<text x="4" y="28" font-size="11" fill="#9b2c2c">Synthetic data</text>
+<g transform="translate(0,30)">
+<text x="167.0" y="20" font-size="11" text-anchor="middle">Before and after</text>
+<rect x="46" y="28" width="242" height="162" fill="none" stroke="#ccc"/>
+<line x1="46" x2="288" y1="190.0" y2="190.0" stroke="#eee"/>
+<text x="42" y="193.0" font-size="9" text-anchor="end">0</text>
+<line x1="46" x2="288" y1="179.2" y2="179.2" stroke="#eee"/>
+<text x="42" y="182.2" font-size="9" text-anchor="end">0.05</text>
+<line x1="46" x2="288" y1="136.0" y2="136.0" stroke="#eee"/>
+<text x="42" y="139.0" font-size="9" text-anchor="end">0.25</text>
+<line x1="46" x2="288" y1="82.0" y2="82.0" stroke="#eee"/>
+<text x="42" y="85.0" font-size="9" text-anchor="end">0.5</text>
+<line x1="46" x2="288" y1="28.0" y2="28.0" stroke="#eee"/>
+<text x="42" y="31.0" font-size="9" text-anchor="end">0.75</text>
+<text x="46.0" y="202" font-size="9" text-anchor="middle">4</text>
+<text x="93.2" y="202" font-size="9" text-anchor="middle">6</text>
+<text x="126.7" y="202" font-size="9" text-anchor="middle">8</text>
+<text x="173.9" y="202" font-size="9" text-anchor="middle">12</text>
+<text x="207.3" y="202" font-size="9" text-anchor="middle">16</text>
+<text x="254.5" y="202" font-size="9" text-anchor="middle">24</text>
+<text x="288.0" y="202" font-size="9" text-anchor="middle">32</text>
+<line x1="46" x2="288" y1="177.3" y2="177.3" stroke="#9b2c2c" stroke-dasharray="2 2"/>
+<text x="286" y="174.3" font-size="8" text-anchor="end" fill="#9b2c2c">bound</text>
+<line x1="46.0" y1="97.3" x2="93.2" y2="84.8" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="93.2" y1="84.8" x2="126.7" y2="74.9" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="126.7" y1="74.9" x2="173.9" y2="62.1" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="173.9" y1="62.1" x2="207.3" y2="52.5" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="207.3" y1="52.5" x2="254.5" y2="42.3" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="254.5" y1="42.3" x2="288.0" y2="34.6" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="46.0" cy="97.3" r="2.6" fill="#8a8a8a" data-cell="BA|4|naive"/>
+<circle cx="93.2" cy="84.8" r="2.6" fill="#8a8a8a" data-cell="BA|6|naive"/>
+<circle cx="126.7" cy="74.9" r="2.6" fill="#8a8a8a" data-cell="BA|8|naive"/>
+<circle cx="173.9" cy="62.1" r="2.6" fill="#8a8a8a" data-cell="BA|12|naive"/>
+<circle cx="207.3" cy="52.5" r="2.6" fill="#8a8a8a" data-cell="BA|16|naive"/>
+<circle cx="254.5" cy="42.3" r="2.6" fill="#8a8a8a" data-cell="BA|24|naive"/>
+<circle cx="288.0" cy="34.6" r="2.6" fill="#8a8a8a" data-cell="BA|32|naive"/>
+<line x1="46.0" y1="161.1" x2="93.2" y2="146.0" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="93.2" y1="146.0" x2="126.7" y2="130.8" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="126.7" y1="130.8" x2="173.9" y2="110.3" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="173.9" y1="110.3" x2="207.3" y2="97.8" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="207.3" y1="97.8" x2="254.5" y2="78.9" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="254.5" y1="78.9" x2="288.0" y2="69.2" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<circle cx="46.0" cy="161.1" r="2.6" fill="#2b6cb0" data-cell="BA|4|cr1"/>
+<circle cx="93.2" cy="146.0" r="2.6" fill="#2b6cb0" data-cell="BA|6|cr1"/>
+<circle cx="126.7" cy="130.8" r="2.6" fill="#2b6cb0" data-cell="BA|8|cr1"/>
+<circle cx="173.9" cy="110.3" r="2.6" fill="#2b6cb0" data-cell="BA|12|cr1"/>
+<circle cx="207.3" cy="97.8" r="2.6" fill="#2b6cb0" data-cell="BA|16|cr1"/>
+<circle cx="254.5" cy="78.9" r="2.6" fill="#2b6cb0" data-cell="BA|24|cr1"/>
+<circle cx="288.0" cy="69.2" r="2.6" fill="#2b6cb0" data-cell="BA|32|cr1"/>
+<text x="167.0" y="218" font-size="10" text-anchor="middle">number of firms</text>
+<text x="10" y="109.0" font-size="10" text-anchor="middle" transform="rotate(-90 10 109.0)">false-alarm rate</text>
+</g>
+<g transform="translate(300,30)">
+<text x="167.0" y="20" font-size="11" text-anchor="middle">With comparison firms</text>
+<rect x="46" y="28" width="242" height="162" fill="none" stroke="#ccc"/>
+<line x1="46" x2="288" y1="190.0" y2="190.0" stroke="#eee"/>
+<text x="42" y="193.0" font-size="9" text-anchor="end">0</text>
+<line x1="46" x2="288" y1="179.2" y2="179.2" stroke="#eee"/>
+<text x="42" y="182.2" font-size="9" text-anchor="end">0.05</text>
+<line x1="46" x2="288" y1="136.0" y2="136.0" stroke="#eee"/>
+<text x="42" y="139.0" font-size="9" text-anchor="end">0.25</text>
+<line x1="46" x2="288" y1="82.0" y2="82.0" stroke="#eee"/>
+<text x="42" y="85.0" font-size="9" text-anchor="end">0.5</text>
+<line x1="46" x2="288" y1="28.0" y2="28.0" stroke="#eee"/>
+<text x="42" y="31.0" font-size="9" text-anchor="end">0.75</text>
+<text x="46.0" y="202" font-size="9" text-anchor="middle">4</text>
+<text x="93.2" y="202" font-size="9" text-anchor="middle">6</text>
+<text x="126.7" y="202" font-size="9" text-anchor="middle">8</text>
+<text x="173.9" y="202" font-size="9" text-anchor="middle">12</text>
+<text x="207.3" y="202" font-size="9" text-anchor="middle">16</text>
+<text x="254.5" y="202" font-size="9" text-anchor="middle">24</text>
+<text x="288.0" y="202" font-size="9" text-anchor="middle">32</text>
+<line x1="46" x2="288" y1="177.3" y2="177.3" stroke="#9b2c2c" stroke-dasharray="2 2"/>
+<text x="286" y="174.3" font-size="8" text-anchor="end" fill="#9b2c2c">bound</text>
+<line x1="46.0" y1="128.4" x2="93.2" y2="131.0" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="93.2" y1="131.0" x2="126.7" y2="132.7" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="126.7" y1="132.7" x2="173.9" y2="131.4" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="173.9" y1="131.4" x2="207.3" y2="129.0" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="207.3" y1="129.0" x2="254.5" y2="129.1" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="254.5" y1="129.1" x2="288.0" y2="132.1" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="46.0" cy="128.4" r="2.6" fill="#8a8a8a" data-cell="DiD|4|naive"/>
+<circle cx="93.2" cy="131.0" r="2.6" fill="#8a8a8a" data-cell="DiD|6|naive"/>
+<circle cx="126.7" cy="132.7" r="2.6" fill="#8a8a8a" data-cell="DiD|8|naive"/>
+<circle cx="173.9" cy="131.4" r="2.6" fill="#8a8a8a" data-cell="DiD|12|naive"/>
+<circle cx="207.3" cy="129.0" r="2.6" fill="#8a8a8a" data-cell="DiD|16|naive"/>
+<circle cx="254.5" cy="129.1" r="2.6" fill="#8a8a8a" data-cell="DiD|24|naive"/>
+<circle cx="288.0" cy="132.1" r="2.6" fill="#8a8a8a" data-cell="DiD|32|naive"/>
+<line x1="46.0" y1="169.8" x2="93.2" y2="176.9" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="93.2" y1="176.9" x2="126.7" y2="177.7" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="126.7" y1="177.7" x2="173.9" y2="178.5" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="173.9" y1="178.5" x2="207.3" y2="179.3" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="207.3" y1="179.3" x2="254.5" y2="178.4" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="254.5" y1="178.4" x2="288.0" y2="179.3" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<circle cx="46.0" cy="169.8" r="2.6" fill="#2b6cb0" data-cell="DiD|4|cr1"/>
+<circle cx="93.2" cy="176.9" r="2.6" fill="#2b6cb0" data-cell="DiD|6|cr1"/>
+<circle cx="126.7" cy="177.7" r="2.6" fill="#2b6cb0" data-cell="DiD|8|cr1"/>
+<circle cx="173.9" cy="178.5" r="2.6" fill="#2b6cb0" data-cell="DiD|12|cr1"/>
+<circle cx="207.3" cy="179.3" r="2.6" fill="#2b6cb0" data-cell="DiD|16|cr1"/>
+<circle cx="254.5" cy="178.4" r="2.6" fill="#2b6cb0" data-cell="DiD|24|cr1"/>
+<circle cx="288.0" cy="179.3" r="2.6" fill="#2b6cb0" data-cell="DiD|32|cr1"/>
+<line x1="46.0" y1="190.0" x2="93.2" y2="190.0" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="93.2" y1="190.0" x2="126.7" y2="183.2" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="126.7" y1="183.2" x2="173.9" y2="178.6" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="173.9" y1="178.6" x2="207.3" y2="178.3" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="207.3" y1="178.3" x2="254.5" y2="177.5" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="254.5" y1="177.5" x2="288.0" y2="178.3" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<circle cx="46.0" cy="190.0" r="2.6" fill="#c05621" data-cell="DiD|4|ri"/>
+<circle cx="93.2" cy="190.0" r="2.6" fill="#c05621" data-cell="DiD|6|ri"/>
+<circle cx="126.7" cy="183.2" r="2.6" fill="#c05621" data-cell="DiD|8|ri"/>
+<circle cx="173.9" cy="178.6" r="2.6" fill="#c05621" data-cell="DiD|12|ri"/>
+<circle cx="207.3" cy="178.3" r="2.6" fill="#c05621" data-cell="DiD|16|ri"/>
+<circle cx="254.5" cy="177.5" r="2.6" fill="#c05621" data-cell="DiD|24|ri"/>
+<circle cx="288.0" cy="178.3" r="2.6" fill="#c05621" data-cell="DiD|32|ri"/>
+<text x="167.0" y="218" font-size="10" text-anchor="middle">number of firms</text>
+</g>
+<g transform="translate(600,30)">
+<text x="167.0" y="20" font-size="11" text-anchor="middle">Staggered start</text>
+<rect x="46" y="28" width="242" height="162" fill="none" stroke="#ccc"/>
+<line x1="46" x2="288" y1="190.0" y2="190.0" stroke="#eee"/>
+<text x="42" y="193.0" font-size="9" text-anchor="end">0</text>
+<line x1="46" x2="288" y1="179.2" y2="179.2" stroke="#eee"/>
+<text x="42" y="182.2" font-size="9" text-anchor="end">0.05</text>
+<line x1="46" x2="288" y1="136.0" y2="136.0" stroke="#eee"/>
+<text x="42" y="139.0" font-size="9" text-anchor="end">0.25</text>
+<line x1="46" x2="288" y1="82.0" y2="82.0" stroke="#eee"/>
+<text x="42" y="85.0" font-size="9" text-anchor="end">0.5</text>
+<line x1="46" x2="288" y1="28.0" y2="28.0" stroke="#eee"/>
+<text x="42" y="31.0" font-size="9" text-anchor="end">0.75</text>
+<text x="46.0" y="202" font-size="9" text-anchor="middle">4</text>
+<text x="93.2" y="202" font-size="9" text-anchor="middle">6</text>
+<text x="126.7" y="202" font-size="9" text-anchor="middle">8</text>
+<text x="173.9" y="202" font-size="9" text-anchor="middle">12</text>
+<text x="207.3" y="202" font-size="9" text-anchor="middle">16</text>
+<text x="254.5" y="202" font-size="9" text-anchor="middle">24</text>
+<text x="288.0" y="202" font-size="9" text-anchor="middle">32</text>
+<line x1="46" x2="288" y1="177.3" y2="177.3" stroke="#9b2c2c" stroke-dasharray="2 2"/>
+<text x="286" y="174.3" font-size="8" text-anchor="end" fill="#9b2c2c">bound</text>
+<line x1="46.0" y1="151.9" x2="93.2" y2="156.2" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="93.2" y1="156.2" x2="126.7" y2="144.3" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="126.7" y1="144.3" x2="173.9" y2="146.4" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="173.9" y1="146.4" x2="207.3" y2="143.8" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="207.3" y1="143.8" x2="254.5" y2="141.5" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="254.5" y1="141.5" x2="288.0" y2="141.7" stroke="#8a8a8a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="46.0" cy="151.9" r="2.6" fill="#8a8a8a" data-cell="STG|4|naive"/>
+<circle cx="93.2" cy="156.2" r="2.6" fill="#8a8a8a" data-cell="STG|6|naive"/>
+<circle cx="126.7" cy="144.3" r="2.6" fill="#8a8a8a" data-cell="STG|8|naive"/>
+<circle cx="173.9" cy="146.4" r="2.6" fill="#8a8a8a" data-cell="STG|12|naive"/>
+<circle cx="207.3" cy="143.8" r="2.6" fill="#8a8a8a" data-cell="STG|16|naive"/>
+<circle cx="254.5" cy="141.5" r="2.6" fill="#8a8a8a" data-cell="STG|24|naive"/>
+<circle cx="288.0" cy="141.7" r="2.6" fill="#8a8a8a" data-cell="STG|32|naive"/>
+<line x1="46.0" y1="171.0" x2="93.2" y2="168.3" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="93.2" y1="168.3" x2="126.7" y2="174.9" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="126.7" y1="174.9" x2="173.9" y2="178.0" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="173.9" y1="178.0" x2="207.3" y2="177.8" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="207.3" y1="177.8" x2="254.5" y2="178.2" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="254.5" y1="178.2" x2="288.0" y2="179.0" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray=""/>
+<circle cx="46.0" cy="171.0" r="2.6" fill="#2b6cb0" data-cell="STG|4|cr1"/>
+<circle cx="93.2" cy="168.3" r="2.6" fill="#2b6cb0" data-cell="STG|6|cr1"/>
+<circle cx="126.7" cy="174.9" r="2.6" fill="#2b6cb0" data-cell="STG|8|cr1"/>
+<circle cx="173.9" cy="178.0" r="2.6" fill="#2b6cb0" data-cell="STG|12|cr1"/>
+<circle cx="207.3" cy="177.8" r="2.6" fill="#2b6cb0" data-cell="STG|16|cr1"/>
+<circle cx="254.5" cy="178.2" r="2.6" fill="#2b6cb0" data-cell="STG|24|cr1"/>
+<circle cx="288.0" cy="179.0" r="2.6" fill="#2b6cb0" data-cell="STG|32|cr1"/>
+<line x1="46.0" y1="180.2" x2="93.2" y2="178.6" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="93.2" y1="178.6" x2="126.7" y2="178.9" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="126.7" y1="178.9" x2="173.9" y2="178.9" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="173.9" y1="178.9" x2="207.3" y2="178.8" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="207.3" y1="178.8" x2="254.5" y2="177.7" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<line x1="254.5" y1="177.7" x2="288.0" y2="179.0" stroke="#c05621" stroke-width="1.6" stroke-dasharray=""/>
+<circle cx="46.0" cy="180.2" r="2.6" fill="#c05621" data-cell="STG|4|ri"/>
+<circle cx="93.2" cy="178.6" r="2.6" fill="#c05621" data-cell="STG|6|ri"/>
+<circle cx="126.7" cy="178.9" r="2.6" fill="#c05621" data-cell="STG|8|ri"/>
+<circle cx="173.9" cy="178.9" r="2.6" fill="#c05621" data-cell="STG|12|ri"/>
+<circle cx="207.3" cy="178.8" r="2.6" fill="#c05621" data-cell="STG|16|ri"/>
+<circle cx="254.5" cy="177.7" r="2.6" fill="#c05621" data-cell="STG|24|ri"/>
+<circle cx="288.0" cy="179.0" r="2.6" fill="#c05621" data-cell="STG|32|ri"/>
+<text x="167.0" y="218" font-size="10" text-anchor="middle">number of firms</text>
+</g>
+<rect x="8" y="276" width="10" height="3" fill="#8a8a8a"/>
+<text x="22" y="280" font-size="10">naive</text>
+<rect x="63" y="276" width="10" height="3" fill="#2b6cb0"/>
+<text x="77" y="280" font-size="10">cr1</text>
+<rect x="104" y="276" width="10" height="3" fill="#c05621"/>
+<text x="118" y="280" font-size="10">ri</text>
+</svg>
+<p>Labels: <i>cannot reach p below 0.05</i> means the randomization test has too few possible assignments to ever reject, so the design cannot support a conclusion at that size. <i>passes, conservative</i> means the person-level rate was below 0.041.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th class="l">Design</th><th class="l">Firms</th><th class="l">Test</th><th class="">PG rate</th><th class="">PC rate</th><th class="">PM rate</th><th class="">PC per calendar, 90th pct / max</th><th class="">Smallest ri p</th><th class="">Assignments used</th><th class="">Label</th><th class="">Label by the plan&#x27;s two checks</th></tr><tr><td class="l">Before and after</td><td class="l">4</td><td class="l">naive</td><td class="">0.215</td><td class="">0.429</td><td class="">0.266</td><td class="">0.800 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">4</td><td class="l">cr1</td><td class="">0.044</td><td class="">0.134</td><td class="">0.050</td><td class="">0.300 / 0.600</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">Before and after</td><td class="l">6</td><td class="l">naive</td><td class="">0.233</td><td class="">0.487</td><td class="">0.258</td><td class="">0.900 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">6</td><td class="l">cr1</td><td class="">0.048</td><td class="">0.204</td><td class="">0.046</td><td class="">0.550 / 0.900</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">Before and after</td><td class="l">8</td><td class="l">naive</td><td class="">0.226</td><td class="">0.533</td><td class="">0.252</td><td class="">0.955 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">8</td><td class="l">cr1</td><td class="">0.051</td><td class="">0.274</td><td class="">0.046</td><td class="">0.700 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">Before and after</td><td class="l">12</td><td class="l">naive</td><td class="">0.217</td><td class="">0.592</td><td class="">0.261</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">12</td><td class="l">cr1</td><td class="">0.050</td><td class="">0.369</td><td class="">0.041</td><td class="">0.900 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">Before and after</td><td class="l">16</td><td class="l">naive</td><td class="">0.231</td><td class="">0.636</td><td class="">0.247</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">16</td><td class="l">cr1</td><td class="">0.058</td><td class="">0.427</td><td class="">0.043</td><td class="">0.950 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">Before and after</td><td class="l">24</td><td class="l">naive</td><td class="">0.239</td><td class="">0.684</td><td class="">0.252</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">24</td><td class="l">cr1</td><td class="">0.063</td><td class="">0.514</td><td class="">0.047</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">32</td><td class="l">naive</td><td class="">0.246</td><td class="">0.719</td><td class="">0.248</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Before and after</td><td class="l">32</td><td class="l">cr1</td><td class="">0.064</td><td class="">0.559</td><td class="">0.043</td><td class="">1.000 / 1.000</td><td class=""></td><td class="">1</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">4</td><td class="l">naive</td><td class="">0.283</td><td class="">0.285</td><td class="">0.258</td><td class="">0.400 / 0.600</td><td class=""></td><td class="">6</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">4</td><td class="l">cr1</td><td class="">0.094</td><td class="">0.083</td><td class="">0.085</td><td class="">0.150 / 0.300</td><td class=""></td><td class="">6</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">4</td><td class="l">ri</td><td class="">0.000</td><td class="">0.000</td><td class="">0.000</td><td class="">0.000 / 0.000</td><td class="">0.333</td><td class="">6</td><td class="fail">cannot reach p below 0.05</td><td class="fail">cannot reach p below 0.05</td></tr><tr><td class="l">With comparison firms</td><td class="l">6</td><td class="l">naive</td><td class="">0.273</td><td class="">0.267</td><td class="">0.255</td><td class="">0.400 / 0.550</td><td class=""></td><td class="">20</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">6</td><td class="l">cr1</td><td class="">0.053</td><td class="">0.061</td><td class="">0.058</td><td class="">0.150 / 0.250</td><td class=""></td><td class="">20</td><td class="fail">fails the false-alarm check</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">6</td><td class="l">ri</td><td class="">0.000</td><td class="">0.000</td><td class="">0.000</td><td class="">0.000 / 0.000</td><td class="">0.100</td><td class="">20</td><td class="fail">cannot reach p below 0.05</td><td class="fail">cannot reach p below 0.05</td></tr><tr><td class="l">With comparison firms</td><td class="l">8</td><td class="l">naive</td><td class="">0.266</td><td class="">0.265</td><td class="">0.259</td><td class="">0.400 / 0.550</td><td class=""></td><td class="">70</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">8</td><td class="l">cr1</td><td class="">0.054</td><td class="">0.056</td><td class="">0.057</td><td class="">0.150 / 0.250</td><td class=""></td><td class="">70</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">8</td><td class="l">ri</td><td class="">0.031</td><td class="">0.029</td><td class="">0.030</td><td class="">0.100 / 0.150</td><td class="">0.029</td><td class="">70</td><td class="">passes, conservative</td><td class="">passes, conservative</td></tr><tr><td class="l">With comparison firms</td><td class="l">12</td><td class="l">naive</td><td class="">0.265</td><td class="">0.271</td><td class="">0.268</td><td class="">0.400 / 0.650</td><td class=""></td><td class="">924</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">12</td><td class="l">cr1</td><td class="">0.045</td><td class="">0.049</td><td class="">0.053</td><td class="">0.100 / 0.250</td><td class=""></td><td class="">924</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">12</td><td class="l">ri</td><td class="">0.047</td><td class="">0.051</td><td class="">0.053</td><td class="">0.100 / 0.250</td><td class="">0.002</td><td class="">924</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">16</td><td class="l">naive</td><td class="">0.277</td><td class="">0.282</td><td class="">0.267</td><td class="">0.400 / 0.500</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">16</td><td class="l">cr1</td><td class="">0.050</td><td class="">0.047</td><td class="">0.048</td><td class="">0.100 / 0.300</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">16</td><td class="l">ri</td><td class="">0.054</td><td class="">0.051</td><td class="">0.051</td><td class="">0.100 / 0.300</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">24</td><td class="l">naive</td><td class="">0.282</td><td class="">0.267</td><td class="">0.260</td><td class="">0.400 / 0.550</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">24</td><td class="l">cr1</td><td class="">0.044</td><td class="">0.046</td><td class="">0.053</td><td class="">0.100 / 0.150</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">24</td><td class="l">ri</td><td class="">0.048</td><td class="">0.051</td><td class="">0.058</td><td class="">0.100 / 0.250</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">32</td><td class="l">naive</td><td class="">0.262</td><td class="">0.265</td><td class="">0.268</td><td class="">0.400 / 0.650</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">With comparison firms</td><td class="l">32</td><td class="l">cr1</td><td class="">0.049</td><td class="">0.050</td><td class="">0.050</td><td class="">0.100 / 0.200</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">With comparison firms</td><td class="l">32</td><td class="l">ri</td><td class="">0.051</td><td class="">0.054</td><td class="">0.054</td><td class="">0.100 / 0.250</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">4</td><td class="l">naive</td><td class="">0.176</td><td class="">0.167</td><td class="">0.167</td><td class="">0.300 / 0.400</td><td class=""></td><td class="">24</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">4</td><td class="l">cr1</td><td class="">0.082</td><td class="">0.086</td><td class="">0.088</td><td class="">0.155 / 0.350</td><td class=""></td><td class="">24</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">4</td><td class="l">ri</td><td class="">0.040</td><td class="">0.040</td><td class="">0.045</td><td class="">0.100 / 0.200</td><td class="">0.042</td><td class="">24</td><td class="">passes, conservative</td><td class="">passes, conservative</td></tr><tr><td class="l">Staggered start</td><td class="l">6</td><td class="l">naive</td><td class="">0.155</td><td class="">0.156</td><td class="">0.151</td><td class="">0.250 / 0.450</td><td class=""></td><td class="">180</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">6</td><td class="l">cr1</td><td class="">0.101</td><td class="">0.097</td><td class="">0.097</td><td class="">0.150 / 0.300</td><td class=""></td><td class="">180</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">6</td><td class="l">ri</td><td class="">0.048</td><td class="">0.053</td><td class="">0.045</td><td class="">0.100 / 0.250</td><td class="">0.006</td><td class="">180</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">8</td><td class="l">naive</td><td class="">0.211</td><td class="">0.211</td><td class="">0.192</td><td class="">0.300 / 0.450</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">8</td><td class="l">cr1</td><td class="">0.061</td><td class="">0.064</td><td class="">0.070</td><td class="">0.150 / 0.200</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">8</td><td class="l">ri</td><td class="">0.050</td><td class="">0.049</td><td class="">0.051</td><td class="">0.100 / 0.250</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">12</td><td class="l">naive</td><td class="">0.202</td><td class="">0.202</td><td class="">0.194</td><td class="">0.350 / 0.450</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">12</td><td class="l">cr1</td><td class="">0.051</td><td class="">0.054</td><td class="">0.056</td><td class="">0.100 / 0.200</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">12</td><td class="l">ri</td><td class="">0.051</td><td class="">0.051</td><td class="">0.051</td><td class="">0.100 / 0.250</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">16</td><td class="l">naive</td><td class="">0.213</td><td class="">0.214</td><td class="">0.192</td><td class="">0.350 / 0.450</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">16</td><td class="l">cr1</td><td class="">0.056</td><td class="">0.047</td><td class="">0.050</td><td class="">0.100 / 0.200</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">16</td><td class="l">ri</td><td class="">0.052</td><td class="">0.047</td><td class="">0.042</td><td class="">0.100 / 0.200</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">24</td><td class="l">naive</td><td class="">0.211</td><td class="">0.225</td><td class="">0.211</td><td class="">0.350 / 0.450</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">24</td><td class="l">cr1</td><td class="">0.045</td><td class="">0.053</td><td class="">0.054</td><td class="">0.100 / 0.250</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">24</td><td class="l">ri</td><td class="">0.046</td><td class="">0.057</td><td class="">0.053</td><td class="">0.150 / 0.250</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">32</td><td class="l">naive</td><td class="">0.220</td><td class="">0.214</td><td class="">0.224</td><td class="">0.350 / 0.500</td><td class=""></td><td class="">2000</td><td class="fail">fails the false-alarm check</td><td class="fail">fails the false-alarm check</td></tr><tr><td class="l">Staggered start</td><td class="l">32</td><td class="l">cr1</td><td class="">0.051</td><td class="">0.048</td><td class="">0.050</td><td class="">0.100 / 0.150</td><td class=""></td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr><tr><td class="l">Staggered start</td><td class="l">32</td><td class="l">ri</td><td class="">0.051</td><td class="">0.049</td><td class="">0.048</td><td class="">0.100 / 0.150</td><td class="">0.001</td><td class="">2000</td><td class="">passes</td><td class="">passes</td></tr></table></div>
+<p>Export: <a href="data/gate_2417.csv">gate_2417.csv</a>.</p>
+</main></body></html>

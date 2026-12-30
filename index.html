@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
-<title>Twenty-one projects</title>
+<title>Twenty-seven projects</title>
 <style>
 :root{
   --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
@@ -69,7 +69,7 @@ footer p{max-width:780px;margin:0 0 10px}
 <main>
 <section class="hero"><div class="wrap">
 <p class="tag">Projects, December 2026</p>
-<h1>Twenty-one projects, each built around one question.</h1>
+<h1>Twenty-seven projects, each built around one question.</h1>
 <p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses synthetic or simulated data, every business, firm and person in it is fictional, and its pages say so. Where it uses real public data, its card says so and its pages cite each source with a link.</p>
 <p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
 
@@ -431,6 +431,108 @@ footer p{max-width:780px;margin:0 0 10px}
   <figure>
     <a href="promo-truth/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/promo-truth.jpg" width="1280" height="800" alt="" loading="lazy"></a>
     <figcaption>Synthetic data. Share of the zero-effect worlds where each method claims a win, on the held-out set. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="pace-study">
+  <div>
+    <p class="meta"><span class="num">22</span><span class="tag">Synthetic data</span></p>
+    <h2>Pace Study</h2>
+    <p class="q">How big a study would it take to learn whether limiting open work reduces after-hours work?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On the tuning seed, staggered start with 24 firms and the randomization test reached power 0.91 for a 20-minute cut. On the held-out seed, false alarms stayed at or below 0.057, but the power prediction missed its 0.10 rule: 0.47 predicted, 0.65 realized.</dd></div>
+      <div><dt>Limit</dt><dd>The 12-firm, 8-week pilot cannot pin down the noise: power at 24 firms runs from 0.45 to 0.99 across its range. The pick is a tie-break, as other designs also reach 80 percent at 24 firms. On the tuning seed a biased before-and-after baseline had lower RMSE (4.26 against 5.75 minutes).</dd></div>
+      <div><dt>Commit</dt><dd><code>01398d7</code></dd></div>
+    </dl>
+    <p class="open"><a href="pace-study/index.html">Open Pace Study</a></p>
+  </div>
+  <figure>
+    <a href="pace-study/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/pace-study.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The summary page: the recommended study size and its limits, in text. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="inspection-watch">
+  <div>
+    <p class="meta"><span class="num">23</span><span class="tag">Public data and synthetic data</span></p>
+    <h2>Inspection Watch</h2>
+    <p class="q">Do past New York City restaurant inspections predict the next routine inspection score?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 14,887 held-out routine inspections in 2026, the history model&#x27;s average error was 8.83 points, against 10.16 for repeating the last score and 9.15 for one citywide number.</dd></div>
+      <div><dt>Limit</dt><dd>The gain over one citywide number is 3.5 percent of its error, which the plan calls slight, and that number matched score bands more often (59.2% against 51.2%). Repeating the last score did worse than it. Closed restaurants are missing from the file.</dd></div>
+      <div><dt>Commit</dt><dd><code>a656f7a</code></dd></div>
+    </dl>
+    <p class="open"><a href="inspection-watch/index.html">Open Inspection Watch</a></p>
+  </div>
+  <figure>
+    <a href="inspection-watch/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/inspection-watch.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data and synthetic data. Held-out average error, with 95 percent intervals, for the history model, the last score and one citywide number. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="model-drift-log">
+  <div>
+    <p class="meta"><span class="num">24</span><span class="tag">Synthetic data and real model runs</span></p>
+    <h2>Model Drift Log</h2>
+    <p class="q">Did the answers change when the model changed?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On the held-out synthetic seed, the registered rule raised 2 false alarms in 100 no-change pairs and caught 14 of 58 planted accuracy changes. A one-run baseline raised 59 false alarms and caught 46 of 58.</dd></div>
+      <div><dt>Limit</dt><dd>The log has 1 entry, so no drift can be claimed yet. The rule caught only 17.6% to 25.7% of planted changes and misses most changes under 20 points. Scores describe the model and Refusal Bench&#x27;s harness together.</dd></div>
+      <div><dt>Commit</dt><dd><code>e98b794</code></dd></div>
+    </dl>
+    <p class="open"><a href="model-drift-log/index.html">Open Model Drift Log</a></p>
+  </div>
+  <figure>
+    <a href="model-drift-log/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/model-drift-log.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data and real model runs. Accuracy, refusal rate and consistency, with 95% ranges, for each model and prompt in the one entry. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="after-hours">
+  <div>
+    <p class="meta"><span class="num">25</span><span class="tag">Public data</span></p>
+    <h2>After Hours</h2>
+    <p class="q">How much public software work on GitHub happens at night and on weekends, and is that changing?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Read with two of its tests weighted, a post-data reading, 63.6% of eligible human commits in 2023 to 2025 fell outside weekday working hours, against 57.2% in 2016 and 2018, a change of 6.4 points (3.1 to 9.3).</dd></div>
+      <div><dt>Limit</dt><dd>Read as registered, the rules say the data cannot support an answer on whether the share changed. The rise rests on two choices made after the data were open, and a same-year design check moved only 1.0 points. Commits are not hours worked.</dd></div>
+      <div><dt>Commit</dt><dd><code>660261b</code></dd></div>
+    </dl>
+    <p class="open"><a href="after-hours/index.html">Open After Hours</a></p>
+  </div>
+  <figure>
+    <a href="after-hours/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/after-hours.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data. Share of eligible human commits after hours by year, 2016 to 2025, under three definitions, with 95% ranges. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="work-patterns">
+  <div>
+    <p class="meta"><span class="num">26</span><span class="tag">Questionnaire, no data stored</span></p>
+    <h2>Work Patterns</h2>
+    <p class="q">Is my work week giving me enough recovery?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Tests walk all 7,812,500 answer patterns. The originality check flagged 10 of 10 held-out light rewordings of published items, where exact matching caught 0 of 10, and flagged 0 of 39 of the page&#x27;s own texts.</dd></div>
+      <div><dt>Limit</dt><dd>The questions have not been tested with real people. The originality check caught only 2 of 15 synonym rewordings and wrongly flagged 9 of 30 ordinary questions, so 0 flagged is weak evidence. It is not a clinical or validated tool.</dd></div>
+      <div><dt>Commit</dt><dd><code>c4a9ea5</code></dd></div>
+    </dl>
+    <p class="open"><a href="work-patterns/index.html">Open Work Patterns</a></p>
+  </div>
+  <figure>
+    <a href="work-patterns/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/work-patterns.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Questionnaire, no data stored. The opening of the check and its first questions on after-hours contact. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="storm-ready">
+  <div>
+    <p class="meta"><span class="num">27</span><span class="tag">Public data</span></p>
+    <h2>Storm Ready</h2>
+    <p class="q">What has flooding cost each county, and who was insured?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>Against FEMA&#x27;s own reports, with tolerances fixed before any comparison, 10 of 12 checks pass on the state clauses the build has used since its first code commit. County figures add up to the state totals with 0 mismatches in 171 state-years.</dd></div>
+      <div><dt>Limit</dt><dd>With the plan&#x27;s county clauses too, only 3 of 12 checks pass. Claims cover NFIP-insured buildings only, so they understate flood losses, and this is not a flood risk rating. For privacy, 43 percent of county-year claims counts are hidden.</dd></div>
+      <div><dt>Commit</dt><dd><code>b6ac44d</code></dd></div>
+    </dl>
+    <p class="open"><a href="storm-ready/index.html">Open Storm Ready</a></p>
+  </div>
+  <figure>
+    <a href="storm-ready/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/storm-ready.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Public data. The opening page: the limits, the Pennsylvania and basin totals, and the list of county pages. Screenshot from headless Chrome.</figcaption>
   </figure>
 </li>
 </ol>

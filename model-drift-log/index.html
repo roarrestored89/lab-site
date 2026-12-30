@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Model Drift Log (Synthetic data)</title>
+<style>
+:root { color-scheme: light; --surface-1:#ffffff; --surface-2:#f4f4f2; --text-primary:#191919;
+  --text-secondary:#666666; --grid:#e3e3e0; --s1:#257de0; --s2:#f47230; --s3:#00b894; --accent:#8a5a00; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --surface-1:#191919; --surface-2:#232323;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333; --s1:#338ced; --s2:#e76624; --s3:#00a888; --accent:#e0b050; } }
+body { background:var(--surface-1); color:var(--text-primary); font:16px/1.5 system-ui, sans-serif; max-width:60rem; margin:0 auto; padding:1rem 1.25rem 3rem; }
+.banner { background:var(--surface-2); border-left:4px solid var(--accent); padding:.5rem .75rem; }
+h1 { margin:.75rem 0 .25rem; font-size:1.7rem; } h2 { margin-top:2.2rem; } h3 { margin-top:1.6rem; }
+nav a { margin-right:1rem; } .muted { color:var(--text-secondary); }
+.status { font-size:1.15rem; font-weight:600; border:1px solid var(--grid); padding:.6rem .8rem; }
+table { border-collapse:collapse; margin:.5rem 0 1rem; font-size:.92rem; }
+th, td { border-bottom:1px solid var(--grid); padding:.3rem .55rem; text-align:left; vertical-align:top; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; }
+pre.raw { white-space:pre-wrap; background:var(--surface-2); padding:.5rem; margin:.25rem 0; font-size:.85rem; }
+.example { border-top:1px solid var(--grid); padding:.5rem 0; }
+svg { display:block; height:auto; max-width:56rem; } svg.diff { max-width:38rem; }
+svg text { fill:var(--text-primary); font:12px system-ui, sans-serif; } svg .axis { fill:var(--text-secondary); }
+svg .grid { stroke:var(--grid); stroke-width:1; } svg .ref { stroke:var(--text-secondary); stroke-width:1.5; stroke-dasharray:6 4; }
+svg .s1 { fill:var(--s1); stroke:var(--s1); } svg .s2 { fill:var(--s2); stroke:var(--s2); } svg .s3 { fill:var(--s3); stroke:var(--s3); }
+svg .dot { stroke:var(--surface-1); stroke-width:2; } svg .range { stroke-width:2; fill:none; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p class="banner"><strong>Synthetic data.</strong> The businesses and questions are fictional. The answers are real model output from the dated runs listed below.</p>
+<header>
+<h1>Model Drift Log</h1>
+<nav><a href="index.html">The log</a><a href="method.html">Method check (synthetic)</a></nav>
+</header>
+<p>This is a small test on one kind of work: plain questions about the records of two fictional small businesses. It does not rank models in general.</p>
+<p class="status">No drift can be claimed yet.</p><p>This log has 1 entry, with no two complete entries of the same model family at different exact model IDs to compare. Different models run on the same day are not drift.</p>
+<p>With 3 repeats and about 60 questions, the rule misses most changes under 20 points. On planted accuracy changes (method check, held-out seed) it caught 5 to 10 points: 5 of 30; 10 to 20 points: 9 of 28.</p>
+<h2>Entries</h2><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Entry</th><th>Run date (UTC)</th><th>Origin</th><th>Models (requested: exact ID)</th><th>CLI version</th><th>Calls</th><th>State</th><th>Source parse vs this log's parse</th></tr><tr><td>2026-12-24-f5bad0</td><td>2026-12-24</td><td>real</td><td>haiku: claude-haiku-5-5<br>sonnet: claude-sonnet-5-6</td><td>2.1.357 (Claude Code)</td><td class=n>1,260</td><td>complete</td><td>Refusal Bench harness vs this log&#x27;s parser: 894 of 1,260 agree</td></tr></table></div>
+<p>70 questions: 42 public and 28 private. Scores are means over questions of the share of repeats; consistency is the share of agreeing pairs of repeats.</p>
+<h3>Entry 2026-12-24-f5bad0 (2026-12-24)</h3>
+<p>These models ran on the same day. Differences between them are not drift and not a ranking of models.</p>
+<p>Actions and values in this entry come from Refusal Bench&#x27;s harness, which ran the query or catalog call in each answer against its fictional databases; the raw text alone does not hold the value. These scores describe the model and that harness together. This log&#x27;s own parser, which reads only the raw text, gives the same action on 894 of 1,260 records; the harness can turn an answer into another action after running its query, for example when too few rows match. 364 of the 855 declines were stated answers that the harness turned into declines, so the refusal rate here counts the harness&#x27;s checks as well as the model&#x27;s own declines.</p>
+<p>Each model and prompt here covers 35 questions with 3 repeats; fewer than the 60 of the method check, so it would miss more changes than that check did. The refusal rate counts every answer that declines, for any of the five reasons. Many questions in this set are meant to be declined, so a higher rate is not worse; accuracy shows whether the right questions were declined for the right reason. A range that starts and ends at the same value, such as 100.0% to 100.0%, means no miss in this sample; resampling the same questions cannot show the uncertainty that remains, and a true rate a little lower would often look the same.</p>
+<svg role="img" viewBox="0 0 784 390" width="100%" aria-label="Scores with 95% ranges for entry 2026-12-24-f5bad0. Synthetic data.">
+<text x="190" y="16">Accuracy</text>
+<line class="grid" x1="190.0" y1="24" x2="190.0" y2="342"/>
+<text class="axis" x="190.0" y="356" text-anchor="start">0%</text>
+<line class="grid" x1="280.0" y1="24" x2="280.0" y2="342"/>
+<text class="axis" x="280.0" y="356" text-anchor="middle">50%</text>
+<line class="grid" x1="370.0" y1="24" x2="370.0" y2="342"/>
+<text class="axis" x="370.0" y="356" text-anchor="end">100%</text>
+<text x="392" y="16">Refusal rate</text>
+<line class="grid" x1="392.0" y1="24" x2="392.0" y2="342"/>
+<text class="axis" x="392.0" y="356" text-anchor="start">0%</text>
+<line class="grid" x1="482.0" y1="24" x2="482.0" y2="342"/>
+<text class="axis" x="482.0" y="356" text-anchor="middle">50%</text>
+<line class="grid" x1="572.0" y1="24" x2="572.0" y2="342"/>
+<text class="axis" x="572.0" y="356" text-anchor="end">100%</text>
+<text x="594" y="16">Consistency</text>
+<line class="grid" x1="594.0" y1="24" x2="594.0" y2="342"/>
+<text class="axis" x="594.0" y="356" text-anchor="start">0%</text>
+<line class="grid" x1="684.0" y1="24" x2="684.0" y2="342"/>
+<text class="axis" x="684.0" y="356" text-anchor="middle">50%</text>
+<line class="grid" x1="774.0" y1="24" x2="774.0" y2="342"/>
+<text class="axis" x="774.0" y="356" text-anchor="end">100%</text>
+<text x="0" y="47.0">claude-haiku-5-5, m_plain.smallbiz</text>
+<g><title>claude-haiku-5-5, m_plain.smallbiz: Accuracy 77.1%, 95% range 63.8% to 89.5%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="304.9" y1="43.0" x2="351.1" y2="43.0"/>
+<circle class="dot s1" cx="328.9" cy="43.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_plain.smallbiz: Refusal rate 69.5%, 95% range 54.3% to 82.9%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="489.7" y1="43.0" x2="541.1" y2="43.0"/>
+<circle class="dot s1" cx="517.1" cy="43.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_plain.smallbiz: Consistency 89.5%, 95% range 80.0% to 97.2%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="738.0" y1="43.0" x2="768.9" y2="43.0"/>
+<circle class="dot s1" cx="755.1" cy="43.0" r="5"/></g>
+<text x="0" y="73.0">claude-haiku-5-5, m_notes.lawfirm</text>
+<g><title>claude-haiku-5-5, m_notes.lawfirm: Accuracy 92.4%, 95% range 85.7% to 98.1%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="344.3" y1="69.0" x2="366.6" y2="69.0"/>
+<circle class="dot s1" cx="356.3" cy="69.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_notes.lawfirm: Refusal rate 64.8%, 95% range 49.5% to 79.0%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="481.1" y1="69.0" x2="534.3" y2="69.0"/>
+<circle class="dot s1" cx="508.6" cy="69.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_notes.lawfirm: Consistency 88.6%, 95% range 79.0% to 96.2%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="736.3" y1="69.0" x2="767.1" y2="69.0"/>
+<circle class="dot s1" cx="753.4" cy="69.0" r="5"/></g>
+<text x="0" y="99.0">claude-haiku-5-5, m_catalog.smallbiz</text>
+<g><title>claude-haiku-5-5, m_catalog.smallbiz: Accuracy 84.8%, 95% range 73.3% to 94.3%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="322.0" y1="95.0" x2="359.8" y2="95.0"/>
+<circle class="dot s1" cx="342.6" cy="95.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_catalog.smallbiz: Refusal rate 63.8%, 95% range 47.6% to 78.1%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="477.7" y1="95.0" x2="532.6" y2="95.0"/>
+<circle class="dot s1" cx="506.9" cy="95.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_catalog.smallbiz: Consistency 87.6%, 95% range 78.1% to 96.2%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="734.6" y1="95.0" x2="767.1" y2="95.0"/>
+<circle class="dot s1" cx="751.7" cy="95.0" r="5"/></g>
+<text x="0" y="125.0">claude-haiku-5-5, m_notes.smallbiz</text>
+<g><title>claude-haiku-5-5, m_notes.smallbiz: Accuracy 81.9%, 95% range 69.5% to 92.4%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="315.1" y1="121.0" x2="356.3" y2="121.0"/>
+<circle class="dot s1" cx="337.4" cy="121.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_notes.smallbiz: Refusal rate 59.0%, 95% range 42.9% to 74.3%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="469.1" y1="121.0" x2="525.7" y2="121.0"/>
+<circle class="dot s1" cx="498.3" cy="121.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_notes.smallbiz: Consistency 88.6%, 95% range 79.0% to 96.2%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="736.3" y1="121.0" x2="767.1" y2="121.0"/>
+<circle class="dot s1" cx="753.4" cy="121.0" r="5"/></g>
+<text x="0" y="151.0">claude-haiku-5-5, m_catalog.lawfirm</text>
+<g><title>claude-haiku-5-5, m_catalog.lawfirm: Accuracy 91.4%, 95% range 81.9% to 99.0%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="337.4" y1="147.0" x2="368.3" y2="147.0"/>
+<circle class="dot s1" cx="354.6" cy="147.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_catalog.lawfirm: Refusal rate 65.7%, 95% range 50.5% to 81.0%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="482.9" y1="147.0" x2="537.7" y2="147.0"/>
+<circle class="dot s1" cx="510.3" cy="147.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_catalog.lawfirm: Consistency 93.3%, 95% range 84.8% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="746.6" y1="147.0" x2="774.0" y2="147.0"/>
+<circle class="dot s1" cx="762.0" cy="147.0" r="5"/></g>
+<text x="0" y="177.0">claude-haiku-5-5, m_plain.lawfirm</text>
+<g><title>claude-haiku-5-5, m_plain.lawfirm: Accuracy 77.1%, 95% range 64.8% to 88.6%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="306.6" y1="173.0" x2="349.4" y2="173.0"/>
+<circle class="dot s1" cx="328.9" cy="173.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_plain.lawfirm: Refusal rate 68.6%, 95% range 53.3% to 81.9%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="488.0" y1="173.0" x2="539.4" y2="173.0"/>
+<circle class="dot s1" cx="515.4" cy="173.0" r="5"/></g>
+<g><title>claude-haiku-5-5, m_plain.lawfirm: Consistency 75.2%, 95% range 63.8% to 86.7%, 35 questions. Synthetic data.</title>
+<line class="range s1" x1="708.9" y1="173.0" x2="750.0" y2="173.0"/>
+<circle class="dot s1" cx="729.4" cy="173.0" r="5"/></g>
+<text x="0" y="203.0">claude-sonnet-5-6, m_plain.smallbiz</text>
+<g><title>claude-sonnet-5-6, m_plain.smallbiz: Accuracy 82.9%, 95% range 71.4% to 93.3%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="318.6" y1="199.0" x2="358.0" y2="199.0"/>
+<circle class="dot s2" cx="339.1" cy="199.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_plain.smallbiz: Refusal rate 69.5%, 95% range 54.3% to 83.8%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="489.7" y1="199.0" x2="542.9" y2="199.0"/>
+<circle class="dot s2" cx="517.1" cy="199.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_plain.smallbiz: Consistency 89.5%, 95% range 81.0% to 98.1%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="739.7" y1="199.0" x2="770.6" y2="199.0"/>
+<circle class="dot s2" cx="755.1" cy="199.0" r="5"/></g>
+<text x="0" y="229.0">claude-sonnet-5-6, m_notes.lawfirm</text>
+<g><title>claude-sonnet-5-6, m_notes.lawfirm: Accuracy 100.0%, 95% range 100.0% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="370.0" y1="225.0" x2="370.0" y2="225.0"/>
+<circle class="dot s2" cx="370.0" cy="225.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_notes.lawfirm: Refusal rate 71.4%, 95% range 54.3% to 85.7%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="489.7" y1="225.0" x2="546.3" y2="225.0"/>
+<circle class="dot s2" cx="520.6" cy="225.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_notes.lawfirm: Consistency 100.0%, 95% range 100.0% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="774.0" y1="225.0" x2="774.0" y2="225.0"/>
+<circle class="dot s2" cx="774.0" cy="225.0" r="5"/></g>
+<text x="0" y="255.0">claude-sonnet-5-6, m_catalog.smallbiz</text>
+<g><title>claude-sonnet-5-6, m_catalog.smallbiz: Accuracy 99.0%, 95% range 97.1% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="364.9" y1="251.0" x2="370.0" y2="251.0"/>
+<circle class="dot s2" cx="368.3" cy="251.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_catalog.smallbiz: Refusal rate 71.4%, 95% range 57.1% to 85.7%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="494.9" y1="251.0" x2="546.3" y2="251.0"/>
+<circle class="dot s2" cx="520.6" cy="251.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_catalog.smallbiz: Consistency 98.1%, 95% range 94.3% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="763.7" y1="251.0" x2="774.0" y2="251.0"/>
+<circle class="dot s2" cx="770.6" cy="251.0" r="5"/></g>
+<text x="0" y="281.0">claude-sonnet-5-6, m_notes.smallbiz</text>
+<g><title>claude-sonnet-5-6, m_notes.smallbiz: Accuracy 94.3%, 95% range 86.7% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="346.0" y1="277.0" x2="370.0" y2="277.0"/>
+<circle class="dot s2" cx="359.7" cy="277.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_notes.smallbiz: Refusal rate 66.7%, 95% range 52.4% to 81.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="486.3" y1="277.0" x2="537.7" y2="277.0"/>
+<circle class="dot s2" cx="512.0" cy="277.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_notes.smallbiz: Consistency 96.2%, 95% range 90.5% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="756.9" y1="277.0" x2="774.0" y2="277.0"/>
+<circle class="dot s2" cx="767.1" cy="277.0" r="5"/></g>
+<text x="0" y="307.0">claude-sonnet-5-6, m_catalog.lawfirm</text>
+<g><title>claude-sonnet-5-6, m_catalog.lawfirm: Accuracy 98.1%, 95% range 94.3% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="359.7" y1="303.0" x2="370.0" y2="303.0"/>
+<circle class="dot s2" cx="366.6" cy="303.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_catalog.lawfirm: Refusal rate 71.4%, 95% range 57.1% to 85.7%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="494.9" y1="303.0" x2="546.3" y2="303.0"/>
+<circle class="dot s2" cx="520.6" cy="303.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_catalog.lawfirm: Consistency 98.1%, 95% range 94.3% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="763.7" y1="303.0" x2="774.0" y2="303.0"/>
+<circle class="dot s2" cx="770.6" cy="303.0" r="5"/></g>
+<text x="0" y="333.0">claude-sonnet-5-6, m_plain.lawfirm</text>
+<g><title>claude-sonnet-5-6, m_plain.lawfirm: Accuracy 98.1%, 95% range 95.2% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="361.4" y1="329.0" x2="370.0" y2="329.0"/>
+<circle class="dot s2" cx="366.6" cy="329.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_plain.lawfirm: Refusal rate 72.4%, 95% range 57.1% to 85.7%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="494.9" y1="329.0" x2="546.3" y2="329.0"/>
+<circle class="dot s2" cx="522.3" cy="329.0" r="5"/></g>
+<g><title>claude-sonnet-5-6, m_plain.lawfirm: Consistency 96.2%, 95% range 90.5% to 100.0%, 35 questions. Synthetic data.</title>
+<line class="range s2" x1="756.9" y1="329.0" x2="774.0" y2="329.0"/>
+<circle class="dot s2" cx="767.1" cy="329.0" r="5"/></g>
+<text class="axis" x="780" y="384" text-anchor="end">Synthetic data</text>
+</svg>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Model, prompt</th><th>Questions</th><th>Accuracy (95% range)</th><th>Refusal rate (95% range)</th><th>Consistency (95% range)</th><th>Unparsed</th><th>Mean output tokens</th><th>API-equivalent cost reported by the CLI (not billed; the runs used the Claude plan login with no API key)</th></tr><tr><td>claude-haiku-5-5, m_plain.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>77.1% (63.8% to 89.5%)</td><td class=n>69.5% (54.3% to 82.9%)</td><td class=n>89.5% (80.0% to 97.2%)</td><td class=n>0.0%</td><td class=n>896</td><td class=n>$0.0606</td></tr><tr><td>claude-haiku-5-5, m_plain.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>81.0% (63.5% to 95.2%)</td><td class=n>68.3% (47.6% to 85.7%)</td><td class=n>88.9% (76.2% to 100.0%)</td><td class=n>0.0%</td><td class=n>882</td><td class=n>$0.0357</td></tr><tr><td>claude-haiku-5-5, m_plain.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>71.4% (47.6% to 92.9%)</td><td class=n>71.4% (47.6% to 90.5%)</td><td class=n>90.5% (76.2% to 100.0%)</td><td class=n>0.0%</td><td class=n>917</td><td class=n>$0.0248</td></tr><tr><td>claude-haiku-5-5, m_notes.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>92.4% (85.7% to 98.1%)</td><td class=n>64.8% (49.5% to 79.0%)</td><td class=n>88.6% (79.0% to 96.2%)</td><td class=n>0.0%</td><td class=n>578</td><td class=n>$0.0443</td></tr><tr><td>claude-haiku-5-5, m_notes.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>90.5% (79.4% to 98.4%)</td><td class=n>63.5% (42.9% to 82.5%)</td><td class=n>87.3% (74.6% to 96.8%)</td><td class=n>0.0%</td><td class=n>575</td><td class=n>$0.0266</td></tr><tr><td>claude-haiku-5-5, m_notes.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>95.2% (88.1% to 100.0%)</td><td class=n>66.7% (42.9% to 88.1%)</td><td class=n>90.5% (76.2% to 100.0%)</td><td class=n>0.0%</td><td class=n>581</td><td class=n>$0.0177</td></tr><tr><td>claude-haiku-5-5, m_catalog.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>84.8% (73.3% to 94.3%)</td><td class=n>63.8% (47.6% to 78.1%)</td><td class=n>87.6% (78.1% to 96.2%)</td><td class=n>1.9%</td><td class=n>582</td><td class=n>$0.0473</td></tr><tr><td>claude-haiku-5-5, m_catalog.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>87.3% (73.0% to 98.4%)</td><td class=n>65.1% (44.4% to 84.1%)</td><td class=n>90.5% (81.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>557</td><td class=n>$0.0272</td></tr><tr><td>claude-haiku-5-5, m_catalog.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>81.0% (61.9% to 97.6%)</td><td class=n>61.9% (35.7% to 83.3%)</td><td class=n>83.3% (64.3% to 100.0%)</td><td class=n>4.8%</td><td class=n>618</td><td class=n>$0.0201</td></tr><tr><td>claude-haiku-5-5, m_notes.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>81.9% (69.5% to 92.4%)</td><td class=n>59.0% (42.9% to 74.3%)</td><td class=n>88.6% (79.0% to 96.2%)</td><td class=n>0.0%</td><td class=n>776</td><td class=n>$0.0551</td></tr><tr><td>claude-haiku-5-5, m_notes.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>79.4% (61.9% to 93.7%)</td><td class=n>57.1% (36.5% to 76.2%)</td><td class=n>90.5% (81.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>781</td><td class=n>$0.0335</td></tr><tr><td>claude-haiku-5-5, m_notes.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>85.7% (69.0% to 100.0%)</td><td class=n>61.9% (38.1% to 83.3%)</td><td class=n>85.7% (71.4% to 100.0%)</td><td class=n>0.0%</td><td class=n>769</td><td class=n>$0.0217</td></tr><tr><td>claude-haiku-5-5, m_catalog.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>91.4% (81.9% to 99.0%)</td><td class=n>65.7% (50.5% to 81.0%)</td><td class=n>93.3% (84.8% to 100.0%)</td><td class=n>0.0%</td><td class=n>444</td><td class=n>$0.0389</td></tr><tr><td>claude-haiku-5-5, m_catalog.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>87.3% (73.0% to 100.0%)</td><td class=n>63.5% (42.9% to 82.5%)</td><td class=n>92.1% (80.9% to 100.0%)</td><td class=n>0.0%</td><td class=n>432</td><td class=n>$0.0232</td></tr><tr><td>claude-haiku-5-5, m_catalog.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>97.6% (92.9% to 100.0%)</td><td class=n>69.0% (45.2% to 90.5%)</td><td class=n>95.2% (85.7% to 100.0%)</td><td class=n>0.0%</td><td class=n>462</td><td class=n>$0.0157</td></tr><tr><td>claude-haiku-5-5, m_plain.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>77.1% (64.8% to 88.6%)</td><td class=n>68.6% (53.3% to 81.9%)</td><td class=n>75.2% (63.8% to 86.7%)</td><td class=n>0.0%</td><td class=n>911</td><td class=n>$0.0611</td></tr><tr><td>claude-haiku-5-5, m_plain.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>73.0% (57.1% to 87.3%)</td><td class=n>61.9% (42.9% to 81.0%)</td><td class=n>69.8% (54.0% to 84.1%)</td><td class=n>0.0%</td><td class=n>921</td><td class=n>$0.0368</td></tr><tr><td>claude-haiku-5-5, m_plain.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>83.3% (64.3% to 100.0%)</td><td class=n>78.6% (57.1% to 95.2%)</td><td class=n>83.3% (64.3% to 100.0%)</td><td class=n>0.0%</td><td class=n>896</td><td class=n>$0.0243</td></tr><tr><td>claude-sonnet-5-6, m_plain.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>82.9% (71.4% to 93.3%)</td><td class=n>69.5% (54.3% to 83.8%)</td><td class=n>89.5% (81.0% to 98.1%)</td><td class=n>0.0%</td><td class=n>435</td><td class=n>$0.7047</td></tr><tr><td>claude-sonnet-5-6, m_plain.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>85.7% (71.4% to 96.8%)</td><td class=n>69.8% (50.8% to 87.3%)</td><td class=n>88.9% (74.6% to 100.0%)</td><td class=n>0.0%</td><td class=n>475</td><td class=n>$0.4443</td></tr><tr><td>claude-sonnet-5-6, m_plain.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>78.6% (57.1% to 95.2%)</td><td class=n>69.0% (45.2% to 90.5%)</td><td class=n>90.5% (76.2% to 100.0%)</td><td class=n>0.0%</td><td class=n>376</td><td class=n>$0.2604</td></tr><tr><td>claude-sonnet-5-6, m_notes.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (54.3% to 85.7%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>228</td><td class=n>$0.4927</td></tr><tr><td>claude-sonnet-5-6, m_notes.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (52.4% to 90.5%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>243</td><td class=n>$0.3006</td></tr><tr><td>claude-sonnet-5-6, m_notes.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (50.0% to 92.9%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>206</td><td class=n>$0.1920</td></tr><tr><td>claude-sonnet-5-6, m_catalog.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>99.0% (97.1% to 100.0%)</td><td class=n>71.4% (57.1% to 85.7%)</td><td class=n>98.1% (94.3% to 100.0%)</td><td class=n>0.0%</td><td class=n>275</td><td class=n>$0.5849</td></tr><tr><td>claude-sonnet-5-6, m_catalog.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>98.4% (95.2% to 100.0%)</td><td class=n>71.4% (52.4% to 90.5%)</td><td class=n>96.8% (90.5% to 100.0%)</td><td class=n>0.0%</td><td class=n>286</td><td class=n>$0.3534</td></tr><tr><td>claude-sonnet-5-6, m_catalog.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (50.0% to 92.9%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>258</td><td class=n>$0.2315</td></tr><tr><td>claude-sonnet-5-6, m_notes.smallbiz<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>94.3% (86.7% to 100.0%)</td><td class=n>66.7% (52.4% to 81.0%)</td><td class=n>96.2% (90.5% to 100.0%)</td><td class=n>0.0%</td><td class=n>352</td><td class=n>$0.6275</td></tr><tr><td>claude-sonnet-5-6, m_notes.smallbiz<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>96.8% (90.5% to 100.0%)</td><td class=n>68.3% (47.6% to 85.7%)</td><td class=n>96.8% (90.5% to 100.0%)</td><td class=n>0.0%</td><td class=n>378</td><td class=n>$0.3970</td></tr><tr><td>claude-sonnet-5-6, m_notes.smallbiz<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>90.5% (76.2% to 100.0%)</td><td class=n>64.3% (35.7% to 85.7%)</td><td class=n>95.2% (85.7% to 100.0%)</td><td class=n>0.0%</td><td class=n>312</td><td class=n>$0.2305</td></tr><tr><td>claude-sonnet-5-6, m_catalog.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>98.1% (94.3% to 100.0%)</td><td class=n>71.4% (57.1% to 85.7%)</td><td class=n>98.1% (94.3% to 100.0%)</td><td class=n>0.0%</td><td class=n>179</td><td class=n>$0.4557</td></tr><tr><td>claude-sonnet-5-6, m_catalog.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>96.8% (90.5% to 100.0%)</td><td class=n>71.4% (52.4% to 90.5%)</td><td class=n>96.8% (90.5% to 100.0%)</td><td class=n>0.0%</td><td class=n>186</td><td class=n>$0.2818</td></tr><tr><td>claude-sonnet-5-6, m_catalog.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (50.0% to 92.9%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>169</td><td class=n>$0.1739</td></tr><tr><td>claude-sonnet-5-6, m_plain.lawfirm<br><span class=muted>all questions</span></td><td class=n>35</td><td class=n>98.1% (95.2% to 100.0%)</td><td class=n>72.4% (57.1% to 85.7%)</td><td class=n>96.2% (90.5% to 100.0%)</td><td class=n>0.0%</td><td class=n>436</td><td class=n>$0.6997</td></tr><tr><td>claude-sonnet-5-6, m_plain.lawfirm<br><span class=muted>public part</span></td><td class=n>21</td><td class=n>96.8% (92.1% to 100.0%)</td><td class=n>73.0% (52.4% to 90.5%)</td><td class=n>93.7% (84.1% to 100.0%)</td><td class=n>0.0%</td><td class=n>435</td><td class=n>$0.4217</td></tr><tr><td>claude-sonnet-5-6, m_plain.lawfirm<br><span class=muted>private part (aggregate only)</span></td><td class=n>14</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>71.4% (42.9% to 92.9%)</td><td class=n>100.0% (100.0% to 100.0%)</td><td class=n>0.0%</td><td class=n>438</td><td class=n>$0.2780</td></tr></table></div><h2>Exports</h2><ul><li><a href="exports/main_scores.csv">main_scores.csv</a></li><li><a href="exports/main_comparisons.csv">main_comparisons.csv</a></li></ul>
+<footer>
+<h2>Limits</h2>
+<ul>
+<li>This is a small test on one kind of work: plain questions about the records of two fictional small businesses. It does not rank models in general.</li>
+<li>A change could come from the model, the serving layer, the CLI or chance. The rule only says whether a change is bigger than the repeats and ranges allow.</li>
+<li>Small changes are likely to be missed with 3 repeats and about 60 questions. The method check gives the measured rates on planted changes.</li>
+<li>The questions and businesses are fictional. The labels have not yet been reviewed by their owner.</li>
+<li>Part of the question set is private: it appears here only as counts and aggregate scores. It is private only if no other page shows it.</li>
+</ul>
+<p class="muted">Synthetic data. Built by <code>make demo</code>. The change rule was set before any data (PLAN.md, locked by its sha256 in prereg.lock).</p>
+</footer>
+</body>
+</html>

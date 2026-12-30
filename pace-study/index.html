@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Summary | Pace Study | Synthetic data</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;
+color:#1a202c;line-height:1.5}
+header{background:#f7f3e8;border-bottom:1px solid #ddd;padding:10px 20px}
+header .tag{color:#9b2c2c;font-weight:bold}
+nav a{margin-right:14px;color:#2b6cb0;text-decoration:none}
+nav a.on{font-weight:bold;color:#1a202c}
+main{max-width:1000px;padding:10px 20px 40px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+th,td{border:1px solid #ddd;padding:3px 7px;text-align:right}
+th{background:#f4f4f4}
+td.l,th.l{text-align:left}
+.fail{color:#9b2c2c}
+.note{background:#fffbea;border-left:3px solid #d69e2e;padding:6px 10px;font-size:14px}
+.chart{max-width:100%;height:auto;margin:6px 0 14px}
+.hidden{color:#999}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body><header><div><b>Pace Study</b> <span class="tag">Synthetic data.</span> Every number comes from a simulated world with an invented effect. No real firms or people.</div><nav><a href="index.html" class=on>Summary</a> <a href="false-alarms.html">False alarms</a> <a href="power.html">Power</a> <a href="held-out.html">Held-out check</a> <a href="manager-view.html">Manager view</a> <a href="protocol.html">Draft protocol</a> <a href="method.html">Method and limits</a></nav></header><main><h1>Summary</h1>
+<p>How big a study would it take to learn whether limiting open work reduces after-hours work? This site answers that for one synthetic world. The limit caps open items at 3 per person; the outcome is after-hours minutes per person-week; the firm is the unit that is randomized.</p>
+<p class=note>No evidence that open-work limits reduce after-hours work was found in the prior-art search. The planted effect is invented.</p>
+<h2>Answer on the tuning seed</h2>
+<p>The smallest size on the grid that passes the false-alarm check and reaches 80 percent power for a 20-minute cut is <b>staggered start with 24 firms, analyzed with the randomization test</b>. Power is 0.91 (1,000 runs; Monte Carlo SE about 0.01). The smallest cut it detects with 80 percent power is about 18 minutes. Its false-alarm rate with no true effect was 0.046 (person-level), 0.057 (calendar redrawn) and 0.053 (planning model), against a bound of 0.059.</p>
+<p class=note><b>Limit next to the result.</b> The 12-firm, 8-week pilot cannot pin down the firm-week noise: the bootstrap range of the spread of firm-week shocks (sd_fw, minutes) is 6.04 to 33.05. Two separate things sit behind the 24. First, the grid is coarse: the next size down, 16 firms, has power 0.753, and a straight line between the two grid points crosses 0.80 at about 18 firms under the fitted model. No size between 16 and 24 was simulated or put through the false-alarm check, so that is a guide, not a result. Second, the pilot is small: with the spread of firm-week shocks (sd_fw, minutes) at the ends of its bootstrap range, power at 24 firms runs from 0.45 to 0.99. The first reason says fewer firms might do; the second says more might be needed, since at the low end 24 firms would give power well under 0.80.</p>
+<p><b>The plan as written.</b> Read exactly as PLAN.md was written, before the redrawn-calendar check of DEVIATIONS.md entry 4, the gate would have recommended before and after, 8 firms, cluster-robust test (CR1, t with G - 1 df), with power 0.865. The plan&#x27;s own held-out check would have withdrawn every such cell: on the held-out seed its person-level false-alarm rates run from 0.449 at 4 firms to 0.998 at 16. Recomputed without the withdrawn cells, the plan&#x27;s answer is staggered start, 24 firms, randomization test, with power 0.911, the same as above.</p>
+<p>This is a tie-break, not a clear win: at 24 firms, before and after with comparison firms with the cr1 test (0.86); before and after with comparison firms with the ri test (0.87); staggered start with the cr1 test (0.88) also reach 80 percent, and the rule picks the highest power.</p>
+<p>In the person-level replicate studies, the realized power of this design was 0.67 on the tuning seed (planted full-strength cut 16.33 minutes; predicted 0.75, within the 0.10 rule) and 0.65 on the held-out seed (planted full-strength cut 12.53 minutes; predicted 0.47, outside the 0.10 rule).</p>
+<p><b>Held-out seed 7351</b> (a second synthetic world the method was not tuned on). H1: 21 of 21 passing cells stayed under the false-alarm bound. H2: bias 0.10 minutes (Monte Carlo SE 0.16), coverage of the 95 percent interval 0.947; pass. H3: realized power 0.65, predicted 0.47, closed form 0.98; fail, and the simulation was closer.</p>
+<p class=note>The interval from the randomization test covers 0.947 and 0.953 on the 2 seeds scored, 0.950 pooled over 2,000 runs, which is within Monte Carlo error of the nominal 0.95 (0.0 SE above it). The interval from the cluster-robust test (CR1, t with G - 1 df) covers 0.958 and 0.963.</p>
+<p class=note>The turnover drift (DEVIATIONS.md entry 3) was added after the tuning look. On the held-out world the check fails without it and fails with it. The registered verdict stands. Realized power has a Monte Carlo SE of about 0.015, so these margins are small. Without the drift the recommendation does not change: staggered start with the randomization test reaches 0.932 at 24 firms and 0.797 at 16, still under 0.80, on the tuning pilot. That margin, 0.003 under 0.80, is inside the Monte Carlo SE of about 0.013, so the pick is the same on this run but the question is not settled.</p>
+<h2>What cannot support a conclusion</h2><ul>
+<li>The naive test, which treats firm-weeks as independent, has false-alarm rates with no true effect of 0.155 to 0.283 person-level, 0.156 to 0.719 with the calendar redrawn and 0.151 to 0.268 in the planning model. It fails the check for every design and size.</li>
+<li>Before and after with no comparison firms fails at every size once the calendar is redrawn. By the plan's original gate it passed at 4, 6, 8, 12 and 16 firms, because this one world's calendar happened to nearly cancel over the study weeks (DEVIATIONS.md, entry 4).</li>
+<li>With comparison firms and 4 and 6 firms, the randomization test cannot produce a p-value below 0.05 at all, and no test passes the check. That design cannot support a conclusion below 8 firms.</li>
+</ul>
+<p>Pages: <a href=false-alarms.html>false alarms</a> (checked first), <a href=power.html>power</a>, <a href=held-out.html>held-out check</a>, <a href=manager-view.html>manager view</a>, <a href=protocol.html>draft protocol</a>, <a href=method.html>method and limits</a>.</p>
+</main></body></html>

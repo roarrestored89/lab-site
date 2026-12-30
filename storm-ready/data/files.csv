@@ -1,0 +1,9 @@
+file,rows
+county_year.csv,8892
+county_decade.csv,918
+county_all_years.csv,153
+state_year.csv,171
+state_all_years.csv,3
+no_usable_county_all_years.csv,3
+basin_year.csv,57
+basin_all_years.csv,1

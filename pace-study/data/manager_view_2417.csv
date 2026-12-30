@@ -1,0 +1,194 @@
+# Synthetic data
+week,metric,group,value
+1,after_hours,Ash,8.3
+1,after_hours,Birch + Cedar,12.6
+1,after_hours,Elm,14.2
+1,after_hours,Firm total,35.2
+1,open_items,Ash,29
+1,open_items,Birch + Cedar,hidden
+1,open_items,Elm,28
+1,open_items,Firm total,hidden
+2,after_hours,Ash,11.8
+2,after_hours,Birch + Cedar,hidden
+2,after_hours,Elm,21.0
+2,after_hours,Firm total,hidden
+2,open_items,Ash,26
+2,open_items,Birch + Cedar,31
+2,open_items,Elm,41
+2,open_items,Firm total,98
+3,after_hours,Ash,13.5
+3,after_hours,Birch + Cedar,13.0
+3,after_hours,Elm,hidden
+3,after_hours,Firm total,hidden
+3,open_items,Ash,28
+3,open_items,Birch + Cedar,28
+3,open_items,Elm,26
+3,open_items,Firm total,82
+4,after_hours,Ash,8.3
+4,after_hours,Birch + Cedar,15.1
+4,after_hours,Elm,11.2
+4,after_hours,Firm total,34.6
+4,open_items,Ash,13
+4,open_items,Birch + Cedar,23
+4,open_items,Elm,29
+4,open_items,Firm total,65
+5,after_hours,Ash,18.7
+5,after_hours,Birch + Cedar,hidden
+5,after_hours,Elm,23.8
+5,after_hours,Firm total,hidden
+5,open_items,Ash,56
+5,open_items,Birch + Cedar,hidden
+5,open_items,Elm,49
+5,open_items,Firm total,hidden
+6,after_hours,Ash,hidden
+6,after_hours,Birch + Cedar,hidden
+6,after_hours,Elm,21.6
+6,after_hours,Firm total,hidden
+6,open_items,Ash,39
+6,open_items,Birch + Cedar,25
+6,open_items,Elm,45
+6,open_items,Firm total,109
+7,after_hours,Ash,13.8
+7,after_hours,Birch + Cedar,17.5
+7,after_hours,Elm,hidden
+7,after_hours,Firm total,hidden
+7,open_items,Ash,39
+7,open_items,Birch + Cedar,34
+7,open_items,Elm,50
+7,open_items,Firm total,123
+8,after_hours,Ash,15.4
+8,after_hours,Birch + Cedar,21.1
+8,after_hours,Elm,17.0
+8,after_hours,Firm total,53.5
+8,open_items,Ash,46
+8,open_items,Birch + Cedar,32
+8,open_items,Elm,33
+8,open_items,Firm total,111
+9,after_hours,Ash + Cedar,15.7
+9,after_hours,Birch,14.1
+9,after_hours,Elm,hidden
+9,after_hours,Firm total,hidden
+9,open_items,Ash + Cedar,23
+9,open_items,Birch,hidden
+9,open_items,Elm,hidden
+9,open_items,Firm total,hidden
+10,after_hours,Ash + Cedar,8.1
+10,after_hours,Birch,12.8
+10,after_hours,Elm,9.1
+10,after_hours,Firm total,30.0
+10,open_items,Ash + Cedar,hidden
+10,open_items,Birch,15
+10,open_items,Elm,hidden
+10,open_items,Firm total,hidden
+11,after_hours,Ash + Cedar,8.7
+11,after_hours,Birch,9.5
+11,after_hours,Elm,7.1
+11,after_hours,Firm total,25.2
+11,open_items,Ash + Cedar,hidden
+11,open_items,Birch,hidden
+11,open_items,Elm,hidden
+11,open_items,Firm total,hidden
+12,after_hours,Ash + Cedar,22.0
+12,after_hours,Birch,12.8
+12,after_hours,Elm,10.1
+12,after_hours,Firm total,44.9
+12,open_items,Ash + Cedar,hidden
+12,open_items,Birch,hidden
+12,open_items,Elm,hidden
+12,open_items,Firm total,hidden
+13,after_hours,Ash + Cedar,hidden
+13,after_hours,Birch,9.8
+13,after_hours,Elm,15.2
+13,after_hours,Firm total,hidden
+13,open_items,Ash + Cedar,32
+13,open_items,Birch,hidden
+13,open_items,Elm,hidden
+13,open_items,Firm total,hidden
+14,after_hours,Ash + Cedar,11.8
+14,after_hours,Birch,13.8
+14,after_hours,Elm,hidden
+14,after_hours,Firm total,hidden
+14,open_items,Ash + Cedar,35
+14,open_items,Birch,hidden
+14,open_items,Elm,hidden
+14,open_items,Firm total,hidden
+15,after_hours,Ash + Cedar,hidden
+15,after_hours,Birch,16.8
+15,after_hours,Elm,hidden
+15,after_hours,Firm total,hidden
+15,open_items,Ash + Cedar,hidden
+15,open_items,Birch,13
+15,open_items,Elm,hidden
+15,open_items,Firm total,hidden
+16,after_hours,Ash + Cedar,10.5
+16,after_hours,Birch,17.7
+16,after_hours,Elm,hidden
+16,after_hours,Firm total,hidden
+16,open_items,Ash + Cedar,21
+16,open_items,Birch,hidden
+16,open_items,Elm,hidden
+16,open_items,Firm total,hidden
+17,after_hours,Ash,9.9
+17,after_hours,Birch,14.7
+17,after_hours,Cedar + Elm,5.0
+17,after_hours,Firm total,29.6
+17,open_items,Ash,21
+17,open_items,Birch,12
+17,open_items,Cedar + Elm,20
+17,open_items,Firm total,53
+18,after_hours,Ash,7.3
+18,after_hours,Birch,9.2
+18,after_hours,Cedar + Elm,hidden
+18,after_hours,Firm total,hidden
+18,open_items,Ash,22
+18,open_items,Birch,13
+18,open_items,Cedar + Elm,13
+18,open_items,Firm total,48
+19,after_hours,Ash,hidden
+19,after_hours,Birch,6.2
+19,after_hours,Cedar + Elm,7.2
+19,after_hours,Firm total,hidden
+19,open_items,Ash,11
+19,open_items,Birch,15
+19,open_items,Cedar + Elm,hidden
+19,open_items,Firm total,hidden
+20,after_hours,Ash,hidden
+20,after_hours,Birch,4.2
+20,after_hours,Cedar + Elm,5.8
+20,after_hours,Firm total,hidden
+20,open_items,Ash,hidden
+20,open_items,Birch,12
+20,open_items,Cedar + Elm,19
+20,open_items,Firm total,hidden
+21,after_hours,Ash,1.2
+21,after_hours,Birch,9.8
+21,after_hours,Cedar + Elm,8.2
+21,after_hours,Firm total,19.2
+21,open_items,Ash,hidden
+21,open_items,Birch,hidden
+21,open_items,Cedar + Elm,17
+21,open_items,Firm total,hidden
+22,after_hours,Ash,3.6
+22,after_hours,Birch,14.1
+22,after_hours,Cedar + Elm,hidden
+22,after_hours,Firm total,hidden
+22,open_items,Ash,10
+22,open_items,Birch,12
+22,open_items,Cedar + Elm,15
+22,open_items,Firm total,37
+23,after_hours,Ash,hidden
+23,after_hours,Birch,14.1
+23,after_hours,Cedar + Elm,hidden
+23,after_hours,Firm total,hidden
+23,open_items,Ash,13
+23,open_items,Birch,hidden
+23,open_items,Cedar + Elm,10
+23,open_items,Firm total,hidden
+24,after_hours,Ash,hidden
+24,after_hours,Birch,12.1
+24,after_hours,Cedar + Elm,hidden
+24,after_hours,Firm total,hidden
+24,open_items,Ash,hidden
+24,open_items,Birch,18
+24,open_items,Cedar + Elm,hidden
+24,open_items,Firm total,hidden

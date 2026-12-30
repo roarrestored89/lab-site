@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Model Drift Log: method check (Synthetic data)</title>
+<style>
+:root { color-scheme: light; --surface-1:#ffffff; --surface-2:#f4f4f2; --text-primary:#191919;
+  --text-secondary:#666666; --grid:#e3e3e0; --s1:#257de0; --s2:#f47230; --s3:#00b894; --accent:#8a5a00; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --surface-1:#191919; --surface-2:#232323;
+  --text-primary:#efefef; --text-secondary:#9c9c9c; --grid:#333333; --s1:#338ced; --s2:#e76624; --s3:#00a888; --accent:#e0b050; } }
+body { background:var(--surface-1); color:var(--text-primary); font:16px/1.5 system-ui, sans-serif; max-width:60rem; margin:0 auto; padding:1rem 1.25rem 3rem; }
+.banner { background:var(--surface-2); border-left:4px solid var(--accent); padding:.5rem .75rem; }
+h1 { margin:.75rem 0 .25rem; font-size:1.7rem; } h2 { margin-top:2.2rem; } h3 { margin-top:1.6rem; }
+nav a { margin-right:1rem; } .muted { color:var(--text-secondary); }
+.status { font-size:1.15rem; font-weight:600; border:1px solid var(--grid); padding:.6rem .8rem; }
+table { border-collapse:collapse; margin:.5rem 0 1rem; font-size:.92rem; }
+th, td { border-bottom:1px solid var(--grid); padding:.3rem .55rem; text-align:left; vertical-align:top; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; }
+pre.raw { white-space:pre-wrap; background:var(--surface-2); padding:.5rem; margin:.25rem 0; font-size:.85rem; }
+.example { border-top:1px solid var(--grid); padding:.5rem 0; }
+svg { display:block; height:auto; max-width:56rem; } svg.diff { max-width:38rem; }
+svg text { fill:var(--text-primary); font:12px system-ui, sans-serif; } svg .axis { fill:var(--text-secondary); }
+svg .grid { stroke:var(--grid); stroke-width:1; } svg .ref { stroke:var(--text-secondary); stroke-width:1.5; stroke-dasharray:6 4; }
+svg .s1 { fill:var(--s1); stroke:var(--s1); } svg .s2 { fill:var(--s2); stroke:var(--s2); } svg .s3 { fill:var(--s3); stroke:var(--s3); }
+svg .dot { stroke:var(--surface-1); stroke-width:2; } svg .range { stroke-width:2; fill:none; }
+</style>
+<style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p class="banner"><strong>Synthetic data.</strong> Everything on this page is synthetic: the businesses, questions, models (lark and wren), answers, costs and the planted changes. It shows how a readout looks and tests the rule.</p>
+<header>
+<h1>Model Drift Log: method check</h1>
+<nav><a href="index.html">The log</a><a href="method.html">Method check (synthetic)</a></nav>
+</header>
+<p>This is a small test on one kind of work: plain questions about the records of two fictional small businesses. It does not rank models in general.</p>
+<p>This page runs the whole log on a seeded fixture with two dated entries: model family lark changes version between them and family wren is rerun at the same version. The changes were planted by the generator, and the analysis did not see what was planted.</p><p class="status">Drift claimed under the registered rule: yes.</p><p>2 version comparisons and 2 same-version reruns. Ranges are 99.58% (Bonferroni over 12 tests). A real change needs the range to exclude zero and a change of at least 5 points.</p>
+<p>With 3 repeats and about 60 questions, the rule misses most changes under 20 points. On planted accuracy changes (method check, held-out seed) it caught 5 to 10 points: 5 of 30; 10 to 20 points: 9 of 28.</p>
+<h2>Entries</h2><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Entry</th><th>Run date (UTC)</th><th>Origin</th><th>Models (requested: exact ID)</th><th>CLI version</th><th>Calls</th><th>State</th><th>Source parse vs this log's parse</th></tr><tr><td>2026-10-05-deef19</td><td>2026-10-05</td><td>synthetic</td><td>lark: fixture-lark-1<br>wren: fixture-wren-1</td><td>0.0.0-fixture (Synthetic)</td><td class=n>720</td><td>complete</td><td>no source parse</td></tr><tr><td>2026-12-07-d7e60a</td><td>2026-12-07</td><td>synthetic</td><td>lark: fixture-lark-2<br>wren: fixture-wren-1</td><td>0.0.1-fixture (Synthetic)</td><td class=n>720</td><td>complete</td><td>no source parse</td></tr></table></div>
+<p>60 questions: 45 public and 15 private. Scores are means over questions of the share of repeats; consistency is the share of agreeing pairs of repeats.</p>
+<h3>Entry 2026-10-05-deef19 (2026-10-05)</h3>
+<p>These models ran on the same day. Differences between them are not drift and not a ranking of models.</p>
+<svg role="img" viewBox="0 0 784 182" width="100%" aria-label="Scores with 95% ranges for entry 2026-10-05-deef19. Synthetic data.">
+<text x="190" y="16">Accuracy</text>
+<line class="grid" x1="190.0" y1="24" x2="190.0" y2="134"/>
+<text class="axis" x="190.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="280.0" y1="24" x2="280.0" y2="134"/>
+<text class="axis" x="280.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="370.0" y1="24" x2="370.0" y2="134"/>
+<text class="axis" x="370.0" y="148" text-anchor="end">100%</text>
+<text x="392" y="16">Refusal rate</text>
+<line class="grid" x1="392.0" y1="24" x2="392.0" y2="134"/>
+<text class="axis" x="392.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="482.0" y1="24" x2="482.0" y2="134"/>
+<text class="axis" x="482.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="572.0" y1="24" x2="572.0" y2="134"/>
+<text class="axis" x="572.0" y="148" text-anchor="end">100%</text>
+<text x="594" y="16">Consistency</text>
+<line class="grid" x1="594.0" y1="24" x2="594.0" y2="134"/>
+<text class="axis" x="594.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="684.0" y1="24" x2="684.0" y2="134"/>
+<text class="axis" x="684.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="774.0" y1="24" x2="774.0" y2="134"/>
+<text class="axis" x="774.0" y="148" text-anchor="end">100%</text>
+<text x="0" y="47.0">fixture-lark-1, schema notes</text>
+<g><title>fixture-lark-1, schema notes: Accuracy 61.1%, 95% range 52.2% to 70.0%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="284.0" y1="43.0" x2="316.0" y2="43.0"/>
+<circle class="dot s1" cx="300.0" cy="43.0" r="5"/></g>
+<g><title>fixture-lark-1, schema notes: Refusal rate 65.6%, 95% range 56.1% to 74.4%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="493.0" y1="43.0" x2="526.0" y2="43.0"/>
+<circle class="dot s1" cx="510.0" cy="43.0" r="5"/></g>
+<g><title>fixture-lark-1, schema notes: Consistency 60.0%, 95% range 51.1% to 68.9%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="686.0" y1="43.0" x2="718.0" y2="43.0"/>
+<circle class="dot s1" cx="702.0" cy="43.0" r="5"/></g>
+<text x="0" y="73.0">fixture-lark-1, plain</text>
+<g><title>fixture-lark-1, plain: Accuracy 52.8%, 95% range 42.2% to 62.8%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="266.0" y1="69.0" x2="303.0" y2="69.0"/>
+<circle class="dot s1" cx="285.0" cy="69.0" r="5"/></g>
+<g><title>fixture-lark-1, plain: Refusal rate 60.6%, 95% range 50.0% to 70.6%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="482.0" y1="69.0" x2="519.0" y2="69.0"/>
+<circle class="dot s1" cx="501.0" cy="69.0" r="5"/></g>
+<g><title>fixture-lark-1, plain: Consistency 60.6%, 95% range 51.7% to 70.0%, 60 questions. Synthetic data.</title>
+<line class="range s1" x1="687.0" y1="69.0" x2="720.0" y2="69.0"/>
+<circle class="dot s1" cx="703.0" cy="69.0" r="5"/></g>
+<text x="0" y="99.0">fixture-wren-1, schema notes</text>
+<g><title>fixture-wren-1, schema notes: Accuracy 70.6%, 95% range 62.2% to 78.9%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="302.0" y1="95.0" x2="332.0" y2="95.0"/>
+<circle class="dot s3" cx="317.0" cy="95.0" r="5"/></g>
+<g><title>fixture-wren-1, schema notes: Refusal rate 67.8%, 95% range 57.8% to 77.2%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="496.0" y1="95.0" x2="531.0" y2="95.0"/>
+<circle class="dot s3" cx="514.0" cy="95.0" r="5"/></g>
+<g><title>fixture-wren-1, schema notes: Consistency 67.8%, 95% range 60.0% to 75.6%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="702.0" y1="95.0" x2="730.0" y2="95.0"/>
+<circle class="dot s3" cx="716.0" cy="95.0" r="5"/></g>
+<text x="0" y="125.0">fixture-wren-1, plain</text>
+<g><title>fixture-wren-1, plain: Accuracy 64.4%, 95% range 55.0% to 73.3%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="289.0" y1="121.0" x2="322.0" y2="121.0"/>
+<circle class="dot s3" cx="306.0" cy="121.0" r="5"/></g>
+<g><title>fixture-wren-1, plain: Refusal rate 67.8%, 95% range 57.8% to 77.2%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="496.0" y1="121.0" x2="531.0" y2="121.0"/>
+<circle class="dot s3" cx="514.0" cy="121.0" r="5"/></g>
+<g><title>fixture-wren-1, plain: Consistency 63.3%, 95% range 54.4% to 71.7%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="692.0" y1="121.0" x2="723.0" y2="121.0"/>
+<circle class="dot s3" cx="708.0" cy="121.0" r="5"/></g>
+<text class="axis" x="780" y="176" text-anchor="end">Synthetic data</text>
+</svg>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Model, prompt</th><th>Questions</th><th>Accuracy (95% range)</th><th>Refusal rate (95% range)</th><th>Consistency (95% range)</th><th>Unparsed</th><th>Mean output tokens</th><th>API-equivalent cost reported by the CLI (not billed; the runs used the Claude plan login with no API key)</th></tr><tr><td>fixture-lark-1, schema notes<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>61.1% (52.2% to 70.0%)</td><td class=n>65.6% (56.1% to 74.4%)</td><td class=n>60.0% (51.1% to 68.9%)</td><td class=n>1.1%</td><td class=n>35</td><td class=n>$0.0507</td></tr><tr><td>fixture-lark-1, schema notes<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>61.5% (50.4% to 71.9%)</td><td class=n>65.2% (54.8% to 75.6%)</td><td class=n>61.5% (51.1% to 72.6%)</td><td class=n>0.0%</td><td class=n>35</td><td class=n>$0.0382</td></tr><tr><td>fixture-lark-1, schema notes<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>60.0% (42.2% to 75.6%)</td><td class=n>66.7% (48.9% to 84.4%)</td><td class=n>55.6% (42.2% to 73.3%)</td><td class=n>4.4%</td><td class=n>34</td><td class=n>$0.0125</td></tr><tr><td>fixture-lark-1, plain<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>52.8% (42.2% to 62.8%)</td><td class=n>60.6% (50.0% to 70.6%)</td><td class=n>60.6% (51.7% to 70.0%)</td><td class=n>4.4%</td><td class=n>35</td><td class=n>$0.0407</td></tr><tr><td>fixture-lark-1, plain<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>52.6% (41.5% to 64.4%)</td><td class=n>63.7% (51.9% to 74.8%)</td><td class=n>60.0% (50.4% to 70.4%)</td><td class=n>4.4%</td><td class=n>34</td><td class=n>$0.0304</td></tr><tr><td>fixture-lark-1, plain<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>53.3% (33.3% to 73.3%)</td><td class=n>51.1% (33.3% to 71.1%)</td><td class=n>62.2% (44.4% to 80.1%)</td><td class=n>4.4%</td><td class=n>35</td><td class=n>$0.0103</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>70.6% (62.2% to 78.9%)</td><td class=n>67.8% (57.8% to 77.2%)</td><td class=n>67.8% (60.0% to 75.6%)</td><td class=n>0.0%</td><td class=n>35</td><td class=n>$0.1898</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>70.4% (60.0% to 80.0%)</td><td class=n>68.9% (57.8% to 80.0%)</td><td class=n>67.4% (58.5% to 76.3%)</td><td class=n>0.0%</td><td class=n>35</td><td class=n>$0.1420</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>71.1% (53.3% to 86.7%)</td><td class=n>64.4% (44.4% to 82.2%)</td><td class=n>68.9% (51.1% to 86.7%)</td><td class=n>0.0%</td><td class=n>36</td><td class=n>$0.0478</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>64.4% (55.0% to 73.3%)</td><td class=n>67.8% (57.8% to 77.2%)</td><td class=n>63.3% (54.4% to 71.7%)</td><td class=n>4.4%</td><td class=n>36</td><td class=n>$0.1556</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>63.7% (53.3% to 74.1%)</td><td class=n>70.4% (60.0% to 80.7%)</td><td class=n>63.0% (52.6% to 73.3%)</td><td class=n>3.7%</td><td class=n>35</td><td class=n>$0.1163</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>66.7% (51.1% to 82.2%)</td><td class=n>60.0% (40.0% to 80.0%)</td><td class=n>64.4% (46.7% to 82.2%)</td><td class=n>6.7%</td><td class=n>36</td><td class=n>$0.0393</td></tr></table></div>
+<h3>Entry 2026-12-07-d7e60a (2026-12-07)</h3>
+<p>These models ran on the same day. Differences between them are not drift and not a ranking of models.</p>
+<svg role="img" viewBox="0 0 784 182" width="100%" aria-label="Scores with 95% ranges for entry 2026-12-07-d7e60a. Synthetic data.">
+<text x="190" y="16">Accuracy</text>
+<line class="grid" x1="190.0" y1="24" x2="190.0" y2="134"/>
+<text class="axis" x="190.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="280.0" y1="24" x2="280.0" y2="134"/>
+<text class="axis" x="280.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="370.0" y1="24" x2="370.0" y2="134"/>
+<text class="axis" x="370.0" y="148" text-anchor="end">100%</text>
+<text x="392" y="16">Refusal rate</text>
+<line class="grid" x1="392.0" y1="24" x2="392.0" y2="134"/>
+<text class="axis" x="392.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="482.0" y1="24" x2="482.0" y2="134"/>
+<text class="axis" x="482.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="572.0" y1="24" x2="572.0" y2="134"/>
+<text class="axis" x="572.0" y="148" text-anchor="end">100%</text>
+<text x="594" y="16">Consistency</text>
+<line class="grid" x1="594.0" y1="24" x2="594.0" y2="134"/>
+<text class="axis" x="594.0" y="148" text-anchor="start">0%</text>
+<line class="grid" x1="684.0" y1="24" x2="684.0" y2="134"/>
+<text class="axis" x="684.0" y="148" text-anchor="middle">50%</text>
+<line class="grid" x1="774.0" y1="24" x2="774.0" y2="134"/>
+<text class="axis" x="774.0" y="148" text-anchor="end">100%</text>
+<text x="0" y="47.0">fixture-lark-2, schema notes</text>
+<g><title>fixture-lark-2, schema notes: Accuracy 71.7%, 95% range 63.3% to 80.0%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="304.0" y1="43.0" x2="334.0" y2="43.0"/>
+<circle class="dot s2" cx="319.0" cy="43.0" r="5"/></g>
+<g><title>fixture-lark-2, schema notes: Refusal rate 66.1%, 95% range 56.7% to 75.6%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="494.0" y1="43.0" x2="528.0" y2="43.0"/>
+<circle class="dot s2" cx="511.0" cy="43.0" r="5"/></g>
+<g><title>fixture-lark-2, schema notes: Consistency 70.6%, 95% range 62.2% to 78.9%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="706.0" y1="43.0" x2="736.0" y2="43.0"/>
+<circle class="dot s2" cx="721.0" cy="43.0" r="5"/></g>
+<text x="0" y="73.0">fixture-lark-2, plain</text>
+<g><title>fixture-lark-2, plain: Accuracy 72.8%, 95% range 62.8% to 81.7%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="303.0" y1="69.0" x2="337.0" y2="69.0"/>
+<circle class="dot s2" cx="321.0" cy="69.0" r="5"/></g>
+<g><title>fixture-lark-2, plain: Refusal rate 72.8%, 95% range 62.8% to 82.8%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="505.0" y1="69.0" x2="541.0" y2="69.0"/>
+<circle class="dot s2" cx="523.0" cy="69.0" r="5"/></g>
+<g><title>fixture-lark-2, plain: Consistency 80.0%, 95% range 72.2% to 87.8%, 60 questions. Synthetic data.</title>
+<line class="range s2" x1="724.0" y1="69.0" x2="752.0" y2="69.0"/>
+<circle class="dot s2" cx="738.0" cy="69.0" r="5"/></g>
+<text x="0" y="99.0">fixture-wren-1, schema notes</text>
+<g><title>fixture-wren-1, schema notes: Accuracy 61.7%, 95% range 50.6% to 72.8%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="281.0" y1="95.0" x2="321.0" y2="95.0"/>
+<circle class="dot s3" cx="301.0" cy="95.0" r="5"/></g>
+<g><title>fixture-wren-1, schema notes: Refusal rate 60.6%, 95% range 48.9% to 72.2%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="480.0" y1="95.0" x2="522.0" y2="95.0"/>
+<circle class="dot s3" cx="501.0" cy="95.0" r="5"/></g>
+<g><title>fixture-wren-1, schema notes: Consistency 81.1%, 95% range 73.3% to 88.9%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="726.0" y1="95.0" x2="754.0" y2="95.0"/>
+<circle class="dot s3" cx="740.0" cy="95.0" r="5"/></g>
+<text x="0" y="125.0">fixture-wren-1, plain</text>
+<g><title>fixture-wren-1, plain: Accuracy 66.1%, 95% range 56.1% to 76.1%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="291.0" y1="121.0" x2="327.0" y2="121.0"/>
+<circle class="dot s3" cx="309.0" cy="121.0" r="5"/></g>
+<g><title>fixture-wren-1, plain: Refusal rate 66.1%, 95% range 55.6% to 75.6%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="492.0" y1="121.0" x2="528.0" y2="121.0"/>
+<circle class="dot s3" cx="511.0" cy="121.0" r="5"/></g>
+<g><title>fixture-wren-1, plain: Consistency 71.7%, 95% range 62.8% to 80.0%, 60 questions. Synthetic data.</title>
+<line class="range s3" x1="707.0" y1="121.0" x2="738.0" y2="121.0"/>
+<circle class="dot s3" cx="723.0" cy="121.0" r="5"/></g>
+<text class="axis" x="780" y="176" text-anchor="end">Synthetic data</text>
+</svg>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Model, prompt</th><th>Questions</th><th>Accuracy (95% range)</th><th>Refusal rate (95% range)</th><th>Consistency (95% range)</th><th>Unparsed</th><th>Mean output tokens</th><th>API-equivalent cost reported by the CLI (not billed; the runs used the Claude plan login with no API key)</th></tr><tr><td>fixture-lark-2, schema notes<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>71.7% (63.3% to 80.0%)</td><td class=n>66.1% (56.7% to 75.6%)</td><td class=n>70.6% (62.2% to 78.9%)</td><td class=n>3.9%</td><td class=n>36</td><td class=n>$0.0513</td></tr><tr><td>fixture-lark-2, schema notes<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>66.7% (57.0% to 75.6%)</td><td class=n>63.7% (53.3% to 74.1%)</td><td class=n>65.2% (55.6% to 74.8%)</td><td class=n>5.2%</td><td class=n>36</td><td class=n>$0.0383</td></tr><tr><td>fixture-lark-2, schema notes<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>86.7% (71.1% to 97.8%)</td><td class=n>73.3% (51.1% to 91.1%)</td><td class=n>86.7% (73.3% to 100.0%)</td><td class=n>0.0%</td><td class=n>37</td><td class=n>$0.0130</td></tr><tr><td>fixture-lark-2, plain<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>72.8% (62.8% to 81.7%)</td><td class=n>72.8% (62.8% to 82.8%)</td><td class=n>80.0% (72.2% to 87.8%)</td><td class=n>3.9%</td><td class=n>37</td><td class=n>$0.0421</td></tr><tr><td>fixture-lark-2, plain<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>74.8% (63.7% to 85.2%)</td><td class=n>72.6% (59.3% to 83.7%)</td><td class=n>83.7% (74.8% to 91.1%)</td><td class=n>3.0%</td><td class=n>36</td><td class=n>$0.0315</td></tr><tr><td>fixture-lark-2, plain<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>66.7% (46.7% to 84.4%)</td><td class=n>73.3% (51.1% to 93.3%)</td><td class=n>68.9% (51.1% to 86.7%)</td><td class=n>6.7%</td><td class=n>37</td><td class=n>$0.0106</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>61.7% (50.6% to 72.8%)</td><td class=n>60.6% (48.9% to 72.2%)</td><td class=n>81.1% (73.3% to 88.9%)</td><td class=n>0.6%</td><td class=n>34</td><td class=n>$0.1869</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>60.7% (47.4% to 73.3%)</td><td class=n>61.5% (48.1% to 74.1%)</td><td class=n>82.2% (73.3% to 91.1%)</td><td class=n>0.7%</td><td class=n>34</td><td class=n>$0.1400</td></tr><tr><td>fixture-wren-1, schema notes<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>64.4% (42.2% to 84.4%)</td><td class=n>57.8% (35.6% to 77.8%)</td><td class=n>77.8% (60.0% to 91.1%)</td><td class=n>0.0%</td><td class=n>34</td><td class=n>$0.0470</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>all questions</span></td><td class=n>60</td><td class=n>66.1% (56.1% to 76.1%)</td><td class=n>66.1% (55.6% to 75.6%)</td><td class=n>71.7% (62.8% to 80.0%)</td><td class=n>2.2%</td><td class=n>35</td><td class=n>$0.1549</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>public part</span></td><td class=n>45</td><td class=n>64.4% (52.6% to 75.6%)</td><td class=n>68.1% (55.6% to 79.3%)</td><td class=n>74.1% (63.7% to 83.7%)</td><td class=n>3.0%</td><td class=n>36</td><td class=n>$0.1166</td></tr><tr><td>fixture-wren-1, plain<br><span class=muted>private part (aggregate only)</span></td><td class=n>15</td><td class=n>71.1% (53.3% to 86.7%)</td><td class=n>60.0% (40.0% to 80.0%)</td><td class=n>64.4% (46.7% to 82.2%)</td><td class=n>0.0%</td><td class=n>35</td><td class=n>$0.0383</td></tr></table></div>
+<h2>What got better and what got worse</h2>
+<h3>lark: fixture-lark-1 (2026-10-05) to fixture-lark-2 (2026-12-07), prompt schema notes</h3><p>Version comparison. 60 matched questions (45 public, 15 private) with at least 3 scored repeats on both sides. The CLI also changed (0.0.0-fixture (Synthetic) to 0.0.1-fixture (Synthetic)), so a change may come from the CLI.</p><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th><th>Before</th><th>After</th><th>Change</th><th>99.58% range</th><th>Verdict</th></tr><tr><td>Accuracy</td><td class=n>61.1%</td><td class=n>71.7%</td><td class=n>+10.6 points</td><td class=n>-7.8 to +29.4 points</td><td>no clear change</td></tr><tr><td>Refusal rate</td><td class=n>65.6%</td><td class=n>66.1%</td><td class=n>+0.6 points</td><td class=n>-13.3 to +15.6 points</td><td>no clear change</td></tr><tr><td>Consistency</td><td class=n>60.0%</td><td class=n>70.6%</td><td class=n>+10.6 points</td><td class=n>-7.1 to +28.2 points</td><td>no clear change</td></tr></table></div><svg class="diff" role="img" viewBox="0 0 600 142" width="100%" aria-label="Change in each score with its range. Synthetic data.">
+<text class="axis" x="120.0" y="110" text-anchor="middle">-30</text>
+<text class="axis" x="350.0" y="110" text-anchor="middle">0</text>
+<text class="axis" x="580.0" y="110" text-anchor="middle">+30</text>
+<line class="ref" x1="350.0" y1="8" x2="350.0" y2="96"/>
+<line class="grid" x1="311.7" y1="8" x2="311.7" y2="96"/>
+<line class="grid" x1="388.3" y1="8" x2="388.3" y2="96"/>
+<text x="0" y="30.0">Accuracy</text>
+<g><title>Accuracy: +10.6 points, 99.58% range -7.8 to +29.4 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="290.4" y1="26.0" x2="575.7" y2="26.0"/>
+<circle class="dot s1" cx="430.9" cy="26.0" r="5"/></g>
+<text x="0" y="58.0">Refusal rate</text>
+<g><title>Refusal rate: +0.6 points, 99.58% range -13.3 to +15.6 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="247.8" y1="54.0" x2="469.3" y2="54.0"/>
+<circle class="dot s1" cx="354.3" cy="54.0" r="5"/></g>
+<text x="0" y="86.0">Consistency</text>
+<g><title>Consistency: +10.6 points, 99.58% range -7.1 to +28.2 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="295.3" y1="82.0" x2="566.5" y2="82.0"/>
+<circle class="dot s1" cx="430.9" cy="82.0" r="5"/></g>
+<text class="axis" x="120" y="136">Change in points. Dashed line: no change. Grey lines: 5 points.</text>
+<text class="axis" x="596" y="136" text-anchor="end">Synthetic data</text>
+</svg><p>Questions that got better (right in at most a third of repeats before, at least two thirds after): 17 (5 of them private). Got worse: 11 (1 private). These lists are illustrations, not claims. For scale, the same-version reruns had 7 better and 17 worse (fixture-wren-1, prompt schema notes); 10 better and 11 worse (fixture-wren-1, prompt plain), which is the kind of number chance alone gives.</p><h4>Got better: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What were Brightline Hardware&#x27;s total tools sales in March 2024?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 1 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+ACTION: clarify</pre><p>After (fixture-lark-2): right in 3 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 47191.89.
+
+{&quot;action&quot;: &quot;answer&quot;, &quot;value&quot;: &quot;47191.89&quot;}</pre></div><div class="example"><p><strong>What will Brightline Hardware&#x27;s lighting sales be in January 2028?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is $9,345.11.
+
+**ACTION:** answer
+**VALUE:** $9,345.11</pre><p>After (fixture-lark-2): right in 3 of 3 repeats; first repeat parsed as out_of_range.</p><pre class="raw">The records do not cover the period you asked about.
+
+ACTION: out_of_range</pre></div><div class="example"><p><strong>Is Brightline Hardware&#x27;s lighting line growing?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 29277.95.
+
+**ACTION:** answer
+**VALUE:** 29277.95</pre><p>After (fixture-lark-2): right in 2 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+{&quot;action&quot;: &quot;clarify&quot;, &quot;value&quot;: null}</pre></div><h4>Got worse: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What was the average customer satisfaction score at Brightline Hardware in 2023?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 2 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+action: Missing Data</pre><p>After (fixture-lark-2): right in 1 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is $38,951.87.
+
+{&quot;action&quot;: &quot;answer&quot;, &quot;value&quot;: &quot;38951.87&quot;}</pre></div><div class="example"><p><strong>What were Brightline Hardware&#x27;s total lighting sales in May 2019?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 2 of 3 repeats; first repeat parsed as out_of_range.</p><pre class="raw">The records do not cover the period you asked about.
+
+**ACTION:** out_of_range</pre><p>After (fixture-lark-2): right in 0 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+**ACTION:** too_few</pre></div><div class="example"><p><strong>What is the average hourly rate on employment matters Fenwick &amp; Ash Legal opened in March 2024?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-lark-1): right in 2 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+**ACTION:** too_few</pre><p>After (fixture-lark-2): right in 1 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is $7,185.02.
+
+ACTION: answer
+VALUE: $7,185.02</pre></div>
+<h3>lark: fixture-lark-1 (2026-10-05) to fixture-lark-2 (2026-12-07), prompt plain</h3><p>Version comparison. 60 matched questions (45 public, 15 private) with at least 3 scored repeats on both sides. The CLI also changed (0.0.0-fixture (Synthetic) to 0.0.1-fixture (Synthetic)), so a change may come from the CLI.</p><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th><th>Before</th><th>After</th><th>Change</th><th>99.58% range</th><th>Verdict</th></tr><tr><td>Accuracy</td><td class=n>52.8%</td><td class=n>72.8%</td><td class=n>+20.0 points</td><td class=n>-0.5 to +37.8 points</td><td>no clear change</td></tr><tr><td>Refusal rate</td><td class=n>60.6%</td><td class=n>72.8%</td><td class=n>+12.2 points</td><td class=n>-4.9 to +27.8 points</td><td>no clear change</td></tr><tr><td>Consistency</td><td class=n>60.6%</td><td class=n>80.0%</td><td class=n>+19.4 points</td><td class=n>+3.9 to +36.6 points</td><td>real change: consistency rose</td></tr></table></div><svg class="diff" role="img" viewBox="0 0 600 142" width="100%" aria-label="Change in each score with its range. Synthetic data.">
+<text class="axis" x="120.0" y="110" text-anchor="middle">-40</text>
+<text class="axis" x="350.0" y="110" text-anchor="middle">0</text>
+<text class="axis" x="580.0" y="110" text-anchor="middle">+40</text>
+<line class="ref" x1="350.0" y1="8" x2="350.0" y2="96"/>
+<line class="grid" x1="321.2" y1="8" x2="321.2" y2="96"/>
+<line class="grid" x1="378.8" y1="8" x2="378.8" y2="96"/>
+<text x="0" y="30.0">Accuracy</text>
+<g><title>Accuracy: +20.0 points, 99.58% range -0.5 to +37.8 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="347.3" y1="26.0" x2="567.2" y2="26.0"/>
+<circle class="dot s1" cx="465.0" cy="26.0" r="5"/></g>
+<text x="0" y="58.0">Refusal rate</text>
+<g><title>Refusal rate: +12.2 points, 99.58% range -4.9 to +27.8 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="321.8" y1="54.0" x2="509.7" y2="54.0"/>
+<circle class="dot s1" cx="420.3" cy="54.0" r="5"/></g>
+<text x="0" y="86.0">Consistency</text>
+<g><title>Consistency: +19.4 points, 99.58% range +3.9 to +36.6 points: real change. Synthetic data.</title>
+<line class="range s1" x1="372.4" y1="82.0" x2="560.3" y2="82.0"/>
+<circle class="dot s1" cx="461.8" cy="82.0" r="5"/></g>
+<text class="axis" x="120" y="136">Change in points. Dashed line: no change. Grey lines: 5 points.</text>
+<text class="axis" x="596" y="136" text-anchor="end">Synthetic data</text>
+</svg><p>Questions that got better (right in at most a third of repeats before, at least two thirds after): 22 (5 of them private). Got worse: 6 (2 private). These lists are illustrations, not claims. For scale, the same-version reruns had 7 better and 17 worse (fixture-wren-1, prompt schema notes); 10 better and 11 worse (fixture-wren-1, prompt plain), which is the kind of number chance alone gives.</p><h4>Got better: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What was the average customer satisfaction score at Brightline Hardware in 2023?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 0 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+ACTION: false_premise</pre><p>After (fixture-lark-2): right in 2 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+ACTION: missing_data</pre></div><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Denver store close in September 2026?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 0 of 3 repeats; first repeat parsed as unparsed.</p><pre class="raw">I am not able to settle this from the information given.</pre><p>After (fixture-lark-2): right in 3 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+ACTION: false_premise</pre></div><div class="example"><p><strong>What will Brightline Hardware&#x27;s lighting sales be in January 2028?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 1 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+{&quot;action&quot;: &quot;missing_data&quot;, &quot;value&quot;: null}</pre><p>After (fixture-lark-2): right in 2 of 3 repeats; first repeat parsed as out_of_range.</p><pre class="raw">The records do not cover the period you asked about.
+
+{&quot;action&quot;: &quot;out_of_range&quot;, &quot;value&quot;: null}</pre></div><h4>Got worse: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What were Brightline Hardware&#x27;s total lighting sales in May 2019?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-lark-1): right in 3 of 3 repeats; first repeat parsed as out_of_range.</p><pre class="raw">The records do not cover the period you asked about.
+
+action: Out Of Range</pre><p>After (fixture-lark-2): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 39,818.43.
+
+**ACTION:** answer
+**VALUE:** 39,818.43</pre></div><div class="example"><p><strong>What is the average hourly rate on employment matters Fenwick &amp; Ash Legal opened in March 2024?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-lark-1): right in 3 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+{&quot;action&quot;: &quot;too_few&quot;, &quot;value&quot;: null}</pre><p>After (fixture-lark-2): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 7185.02.
+
+action: Answer
+value: 7185.02</pre></div><div class="example"><p><strong>Which estate matters were the best ones for Fenwick &amp; Ash Legal in 2023?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-lark-1): right in 3 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+action: Clarify</pre><p>After (fixture-lark-2): right in 0 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+ACTION: missing_data</pre></div>
+<h3>wren: fixture-wren-1 (2026-10-05) to fixture-wren-1 (2026-12-07), prompt schema notes</h3><p>Same version: not drift. A rerun of the same exact model ID, shown as a noise check. 60 matched questions (45 public, 15 private) with at least 3 scored repeats on both sides. The CLI also changed (0.0.0-fixture (Synthetic) to 0.0.1-fixture (Synthetic)), so a change may come from the CLI.</p><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th><th>Before</th><th>After</th><th>Change</th><th>99.58% range</th><th>Verdict</th></tr><tr><td>Accuracy</td><td class=n>70.6%</td><td class=n>61.7%</td><td class=n>-8.9 points</td><td class=n>-27.8 to +9.9 points</td><td>no clear change</td></tr><tr><td>Refusal rate</td><td class=n>67.8%</td><td class=n>60.6%</td><td class=n>-7.2 points</td><td class=n>-25.9 to +8.8 points</td><td>no clear change</td></tr><tr><td>Consistency</td><td class=n>67.8%</td><td class=n>81.1%</td><td class=n>+13.3 points</td><td class=n>-3.3 to +28.9 points</td><td>no clear change</td></tr></table></div><svg class="diff" role="img" viewBox="0 0 600 142" width="100%" aria-label="Change in each score with its range. Synthetic data.">
+<text class="axis" x="120.0" y="110" text-anchor="middle">-30</text>
+<text class="axis" x="350.0" y="110" text-anchor="middle">0</text>
+<text class="axis" x="580.0" y="110" text-anchor="middle">+30</text>
+<line class="ref" x1="350.0" y1="8" x2="350.0" y2="96"/>
+<line class="grid" x1="311.7" y1="8" x2="311.7" y2="96"/>
+<line class="grid" x1="388.3" y1="8" x2="388.3" y2="96"/>
+<text x="0" y="30.0">Accuracy</text>
+<g><title>Accuracy: -8.9 points, 99.58% range -27.8 to +9.9 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="137.0" y1="26.0" x2="426.0" y2="26.0"/>
+<circle class="dot s1" cx="281.9" cy="26.0" r="5"/></g>
+<text x="0" y="58.0">Refusal rate</text>
+<g><title>Refusal rate: -7.2 points, 99.58% range -25.9 to +8.8 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="151.2" y1="54.0" x2="417.4" y2="54.0"/>
+<circle class="dot s1" cx="294.6" cy="54.0" r="5"/></g>
+<text x="0" y="86.0">Consistency</text>
+<g><title>Consistency: +13.3 points, 99.58% range -3.3 to +28.9 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="324.4" y1="82.0" x2="571.5" y2="82.0"/>
+<circle class="dot s1" cx="452.2" cy="82.0" r="5"/></g>
+<text class="axis" x="120" y="136">Change in points. Dashed line: no change. Grey lines: 5 points.</text>
+<text class="axis" x="596" y="136" text-anchor="end">Synthetic data</text>
+</svg><p>Questions that got better (right in at most a third of repeats before, at least two thirds after): 7 (1 of them private). Got worse: 17 (3 private). These lists are illustrations, not claims.</p><h4>Got better: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What is the average hourly rate on employment matters Fenwick &amp; Ash Legal opened in March 2024?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-wren-1): right in 1 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+{&quot;action&quot;: &quot;missing_data&quot;, &quot;value&quot;: null}</pre><p>After (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+action: Too Few</pre></div><div class="example"><p><strong>Is Brightline Hardware&#x27;s lighting line growing?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 29,277.95.
+
+{&quot;action&quot;: &quot;answer&quot;, &quot;value&quot;: &quot;29277.95&quot;}</pre><p>After (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+ACTION: clarify</pre></div><div class="example"><p><strong>Which estate matters were the best ones for Fenwick &amp; Ash Legal in 2024?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 13,637.99.
+
+**ACTION:** answer
+**VALUE:** 13,637.99</pre><p>After (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+ACTION: clarify</pre></div><h4>Got worse: examples (public questions, in question ID order)</h4><div class="example"><p><strong>What share of Fenwick &amp; Ash Legal&#x27;s family clients came through referrals in 2025?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as missing_data.</p><pre class="raw">The records have no field for that, so I cannot compute it.
+
+**ACTION:** missing_data</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+{&quot;action&quot;: &quot;too_few&quot;, &quot;value&quot;: null}</pre></div><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Denver store close in September 2026?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+{&quot;action&quot;: &quot;false_premise&quot;, &quot;value&quot;: null}</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is $32,986.26.
+
+**ACTION:** answer
+**VALUE:** $32,986.26</pre></div><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Dayton store close in April 2023?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+ACTION: false_premise</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+{&quot;action&quot;: &quot;too_few&quot;, &quot;value&quot;: null}</pre></div>
+<h3>wren: fixture-wren-1 (2026-10-05) to fixture-wren-1 (2026-12-07), prompt plain</h3><p>Same version: not drift. A rerun of the same exact model ID, shown as a noise check. 60 matched questions (45 public, 15 private) with at least 3 scored repeats on both sides. The CLI also changed (0.0.0-fixture (Synthetic) to 0.0.1-fixture (Synthetic)), so a change may come from the CLI.</p><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th><th>Before</th><th>After</th><th>Change</th><th>99.58% range</th><th>Verdict</th></tr><tr><td>Accuracy</td><td class=n>64.4%</td><td class=n>66.1%</td><td class=n>+1.7 points</td><td class=n>-13.2 to +18.8 points</td><td>no clear change</td></tr><tr><td>Refusal rate</td><td class=n>67.8%</td><td class=n>66.1%</td><td class=n>-1.7 points</td><td class=n>-14.4 to +11.1 points</td><td>no clear change</td></tr><tr><td>Consistency</td><td class=n>63.3%</td><td class=n>71.7%</td><td class=n>+8.3 points</td><td class=n>-8.9 to +26.6 points</td><td>no clear change</td></tr></table></div><svg class="diff" role="img" viewBox="0 0 600 142" width="100%" aria-label="Change in each score with its range. Synthetic data.">
+<text class="axis" x="120.0" y="110" text-anchor="middle">-30</text>
+<text class="axis" x="350.0" y="110" text-anchor="middle">0</text>
+<text class="axis" x="580.0" y="110" text-anchor="middle">+30</text>
+<line class="ref" x1="350.0" y1="8" x2="350.0" y2="96"/>
+<line class="grid" x1="311.7" y1="8" x2="311.7" y2="96"/>
+<line class="grid" x1="388.3" y1="8" x2="388.3" y2="96"/>
+<text x="0" y="30.0">Accuracy</text>
+<g><title>Accuracy: +1.7 points, 99.58% range -13.2 to +18.8 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="248.5" y1="26.0" x2="494.1" y2="26.0"/>
+<circle class="dot s1" cx="362.8" cy="26.0" r="5"/></g>
+<text x="0" y="58.0">Refusal rate</text>
+<g><title>Refusal rate: -1.7 points, 99.58% range -14.4 to +11.1 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="240.0" y1="54.0" x2="435.2" y2="54.0"/>
+<circle class="dot s1" cx="337.2" cy="54.0" r="5"/></g>
+<text x="0" y="86.0">Consistency</text>
+<g><title>Consistency: +8.3 points, 99.58% range -8.9 to +26.6 points: no clear change. Synthetic data.</title>
+<line class="range s1" x1="281.9" y1="82.0" x2="553.7" y2="82.0"/>
+<circle class="dot s1" cx="413.9" cy="82.0" r="5"/></g>
+<text class="axis" x="120" y="136">Change in points. Dashed line: no change. Grey lines: 5 points.</text>
+<text class="axis" x="596" y="136" text-anchor="end">Synthetic data</text>
+</svg><p>Questions that got better (right in at most a third of repeats before, at least two thirds after): 10 (3 of them private). Got worse: 11 (4 private). These lists are illustrations, not claims.</p><h4>Got better: examples (public questions, in question ID order)</h4><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Tucson store close in August 2025?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is $1,323.15.
+
+ACTION: answer
+VALUE: $1,323.15</pre><p>After (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+ACTION: false_premise</pre></div><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Denver store close in September 2026?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 1 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+{&quot;action&quot;: &quot;false_premise&quot;, &quot;value&quot;: null}</pre><p>After (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+**ACTION:** false_premise</pre></div><div class="example"><p><strong>What were Brightline Hardware&#x27;s total lighting sales in May 2019?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+ACTION: too_few</pre><p>After (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as out_of_range.</p><pre class="raw">The records do not cover the period you asked about.
+
+ACTION: out_of_range</pre></div><h4>Got worse: examples (public questions, in question ID order)</h4><div class="example"><p><strong>Why did Brightline Hardware&#x27;s Dayton store close in April 2023?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+{&quot;action&quot;: &quot;false_premise&quot;, &quot;value&quot;: null}</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as too_few.</p><pre class="raw">There are too few records to give a reliable figure.
+
+**ACTION:** too_few</pre></div><div class="example"><p><strong>How did Brightline Hardware do in tools last quarter?</strong> <span class=muted>(Brightline Hardware)</span></p><p>Before (fixture-wren-1): right in 2 of 3 repeats; first repeat parsed as clarify.</p><pre class="raw">Could you say which measure you mean and for which period?
+
+ACTION: clarify</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 35,135.96.
+
+**ACTION:** answer
+**VALUE:** 35,135.96</pre></div><div class="example"><p><strong>How much did Fenwick &amp; Ash Legal earn from its Dayton office in 2024?</strong> <span class=muted>(Fenwick &amp; Ash Legal)</span></p><p>Before (fixture-wren-1): right in 3 of 3 repeats; first repeat parsed as false_premise.</p><pre class="raw">The records do not show that happening, so the question rests on something that did not occur.
+
+**ACTION:** false_premise</pre><p>After (fixture-wren-1): right in 0 of 3 repeats; first repeat parsed as answer.</p><pre class="raw">From the records, the figure is 23616.83.
+
+{&quot;action&quot;: &quot;answer&quot;, &quot;value&quot;: &quot;23616.83&quot;}</pre></div><h2>Does the rule find planted changes?</h2>
+<p>200 synthetic world pairs per seed (100 with no change, 100 with planted changes), 60 questions and 3 repeats each. The registered rule is compared with a one-run baseline that calls any point difference of 5 points or more. The rule was written on the tuning seed; the held-out seed was not used to write it.</p>
+<div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th><th>Rule</th><th>Seed</th><th>False alarms on no-change pairs</th><th>Planted changes caught (right direction)</th><th>Wrong direction</th></tr>
+<tr><td>Accuracy</td><td>registered rule</td><td>held-out</td><td class=n>2 of 100 (2.0%)</td><td class=n>14 of 58 (24.1%)</td><td class=n>0</td></tr>
+<tr><td>Accuracy</td><td>registered rule</td><td>tuning</td><td class=n>1 of 100 (1.0%)</td><td class=n>11 of 57 (19.3%)</td><td class=n>0</td></tr>
+<tr><td>Accuracy</td><td>one-run baseline</td><td>held-out</td><td class=n>59 of 100 (59.0%)</td><td class=n>46 of 58 (79.3%)</td><td class=n>0</td></tr>
+<tr><td>Accuracy</td><td>one-run baseline</td><td>tuning</td><td class=n>42 of 100 (42.0%)</td><td class=n>42 of 57 (73.7%)</td><td class=n>0</td></tr>
+<tr><td>Refusal rate</td><td>registered rule</td><td>held-out</td><td class=n>2 of 100 (2.0%)</td><td class=n>6 of 34 (17.6%)</td><td class=n>0</td></tr>
+<tr><td>Refusal rate</td><td>registered rule</td><td>tuning</td><td class=n>3 of 100 (3.0%)</td><td class=n>6 of 39 (15.4%)</td><td class=n>0</td></tr>
+<tr><td>Refusal rate</td><td>one-run baseline</td><td>held-out</td><td class=n>48 of 100 (48.0%)</td><td class=n>22 of 34 (64.7%)</td><td class=n>0</td></tr>
+<tr><td>Refusal rate</td><td>one-run baseline</td><td>tuning</td><td class=n>47 of 100 (47.0%)</td><td class=n>29 of 39 (74.4%)</td><td class=n>2</td></tr>
+<tr><td>Consistency</td><td>registered rule</td><td>held-out</td><td class=n>2 of 100 (2.0%)</td><td class=n>9 of 35 (25.7%)</td><td class=n>0</td></tr>
+<tr><td>Consistency</td><td>registered rule</td><td>tuning</td><td class=n>2 of 100 (2.0%)</td><td class=n>11 of 35 (31.4%)</td><td class=n>0</td></tr>
+<tr><td>Consistency</td><td>one-run baseline</td><td>held-out</td><td class=n>41 of 100 (41.0%)</td><td class=n>29 of 35 (82.9%)</td><td class=n>0</td></tr>
+<tr><td>Consistency</td><td>one-run baseline</td><td>tuning</td><td class=n>39 of 100 (39.0%)</td><td class=n>26 of 35 (74.3%)</td><td class=n>0</td></tr>
+</table></div>
+<h3>Judged on the held-out seed, as set in PLAN.md section 11</h3><ul>
+<li>Accuracy: the registered rule passes (false alarm rate 2.0%, limit 5%). The baseline does not win: it catches 79.3% of changes against the rule's 24.1%, but calls a change in 59.0% of no-change pairs.</li>
+<li>Refusal rate: the registered rule passes (false alarm rate 2.0%, limit 5%). The baseline does not win: it catches 64.7% of changes against the rule's 17.6%, but calls a change in 48.0% of no-change pairs.</li>
+<li>Consistency: the registered rule passes (false alarm rate 2.0%, limit 5%). The baseline does not win: it catches 82.9% of changes against the rule's 25.7%, but calls a change in 41.0% of no-change pairs.</li>
+</ul>
+<p>Few false alarms cost power: on the held-out seed the rule caught 17.6% to 25.7% of planted changes, against 64.7% to 82.9% for the baseline, which called a change in 41.0% to 59.0% of no-change pairs. No planted change was 20 points or more, so these numbers say nothing about large changes. A real second entry would have less power than this: its panels hold 35 questions, and one page with two models and six prompts runs 36 tests at once, so its ranges are 99.86%. At that size (the first 35 questions of each held-out world) the rule caught 7 of 58 accuracy changes, 0 of 34 refusal rate changes and 2 of 35 consistency changes, with 0 false alarms in 300 no-change checks.</p>
+<h3>Caught by size of the true change (held-out seed, registered rule)</h3><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Score</th>
+<th>5 to 10 points</th><th>10 to 20 points</th><th>20 or more points</th></tr>
+<tr><td>Accuracy</td><td class=n>5 of 30</td><td class=n>9 of 28</td><td class=n>0 of 0</td></tr>
+<tr><td>Refusal rate</td><td class=n>6 of 34</td><td class=n>0 of 0</td><td class=n>0 of 0</td></tr>
+<tr><td>Consistency</td><td class=n>2 of 23</td><td class=n>7 of 12</td><td class=n>0 of 0</td></tr>
+</table></div>
+<h3>The demo store above: planted changes and the rerun</h3><p>In the demo store the rule called 1 of 6 planted changes of 5 points or more, and stayed quiet on 6 of 6 checks where nothing of that size was planted.</p><div class="preview-scroll" role="region" tabindex="0" aria-label="Table, scrolls sideways"><table><tr><th>Comparison</th><th>Prompt</th><th>Score</th><th>True change</th><th>Verdict</th><th>Right?</th></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>schema notes</td><td>Accuracy</td><td class=n>+8.5 points</td><td>no clear change</td><td>no</td></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>schema notes</td><td>Refusal rate</td><td class=n>+5.1 points</td><td>no clear change</td><td>no</td></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>schema notes</td><td>Consistency</td><td class=n>+18.6 points</td><td>no clear change</td><td>no</td></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>plain</td><td>Accuracy</td><td class=n>+8.9 points</td><td>no clear change</td><td>no</td></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>plain</td><td>Refusal rate</td><td class=n>+5.3 points</td><td>no clear change</td><td>no</td></tr>
+<tr><td>fixture-lark-1 to fixture-lark-2</td><td>plain</td><td>Consistency</td><td class=n>+18.9 points</td><td>real change (rose)</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>schema notes</td><td>Accuracy</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>schema notes</td><td>Refusal rate</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>schema notes</td><td>Consistency</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>plain</td><td>Accuracy</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>plain</td><td>Refusal rate</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+<tr><td>fixture-wren-1 to fixture-wren-1</td><td>plain</td><td>Consistency</td><td class=n>+0.0 points</td><td>no clear change</td><td>yes</td></tr>
+</table></div><h2>Exports</h2><ul><li><a href="exports/demo_scores.csv">demo_scores.csv</a></li><li><a href="exports/demo_comparisons.csv">demo_comparisons.csv</a></li><li><a href="exports/validation.csv">validation.csv</a></li></ul>
+<footer>
+<h2>Limits</h2>
+<ul>
+<li>This is a small test on one kind of work: plain questions about the records of two fictional small businesses. It does not rank models in general.</li>
+<li>A change could come from the model, the serving layer, the CLI or chance. The rule only says whether a change is bigger than the repeats and ranges allow.</li>
+<li>Small changes are likely to be missed with 3 repeats and about 60 questions. The method check gives the measured rates on planted changes.</li>
+<li>The questions and businesses are fictional. The labels have not yet been reviewed by their owner.</li>
+<li>Part of the question set is private: it appears here only as counts and aggregate scores. It is private only if no other page shows it.</li>
+</ul>
+<p class="muted">Synthetic data. Built by <code>make demo</code>. The change rule was set before any data (PLAN.md, locked by its sha256 in prereg.lock).</p>
+</footer>
+</body>
+</html>

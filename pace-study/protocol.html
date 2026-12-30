@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Draft protocol | Pace Study | Synthetic data</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;
+color:#1a202c;line-height:1.5}
+header{background:#f7f3e8;border-bottom:1px solid #ddd;padding:10px 20px}
+header .tag{color:#9b2c2c;font-weight:bold}
+nav a{margin-right:14px;color:#2b6cb0;text-decoration:none}
+nav a.on{font-weight:bold;color:#1a202c}
+main{max-width:1000px;padding:10px 20px 40px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+th,td{border:1px solid #ddd;padding:3px 7px;text-align:right}
+th{background:#f4f4f4}
+td.l,th.l{text-align:left}
+.fail{color:#9b2c2c}
+.note{background:#fffbea;border-left:3px solid #d69e2e;padding:6px 10px;font-size:14px}
+.chart{max-width:100%;height:auto;margin:6px 0 14px}
+.hidden{color:#999}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body><header><div><b>Pace Study</b> <span class="tag">Synthetic data.</span> Every number comes from a simulated world with an invented effect. No real firms or people.</div><nav><a href="index.html">Summary</a> <a href="false-alarms.html">False alarms</a> <a href="power.html">Power</a> <a href="held-out.html">Held-out check</a> <a href="manager-view.html">Manager view</a> <a href="protocol.html" class=on>Draft protocol</a> <a href="method.html">Method and limits</a></nav></header><main><h1>Draft protocol</h1>
+<p class=note>Draft. Synthetic data. Not approved.</p><p><b>Draft. Synthetic data.</b> Draft for discussion. Not approved. Synthetic data behind every number.</p>
+<h2>1. Background</h2>
+<p>A limit on open work caps how many pieces of work a person may have started and not finished at once. Some teams use such limits to keep work flowing. This search (PRIOR_ART.md) found no trial of open-work limits with after-hours work as an outcome. The closest evidence is from workplace flexibility trials, which changed different things and measured different outcomes, so it is not cited here as evidence that a limit helps.</p>
+<h2>2. Objective</h2>
+<p>To estimate the effect of a limit of 3 open items per person on after-hours minutes per person-week, measured at the firm level, over 24 weeks.</p>
+<h2>3. Design</h2>
+<p>Staggered start with 24 firms. Firms are randomized into 4 waves of 6, 6, 6, 6 firms. Waves 1 to 3 start the limit in weeks 7, 13 and 19; wave 4 starts after week 24, so it serves as a comparison for the whole study and gets the limit when measurement ends.</p>
+<h2>4. Eligibility of firms and teams</h2>
+<p>Firms with at least 2 teams of knowledge workers who already log work in a tool that records start and finish times, and that can apply the limit to whole teams. Teams need at least 3 members at the start. People on leave for the whole study are not counted. Firms join as a unit; the firm is the unit of randomization.</p>
+<h2>5. Randomization</h2>
+<p>Assignment is drawn by a seeded script that the study team publishes before any firm starts. The seed, the script version and the list of firms are recorded in the study log. The draw is done once, after all firms have agreed to take part and before any baseline week ends. Firms are told their start week, not the start weeks of other firms.</p>
+<h2>6. The intervention</h2>
+<p>From its start week, every team in a firm caps open items at 3 per person. Teams keep their own tools and ways of working. The study team provides a one-page guide and a weekly check on whether the cap is in place. Firms in later waves, or comparison firms, continue as usual until their own start.</p>
+<h2>7. Primary outcome</h2>
+<p>The primary outcome is after-hours minutes per person-week: minutes of logged work outside 08:00 to 18:00 on weekdays, plus all minutes on weekends, taken from the firm&#x27;s own work-logging tool. It is collected only for people who give written consent, and only as weekly totals. The firm-week mean over people present that week is the unit of analysis. Open items per person-week are recorded as the check on whether the limit was followed.</p>
+<h2>8. Secondary survey items</h2>
+<p>These items were written for this project. None is taken from a published instrument.</p>
+<ul>
+<li><b>S1.</b> In the past 7 days, on how many weekday evenings did you do work for your job after 18:00? Answers: 0; 1; 2; 3; 4; 5.</li>
+<li><b>S2.</b> In the past 7 days, on how many weekend days did you do work for your job? Answers: 0; 1; 2.</li>
+<li><b>S3.</b> In the past 7 days, how often did you have more pieces of work started than you could move forward? Answers: Never; On 1 or 2 days; On 3 or 4 days; Every working day.</li>
+<li><b>S4.</b> In the past 7 days, how easy was it to finish one piece of work before picking up the next? Answers: Very hard; Hard; Neither hard nor easy; Easy; Very easy.</li>
+<li><b>S5.</b> In the past 7 days, did a cap on open work stop you from starting something that was urgent? Answers: Yes; No; There was no cap on my team.</li>
+<li><b>S6.</b> In the past 7 days, did a cap on open work make it harder to help a colleague? Answers: Yes; No; There was no cap on my team.</li>
+</ul>
+<h2>9. Privacy and the manager view</h2>
+<p>Managers see team totals only, through a view with these rules: groups of at least 5 people frozen at the start of each 8-week period, no overlapping groups, a total shown only when at least 5 members are present, at least 3 have a value above zero, no one person has more than half of it and the total is not at a bound of its measure, and no filters or person rows. A total is also withheld if an outsider who knows how many were present, or a member who knows only their own value, could work out a member&#x27;s value from it, whether over the values the measure can really take or under a belief that no one holds more than 3 open items once the limit starts. That belief is wrong for teams that do not comply, but a manager may still act on it. A small share of totals is withheld at random, picked by name and never by value, so that a hidden total does not always mean one near a bound. Every released total is kept in a release ledger; a later build withholds any total that earlier releases contradict, under any group name, or that would single one person out, and shows it as &quot;corrected later, withheld&quot;. The ledger&#x27;s members are salted hashes kept only on the machine that builds the view, and a build stops if the ledger is missing or rolled back. The view does not stop an insider: anyone who knows the values of all but one of the people present in a released total can work out the last one, and their own value counts, so a member of a group with 5 present needs only 3 colleagues&#x27; values. Only added noise would stop that. The rule that at least 3 values be above zero limits how many easy-to-know zeros a group can hold.</p>
+<h2>10. Sample size</h2>
+<p>With 24 firms, the simulated power to detect a cut of 20 minutes per person-week at full strength is 0.91 (Monte Carlo SE about 0.009), from 1,000 planning-model runs fitted to a 12-firm, 8-week synthetic pilot. The smallest cut with 80 percent power is about 18 minutes.</p>
+<p>This number is fragile. The pilot cannot pin down the firm-week noise. With the spread of firm-week shocks (sd_fw, minutes) set to the ends of its bootstrap range (6.04 to 33.05), power runs from 0.45 to 0.99. A real pilot should be large enough to narrow it before the number of firms is fixed.</p>
+<p>This is a tie-break, not a clear win: at 24 firms, before and after with comparison firms with the cr1 test (0.86); before and after with comparison firms with the ri test (0.87); staggered start with the cr1 test (0.88) also reach 80 percent, and the rule picks the highest power.</p>
+<p>Two separate things sit behind the 24. First, the grid is coarse: the next size down, 16 firms, has power 0.753, and a straight line between the two grid points crosses 0.80 at about 18 firms under the fitted model. No size between 16 and 24 was simulated or put through the false-alarm check, so that is a guide, not a result. Second, the pilot is small: with the spread of firm-week shocks (sd_fw, minutes) at the ends of its bootstrap range, power at 24 firms runs from 0.45 to 0.99. The first reason says fewer firms might do; the second says more might be needed, since at the low end 24 firms would give power well under 0.80.</p>
+<p>Read exactly as PLAN.md was written, before the redrawn-calendar check of DEVIATIONS.md entry 4, the gate would have recommended before and after, 8 firms, cluster-robust test (CR1, t with G - 1 df), with power 0.865. The plan&#x27;s own held-out check would have withdrawn every such cell: on the held-out seed its person-level false-alarm rates run from 0.449 at 4 firms to 0.998 at 16. Recomputed without the withdrawn cells, the plan&#x27;s answer is staggered start, 24 firms, randomization test, with power 0.911, the same as above.</p>
+<p>On a held-out synthetic world, the realized power of this design was 0.65 against a predicted 0.47 for an effect of 12.53 minutes, outside the 0.10 the plan allowed, so the power prediction failed there. The closed form of Hussey and Hughes predicted 0.98.</p>
+<p>The turnover drift (DEVIATIONS.md entry 3) was added after the tuning look. On the held-out world the check fails without it and fails with it. The registered verdict stands. Realized power has a Monte Carlo SE of about 0.015, so these margins are small. Without the drift the recommendation does not change: staggered start with the randomization test reaches 0.932 at 24 firms and 0.797 at 16, still under 0.80, on the tuning pilot. That margin, 0.003 under 0.80, is inside the Monte Carlo SE of about 0.013, so the pick is the same on this run but the question is not settled.</p>
+<h2>11. Analysis plan</h2>
+<p>The effect is estimated by an imputation estimator (firm and week effects fitted on untreated firm-weeks only), with every firm weighted equally. The primary test is the randomization test, two-sided at 0.05. In the synthetic false-alarm check its false-alarm rate was 0.046 over 4,000 person-level runs, 0.057 with the calendar redrawn, and 0.053 over 4,000 planning-model runs. The naive test with the same design had a rate of 0.211, so it is not used.</p>
+<h2>12. Limits and ethics</h2>
+<ul>
+<li>Every number here comes from a synthetic world with an invented effect. It says how big a study would need to be if real firms behaved like the synthetic ones.</li>
+<li>The planning model gives every firm the same effect. Real effects will vary.</li>
+<li>Randomization inference assumes firms really are assigned at random. Its interval assumes a constant effect.</li>
+<li>No firm or person may be approached until a research ethics committee has approved a final protocol. This draft is a planning document built on a synthetic world.</li>
+</ul>
+</main></body></html>

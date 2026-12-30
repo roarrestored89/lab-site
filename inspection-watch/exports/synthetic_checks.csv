@@ -1,0 +1,13 @@
+world,role,check,what_it_tests,result,detail,label,world
+registered,registered world (128-bit seed),SY1,Collapse counts match the planted counts,pass,"33,112 inspections, 55 placeholder rows, 252 repeated rows",Synthetic data,registered and dev worlds
+registered,registered world (128-bit seed),SY2,As-of test catches a feature built from the leak column,fail,leak column kept out of the database: yes; as-of test catches the leak column: no; catches the target's own score: yes (DEVIATIONS.md V4),Synthetic data,registered and dev worlds
+registered,registered world (128-bit seed),SY3,Published copy against the full population,reported,"M minus B1: -1.05 published, -1.08 full; M MAE 7.16 published, 7.30 full",Synthetic data,registered and dev worlds
+registered,registered world (128-bit seed),SY4,Distance from the best possible prediction,reported,true expected score MAE 6.33; M 7.16; R0 7.72; B1 8.21,Synthetic data,registered and dev worlds
+registered,registered world (128-bit seed),SY5a,At most 5 percent of null NTAs flagged,fail,"registered reading 37.2%; relative reading 4.7% (pass); under the plan's seed, replaced after its results were seen, the relative reading failed (DEVIATIONS.md V21)",Synthetic data,registered and dev worlds
+registered,registered world (128-bit seed),SY5b,At least 2 of 3 planted NTAs flagged,pass,registered reading 3 of 3; relative reading 3 of 3,Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY1,Collapse counts match the planted counts,pass,"33,665 inspections, 77 placeholder rows, 271 repeated rows",Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY2,As-of test catches a feature built from the leak column,fail,leak column kept out of the database: yes; as-of test catches the leak column: no; catches the target's own score: yes (DEVIATIONS.md V4),Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY3,Published copy against the full population,reported,"M minus B1: -1.05 published, -1.06 full; M MAE 7.35 published, 7.46 full",Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY4,Distance from the best possible prediction,reported,true expected score MAE 6.45; M 7.35; R0 7.88; B1 8.40,Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY5a,At most 5 percent of null NTAs flagged,fail,registered reading 53.5%; relative reading 11.6% (fail),Synthetic data,registered and dev worlds
+dev,development world (seed 101),SY5b,At least 2 of 3 planted NTAs flagged,pass,registered reading 3 of 3; relative reading 3 of 3,Synthetic data,registered and dev worlds

@@ -1,0 +1,19 @@
+data_label,seed,score,rule,false_alarms,n_null,detected,n_changed,wrong_direction
+Synthetic data,heldout,accuracy,rule,2,100,14,58,0
+Synthetic data,heldout,accuracy,baseline,59,100,46,58,0
+Synthetic data,heldout,accuracy,rule_35q_k36,0,100,7,58,0
+Synthetic data,heldout,refusal_rate,rule,2,100,6,34,0
+Synthetic data,heldout,refusal_rate,baseline,48,100,22,34,0
+Synthetic data,heldout,refusal_rate,rule_35q_k36,0,100,0,34,0
+Synthetic data,heldout,consistency,rule,2,100,9,35,0
+Synthetic data,heldout,consistency,baseline,41,100,29,35,0
+Synthetic data,heldout,consistency,rule_35q_k36,0,100,2,35,0
+Synthetic data,tuning,accuracy,rule,1,100,11,57,0
+Synthetic data,tuning,accuracy,baseline,42,100,42,57,0
+Synthetic data,tuning,accuracy,rule_35q_k36,0,100,3,57,0
+Synthetic data,tuning,refusal_rate,rule,3,100,6,39,0
+Synthetic data,tuning,refusal_rate,baseline,47,100,29,39,2
+Synthetic data,tuning,refusal_rate,rule_35q_k36,0,100,3,39,0
+Synthetic data,tuning,consistency,rule,2,100,11,35,0
+Synthetic data,tuning,consistency,baseline,39,100,26,35,0
+Synthetic data,tuning,consistency,rule_35q_k36,0,100,3,35,0

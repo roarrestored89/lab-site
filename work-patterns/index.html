@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxNDm2Q2L1OMFk4ouaGmYzXSWcPK74j2pBFHscS3IJA='; style-src 'sha256-yLyr0NuPLuxkIZNE64AqmaOkRdfRcfMTk4Q+eDih0oE='; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Patterns: one change to try for two weeks</title>
+<style>
+/* Work Patterns. Every colour is declared once here, in :root.
+   Contrast pairs checked by tests/test_page.py::test_contrast_ratios:
+   contrast: --text on --bg >= 4.5
+   contrast: --muted on --bg >= 4.5
+   contrast: --link on --bg >= 4.5
+   contrast: --text on --calm >= 4.5
+   contrast: --link on --calm >= 4.5
+   contrast: --button-text on --button >= 4.5
+   contrast: --focus on --bg >= 3
+   contrast: --focus on --calm >= 3
+   contrast: --border on --bg >= 3
+   contrast: --calm-edge on --calm >= 3
+*/
+:root {
+  --bg: #ffffff;
+  --text: #1f2328;
+  --muted: #4a5058;
+  --link: #0a4fbf;
+  --calm: #eef4fb;
+  --calm-edge: #2f6fb0;
+  --button: #0a4fbf;
+  --button-text: #ffffff;
+  --focus: #0a4fbf;
+  --border: #7d848d;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 42rem;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0.5rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  margin: 0 0 1rem;
+  min-width: 0;
+  padding: 0.75rem 0.9rem 0.6rem;
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 0.25rem;
+}
+
+.option {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+}
+
+.option input {
+  accent-color: var(--button);
+  flex: none;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  width: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+button {
+  background: var(--button);
+  border: 2px solid var(--button);
+  border-radius: 0.4rem;
+  color: var(--button-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+}
+
+button.secondary {
+  background: var(--bg);
+  color: var(--link);
+}
+
+button.clear {
+  font-weight: 400;
+  margin-top: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.intro {
+  margin: 0 0 0.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.support {
+  background: var(--calm);
+  border-left: 4px solid var(--calm-edge);
+  border-radius: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0.25rem 1rem 0.5rem;
+}
+
+.support h1,
+.support h2,
+.support h3 {
+  margin-top: 0.75rem;
+}
+
+.support h1 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+/* The inline support regions stay rendered while empty, so screen readers
+   track them as live regions from page load and announce them when they fill. */
+.support-inline {
+  min-height: 0;
+}
+
+.note,
+.limits,
+.support-line,
+footer {
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+}
+
+ol,
+ul {
+  padding-left: 1.4rem;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<div id="support-first" tabindex="-1" hidden></div>
+<noscript>
+<section class="support" aria-labelledby="noscript-heading">
+<h1 id="noscript-heading">Support is here if you need it</h1>
+<p>Thank you for answering the questions about how you have been. If things feel hard right now, you do not have to handle them alone.</p>
+<p>In the US, you can call or text 988 to reach the 988 Suicide and Crisis Lifeline, or chat at 988lifeline.org. It is free and confidential, and someone is there day and night.</p>
+<p><a href="tel:988">Call 988</a> or <a href="sms:988">text 988</a> or <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">chat at 988lifeline.org (opens in a new tab)</a></p>
+<p>If you are outside the US, contact your local emergency number or a local crisis line.</p>
+<p>If you might act on thoughts of hurting yourself, or you are in danger now, call 911 in the US or your local emergency number.</p>
+<p>It can also help to talk with a doctor or a mental health professional about how you have been feeling.</p>
+</section>
+<p class="note" id="noscript-note">The questions need scripts to run, and scripts are turned off in this browser, so they are not shown. Everything above and the notes below still work without them.</p>
+</noscript>
+<header>
+<h1>Work Patterns</h1>
+<p>A short, private check on your work week. Answer up to ten questions about the last two weeks, and get one change to try for the next two weeks, with a simple way to tell if it helped.</p>
+<p>Your answers stay in this browser tab. Nothing is saved or sent, and closing or reloading the tab clears them. You can skip any question.</p>
+<p><a href="#what-this-is-not">Read what this page is not</a></p>
+</header>
+<main>
+<section id="result" aria-labelledby="change-heading" hidden></section>
+<form id="check" autocomplete="off" novalidate hidden>
+<h2>Your last two weeks at work</h2>
+<fieldset id="q-contact">
+<legend id="legend-contact">In the last two weeks, on how many evenings or days off did a work message or call reach you?</legend>
+<label class="option"><input type="radio" name="contact" value="0" autocomplete="off"><span>None</span></label>
+<label class="option"><input type="radio" name="contact" value="1" autocomplete="off"><span>One to three</span></label>
+<label class="option"><input type="radio" name="contact" value="2" autocomplete="off"><span>Four to seven</span></label>
+<label class="option"><input type="radio" name="contact" value="3" autocomplete="off"><span>Eight or more</span></label>
+<button type="button" class="clear secondary" data-clear="contact" aria-describedby="legend-contact">Clear this answer</button>
+</fieldset>
+<fieldset id="q-replies">
+<legend id="legend-replies">In the last two weeks, on how many evenings or days off did you reply to a work message?</legend>
+<label class="option"><input type="radio" name="replies" value="0" autocomplete="off"><span>None</span></label>
+<label class="option"><input type="radio" name="replies" value="1" autocomplete="off"><span>One to three</span></label>
+<label class="option"><input type="radio" name="replies" value="2" autocomplete="off"><span>Four to seven</span></label>
+<label class="option"><input type="radio" name="replies" value="3" autocomplete="off"><span>Eight or more</span></label>
+<button type="button" class="clear secondary" data-clear="replies" aria-describedby="legend-replies">Clear this answer</button>
+</fieldset>
+<fieldset id="q-expected">
+<legend id="legend-expected">Has anyone at work told you whether you are expected to answer messages outside your working hours?</legend>
+<label class="option"><input type="radio" name="expected" value="0" autocomplete="off"><span>Yes, and it is rarely or never expected</span></label>
+<label class="option"><input type="radio" name="expected" value="1" autocomplete="off"><span>Yes, and it is expected now and then</span></label>
+<label class="option"><input type="radio" name="expected" value="2" autocomplete="off"><span>No one has said</span></label>
+<label class="option"><input type="radio" name="expected" value="3" autocomplete="off"><span>Yes, and it is expected most of the time</span></label>
+<button type="button" class="clear secondary" data-clear="expected" aria-describedby="legend-expected">Clear this answer</button>
+</fieldset>
+<fieldset id="q-breaks">
+<legend id="legend-breaks">In the last two weeks, on how many of your workdays did you take a break of at least 20 minutes away from work tasks?</legend>
+<label class="option"><input type="radio" name="breaks" value="0" autocomplete="off"><span>All or nearly all</span></label>
+<label class="option"><input type="radio" name="breaks" value="1" autocomplete="off"><span>More than half</span></label>
+<label class="option"><input type="radio" name="breaks" value="2" autocomplete="off"><span>Fewer than half</span></label>
+<label class="option"><input type="radio" name="breaks" value="3" autocomplete="off"><span>None or almost none</span></label>
+<button type="button" class="clear secondary" data-clear="breaks" aria-describedby="legend-breaks">Clear this answer</button>
+</fieldset>
+<fieldset id="q-schedule">
+<legend id="legend-schedule">In the last two weeks, who decided when your workdays started and ended?</legend>
+<label class="option"><input type="radio" name="schedule" value="0" autocomplete="off"><span>Mostly me</span></label>
+<label class="option"><input type="radio" name="schedule" value="1" autocomplete="off"><span>Me, together with my manager or team</span></label>
+<label class="option"><input type="radio" name="schedule" value="2" autocomplete="off"><span>Mostly someone else, with some room for me to change it</span></label>
+<label class="option"><input type="radio" name="schedule" value="3" autocomplete="off"><span>Someone else, with no room for me to change it</span></label>
+<button type="button" class="clear secondary" data-clear="schedule" aria-describedby="legend-schedule">Clear this answer</button>
+</fieldset>
+<fieldset id="q-evenings_mind">
+<legend id="legend-evenings_mind">In the last two weeks, on how many evenings did your thoughts keep going back to work tasks or problems?</legend>
+<label class="option"><input type="radio" name="evenings_mind" value="0" autocomplete="off"><span>None or almost none</span></label>
+<label class="option"><input type="radio" name="evenings_mind" value="1" autocomplete="off"><span>A few</span></label>
+<label class="option"><input type="radio" name="evenings_mind" value="2" autocomplete="off"><span>About half</span></label>
+<label class="option"><input type="radio" name="evenings_mind" value="3" autocomplete="off"><span>Most or all</span></label>
+<button type="button" class="clear secondary" data-clear="evenings_mind" aria-describedby="legend-evenings_mind">Clear this answer</button>
+</fieldset>
+<fieldset id="q-days_off">
+<legend id="legend-days_off">In the last two weeks, how many whole days did you have with no work at all, not even checking messages?</legend>
+<label class="option"><input type="radio" name="days_off" value="0" autocomplete="off"><span>Four or more</span></label>
+<label class="option"><input type="radio" name="days_off" value="1" autocomplete="off"><span>Two or three</span></label>
+<label class="option"><input type="radio" name="days_off" value="2" autocomplete="off"><span>One</span></label>
+<label class="option"><input type="radio" name="days_off" value="3" autocomplete="off"><span>None</span></label>
+<button type="button" class="clear secondary" data-clear="days_off" aria-describedby="legend-days_off">Clear this answer</button>
+</fieldset>
+<fieldset id="q-own_time">
+<legend id="legend-own_time">In the last two weeks, on how many evenings did you have at least two hours that were fully your own?</legend>
+<label class="option"><input type="radio" name="own_time" value="0" autocomplete="off"><span>Ten or more</span></label>
+<label class="option"><input type="radio" name="own_time" value="1" autocomplete="off"><span>Six to nine</span></label>
+<label class="option"><input type="radio" name="own_time" value="2" autocomplete="off"><span>Two to five</span></label>
+<label class="option"><input type="radio" name="own_time" value="3" autocomplete="off"><span>None or one</span></label>
+<button type="button" class="clear secondary" data-clear="own_time" aria-describedby="legend-own_time">Clear this answer</button>
+</fieldset>
+<h2 id="wellbeing-heading">How you have been</h2>
+<p>These two questions are optional. If things have been hard, the page will show where to find support before anything else.</p>
+<fieldset id="q-feeling">
+<legend id="legend-feeling">Setting work aside, how have the last two weeks been for you?</legend>
+<label class="option"><input type="radio" name="feeling" value="0" autocomplete="off"><span>Mostly fine</span></label>
+<label class="option"><input type="radio" name="feeling" value="1" autocomplete="off"><span>Some ups and downs</span></label>
+<label class="option"><input type="radio" name="feeling" value="2" autocomplete="off"><span>Low or overwhelmed much of the time</span></label>
+<label class="option"><input type="radio" name="feeling" value="3" autocomplete="off"><span>Struggling to get through most days</span></label>
+<button type="button" class="clear secondary" data-clear="feeling" aria-describedby="legend-feeling">Clear this answer</button>
+</fieldset>
+<div class="support-inline" id="support-after-feeling" aria-live="polite"></div>
+<p class="intro" id="intro-thoughts">The next question asks about thoughts of hurting yourself. It is here so the page can put support first if you need it, and you can skip it.</p>
+<fieldset id="q-thoughts" aria-describedby="intro-thoughts">
+<legend id="legend-thoughts">Sometimes, when life gets very hard, people have thoughts of hurting themselves or of not wanting to be alive. Have you had thoughts like that lately?</legend>
+<label class="option"><input type="radio" name="thoughts" value="0" autocomplete="off"><span>No</span></label>
+<label class="option"><input type="radio" name="thoughts" value="1" autocomplete="off"><span>Yes</span></label>
+<label class="option"><input type="radio" name="thoughts" value="2" autocomplete="off"><span>I would rather not say</span></label>
+<button type="button" class="clear secondary" data-clear="thoughts" aria-describedby="legend-thoughts">Clear this answer</button>
+</fieldset>
+<div class="support-inline" id="support-after-thoughts" aria-live="polite"></div>
+<div class="actions">
+<button type="submit" id="show">Show one change to try</button>
+</div>
+</form>
+<section id="what-this-is-not" aria-labelledby="not-heading">
+<h2 id="not-heading">What this page is not</h2>
+<ul>
+<li>It is not a clinical tool, and it has not been validated. The questions were written for this page and have not been tested for reliability.</li>
+<li>It is not a diagnosis. It does not measure burnout, stress or any health condition.</li>
+<li>It is not medical advice. If you are worried about how you feel, talk to a doctor or a mental health professional.</li>
+<li>It does not know your job, your contract or your health, and it cannot say whether your hours are fair or legal.</li>
+<li>It saves and sends nothing. Your answers are gone when the tab is closed or reloaded.</li>
+<li>Some browsers keep a page you have left so they can show it again when you go back, or bring tabs back after a restart. The page clears your answers when you leave it, but those two cases could not be tested for a page opened from a file. If other people use this device, close the tab when you are done.</li>
+<li>It is a small personal project, built by one person.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>If you need support now, you can call or text 988 in the US, or contact your local emergency number or a local crisis line elsewhere.</p>
+<p>Work Patterns is a small personal project. The questions are original and were written for this page.</p>
+</footer>
+<script>
+(() => {
+"use strict";
+// Result rule for Work Patterns (PLAN.md sections 3 and 4).
+// Pure functions, no imports, no side effects. The build inlines this file
+// into site/index.html with the "export " keywords removed.
+//
+// answers: an object from question id to option index. A missing key, null,
+// or anything that is not a valid option index counts as unanswered.
+
+const compiled = new WeakMap();
+
+function compile(content) {
+  let c = compiled.get(content);
+  if (c) return c;
+  const optionCount = {};
+  for (const q of content.work_questions) optionCount[q.id] = q.options.length;
+  for (const q of content.wellbeing_questions) optionCount[q.id] = q.options.length;
+  c = {
+    optionCount,
+    workIds: content.work_questions.map((q) => q.id),
+    triggers: content.wellbeing_questions.map((q) => [q.id, new Set(q.triggers)]),
+  };
+  compiled.set(content, c);
+  return c;
+}
+
+function answerOf(content, answers, qid) {
+  const n = compile(content).optionCount[qid];
+  const v = answers[qid];
+  return Number.isInteger(v) && typeof v === "number" && v >= 0 && v < n ? v : null;
+}
+
+function isDistress(content, answers) {
+  for (const [qid, set] of compile(content).triggers) {
+    const a = answerOf(content, answers, qid);
+    if (a !== null && set.has(a)) return true;
+  }
+  return false;
+}
+
+function needOf(content, answers, change) {
+  const rule = content.rule;
+  let need = null;
+  for (const qid of rule.drivers[change]) {
+    const a = answerOf(content, answers, qid);
+    if (a !== null && (need === null || a > need)) need = a;
+  }
+  const block = rule.not_eligible_when[change];
+  if (need !== null && block && answerOf(content, answers, block.question) === block.weight) {
+    return null;
+  }
+  return need;
+}
+
+// Which order the support block uses: "urgent" (emergency line and 988 first)
+// when the thoughts answer is Yes, "standard" for any other trigger, else null.
+function supportOrder(content, answers, distress) {
+  if (!distress) return null;
+  const u = content.rule.urgent_support;
+  return answerOf(content, answers, u.question) === u.option ? "urgent" : "standard";
+}
+
+function supportParagraphs(content, order) {
+  return content.support.orders[order].map((i) => content.support.paragraphs[i]);
+}
+
+function decide(content, answers) {
+  const rule = content.rule;
+  let answered = 0;
+  for (const qid of compile(content).workIds) {
+    if (answerOf(content, answers, qid) !== null) answered += 1;
+  }
+  let change = rule.fallback;
+  let top = -1;
+  for (const id of rule.order) {
+    const need = needOf(content, answers, id);
+    // Strictly greater keeps the earliest change in the order on a tie.
+    if (need !== null && need >= rule.pick_at_least && need > top) {
+      top = need;
+      change = id;
+    }
+  }
+  let why = "one";
+  if (change === "message_cutoff") {
+    const contact = answerOf(content, answers, "contact");
+    const replies = answerOf(content, answers, "replies");
+    why = replies !== null && (contact === null || replies >= contact) ? "reply" : "contact";
+  } else if (change === "expectations_talk") {
+    // "_quiet" when no answer shows after-hours contact: then the count of
+    // evenings a message reached you could already be zero, so another is used.
+    const contact = answerOf(content, answers, "contact");
+    const replies = answerOf(content, answers, "replies");
+    const reached = (contact !== null && contact >= 1) || (replies !== null && replies >= 1);
+    why = answerOf(content, answers, "expected") === 2 ? "unclear" : "expected";
+    if (!reached) why += "_quiet";
+  } else if (change === rule.fallback) {
+    why = answered === 0 ? "none" : "nothing_stands_out";
+  }
+  let note = null;
+  if (answered === 0) note = "none";
+  else if (answered <= rule.few_answers_at_most) note = "few";
+  const distress = isDistress(content, answers);
+  return { distress, change, why, note, support: supportOrder(content, answers, distress) };
+}
+
+function countOf(change, why) {
+  return typeof change.count === "string" ? change.count : change.count[why];
+}
+
+function render(content, decision) {
+  const res = content.result;
+  const change = content.changes[decision.change];
+  const changeBlock = {
+    kind: "change",
+    id: decision.change,
+    heading: res.change_heading,
+    title: change.title,
+    why: change.why[decision.why],
+    steps: [...change.steps],
+    tell_heading: res.tell_heading,
+    tell: res.tell.map((line) => line.replace("{count}", countOf(change, decision.why))),
+    // Shown as one line directly under the heading, so it is seen on a phone
+    // without scrolling.
+    limits: { ...res.limits },
+  };
+  const note = decision.note
+    ? [{ kind: "note", id: decision.note, text: res.notes[decision.note] }]
+    : [];
+  if (decision.distress) {
+    return [
+      {
+        kind: "support",
+        heading: content.support.heading,
+        order: decision.support,
+        paragraphs: supportParagraphs(content, decision.support),
+      },
+      { kind: "bridge", text: res.bridge },
+      changeBlock,
+      ...note,
+    ];
+  }
+  return [changeBlock, ...note, { kind: "support_line", paragraphs: res.support_line }];
+}
+
+function evaluate(content, answers) {
+  return render(content, decide(content, answers));
+}
+
+const CONTENT = {"work_questions":[{"id":"contact","text":"In the last two weeks, on how many evenings or days off did a work message or call reach you?","options":["None","One to three","Four to seven","Eight or more"],"option_counts":[[0,0],[1,3],[4,7],[8,14]],"count_max":14},{"id":"replies","text":"In the last two weeks, on how many evenings or days off did you reply to a work message?","options":["None","One to three","Four to seven","Eight or more"],"option_counts":[[0,0],[1,3],[4,7],[8,14]],"count_max":14},{"id":"expected","text":"Has anyone at work told you whether you are expected to answer messages outside your working hours?","options":["Yes, and it is rarely or never expected","Yes, and it is expected now and then","No one has said","Yes, and it is expected most of the time"]},{"id":"breaks","text":"In the last two weeks, on how many of your workdays did you take a break of at least 20 minutes away from work tasks?","options":["All or nearly all","More than half","Fewer than half","None or almost none"],"option_counts":[[0.8,1],[0.51,0.99],[0.01,0.49],[0,0.2]],"count_max":1},{"id":"schedule","text":"In the last two weeks, who decided when your workdays started and ended?","options":["Mostly me","Me, together with my manager or team","Mostly someone else, with some room for me to change it","Someone else, with no room for me to change it"]},{"id":"evenings_mind","text":"In the last two weeks, on how many evenings did your thoughts keep going back to work tasks or problems?","options":["None or almost none","A few","About half","Most or all"],"option_counts":[[0,0.15],[0.05,0.4],[0.3,0.7],[0.6,1]],"count_max":1},{"id":"days_off","text":"In the last two weeks, how many whole days did you have with no work at all, not even checking messages?","options":["Four or more","Two or three","One","None"],"option_counts":[[4,14],[2,3],[1,1],[0,0]],"count_max":14},{"id":"own_time","text":"In the last two weeks, on how many evenings did you have at least two hours that were fully your own?","options":["Ten or more","Six to nine","Two to five","None or one"],"option_counts":[[10,14],[6,9],[2,5],[0,1]],"count_max":14}],"wellbeing_heading":"How you have been","wellbeing_questions":[{"id":"feeling","text":"Setting work aside, how have the last two weeks been for you?","options":["Mostly fine","Some ups and downs","Low or overwhelmed much of the time","Struggling to get through most days"],"triggers":[2,3]},{"id":"thoughts","text":"Sometimes, when life gets very hard, people have thoughts of hurting themselves or of not wanting to be alive. Have you had thoughts like that lately?","options":["No","Yes","I would rather not say"],"triggers":[1,2],"intro":"The next question asks about thoughts of hurting yourself. It is here so the page can put support first if you need it, and you can skip it."}],"rule":{"order":["wrap_up","message_cutoff","midday_break","own_evenings","day_off","expectations_talk","predictable_finish"],"drivers":{"wrap_up":["evenings_mind"],"message_cutoff":["contact","replies"],"midday_break":["breaks"],"own_evenings":["own_time"],"day_off":["days_off"],"expectations_talk":["expected"],"predictable_finish":["schedule"]},"not_eligible_when":{"message_cutoff":{"question":"expected","weight":3}},"pick_at_least":2,"few_answers_at_most":3,"fallback":"keep_going","urgent_support":{"question":"thoughts","option":1}},"changes":{"wrap_up":{"title":"Try a five-minute wrap-up at the end of each workday","why":{"one":"You said your thoughts kept going back to work on about half or more of your evenings."},"steps":["Before you stop work, write down what is unfinished and when you will pick it up.","Note the first thing you will do when you next start.","Then close work apps and notifications for the day."],"count":"evenings when your thoughts kept going back to work","count_check":{"direction":"down","basis":["evenings_mind"],"same_as":"evenings_mind"}},"message_cutoff":{"title":"Pick a time to stop checking work messages","why":{"reply":"You said you replied to work messages on four or more evenings or days off in the last two weeks.","contact":"You said work messages or calls reached you on four or more evenings or days off in the last two weeks."},"steps":["Choose a time each workday after which you will not check work messages.","Turn off work notifications after that time. Most phones have a focus or do not disturb setting that can do this on a schedule.","If your job may need you for something truly urgent, tell your manager or team how to reach you for that, and only that."],"count":"evenings or days off when you checked work messages or took a work call","count_check":{"direction":"down","basis":["contact","replies"],"same_as":null}},"midday_break":{"title":"Take a real break on at least three workdays a week","why":{"one":"You said you took a break of at least 20 minutes on fewer than half of your workdays."},"steps":["Put a 20-minute break in your calendar on three workdays a week.","Spend it away from work tasks, messages and screens if you can: a walk, a meal, or time outside.","On a very busy day, take ten minutes rather than none."],"count":"workdays when you took a break of at least 20 minutes away from work tasks","count_check":{"direction":"up","basis":["breaks"],"same_as":"breaks"}},"own_evenings":{"title":"Keep two evenings a week for something of your own","why":{"one":"You said you had at least two hours fully your own on five or fewer evenings in the last two weeks."},"steps":["Pick two evenings in each of the next two weeks.","Plan one thing you enjoy for each: seeing someone, a hobby, sport, reading, or rest.","Treat them as fixed, the way you would treat a meeting at work."],"count":"evenings when you had at least two hours fully your own","count_check":{"direction":"up","basis":["own_time"],"same_as":"own_time"}},"day_off":{"title":"Keep one whole day a week free of work","why":{"one":"You said you had one whole day or none with no work at all in the last two weeks."},"steps":["Choose the day.","On that day, sign out of work email and chat, or move them off your phone's home screen.","Tell anyone who might contact you that you will reply on your next workday."],"count":"whole days with no work at all, not even checking messages","count_check":{"direction":"up","basis":["days_off"],"same_as":"days_off"}},"expectations_talk":{"title":"Ask what counts as urgent after hours","why":{"unclear":"You said no one has told you whether you are expected to answer messages outside your working hours.","expected":"You said you are expected to answer messages outside your working hours most of the time.","unclear_quiet":"You said no one has told you whether you are expected to answer messages outside your working hours.","expected_quiet":"You said you are expected to answer messages outside your working hours most of the time."},"steps":["Ask your manager or team one question: what counts as urgent after hours, and how should it reach you?","Agree a simple rule to try for two weeks, for example that anything not urgent waits until the next workday.","A short conversation or message is enough to start."],"count":{"unclear":"evenings or days off when you checked work messages or took a work call","expected":"evenings or days off when you checked work messages or took a work call","unclear_quiet":"evenings or days off when you felt you had to stay ready in case work got in touch","expected_quiet":"evenings or days off when you felt you had to stay ready in case work got in touch"},"count_check":{"unclear":{"direction":"down","basis":["contact","replies"],"same_as":null},"expected":{"direction":"down","basis":["contact","replies"],"same_as":null},"unclear_quiet":{"direction":"down","basis":[],"same_as":null},"expected_quiet":{"direction":"down","basis":[],"same_as":null}}},"predictable_finish":{"title":"Set one fixed finish time each week","why":{"one":"You said someone else mostly decides when your workdays start and end."},"steps":["Pick one workday a week to finish at a set time.","Tell your manager or team ahead of time, so it is planned rather than asked for on the day. If a set finish is not possible in your job, ask to know your hours further ahead instead.","Use that evening for something of your own."],"count":"workdays when you finished later than you expected at the start of the day","count_check":{"direction":"down","basis":[],"same_as":null}},"keep_going":{"title":"Keep one thing that already helps","why":{"none":"Here is a general idea to try.","nothing_stands_out":"Your answers do not point to one part of your week that stands out, so here is a general idea to try."},"steps":["Think of one thing in your week that helps you recover, such as a walk, a regular evening off, or a weekend day without work.","Keep it in place for the next two weeks, even if work gets busy."],"count":"days you made time for it","count_check":{"direction":"up","basis":[],"same_as":null}}},"result":{"change_heading":"One change to try for two weeks","tell_heading":"How to tell if it helped","tell":["Before you start, write down the number of {count} in the last two weeks.","Count the same thing at the end of each of the next two weeks, and add the two up.","Then compare the two totals. If the number moved the way you hoped, or the change simply felt better, keep it.","If nothing changed, that is worth knowing too, and it is fine to stop and try something else.","This page saves nothing, so keep the numbers on paper or in your own notes."],"bridge":"When you feel ready, here is one small change to try in your work week. It can wait.","notes":{"few":"You answered only a few of the work questions, so this suggestion rests on those answers alone.","none":"You did not answer the questions about work, so this suggestion is not based on your week."},"limits":{"text":"This is a suggestion to try, not an assessment of you.","link_text":"Read what this page is not","href":"#what-this-is-not"},"support_line":[[{"text":"If things ever feel like too much, you can call or text 988 in the US, or contact your local emergency number or a local crisis line elsewhere."}]]},"support":{"heading":"Support is here if you need it","paragraphs":[[{"text":"Thank you for answering the questions about how you have been. If things feel hard right now, you do not have to handle them alone."}],[{"text":"In the US, you can call or text 988 to reach the 988 Suicide and Crisis Lifeline, or chat at 988lifeline.org. It is free and confidential, and someone is there day and night."}],[{"text":"Call 988","href":"tel:988"},{"text":" or "},{"text":"text 988","href":"sms:988"},{"text":" or "},{"text":"chat at 988lifeline.org (opens in a new tab)","href":"https://988lifeline.org/"}],[{"text":"If you are outside the US, contact your local emergency number or a local crisis line."}],[{"text":"If you might act on thoughts of hurting yourself, or you are in danger now, call 911 in the US or your local emergency number."}],[{"text":"It can also help to talk with a doctor or a mental health professional about how you have been feeling."}]],"orders":{"standard":[0,1,2,3,4,5],"urgent":[4,1,2,3,0,5]},"orders_note":"Paragraph order by index. urgent is used when the thoughts answer is Yes: the emergency line and 988 come first. standard is used for every other trigger."},"what_this_is_not":["It is not a clinical tool, and it has not been validated. The questions were written for this page and have not been tested for reliability.","It is not a diagnosis. It does not measure burnout, stress or any health condition.","It is not medical advice. If you are worried about how you feel, talk to a doctor or a mental health professional.","It does not know your job, your contract or your health, and it cannot say whether your hours are fair or legal.","It saves and sends nothing. Your answers are gone when the tab is closed or reloaded.","Some browsers keep a page you have left so they can show it again when you go back, or bring tabs back after a restart. The page clears your answers when you leave it, but those two cases could not be tested for a page opened from a file. If other people use this device, close the tab when you are done.","It is a small personal project, built by one person."],"count_check_note":"count_check says which way each count should move if the change helps, which answers bound its starting value, and which question it repeats, if any. For the count of evenings or days off when you checked work messages or took a work call, a reply means you checked, and a message or call that reached you is read as one you saw or took. An empty basis means the page did not ask about that count. option_counts give the range each option stands for, as a number of days or a share of days.","clear_answer":"Clear this answer","noscript":"The questions need scripts to run, and scripts are turned off in this browser, so they are not shown. Everything above and the notes below still work without them."};
+// Page behaviour for Work Patterns. The build inlines this after web/core.mjs
+// and the content, inside one strict-mode function. It uses no storage and no
+// network: answers live only in this tab's memory and are cleared on pagehide.
+
+const form = document.getElementById("check");
+const result = document.getElementById("result");
+const supportFirst = document.getElementById("support-first");
+const questions = [...CONTENT.work_questions, ...CONTENT.wellbeing_questions];
+// The form starts hidden so that, with scripts off, a form that cannot work is
+// not shown; the noscript message explains instead.
+form.hidden = false;
+
+function el(tag, attrs, text) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function paragraph(parts, cls) {
+  const p = el("p", cls ? { class: cls } : {});
+  for (const part of parts) {
+    if (part.href) {
+      const a = el("a", { href: part.href }, part.text);
+      if (part.href.startsWith("https:")) {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+      }
+      p.append(a);
+    } else {
+      p.append(part.text);
+    }
+  }
+  return p;
+}
+
+function supportSection(level, id, order, paragraphs) {
+  const section = el("section", { class: "support", "aria-labelledby": id, "data-order": order });
+  section.append(el(`h${level}`, { id, tabindex: "-1" }, CONTENT.support.heading));
+  for (const parts of paragraphs) section.append(paragraph(parts));
+  return section;
+}
+
+function readAnswers() {
+  const answers = {};
+  for (const q of questions) {
+    const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+    if (checked) answers[q.id] = Number(checked.value);
+  }
+  return answers;
+}
+
+// Support shown as soon as a trigger answer is chosen, directly under the
+// first wellbeing question whose answer is a trigger.
+function updateInlineSupport() {
+  const answers = readAnswers();
+  const order = decide(CONTENT, answers).support;
+  let shown = false;
+  for (const q of CONTENT.wellbeing_questions) {
+    const region = document.getElementById(`support-after-${q.id}`);
+    const a = answers[q.id];
+    const trigger = a !== undefined && q.triggers.includes(a);
+    if (trigger && !shown) {
+      const current = region.firstChild;
+      if (!current || current.dataset.order !== order) {
+        const paragraphs = supportParagraphs(CONTENT, order);
+        region.replaceChildren(supportSection(3, `support-heading-${q.id}`, order, paragraphs));
+      }
+      shown = true;
+    } else {
+      region.replaceChildren();
+    }
+  }
+}
+
+function list(tag, items) {
+  const node = el(tag);
+  for (const item of items) node.append(el("li", {}, item));
+  return node;
+}
+
+function showResult(blocks) {
+  supportFirst.replaceChildren();
+  result.replaceChildren();
+  let focusTarget = null;
+  for (const b of blocks) {
+    if (b.kind === "support") {
+      // An h1, because this block comes before the page header: the first
+      // heading of every view is then an h1.
+      supportFirst.append(supportSection(1, "support-first-heading", b.order, b.paragraphs));
+      focusTarget = supportFirst.querySelector("h1");
+    } else if (b.kind === "bridge") {
+      result.append(el("p", { class: "bridge" }, b.text));
+    } else if (b.kind === "change") {
+      const heading = el("h2", { id: "change-heading", tabindex: "-1" }, b.heading);
+      result.append(heading);
+      const limits = el("p", { class: "limits" }, `${b.limits.text} `);
+      limits.append(el("a", { href: b.limits.href }, b.limits.link_text));
+      result.append(limits);
+      result.append(el("h3", {}, b.title));
+      result.append(el("p", {}, b.why));
+      result.append(list("ol", b.steps));
+      result.append(el("h3", {}, b.tell_heading));
+      result.append(list("ol", b.tell));
+      if (!focusTarget) focusTarget = heading;
+    } else if (b.kind === "note") {
+      result.append(el("p", { class: "note" }, b.text));
+    } else if (b.kind === "support_line") {
+      for (const parts of b.paragraphs) result.append(paragraph(parts, "support-line"));
+    }
+  }
+  const actions = el("div", { class: "actions" });
+  const edit = el("button", { type: "button", id: "edit" }, "Change my answers");
+  const again = el("button", { type: "button", id: "start-over", class: "secondary" }, "Start over");
+  edit.addEventListener("click", () => showForm(false));
+  again.addEventListener("click", () => showForm(true));
+  actions.append(edit, again);
+  result.append(actions);
+
+  supportFirst.hidden = !supportFirst.firstChild;
+  form.hidden = true;
+  result.hidden = false;
+  window.scrollTo(0, 0);
+  focusTarget.focus({ preventScroll: true });
+}
+
+function clearResult() {
+  supportFirst.replaceChildren();
+  supportFirst.hidden = true;
+  result.replaceChildren();
+  result.hidden = true;
+}
+
+function showForm(reset) {
+  if (reset) form.reset();
+  clearResult();
+  updateInlineSupport();
+  form.hidden = false;
+  window.scrollTo(0, 0);
+  form.querySelector("input").focus();
+}
+
+form.addEventListener("change", updateInlineSupport);
+// "Clear this answer" leaves a question unanswered again; focus moves to the
+// first option of that question.
+form.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-clear]");
+  if (!button) return;
+  const inputs = form.querySelectorAll(`input[name="${button.dataset.clear}"]`);
+  for (const input of inputs) input.checked = false;
+  updateInlineSupport();
+  inputs[0].focus();
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  showResult(evaluate(CONTENT, readAnswers()));
+});
+
+// Leave nothing behind for reloads, back and forward, or session restore.
+function forget() {
+  form.reset();
+  clearResult();
+  updateInlineSupport();
+  form.hidden = false;
+}
+window.addEventListener("pagehide", forget);
+window.addEventListener("pageshow", forget);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+data_label,log,family,kind,entry_a,entry_b,model_a,model_b,prompt,n_matched,score,before,after,change,range_lo,range_hi,range_level,verdict,direction,cli_changed,better_count,worse_count
+Synthetic data (no rows yet),,,,,,,,,,,,,,,,,,,,,

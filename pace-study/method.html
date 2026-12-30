@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Method and limits | Pace Study | Synthetic data</title><style>
+body{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;
+color:#1a202c;line-height:1.5}
+header{background:#f7f3e8;border-bottom:1px solid #ddd;padding:10px 20px}
+header .tag{color:#9b2c2c;font-weight:bold}
+nav a{margin-right:14px;color:#2b6cb0;text-decoration:none}
+nav a.on{font-weight:bold;color:#1a202c}
+main{max-width:1000px;padding:10px 20px 40px}
+table{border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+th,td{border:1px solid #ddd;padding:3px 7px;text-align:right}
+th{background:#f4f4f4}
+td.l,th.l{text-align:left}
+.fail{color:#9b2c2c}
+.note{background:#fffbea;border-left:3px solid #d69e2e;padding:6px 10px;font-size:14px}
+.chart{max-width:100%;height:auto;margin:6px 0 14px}
+.hidden{color:#999}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}</style>
+</head><body><header><div><b>Pace Study</b> <span class="tag">Synthetic data.</span> Every number comes from a simulated world with an invented effect. No real firms or people.</div><nav><a href="index.html">Summary</a> <a href="false-alarms.html">False alarms</a> <a href="power.html">Power</a> <a href="held-out.html">Held-out check</a> <a href="manager-view.html">Manager view</a> <a href="protocol.html">Draft protocol</a> <a href="method.html" class=on>Method and limits</a></nav></header><main><h1>Method and limits</h1>
+<h2>The synthetic world</h2>
+<p>A seeded generator draws firms of 2 to 6 teams of 3 to 9 people, with turnover, absence and moves between teams. Each person-week has a number of open items and after-hours minutes. After-hours work rises with open items above 3. The limit caps open items at 3, phased in over the first weeks, and some teams do not comply. The minutes are censored at zero and rounded to 5-minute steps, so many weeks are zero. The calendar has two crunch weeks, a holiday dip and a drift. The planted answers are kept apart from the analysis. The check reruns the analysis in a sandbox that cannot read them and is not told the seed, and the results must match the published ones byte for byte.</p>
+<h2>Designs and estimators</h2><ul><li><b>Before and after</b>: every firm starts in week 9. Firm effects and a before-after dummy.</li><li><b>With comparison firms</b>: half the firms, chosen at random, start in week 9. Two-way fixed effects.</li><li><b>Staggered start</b>: four waves starting in weeks 7, 13, 19 and after week 24. An imputation estimator: firm and week effects fitted on untreated firm-weeks only, then the treated firm-weeks compared with them.</li></ul>
+<p>All three are fitted to firm-week means with every firm weighted equally. Tests: the naive test (baseline), a cluster-robust test with G - 1 degrees of freedom, and a randomization test that re-draws the assignment (not for before and after, which has nothing to re-draw).</p>
+<h2>What changed from the plan</h2>
+<p>DEVIATIONS.md lists every change, with what had been seen first. The two that matter most: a third false-alarm check with the calendar redrawn (entry 4), and a turnover drift added to the planning model (entry 3).</p>
+<h2>Limits</h2><ul><li>The planted effect, the outcome model and every variance are invented. The power numbers say how big a study would be if the real world looked like this one.</li><li>The planning model is Gaussian at the firm-week level and gives every firm the same effect. The generator's outcome is skewed and often zero, and its effect varies with demand and compliance. H3 measures what that costs on one held-out world.</li><li>A pilot of 12 firms over 8 weeks gives rough variance estimates. The ranges are on the power page.</li><li>Randomization inference is exact only if firms really are assigned at random and the sharp null holds. Its interval assumes a constant effect.</li><li>No real study is proposed. The protocol is a draft and needs ethics review before any use.</li></ul>
+<h2>Prior art</h2>
+<p>Power tools for stepped-wedge and difference-in-differences designs already exist and are good (PRIOR_ART.md). This project is a worked design study for one question, not a general calculator.</p>
+</main></body></html>
