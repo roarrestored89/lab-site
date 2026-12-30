@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixes for heldout r001</title><style>
+body{font:16px/1.5 Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1d1d1d}
+.banner{background:#f3efe4;border:1px solid #d8cfb5;padding:.5rem .8rem;font:14px/1.4 sans-serif}
+table{border-collapse:collapse;margin:.6rem 0 1.2rem;font:14px/1.4 sans-serif}
+td,th{border:1px solid #ccc;padding:.25rem .5rem;text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left}
+.pass{color:#2f7d32}.fail{color:#b3261e}
+code{font-size:90%}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head><body>
+<p class="banner">Synthetic data. Every report, table and business here is fictional, written by a generator from a seed or by a separate test author.</p>
+<pre># Fixes for r001
+
+Synthetic data.
+
+4 wrong, 5 cannot tell, 12 supported.
+
+## Wrong
+
+1. &quot;$3,579&quot; in: For June, sales across the 3 customers totaled $3,579.
+   - The data gives 10,736; suggested: $10,736.
+   - Hint: this is the average per customer, not the total.
+   - Query: `SELECT SUM(&quot;revenue&quot;) AS value FROM &quot;orders&quot; WHERE &quot;sales_month&quot; &gt;= &#x27;2026-06&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-07&#x27;`
+2. &quot;$2,107&quot; in: In June, Riverside Grocers recorded $2,107 in revenue.
+   - The data gives 2,668; suggested: $2,668.
+   - Hint: this is the value for April 2026.
+   - Query: `SELECT SUM(&quot;revenue&quot;) AS value FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Riverside Grocers&#x27; AND &quot;sales_month&quot; &gt;= &#x27;2026-06&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-07&#x27;`
+3. &quot;up&quot; in: Cases at Bluebell Cafe was up 12.9% on May 2026.
+   - The data gives -12.8866; suggested: see the query.
+   - Hint: the direction is reversed.
+   - Query: `SELECT cur, base, 100.0 * (cur - base) / NULLIF(base, 0) AS pct_change, cur - base AS difference, cur / NULLIF(base, 0) AS ratio FROM (SELECT SUM(&quot;cases&quot;) FILTER (WHERE &quot;sales_month&quot; &gt;= &#x27;2026-06&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-07&#x27;) AS cur, SUM(&quot;cases&quot;) FILTER (WHERE &quot;sales_month&quot; &gt;= &#x27;2026-05&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-06&#x27;) AS base FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Bluebell Cafe&#x27;)`
+4. &quot;climbed&quot; in: Sales at Corner Deli climbed in June 2026 compared with the previous month.
+   - The data gives -3.87962; suggested: see the query.
+   - Hint: the direction is reversed.
+   - Query: `SELECT cur, base, 100.0 * (cur - base) / NULLIF(base, 0) AS pct_change, cur - base AS difference, cur / NULLIF(base, 0) AS ratio FROM (SELECT SUM(&quot;revenue&quot;) FILTER (WHERE &quot;sales_month&quot; &gt;= &#x27;2026-06&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-07&#x27;) AS cur, SUM(&quot;revenue&quot;) FILTER (WHERE &quot;sales_month&quot; &gt;= &#x27;2026-05&#x27; AND &quot;sales_month&quot; &lt; &#x27;2026-06&#x27;) AS base FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Corner Deli&#x27;)`
+
+## Cannot tell
+
+- &quot;86&quot; (number): relative period &#x27;last month&#x27;.
+- &quot;declined&quot; (trend): no measure named.
+- &quot;1.7%&quot; (number): no measure named.
+- &quot;Table 5&quot; (reference): a reference, not checked against the data.
+- &quot;2019&quot; (date): a date, not checked against the data.
+</pre>
+</body></html>

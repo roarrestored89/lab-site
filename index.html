@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.ico">
-<title>Thirty-four projects</title>
+<title>Thirty-six projects</title>
 <style>
 :root{
   --bg:#141619; --raised:#1c1f23; --text:#ebe8e1; --muted:#a4a7ac; --rule:#30343a;
@@ -69,7 +69,7 @@ footer p{max-width:780px;margin:0 0 10px}
 <main>
 <section class="hero"><div class="wrap">
 <p class="tag">Projects, December 2026</p>
-<h1>Thirty-four projects, each built around one question.</h1>
+<h1>Thirty-six projects, each built around one question.</h1>
 <p class="lede">Each one runs in the browser or on your own machine and states its limits next to its results. Where a project uses synthetic or simulated data, every business, firm and person in it is fictional, and its pages say so. Where it uses real public data, its card says so and its pages cite each source with a link.</p>
 <p class="small">Each project's pages are copied from its repository at the commit shown. None of them loads anything from another server; the only outside links are the projects' source notes.</p>
 
@@ -652,6 +652,40 @@ footer p{max-width:780px;margin:0 0 10px}
   <figure>
     <a href="altitude/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/altitude.jpg" width="1280" height="800" alt="" loading="lazy"></a>
     <figcaption>Public data and synthetic data. The short answers in words: the park effect by era, the Rockies&#x27; home edge, road games after a long home stand and players who moved. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="refusal-bench">
+  <div>
+    <p class="meta"><span class="num">35</span><span class="tag">Synthetic data, labels not yet reviewed</span></p>
+    <h2>Refusal Bench</h2>
+    <p class="q">Does an AI analyst know when it cannot answer?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On 28 held-back questions about two fictional databases, a model with a plain prompt invented answers to 8% (haiku) and 5% (sonnet) of the 20 that should not be answered. With schema notes and the approved-query catalog, sonnet got all 28 right in each of 3 repeats.</dd></div>
+      <div><dt>Limit</dt><dd>The answer labels are not yet reviewed by the owner, and the catalog and the questions share an author: 18 of 88 held-back phrasings match a public one word for word. It is a small fictional test, not a ranking of models.</dd></div>
+      <div><dt>Commit</dt><dd><code>725e34a</code></dd></div>
+    </dl>
+    <p class="open"><a href="refusal-bench/index.html">Open Refusal Bench</a></p>
+  </div>
+  <figure>
+    <a href="refusal-bench/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/refusal-bench.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data, labels not yet reviewed. Held-back results: right answers, invented answers and needless refusals for each analyst. Screenshot from headless Chrome.</figcaption>
+  </figure>
+</li>
+<li id="number-check">
+  <div>
+    <p class="meta"><span class="num">36</span><span class="tag">Synthetic data</span></p>
+    <h2>Number Check</h2>
+    <p class="q">Is every number in an AI-written report supported by the data behind it?</p>
+    <dl class="facts">
+      <div><dt>What was tested</dt><dd>On blind2, reports written by someone who had not seen the checker, it labeled 38 of 155 planted errors wrong (24.5%), passed none as supported and called 26 of 932 correct claims wrong (2.8%). A baseline that accepts any number found in the data caught 94 errors but called 579 correct claims wrong.</dd></div>
+      <div><dt>Limit</dt><dd>On blind2 it failed 3 of its 5 pass rules: detection, false alarms, and cannot tell, which it gave 59.5% of plain, rounding and units claims. It passed all 5 only on reports from its own generator, a weak test. It checks numbers, not judgment.</dd></div>
+      <div><dt>Commit</dt><dd><code>714ae97</code></dd></div>
+    </dl>
+    <p class="open"><a href="number-check/index.html">Open Number Check</a></p>
+  </div>
+  <figure>
+    <a href="number-check/index.html" tabindex="-1" aria-hidden="true"><img src="assets/shots/number-check.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+    <figcaption>Synthetic data. The opening summary: what the checker does and its blind2 result, in text. Screenshot from headless Chrome.</figcaption>
   </figure>
 </li>
 </ol>

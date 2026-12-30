@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fixes for tuning r001</title><style>
+body{font:16px/1.5 Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1d1d1d}
+.banner{background:#f3efe4;border:1px solid #d8cfb5;padding:.5rem .8rem;font:14px/1.4 sans-serif}
+table{border-collapse:collapse;margin:.6rem 0 1.2rem;font:14px/1.4 sans-serif}
+td,th{border:1px solid #ccc;padding:.25rem .5rem;text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left}
+.pass{color:#2f7d32}.fail{color:#b3261e}
+code{font-size:90%}
+</style><style id="preview-fix">.preview-scroll{overflow-x:auto;max-width:100%;margin:8px 0}.preview-scroll>table{margin:0}.preview-scroll>svg{display:block;max-width:none}.preview-scroll:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}p code{overflow-wrap:anywhere}p,li,footer,caption,figcaption,dd{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head><body>
+<p class="banner">Synthetic data. Every report, table and business here is fictional, written by a generator from a seed or by a separate test author.</p>
+<pre># Fixes for r001
+
+Synthetic data.
+
+5 wrong, 4 cannot tell, 26 supported.
+
+## Wrong
+
+1. &quot;120&quot; in: In November, cases across the 3 customers totaled 120.
+   - The data gives 359; suggested: 359.
+   - Hint: this is the average per customer, not the total.
+   - Query: `SELECT SUM(&quot;cases&quot;) AS value FROM &quot;orders&quot; WHERE &quot;period&quot; &gt;= &#x27;2026-11&#x27; AND &quot;period&quot; &lt; &#x27;2026-12&#x27;`
+2. &quot;$3,506&quot; in: During November, sales across the 3 customers totaled $3,506.
+   - The data gives 10,517; suggested: $10,517.
+   - Hint: this is the average per customer, not the total.
+   - Query: `SELECT SUM(&quot;revenue&quot;) AS value FROM &quot;orders&quot; WHERE &quot;period&quot; &gt;= &#x27;2026-11&#x27; AND &quot;period&quot; &lt; &#x27;2026-12&#x27;`
+3. &quot;$2,349&quot; in: In November 2026, Riverside Grocers recorded $2,349 in sales.
+   - The data gives 2,603; suggested: $2,603.
+   - Hint: this is the value for October 2026.
+   - Query: `SELECT SUM(&quot;revenue&quot;) AS value FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Riverside Grocers&#x27; AND &quot;period&quot; &gt;= &#x27;2026-11&#x27; AND &quot;period&quot; &lt; &#x27;2026-12&#x27;`
+4. &quot;111&quot; in: Riverside Grocers | 111 | +12.3%
+   - The data gives 91; suggested: 91.
+   - Query: `SELECT SUM(&quot;cases&quot;) AS value FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Riverside Grocers&#x27; AND &quot;period&quot; &gt;= &#x27;2026-11&#x27; AND &quot;period&quot; &lt; &#x27;2026-12&#x27;`
+5. &quot;grew&quot; in: Revenue at Parkview Market grew for November 2026 compared with October 2026.
+   - The data gives -7.88702; suggested: see the query.
+   - Hint: the direction is reversed.
+   - Query: `SELECT cur, base, 100.0 * (cur - base) / NULLIF(base, 0) AS pct_change, cur - base AS difference, cur / NULLIF(base, 0) AS ratio FROM (SELECT SUM(&quot;revenue&quot;) FILTER (WHERE &quot;period&quot; &gt;= &#x27;2026-11&#x27; AND &quot;period&quot; &lt; &#x27;2026-12&#x27;) AS cur, SUM(&quot;revenue&quot;) FILTER (WHERE &quot;period&quot; &gt;= &#x27;2026-10&#x27; AND &quot;period&quot; &lt; &#x27;2026-11&#x27;) AS base FROM &quot;orders&quot; WHERE &quot;customer&quot; = &#x27;Parkview Market&#x27;)`
+
+## Cannot tell
+
+- &quot;December 12&quot; (date): a date, not checked against the data.
+- &quot;2013&quot; (date): a date, not checked against the data.
+- &quot;[1]&quot; (reference): a reference, not checked against the data.
+- &quot;Table 3&quot; (reference): a reference, not checked against the data.
+</pre>
+</body></html>
